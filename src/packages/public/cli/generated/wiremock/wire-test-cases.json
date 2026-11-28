@@ -2799,7 +2799,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"windowDays\": \"windowDays\",\n  \"occurrences\": 1,\n  \"affectedUsers\": 1,\n  \"firstSeenAt\": 1,\n  \"lastSeenAt\": 1\n}"
+        "body": "{\n  \"windowDays\": \"windowDays\",\n  \"occurrences\": 1,\n  \"sessions\": 1,\n  \"traces\": 1,\n  \"lastOccurredAt\": 1,\n  \"summary\": \"summary\",\n  \"affectedUsers\": 1,\n  \"firstSeenAt\": 1,\n  \"lastSeenAt\": 1\n}"
       }
     },
     {

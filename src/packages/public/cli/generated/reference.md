@@ -1187,7 +1187,7 @@ Returns the findings grouped into a problem with their fingerprints, representat
 
 #### `interfere problems problem-impact`
 
-Returns the problem's occurrences and recorded affected users over the last 7 days, with its first and last seen times.
+Returns the problem's measured impact over the last 7 days: occurrences, distinct sessions (null when the occurrences carry none, as for server and Datasource Problems), distinct traces, recorded affected users, its first and last seen times, and a computed summary line to cite.
 
 `GET /v3/workspaces/{workspaceSlug}/problems/{problemId}/impact`
 

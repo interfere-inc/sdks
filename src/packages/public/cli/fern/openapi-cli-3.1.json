@@ -61788,7 +61788,46 @@
           "occurrences": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "Distinct exception occurrences (events) in the window"
+          },
+          "sessions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Distinct sessions with an occurrence in the window; null when the occurrences carry no session (Datasource and server Problems), so traces is the unit"
+          },
+          "traces": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Distinct traces with an occurrence in the window"
+          },
+          "lastOccurredAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Milliseconds since the Unix epoch in UTC."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The newest occurrence in the window; null when none occurred"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The measured impact line, computed by Interfere from the counts above; cite it instead of recounting"
           },
           "affectedUsers": {
             "anyOf": [
@@ -61819,6 +61858,10 @@
         "required": [
           "windowDays",
           "occurrences",
+          "sessions",
+          "traces",
+          "lastOccurredAt",
+          "summary",
           "affectedUsers",
           "firstSeenAt",
           "lastSeenAt"
@@ -84747,7 +84790,7 @@
       "get": {
         "operationId": "problemImpact",
         "summary": "Read a problem's recent impact",
-        "description": "Returns the problem's occurrences and recorded affected users over the last 7 days, with its first and last seen times.",
+        "description": "Returns the problem's measured impact over the last 7 days: occurrences, distinct sessions (null when the occurrences carry none, as for server and Datasource Problems), distinct traces, recorded affected users, its first and last seen times, and a computed summary line to cite.",
         "tags": [
           "Problems"
         ],

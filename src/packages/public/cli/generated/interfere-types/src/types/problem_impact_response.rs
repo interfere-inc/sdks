@@ -7,8 +7,22 @@ pub struct ProblemImpactResponse {
     #[serde(rename = "windowDays")]
     #[serde(default)]
     pub window_days: String,
+    /// Distinct exception occurrences (events) in the window
     #[serde(default)]
     pub occurrences: i64,
+    /// Distinct sessions with an occurrence in the window; null when the occurrences carry no session (Datasource and server Problems), so traces is the unit
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sessions: Option<i64>,
+    /// Distinct traces with an occurrence in the window
+    #[serde(default)]
+    pub traces: i64,
+    /// The newest occurrence in the window; null when none occurred
+    #[serde(rename = "lastOccurredAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_occurred_at: Option<i64>,
+    /// The measured impact line, computed by Interfere from the counts above; cite it instead of recounting
+    #[serde(default)]
+    pub summary: String,
     /// Recorded identified users and anonymous devices; null for server Problems, which record no people
     #[serde(rename = "affectedUsers")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,6 +48,10 @@ impl ProblemImpactResponse {
 pub struct ProblemImpactResponseBuilder {
     window_days: Option<String>,
     occurrences: Option<i64>,
+    sessions: Option<i64>,
+    traces: Option<i64>,
+    last_occurred_at: Option<i64>,
+    summary: Option<String>,
     affected_users: Option<i64>,
     first_seen_at: Option<i64>,
     last_seen_at: Option<i64>,
@@ -47,6 +65,26 @@ impl ProblemImpactResponseBuilder {
 
     pub fn occurrences(mut self, value: i64) -> Self {
         self.occurrences = Some(value);
+        self
+    }
+
+    pub fn sessions(mut self, value: i64) -> Self {
+        self.sessions = Some(value);
+        self
+    }
+
+    pub fn traces(mut self, value: i64) -> Self {
+        self.traces = Some(value);
+        self
+    }
+
+    pub fn last_occurred_at(mut self, value: i64) -> Self {
+        self.last_occurred_at = Some(value);
+        self
+    }
+
+    pub fn summary(mut self, value: impl Into<String>) -> Self {
+        self.summary = Some(value.into());
         self
     }
 
@@ -69,12 +107,18 @@ impl ProblemImpactResponseBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`window_days`](ProblemImpactResponseBuilder::window_days)
     /// - [`occurrences`](ProblemImpactResponseBuilder::occurrences)
+    /// - [`traces`](ProblemImpactResponseBuilder::traces)
+    /// - [`summary`](ProblemImpactResponseBuilder::summary)
     /// - [`first_seen_at`](ProblemImpactResponseBuilder::first_seen_at)
     /// - [`last_seen_at`](ProblemImpactResponseBuilder::last_seen_at)
     pub fn build(self) -> Result<ProblemImpactResponse, BuildError> {
         Ok(ProblemImpactResponse {
             window_days: self.window_days.ok_or_else(|| BuildError::missing_field("window_days"))?,
             occurrences: self.occurrences.ok_or_else(|| BuildError::missing_field("occurrences"))?,
+            sessions: self.sessions,
+            traces: self.traces.ok_or_else(|| BuildError::missing_field("traces"))?,
+            last_occurred_at: self.last_occurred_at,
+            summary: self.summary.ok_or_else(|| BuildError::missing_field("summary"))?,
             affected_users: self.affected_users,
             first_seen_at: self.first_seen_at.ok_or_else(|| BuildError::missing_field("first_seen_at"))?,
             last_seen_at: self.last_seen_at.ok_or_else(|| BuildError::missing_field("last_seen_at"))?,
