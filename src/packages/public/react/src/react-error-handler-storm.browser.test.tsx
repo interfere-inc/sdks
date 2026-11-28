@@ -1,4 +1,4 @@
-import { Component } from "react";
+import { Component, version } from "react";
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -31,7 +31,11 @@ function Thrower({ message }: { readonly message: string }): never {
   throw new TypeError(message);
 }
 
-test("caps a storm of caught render errors sharing one message", async () => {
+test("caps a storm of caught render errors sharing one message", async ({
+  skip,
+}) => {
+  skip(version.startsWith("18."), "React 18 never calls onCaughtError");
+
   const { exporter, kernel } = createTracedKernel();
   const container = document.createElement("div");
 

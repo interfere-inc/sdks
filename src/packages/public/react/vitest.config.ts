@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig, mergeConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
 import { node } from "@interfere/test-config/node";
 import babel from "@rolldown/plugin-babel";
@@ -7,34 +7,38 @@ import reactCompiler from "babel-plugin-react-compiler";
 
 import { browser } from "@interfere/test-config/browser";
 
-const browserProject = browser({
-  root: import.meta.dirname,
-  publicDir: "test/public",
-  optimizeDeps: {
-    noDiscovery: true,
-    exclude: ["fsevents", "@opentelemetry/otlp-transformer"],
-    include: [
-      "@opentelemetry/api",
-      "@opentelemetry/sdk-trace > @opentelemetry/semantic-conventions",
-      "react-dom/client",
-      "react/compiler-runtime",
-      "workbox-background-sync/lib/QueueStore.js",
-      "workbox-background-sync/lib/StorableRequest.js",
-    ],
-  },
-  plugins: [
-    react(),
-    babel({
-      include: /\.tsx$/u,
-      exclude: /\.test\.tsx$/u,
-      plugins: [reactCompiler],
-    }),
-  ],
-  test: {
-    name: "browser",
-    setupFiles: ["./test/setup.ts"],
-  },
-});
+const browserProject = (name: string, overrides: ViteUserConfig = {}) =>
+  browser(
+    mergeConfig(
+      {
+        root: import.meta.dirname,
+        publicDir: "test/public",
+        optimizeDeps: {
+          noDiscovery: true,
+          exclude: ["fsevents", "@opentelemetry/otlp-transformer"],
+          include: [
+            "@opentelemetry/api",
+            "@opentelemetry/sdk-trace > @opentelemetry/semantic-conventions",
+            "workbox-background-sync/lib/QueueStore.js",
+            "workbox-background-sync/lib/StorableRequest.js",
+          ],
+        },
+        plugins: [
+          react(),
+          babel({
+            include: /\.tsx$/u,
+            exclude: /\.test\.tsx$/u,
+            plugins: [reactCompiler],
+          }),
+        ],
+        test: {
+          name,
+          setupFiles: ["./test/setup.ts"],
+        },
+      },
+      overrides,
+    ),
+  );
 
 const chromiumTests = "**/*.chromium.test.ts";
 
@@ -47,7 +51,13 @@ export default defineConfig({
   test: {
     projects: [
       nodeProject,
-      browserProject,
+      browserProject("browser", {
+        optimizeDeps: { include: ["react-dom/client"] },
+      }),
+      browserProject("browser-react-18", {
+        resolve: { alias: { react: "react-18", "react-dom": "react-dom-18" } },
+        optimizeDeps: { include: ["react-dom-18/client"] },
+      }),
       {
         ...chromiumProject,
         test: { ...chromiumProject.test, include: [chromiumTests] },

@@ -1,7 +1,7 @@
 import { MECHANISM_TYPE } from "@interfere/types/sdk/errors";
 import type { InMemorySpanExporter } from "@opentelemetry/sdk-trace";
 
-import { Component } from "react";
+import { Component, version } from "react";
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -51,7 +51,14 @@ function Thrower({ message }: { readonly message: string }): never {
   throw sameSiteError(message);
 }
 
-test("records one exception when React retries a render and the host reports the retried error", () => {
+test("records one exception when React retries a render and the host reports the retried error", ({
+  skip,
+}) => {
+  skip(
+    version.startsWith("18."),
+    "React 18 development builds replay each render attempt to window.onerror",
+  );
+
   const message = "retried render";
   const reportCaught = console.error.bind(console);
   const container = document.createElement("div");

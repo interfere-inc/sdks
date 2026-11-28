@@ -1,7 +1,8 @@
-/* oxlint-disable react-perf/jsx-no-new-object-as-prop */
 "use client";
 
-import { useContext, useLayoutEffect } from "react";
+"use no memo";
+
+import { useContext, useLayoutEffect, useMemo } from "react";
 import type { PropsWithChildren } from "react";
 
 import { CaptureBoundary } from "./internal/capture/capture-boundary.js";
@@ -32,15 +33,19 @@ export function InterfereProvider({
     kernel?.syncProviderConfig({ plugins });
   }, [kernel, plugins]);
 
-  const value: InterfereContextValue = kernel
-    ? {
-        consent: kernel.consent,
-        device: kernel.device,
-        identity: kernel.identity,
-        kernel,
-        session: kernel.session,
-      }
-    : NULL_CONTEXT_VALUE;
+  const value = useMemo<InterfereContextValue>(
+    () =>
+      kernel
+        ? {
+            consent: kernel.consent,
+            device: kernel.device,
+            identity: kernel.identity,
+            kernel,
+            session: kernel.session,
+          }
+        : NULL_CONTEXT_VALUE,
+    [kernel],
+  );
 
   const body =
     (captureRenderErrors ?? true) ? (
@@ -49,7 +54,9 @@ export function InterfereProvider({
       children
     );
 
-  return <InterfereContext value={value}>{body}</InterfereContext>;
+  return (
+    <InterfereContext.Provider value={value}>{body}</InterfereContext.Provider>
+  );
 }
 
 export function useInterfere() {
@@ -63,8 +70,6 @@ export function useInterfere() {
 }
 
 export function useSession() {
-  "use no memo";
-
   return useInterfere().session.getId();
 }
 

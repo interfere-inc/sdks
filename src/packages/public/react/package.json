@@ -165,7 +165,9 @@
     "playwright": "catalog:",
     "posthog-js": "catalog:",
     "react": "catalog:",
+    "react-18": "npm:react@18.3.1",
     "react-dom": "catalog:",
+    "react-dom-18": "npm:react-dom@18.3.1",
     "rrweb": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
@@ -175,8 +177,8 @@
   },
   "peerDependencies": {
     "@opentelemetry/api": ">=1.9.0 <2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
     "react": {

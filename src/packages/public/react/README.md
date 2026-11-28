@@ -35,7 +35,9 @@ This README covers what they share: the browser options, privacy, consent and th
 
 ## Requirements
 
-- React 19
+- React 18.2 or later, or React 19. `@interfere/next` and `@interfere/vite` require React 19.
+
+On React 18, `<InterfereProvider>` and `ErrorBoundary` capture render errors. The `onCaughtError` and `onUncaughtError` callbacks from `reactErrorHandler` need React 19. In development builds, React 18 also reports errors that an error boundary catches to the browser's global error handler, so one render error can appear more than once. Production builds report it once.
 
 ## Set up with Vite
 
