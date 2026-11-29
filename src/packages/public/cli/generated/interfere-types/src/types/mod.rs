@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2259 types for API operations
+//! - **Request/Response Types**: 2262 types for API operations
 //! - **Model Types**: 668 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2678,6 +2678,9 @@ pub mod problem_evidence_response_observations_item_evidence_item_limit_kind;
 pub mod problem_evidence_response_observations_item_evidence_item_limit;
 pub mod problem_evidence_response_observations_item_evidence_item_content_digest_kind;
 pub mod problem_evidence_response_observations_item_evidence_item_content_digest;
+pub mod problem_evidence_response_observations_item_evidence_item_head_sha_kind;
+pub mod problem_evidence_response_observations_item_evidence_item_head_sha_state;
+pub mod problem_evidence_response_observations_item_evidence_item_head_sha;
 pub mod problem_evidence_response_observations_item_evidence_item;
 pub mod problem_evidence_response_observations_item;
 pub mod problem_evidence_response;
@@ -5606,6 +5609,9 @@ pub use problem_evidence_response_observations_item_evidence_item_limit_kind::Pr
 pub use problem_evidence_response_observations_item_evidence_item_limit::ProblemEvidenceResponseObservationsItemEvidenceItemLimit;
 pub use problem_evidence_response_observations_item_evidence_item_content_digest_kind::ProblemEvidenceResponseObservationsItemEvidenceItemContentDigestKind;
 pub use problem_evidence_response_observations_item_evidence_item_content_digest::ProblemEvidenceResponseObservationsItemEvidenceItemContentDigest;
+pub use problem_evidence_response_observations_item_evidence_item_head_sha_kind::ProblemEvidenceResponseObservationsItemEvidenceItemHeadShaKind;
+pub use problem_evidence_response_observations_item_evidence_item_head_sha_state::ProblemEvidenceResponseObservationsItemEvidenceItemHeadShaState;
+pub use problem_evidence_response_observations_item_evidence_item_head_sha::ProblemEvidenceResponseObservationsItemEvidenceItemHeadSha;
 pub use problem_evidence_response_observations_item_evidence_item::ProblemEvidenceResponseObservationsItemEvidenceItem;
 pub use problem_evidence_response_observations_item::ProblemEvidenceResponseObservationsItem;
 pub use problem_evidence_response::ProblemEvidenceResponse;
