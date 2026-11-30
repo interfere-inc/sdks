@@ -53,6 +53,32 @@ export const releaseSourceMetadataSchema = z
 
 export type ReleaseSourceMetadata = z.infer<typeof releaseSourceMetadataSchema>;
 
+export const observedReleaseSourceSchema = z
+  .object({
+    branch: z.null().optional(),
+    commitMessage: z.null().optional(),
+    commitSha: z.string().regex(/^[0-9a-f]{7,40}$/u),
+    provider: z.literal("observed"),
+    runnerName: z.null().optional(),
+    version: z.string().max(255),
+  })
+  .meta({
+    description:
+      "Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release.",
+    id: "ObservedReleaseSource",
+    title: "ObservedReleaseSource",
+  });
+
+export const releaseRecordSourceSchema = z
+  .discriminatedUnion("provider", [
+    githubReleaseSourceSchema,
+    cliReleaseSourceSchema,
+    observedReleaseSourceSchema,
+  ])
+  .meta({ id: "ReleaseRecordSource", title: "ReleaseRecordSource" });
+
+export type ReleaseRecordSource = z.infer<typeof releaseRecordSourceSchema>;
+
 export const releaseSourceProviderSchema = z
   .enum(["github", "cli"])
   .meta({ id: "ReleaseSourceProvider", title: "ReleaseSourceProvider" });

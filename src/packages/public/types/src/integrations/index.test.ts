@@ -4,10 +4,12 @@ import {
   releaseDestinationIdEnvKeys,
   releaseDestinationMetadataSchema,
   releaseDestinationProviderSchema,
+  releaseRecordSourceSchema,
   releaseSourceIdEnvKeys,
   releaseSourceMetadataSchema,
   releaseSourceProviderSchema,
 } from "./index.ts";
+import { createReleaseRequest } from "../releases/definition.ts";
 import { describe, expect, test } from "vitest";
 
 describe("release source providers", () => {
@@ -88,5 +90,27 @@ describe("releaseDestinationIdEnvKeys contract", () => {
     expect(releaseDestinationIdEnvKeys).toContain("VERCEL_DEPLOYMENT_ID");
     expect(releaseDestinationIdEnvKeys).toContain("VERCEL_GIT_COMMIT_SHA");
     expect(releaseDestinationIdEnvKeys).toContain("GITHUB_SHA");
+  });
+});
+
+describe("observed release sources", () => {
+  const observed = {
+    commitSha: "cc08e3fa1b2c",
+    provider: "observed",
+    version: "sha-cc08e3fa1b2c",
+  };
+
+  test("a recorded release may come from a service's observed version, but no request can declare one", () => {
+    expect(releaseRecordSourceSchema.parse(observed)).toStrictEqual(observed);
+
+    expect(releaseSourceMetadataSchema.safeParse(observed).success).toBe(false);
+
+    expect(
+      createReleaseRequest.safeParse({
+        buildId: "build",
+        destination: null,
+        source: observed,
+      }).success,
+    ).toBe(false);
   });
 });

@@ -41425,9 +41425,41 @@
                                                   ],
                                                   "title": "CliReleaseSource",
                                                   "description": "Release source metadata from the Interfere CLI."
+                                                },
+                                                {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "branch": {
+                                                      "type": "null"
+                                                    },
+                                                    "commitMessage": {
+                                                      "type": "null"
+                                                    },
+                                                    "commitSha": {
+                                                      "type": "string",
+                                                      "pattern": "^[0-9a-f]{7,40}$"
+                                                    },
+                                                    "provider": {
+                                                      "const": "observed"
+                                                    },
+                                                    "runnerName": {
+                                                      "type": "null"
+                                                    },
+                                                    "version": {
+                                                      "type": "string",
+                                                      "maxLength": 255
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "commitSha",
+                                                    "provider",
+                                                    "version"
+                                                  ],
+                                                  "title": "ObservedReleaseSource",
+                                                  "description": "Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release."
                                                 }
                                               ],
-                                              "title": "ReleaseSource"
+                                              "title": "ReleaseRecordSource"
                                             },
                                             {
                                               "type": "null"
@@ -47416,9 +47448,41 @@
                                                     ],
                                                     "title": "CliReleaseSource",
                                                     "description": "Release source metadata from the Interfere CLI."
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "branch": {
+                                                        "type": "null"
+                                                      },
+                                                      "commitMessage": {
+                                                        "type": "null"
+                                                      },
+                                                      "commitSha": {
+                                                        "type": "string",
+                                                        "pattern": "^[0-9a-f]{7,40}$"
+                                                      },
+                                                      "provider": {
+                                                        "const": "observed"
+                                                      },
+                                                      "runnerName": {
+                                                        "type": "null"
+                                                      },
+                                                      "version": {
+                                                        "type": "string",
+                                                        "maxLength": 255
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "commitSha",
+                                                      "provider",
+                                                      "version"
+                                                    ],
+                                                    "title": "ObservedReleaseSource",
+                                                    "description": "Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release."
                                                   }
                                                 ],
-                                                "title": "ReleaseSource"
+                                                "title": "ReleaseRecordSource"
                                               },
                                               {
                                                 "type": "null"
@@ -50908,9 +50972,41 @@
                       ],
                       "title": "CliReleaseSource",
                       "description": "Release source metadata from the Interfere CLI."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "branch": {
+                          "type": "null"
+                        },
+                        "commitMessage": {
+                          "type": "null"
+                        },
+                        "commitSha": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{7,40}$"
+                        },
+                        "provider": {
+                          "const": "observed"
+                        },
+                        "runnerName": {
+                          "type": "null"
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 255
+                        }
+                      },
+                      "required": [
+                        "commitSha",
+                        "provider",
+                        "version"
+                      ],
+                      "title": "ObservedReleaseSource",
+                      "description": "Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release."
                     }
                   ],
-                  "title": "ReleaseSource"
+                  "title": "ReleaseRecordSource"
                 },
                 {
                   "type": "null"
@@ -52168,9 +52264,41 @@
                         ],
                         "title": "CliReleaseSource",
                         "description": "Release source metadata from the Interfere CLI."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "branch": {
+                            "type": "null"
+                          },
+                          "commitMessage": {
+                            "type": "null"
+                          },
+                          "commitSha": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{7,40}$"
+                          },
+                          "provider": {
+                            "const": "observed"
+                          },
+                          "runnerName": {
+                            "type": "null"
+                          },
+                          "version": {
+                            "type": "string",
+                            "maxLength": 255
+                          }
+                        },
+                        "required": [
+                          "commitSha",
+                          "provider",
+                          "version"
+                        ],
+                        "title": "ObservedReleaseSource",
+                        "description": "Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release."
                       }
                     ],
-                    "title": "ReleaseSource"
+                    "title": "ReleaseRecordSource"
                   },
                   {
                     "type": "null"
@@ -53432,9 +53560,41 @@
                       ],
                       "title": "CliReleaseSource",
                       "description": "Release source metadata from the Interfere CLI."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "branch": {
+                          "type": "null"
+                        },
+                        "commitMessage": {
+                          "type": "null"
+                        },
+                        "commitSha": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{7,40}$"
+                        },
+                        "provider": {
+                          "const": "observed"
+                        },
+                        "runnerName": {
+                          "type": "null"
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 255
+                        }
+                      },
+                      "required": [
+                        "commitSha",
+                        "provider",
+                        "version"
+                      ],
+                      "title": "ObservedReleaseSource",
+                      "description": "Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release."
                     }
                   ],
-                  "title": "ReleaseSource"
+                  "title": "ReleaseRecordSource"
                 },
                 {
                   "type": "null"

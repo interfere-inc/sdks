@@ -1,0 +1,87 @@
+pub use crate::prelude::*;
+#[allow(unused_imports)]
+use super::*;
+
+/// Release source recorded from the commit a service reports as its service.version, when no build plugin or provider declared the release.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessage {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch: Option<serde_json::Value>,
+    #[serde(rename = "commitMessage")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub commit_message: Option<serde_json::Value>,
+    #[serde(rename = "commitSha")]
+    #[serde(default)]
+    pub commit_sha: String,
+    pub provider: QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageProvider,
+    #[serde(rename = "runnerName")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub runner_name: Option<serde_json::Value>,
+    #[serde(default)]
+    pub version: String,
+}
+
+impl QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessage {
+    pub fn builder() -> QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder {
+        <QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder as Default>::default()
+    }
+}
+
+#[derive(Clone, PartialEq, Default, Debug)]
+#[non_exhaustive]
+pub struct QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder {
+    branch: Option<serde_json::Value>,
+    commit_message: Option<serde_json::Value>,
+    commit_sha: Option<String>,
+    provider: Option<QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageProvider>,
+    runner_name: Option<serde_json::Value>,
+    version: Option<String>,
+}
+
+impl QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder {
+    pub fn branch(mut self, value: serde_json::Value) -> Self {
+        self.branch = Some(value);
+        self
+    }
+
+    pub fn commit_message(mut self, value: serde_json::Value) -> Self {
+        self.commit_message = Some(value);
+        self
+    }
+
+    pub fn commit_sha(mut self, value: impl Into<String>) -> Self {
+        self.commit_sha = Some(value.into());
+        self
+    }
+
+    pub fn provider(mut self, value: QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageProvider) -> Self {
+        self.provider = Some(value);
+        self
+    }
+
+    pub fn runner_name(mut self, value: serde_json::Value) -> Self {
+        self.runner_name = Some(value);
+        self
+    }
+
+    pub fn version(mut self, value: impl Into<String>) -> Self {
+        self.version = Some(value.into());
+        self
+    }
+
+    /// Consumes the builder and constructs a [`QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessage`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`commit_sha`](QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder::commit_sha)
+    /// - [`provider`](QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder::provider)
+    /// - [`version`](QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessageBuilder::version)
+    pub fn build(self) -> Result<QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessage, BuildError> {
+        Ok(QueryReleasesRecentByServiceResponseItemSourceMetadataCommitMessage {
+            branch: self.branch,
+            commit_message: self.commit_message,
+            commit_sha: self.commit_sha.ok_or_else(|| BuildError::missing_field("commit_sha"))?,
+            provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
+            runner_name: self.runner_name,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
+        })
+    }
+}

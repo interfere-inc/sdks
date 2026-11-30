@@ -2,12 +2,14 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum QueryReleasesLatestByServiceResponseSourceMetadata {
         QueryReleasesLatestByServiceResponseSourceMetadataAuthorAvatarUrl(QueryReleasesLatestByServiceResponseSourceMetadataAuthorAvatarUrl),
 
         QueryReleasesLatestByServiceResponseSourceMetadataCommitRef(QueryReleasesLatestByServiceResponseSourceMetadataCommitRef),
+
+        QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage(QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage),
 }
 
 impl QueryReleasesLatestByServiceResponseSourceMetadata {
@@ -17,6 +19,10 @@ impl QueryReleasesLatestByServiceResponseSourceMetadata {
 
     pub fn is_query_releases_latest_by_service_response_source_metadata_commit_ref(&self) -> bool {
         matches!(self, Self::QueryReleasesLatestByServiceResponseSourceMetadataCommitRef(_))
+    }
+
+    pub fn is_query_releases_latest_by_service_response_source_metadata_commit_message(&self) -> bool {
+        matches!(self, Self::QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage(_))
     }
 
 
@@ -47,6 +53,20 @@ impl QueryReleasesLatestByServiceResponseSourceMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_releases_latest_by_service_response_source_metadata_commit_message(&self) -> Option<&QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage> {
+        match self {
+                    Self::QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_releases_latest_by_service_response_source_metadata_commit_message(self) -> Option<QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage> {
+        match self {
+                    Self::QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryReleasesLatestByServiceResponseSourceMetadata {
@@ -54,6 +74,7 @@ impl fmt::Display for QueryReleasesLatestByServiceResponseSourceMetadata {
         match self {
             Self::QueryReleasesLatestByServiceResponseSourceMetadataAuthorAvatarUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryReleasesLatestByServiceResponseSourceMetadataCommitRef(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryReleasesLatestByServiceResponseSourceMetadataCommitMessage(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }
