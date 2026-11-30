@@ -162,7 +162,7 @@ export function recordExceptionOnSpan(
 export function startExceptionSpan(
   tracer: Tracer,
   value: Error | NonErrorException,
-  origin?: { readonly at: number; readonly context: Context },
+  origin?: { readonly at?: number; readonly context: Context },
 ) {
   const name = exceptionSpanName(value);
 
@@ -170,7 +170,7 @@ export function startExceptionSpan(
     attributes: { "interfere.capture.kind": "exception" },
   };
 
-  if (origin) {
+  if (origin?.at !== undefined) {
     options.startTime = origin.at;
   }
 

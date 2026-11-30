@@ -258,6 +258,8 @@ The field label comes from your markup only:
 
 A private element's own `aria-label`, `placeholder`, `title`, text and value are never recorded, because apps often put the current value there. Form fields (`input`, `select`, `textarea`) never contribute text, even when they aren't private. Link URLs (`href`) are never recorded.
 
+A click or submit by the person also links an error to the request it caused. When the click starts exactly one request, an error raised while that request runs, or within 100 ms after it settles, is recorded in that request's trace. With no request or several, the error keeps its own trace. Nothing extra is sent. The window closes 100 ms after the click if no request starts, or 100 ms after its last request settles. It also closes after 10 seconds, at the next action, or at a navigation.
+
 To keep page views and load timing without click and submit records, pass `plugins={{ pageEvents: { interactions: false } }}` to the provider. `pageEvents: false` turns off page events entirely, and `rageClick: false` turns off rage clicks.
 
 ### URL redaction

@@ -36,6 +36,7 @@ import type {
 import { resolvePrivacyPolicy } from "../dom/privacy.js";
 import type { PrivacyOptions, PrivacyPolicy } from "../dom/privacy.js";
 import type { BundledInstrumentations } from "../otel/instrumentations/instrumentations.js";
+import { InteractionWindows } from "../otel/interactions.js";
 import type { OtelProviderHandle } from "../otel/provider.js";
 import {
   onPageHidden,
@@ -87,6 +88,7 @@ export class Kernel implements PluginContext {
   readonly urlRedaction: UrlRedactionPolicy;
   readonly redactUrl = (url: string) => redactUrl(url, this.urlRedaction);
   readonly views = new ViewIds();
+  readonly interactions = new InteractionWindows();
 
   remoteProtocolVersion: number | null = null;
 
@@ -308,6 +310,7 @@ export class Kernel implements PluginContext {
         startup: this.startup,
         tracker: this.tracker,
         views: this.views,
+        interactions: this.interactions,
       },
       value,
       opts,
@@ -440,6 +443,8 @@ export class Kernel implements PluginContext {
     }
 
     this.tracker.dispose();
+
+    this.interactions.close();
 
     this.otelDispose?.();
 

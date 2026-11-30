@@ -49,6 +49,8 @@ export function wireOtel(
       beforeFlush: () => {
         if (isPageLeaving()) {
           endOpenRequests?.();
+
+          kernel.interactions.close();
         }
       },
       clientOptions: targets.ingest,
@@ -89,6 +91,7 @@ export function wireOtel(
       tracerProvider: handle.tracerProvider,
       loggerProvider: handle.loggerProvider,
       ignoreUrls: [...sdkRequestUrls(targets), ...(tracing.ignoreUrls ?? [])],
+      interactions: kernel.interactions,
       backendHosts: tracing.backendHosts,
       defersTraceContext:
         tracing.propagation === undefined

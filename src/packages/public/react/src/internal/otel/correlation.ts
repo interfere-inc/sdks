@@ -10,6 +10,7 @@ export interface ViewCorrelationInput {
   documentContext: Context | null;
   kernel: Pick<
     Kernel,
+    | "interactions"
     | "isInteractionCaptureEnabled"
     | "isPageEventsCaptureEnabled"
     | "privacyPolicy"
@@ -23,8 +24,9 @@ export interface ViewCorrelationInput {
 /**
  * Runs the view tracker and user actions for one kernel: views rotate on
  * every real URL change and an action id is current while an admitted
- * click or submit dispatches, with or without a tracer. Page-view and
- * user-action events go to the given logger provider.
+ * click or submit dispatches, with or without a tracer. A trusted action
+ * opens the kernel's interaction window and a new view closes it.
+ * Page-view and user-action events go to the given logger provider.
  */
 export function installViewCorrelation(input: ViewCorrelationInput) {
   const { kernel } = input;
@@ -43,14 +45,25 @@ export function installViewCorrelation(input: ViewCorrelationInput) {
       kernel.isPageEventsCaptureEnabled() &&
       kernel.isInteractionCaptureEnabled(),
     loggerProvider: input.loggerProvider,
+    onAction: () => {
+      kernel.interactions.open();
+    },
     privacyPolicy: kernel.privacyPolicy,
     redactUrl: kernel.redactUrl,
     resolveRoute: input.resolveRoute,
     views: kernel.views,
   });
 
+  const stopClosingOnView = kernel.views.onStart(() => {
+    kernel.interactions.close();
+  });
+
   return {
     dispose: () => {
+      stopClosingOnView();
+
+      kernel.interactions.close();
+
       disposeUserActions();
 
       viewTracker.dispose();

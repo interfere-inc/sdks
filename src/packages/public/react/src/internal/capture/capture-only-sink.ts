@@ -358,19 +358,14 @@ export function createCaptureOnlySink(input: CaptureOnlySinkInput) {
       value: Error | NonErrorException,
       attributes: Attributes,
       handled: boolean,
-      origin?: CaptureOrigin,
+      origin?: { readonly at?: number; readonly context: Context },
     ) => {
       if (
         enqueue("traces", MAX_QUEUED_EXCEPTION_SPANS, () =>
-          encode(
-            value,
-            attributes,
-            handled,
-            origin ?? {
-              at: performance.timeOrigin + performance.now(),
-              context: context.active(),
-            },
-          ),
+          encode(value, attributes, handled, {
+            at: origin?.at ?? performance.timeOrigin + performance.now(),
+            context: origin?.context ?? context.active(),
+          }),
         )
       ) {
         drainNow();

@@ -17,6 +17,8 @@ import type { LoggerProvider } from "@opentelemetry/sdk-logs";
 
 import { THIRD_PARTY_IGNORE } from "../../third-party-hosts.js";
 import { excludeFromExport } from "../export/filter.js";
+import { interactionTracerProvider } from "../interactions.js";
+import type { InteractionWindows } from "../interactions.js";
 import { requestObservationLogger } from "../request-observer/request-observer-events.js";
 import type { TraceHeaderWriter } from "../trace-headers.js";
 import { ATTR_URL_FULL, ATTR_URL_PATH, stampUrlAttrs } from "../url-attrs.js";
@@ -95,6 +97,8 @@ export interface InstrumentationsInput {
    * `THIRD_PARTY_IGNORE` defaults and the customer's `ignoreUrls`.
    */
   ignoreUrls: (string | RegExp)[];
+  /** Records the request spans each interaction window starts, so an exception in the window can join its one request. */
+  interactions?: InteractionWindows;
   loggerProvider?: LoggerProvider;
   defersTraceContext?: RequestInstrumentationsInput["defersTraceContext"];
   onSessionResume?: RequestInstrumentationsInput["onSessionResume"];
@@ -184,7 +188,9 @@ export function registerBundledInstrumentations(input: InstrumentationsInput) {
       defersTraceContext: input.defersTraceContext,
       evidenceTracer: tracerProvider.getTracer("@interfere/react/request"),
     }),
-    tracerProvider,
+    input.interactions
+      ? interactionTracerProvider(tracerProvider, input.interactions)
+      : tracerProvider,
   );
 
   const coreInstrumentations = [

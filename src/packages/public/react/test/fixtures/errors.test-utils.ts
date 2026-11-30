@@ -23,6 +23,10 @@ addBaselineHandlers(
     "https://errors.invalid/drain/v1/traces",
     () => new HttpResponse(null, { status: 204 }),
   ),
+  http.post(
+    "https://errors.invalid/drain/v1/logs",
+    () => new HttpResponse(null, { status: 204 }),
+  ),
 );
 
 export function createErrorsKernel() {

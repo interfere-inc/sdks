@@ -23,6 +23,8 @@ export interface UserActionsInput {
   /** Whether click and submit events are emitted now (pageEvents consent and interaction config). */
   isEnabled: () => boolean;
   loggerProvider: EventLoggerProvider;
+  /** Called with each admitted action a person triggered (`isTrusted`), after its event is emitted. */
+  onAction?: ((actionId: string) => void) | undefined;
   privacyPolicy: PrivacyPolicy;
   redactUrl?: ((url: string) => string) | undefined;
   resolveRoute?: ((pathname: string) => string | undefined) | undefined;
@@ -137,6 +139,10 @@ export function installUserActions(input: UserActionsInput) {
         severityNumber: SeverityNumber.UNSPECIFIED,
       });
     });
+
+    if (event.isTrusted) {
+      input.onAction?.(id);
+    }
   };
 
   const proto = EventTarget.prototype;

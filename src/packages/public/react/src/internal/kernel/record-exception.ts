@@ -11,6 +11,7 @@ import { context, trace } from "@opentelemetry/api";
 import type { SessionTracker } from "../../tracking/api.js";
 import { identityAttributes } from "../../tracking/view.js";
 import type { ViewIds } from "../../tracking/view.js";
+import type { InteractionWindows } from "../otel/interactions.js";
 import {
   buildExceptionEventAttrs,
   recordExceptionOnSpan,
@@ -24,6 +25,7 @@ import type { TelemetrySink } from "../capture/sink.js";
 
 interface ExceptionState {
   filters: ErrorFilterOptions;
+  interactions: Pick<InteractionWindows, "parent">;
   sameTurn: ReturnType<typeof createTurnDedupe>;
   seen: WeakSet<Error>;
   sink: TelemetrySink | null;
@@ -85,25 +87,33 @@ export function recordKernelException(
     }),
   };
 
+  const active = context.active();
+  const parent = kernel.interactions.parent(active);
+
   if (
     kernel.startup.holding &&
     kernel.startup.push({
       attrs,
       handled: opts.mechanism.handled,
-      origin: { at: Date.now(), context: context.active() },
+      origin: { at: Date.now(), context: parent },
       value: exception,
     })
   ) {
     return;
   }
 
-  const active = trace.getActiveSpan();
+  const span = trace.getSpan(active);
 
-  if (active?.isRecording()) {
-    recordExceptionOnSpan(active, exception, attrs, opts.mechanism.handled);
+  if (span?.isRecording()) {
+    recordExceptionOnSpan(span, exception, attrs, opts.mechanism.handled);
 
     return;
   }
 
-  kernel.sink?.recordException(exception, attrs, opts.mechanism.handled);
+  kernel.sink?.recordException(
+    exception,
+    attrs,
+    opts.mechanism.handled,
+    parent === active ? undefined : { context: parent },
+  );
 }
