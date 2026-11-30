@@ -4,6 +4,9 @@ use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ProblemSourceResponse {
+    /// Whether the build history is partial because a build or service limit was reached
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
     pub ownership: ProblemSourceResponseOwnership,
     /// The repository linked to the failing code; null when none is linked
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -15,7 +18,7 @@ pub struct ProblemSourceResponse {
     #[serde(rename = "failingCommitUnavailable")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub failing_commit_unavailable: Option<ProblemSourceResponseFailingCommitUnavailable>,
-    /// Builds after the failure, oldest first. For a server service: each service.version seen in its telemetry, firstSeenAt being when it began serving; overlapping builds served at once. For a browser app: later releases, firstSeenAt being the deployment time.
+    /// Build history, oldest first. For server services: the newest 200 service.version entries seen in the Problem's history window, firstSeenAt being when each began serving; overlapping builds served at once. For a browser app: later releases, firstSeenAt being the deployment time. Check truncated before treating this as complete history.
     #[serde(default)]
     pub builds: Vec<ProblemSourceResponseBuildsItem>,
 }
@@ -29,6 +32,7 @@ impl ProblemSourceResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ProblemSourceResponseBuilder {
+    truncated: Option<bool>,
     ownership: Option<ProblemSourceResponseOwnership>,
     repository: Option<ProblemSourceResponseRepository>,
     failing_commit: Option<String>,
@@ -37,6 +41,11 @@ pub struct ProblemSourceResponseBuilder {
 }
 
 impl ProblemSourceResponseBuilder {
+    pub fn truncated(mut self, value: bool) -> Self {
+        self.truncated = Some(value);
+        self
+    }
+
     pub fn ownership(mut self, value: ProblemSourceResponseOwnership) -> Self {
         self.ownership = Some(value);
         self
@@ -68,6 +77,7 @@ impl ProblemSourceResponseBuilder {
     /// - [`builds`](ProblemSourceResponseBuilder::builds)
     pub fn build(self) -> Result<ProblemSourceResponse, BuildError> {
         Ok(ProblemSourceResponse {
+            truncated: self.truncated,
             ownership: self.ownership.ok_or_else(|| BuildError::missing_field("ownership"))?,
             repository: self.repository,
             failing_commit: self.failing_commit,

@@ -60783,6 +60783,11 @@
       "ProblemSourceResponse": {
         "type": "object",
         "properties": {
+          "truncated": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the build history is partial because a build or service limit was reached"
+          },
           "ownership": {
             "enum": [
               "datasource",
@@ -60921,7 +60926,7 @@
                 "lastSeenAt"
               ]
             },
-            "description": "Builds after the failure, oldest first. For a server service: each service.version seen in its telemetry, firstSeenAt being when it began serving; overlapping builds served at once. For a browser app: later releases, firstSeenAt being the deployment time."
+            "description": "Build history, oldest first. For server services: the newest 200 service.version entries seen in the Problem's history window, firstSeenAt being when each began serving; overlapping builds served at once. For a browser app: later releases, firstSeenAt being the deployment time. Check truncated before treating this as complete history."
           }
         },
         "required": [
