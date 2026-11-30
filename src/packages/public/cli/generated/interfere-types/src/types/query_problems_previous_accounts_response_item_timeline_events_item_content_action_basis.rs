@@ -11,6 +11,7 @@ pub enum QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActio
     SameRequest,
     SessionRoute,
     PageLoadRefusal,
+    ConnectionOutage,
     Manual,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -26,6 +27,7 @@ impl Serialize for QueryProblemsPreviousAccountsResponseItemTimelineEventsItemCo
             Self::SameRequest => serializer.serialize_str("same-request"),
             Self::SessionRoute => serializer.serialize_str("session-route"),
             Self::PageLoadRefusal => serializer.serialize_str("page-load-refusal"),
+            Self::ConnectionOutage => serializer.serialize_str("connection-outage"),
             Self::Manual => serializer.serialize_str("manual"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -42,6 +44,7 @@ impl<'de> Deserialize<'de> for QueryProblemsPreviousAccountsResponseItemTimeline
             "same-request" => Ok(Self::SameRequest),
             "session-route" => Ok(Self::SessionRoute),
             "page-load-refusal" => Ok(Self::PageLoadRefusal),
+            "connection-outage" => Ok(Self::ConnectionOutage),
             "manual" => Ok(Self::Manual),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -57,6 +60,7 @@ impl fmt::Display for QueryProblemsPreviousAccountsResponseItemTimelineEventsIte
             Self::SameRequest => write!(f, "same-request"),
             Self::SessionRoute => write!(f, "session-route"),
             Self::PageLoadRefusal => write!(f, "page-load-refusal"),
+            Self::ConnectionOutage => write!(f, "connection-outage"),
             Self::Manual => write!(f, "manual"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }

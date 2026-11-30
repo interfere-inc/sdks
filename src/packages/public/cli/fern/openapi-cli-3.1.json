@@ -8739,6 +8739,7 @@
                       "same-request",
                       "session-route",
                       "page-load-refusal",
+                      "connection-outage",
                       "manual"
                     ],
                     "type": "string"
@@ -38738,6 +38739,7 @@
                               "same-request",
                               "session-route",
                               "page-load-refusal",
+                              "connection-outage",
                               "manual"
                             ],
                             "type": "string"
@@ -44086,6 +44088,7 @@
                                 "same-request",
                                 "session-route",
                                 "page-load-refusal",
+                                "connection-outage",
                                 "manual"
                               ],
                               "type": "string"
