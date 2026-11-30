@@ -1,5 +1,14 @@
 # @interfere/next
 
+## 13.3.0
+
+### Patch Changes
+
+- Updated dependencies [972ca22]
+- Updated dependencies [06dbbec]
+- Updated dependencies [aa7b78f]
+  - @interfere/react@13.3.0
+
 ## 13.2.0
 
 ### Minor Changes

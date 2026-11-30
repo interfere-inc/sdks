@@ -1,5 +1,20 @@
 # @interfere/react
 
+## 13.3.0
+
+### Minor Changes
+
+- 972ca22: An error your code raises while handling the one request a click or submit started is now recorded in that request's trace, so the failed request and the error it caused arrive as one connected failure.
+
+- 06dbbec: `@interfere/react` now supports React 18.2 and later as well as React 19.
+- aa7b78f: A failed script, stylesheet, image or media load, or a fetch or XHR that fails before any response, now records the HTTP status when there is one, an `interfere.load.failure` reason, and the load's duration, transfer size and HTTP version, read from the browser's Resource Timing entry and `navigator.onLine` without reading any request or response content.
+
+### Network
+
+- Data sent and consent:
+  - 972ca22: that error's span now carries the request's trace and parent span ids instead of starting a trace of its own, and only while interaction capture is on.
+  - aa7b78f: failed-load spans now carry `http.response.status_code` where the browser exposes it, `interfere.load.failure` (`http_status`, `rejected_response`, `no_status`, `no_timing_entry` or `offline`), and the load's duration, transfer size and HTTP version.
+
 ## 13.2.0
 
 ### Minor Changes

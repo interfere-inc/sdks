@@ -1,5 +1,15 @@
 # @interfere/vite
 
+## 13.3.0
+
+### Patch Changes
+
+- a112361: A build that names its service only through `OTEL_SERVICE_NAME` in the shell or a `.env` file now sends that service name when it uploads and finalizes source maps, so a workspace secret key no longer gets `401 RELEASE_SERVICE_REQUIRED` partway through the release.
+- Updated dependencies [972ca22]
+- Updated dependencies [06dbbec]
+- Updated dependencies [aa7b78f]
+  - @interfere/react@13.3.0
+
 ## 13.2.0
 
 ### Minor Changes
