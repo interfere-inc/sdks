@@ -419,7 +419,7 @@ Submits workspace feedback to the Interfere team: a feature request, a bug in In
 
 #### `interfere findings list-by-problem`
 
-List findings grouped under a problem, newest last-seen first, including related apps (surfaces). Resolve problemId with problems.list or problems.get; use finding IDs for trace endpoints. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+List findings grouped under a problem, newest last-seen first. Resolve problemId with problems.list or problems.get; use finding IDs for trace endpoints. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/findings.listByProblem`
 

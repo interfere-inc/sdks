@@ -138,8 +138,6 @@ pub struct QueryProblemsGetByIdResponse {
     #[serde(with = "crate::core::number_serializers")]
     pub updated_at: f64,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface: Option<QueryProblemsGetByIdResponseSurface>,
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub assignee: Option<QueryProblemsGetByIdResponseAssignee>,
     #[serde(rename = "timelineEvents")]
     #[serde(default)]
@@ -195,7 +193,6 @@ pub struct QueryProblemsGetByIdResponseBuilder {
     created_at: Option<f64>,
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
-    surface: Option<QueryProblemsGetByIdResponseSurface>,
     assignee: Option<QueryProblemsGetByIdResponseAssignee>,
     timeline_events: Option<Vec<QueryProblemsGetByIdResponseTimelineEventsItem>>,
 }
@@ -401,11 +398,6 @@ impl QueryProblemsGetByIdResponseBuilder {
         self
     }
 
-    pub fn surface(mut self, value: QueryProblemsGetByIdResponseSurface) -> Self {
-        self.surface = Some(value);
-        self
-    }
-
     pub fn assignee(mut self, value: QueryProblemsGetByIdResponseAssignee) -> Self {
         self.assignee = Some(value);
         self
@@ -469,7 +461,6 @@ impl QueryProblemsGetByIdResponseBuilder {
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            surface: self.surface,
             assignee: self.assignee,
             timeline_events: self.timeline_events.ok_or_else(|| BuildError::missing_field("timeline_events"))?,
         })

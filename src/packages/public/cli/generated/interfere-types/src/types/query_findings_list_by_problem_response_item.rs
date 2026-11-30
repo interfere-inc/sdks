@@ -60,8 +60,6 @@ pub struct QueryFindingsListByProblemResponseItem {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub updated_at: f64,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface: Option<QueryFindingsListByProblemResponseItemSurface>,
 }
 
 impl QueryFindingsListByProblemResponseItem {
@@ -91,7 +89,6 @@ pub struct QueryFindingsListByProblemResponseItemBuilder {
     created_at: Option<f64>,
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
-    surface: Option<QueryFindingsListByProblemResponseItemSurface>,
 }
 
 impl QueryFindingsListByProblemResponseItemBuilder {
@@ -185,11 +182,6 @@ impl QueryFindingsListByProblemResponseItemBuilder {
         self
     }
 
-    pub fn surface(mut self, value: QueryFindingsListByProblemResponseItemSurface) -> Self {
-        self.surface = Some(value);
-        self
-    }
-
     /// Consumes the builder and constructs a [`QueryFindingsListByProblemResponseItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`first_seen_at`](QueryFindingsListByProblemResponseItemBuilder::first_seen_at)
@@ -220,7 +212,6 @@ impl QueryFindingsListByProblemResponseItemBuilder {
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            surface: self.surface,
         })
     }
 }

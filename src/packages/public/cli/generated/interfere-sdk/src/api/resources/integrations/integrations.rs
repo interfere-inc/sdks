@@ -1122,8 +1122,8 @@ impl IntegrationsClient {
     ///             &"workspaceSlug".to_string(),
     ///             &SetSurfaceDestinationMappingIntegrationsRequest {
     ///                 args: SetSurfaceDestinationMappingIntegrationsRequestArgs {
-    ///                     connected: true,
     ///                     surface_slug: "surfaceSlug".to_string(),
+    ///                     connected: true,
     ///                     ..Default::default()
     ///                 },
     ///             },
