@@ -11858,6 +11858,13 @@
                       "type": "string",
                       "maxLength": 255
                     }
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff) -> ([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
                   }
                 ]
               }
@@ -12222,6 +12229,13 @@
                       "items": {
                         "type": "string",
                         "maxLength": 255
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff) -> ([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                       }
                     }
                   ]
@@ -40773,24 +40787,6 @@
                                 "provider": {
                                   "type": "string"
                                 },
-                                "surfaceId": {
-                                  "anyOf": [
-                                    {
-                                      "anyOf": [
-                                        {
-                                          "type": "string",
-                                          "format": "uuid"
-                                        },
-                                        {
-                                          "type": "null"
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ]
-                                },
                                 "createdAt": {
                                   "type": "number"
                                 },
@@ -41537,7 +41533,6 @@
                                 "organizationId",
                                 "payload",
                                 "provider",
-                                "surfaceId",
                                 "createdAt",
                                 "deletedAt",
                                 "updatedAt"
@@ -46412,24 +46407,6 @@
                                   "provider": {
                                     "type": "string"
                                   },
-                                  "surfaceId": {
-                                    "anyOf": [
-                                      {
-                                        "anyOf": [
-                                          {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          {
-                                            "type": "null"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "type": "null"
-                                      }
-                                    ]
-                                  },
                                   "createdAt": {
                                     "type": "number"
                                   },
@@ -47176,7 +47153,6 @@
                                   "organizationId",
                                   "payload",
                                   "provider",
-                                  "surfaceId",
                                   "createdAt",
                                   "deletedAt",
                                   "updatedAt"
@@ -50835,24 +50811,6 @@
                     "provider": {
                       "type": "string"
                     },
-                    "surfaceId": {
-                      "anyOf": [
-                        {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -50881,7 +50839,6 @@
                     "organizationId",
                     "payload",
                     "provider",
-                    "surfaceId",
                     "createdAt",
                     "deletedAt",
                     "updatedAt"
@@ -51069,24 +51026,6 @@
                     "provider": {
                       "type": "string"
                     },
-                    "surfaceId": {
-                      "anyOf": [
-                        {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -51115,7 +51054,6 @@
                     "organizationId",
                     "payload",
                     "provider",
-                    "surfaceId",
                     "createdAt",
                     "deletedAt",
                     "updatedAt"
@@ -52127,24 +52065,6 @@
                       "provider": {
                         "type": "string"
                       },
-                      "surfaceId": {
-                        "anyOf": [
-                          {
-                            "anyOf": [
-                              {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
                       "createdAt": {
                         "type": "number"
                       },
@@ -52173,7 +52093,6 @@
                       "organizationId",
                       "payload",
                       "provider",
-                      "surfaceId",
                       "createdAt",
                       "deletedAt",
                       "updatedAt"
@@ -52361,24 +52280,6 @@
                       "provider": {
                         "type": "string"
                       },
-                      "surfaceId": {
-                        "anyOf": [
-                          {
-                            "anyOf": [
-                              {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
                       "createdAt": {
                         "type": "number"
                       },
@@ -52407,7 +52308,6 @@
                       "organizationId",
                       "payload",
                       "provider",
-                      "surfaceId",
                       "createdAt",
                       "deletedAt",
                       "updatedAt"
@@ -53423,24 +53323,6 @@
                     "provider": {
                       "type": "string"
                     },
-                    "surfaceId": {
-                      "anyOf": [
-                        {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -53469,7 +53351,6 @@
                     "organizationId",
                     "payload",
                     "provider",
-                    "surfaceId",
                     "createdAt",
                     "deletedAt",
                     "updatedAt"
@@ -53657,24 +53538,6 @@
                     "provider": {
                       "type": "string"
                     },
-                    "surfaceId": {
-                      "anyOf": [
-                        {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -53703,7 +53566,6 @@
                     "organizationId",
                     "payload",
                     "provider",
-                    "surfaceId",
                     "createdAt",
                     "deletedAt",
                     "updatedAt"
@@ -53897,24 +53759,6 @@
                   }
                 ]
               },
-              "surfaceId": {
-                "anyOf": [
-                  {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
               "updatedAt": {
                 "type": "number"
               }
@@ -53929,7 +53773,6 @@
               "sessionId",
               "startedAt",
               "storageDeletedAt",
-              "surfaceId",
               "updatedAt"
             ],
             "additionalProperties": false
@@ -53986,24 +53829,6 @@
                 }
               ]
             },
-            "surfaceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
             "updatedAt": {
               "type": "number"
             }
@@ -54018,7 +53843,6 @@
             "sessionId",
             "startedAt",
             "storageDeletedAt",
-            "surfaceId",
             "updatedAt"
           ],
           "additionalProperties": false
@@ -54071,24 +53895,6 @@
                 }
               ]
             },
-            "surfaceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
             "updatedAt": {
               "type": "number"
             }
@@ -54103,7 +53909,6 @@
             "sessionId",
             "startedAt",
             "storageDeletedAt",
-            "surfaceId",
             "updatedAt"
           ],
           "additionalProperties": false

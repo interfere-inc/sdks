@@ -31,9 +31,6 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemReferences
     pub payload: HashMap<String, Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemReferencesItemSurfaceChangePayloadValue>>,
     #[serde(default)]
     pub provider: String,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
     #[serde(rename = "createdAt")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -70,7 +67,6 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemReferences
     organization_id: Option<String>,
     payload: Option<HashMap<String, Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemReferencesItemSurfaceChangePayloadValue>>>,
     provider: Option<String>,
-    surface_id: Option<String>,
     created_at: Option<f64>,
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
@@ -128,11 +124,6 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemReferencesItemSu
         self
     }
 
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
-        self
-    }
-
     pub fn created_at(mut self, value: f64) -> Self {
         self.created_at = Some(value);
         self
@@ -176,7 +167,6 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemReferencesItemSu
             organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,
             payload: self.payload.ok_or_else(|| BuildError::missing_field("payload"))?,
             provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
-            surface_id: self.surface_id,
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,

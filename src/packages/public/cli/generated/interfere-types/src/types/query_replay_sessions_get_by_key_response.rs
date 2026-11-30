@@ -37,9 +37,6 @@ pub struct QueryReplaySessionsGetByKeyResponse {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub storage_deleted_at: Option<f64>,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
     #[serde(rename = "updatedAt")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -64,7 +61,6 @@ pub struct QueryReplaySessionsGetByKeyResponseBuilder {
     session_id: Option<String>,
     started_at: Option<f64>,
     storage_deleted_at: Option<f64>,
-    surface_id: Option<String>,
     updated_at: Option<f64>,
 }
 
@@ -114,11 +110,6 @@ impl QueryReplaySessionsGetByKeyResponseBuilder {
         self
     }
 
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
-        self
-    }
-
     pub fn updated_at(mut self, value: f64) -> Self {
         self.updated_at = Some(value);
         self
@@ -145,7 +136,6 @@ impl QueryReplaySessionsGetByKeyResponseBuilder {
             session_id: self.session_id.ok_or_else(|| BuildError::missing_field("session_id"))?,
             started_at: self.started_at.ok_or_else(|| BuildError::missing_field("started_at"))?,
             storage_deleted_at: self.storage_deleted_at,
-            surface_id: self.surface_id,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
         })
     }
