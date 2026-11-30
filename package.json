@@ -110,12 +110,11 @@
   "packageManager": "bun@1.4.5",
   "patchedDependencies": {
     "@changesets/cli@3.0.3": "patches/@changesets%2Fcli@3.0.3.patch",
-    "@cloudflare/vite-plugin@1.69.1": "patches/@cloudflare%2Fvite-plugin@1.69.1.patch",
+    "@cloudflare/vite-plugin@1.70.1": "patches/@cloudflare%2Fvite-plugin@1.70.1.patch",
     "@cloudflare/vitest-plugin@1.8.4": "patches/@cloudflare%2Fvitest-plugin@1.8.4.patch",
     "@msw/cloudflare@0.2.0": "patches/@msw%2Fcloudflare@0.2.0.patch",
     "@mswjs/interceptors@0.45.12": "patches/@mswjs%2Finterceptors@0.45.12.patch",
     "@vitest/browser@5.1.1": "patches/@vitest%2Fbrowser@5.1.1.patch",
-    "miniflare@5.20261110.0-beta": "patches/miniflare@5.20261110.0-beta.patch",
     "miniflare@5.20261117.0-beta": "patches/miniflare@5.20261117.0-beta.patch",
     "msw@3.0.7": "patches/msw@3.0.7.patch",
     "rrweb@2.2.2": "patches/rrweb@2.2.2.patch",

@@ -1,8 +1,8 @@
 diff --git a/dist/index.mjs b/dist/index.mjs
-index 71db4e3..4bb192d 100644
+index cefcc5c..647239b 100644
 --- a/dist/index.mjs
 +++ b/dist/index.mjs
-@@ -95061,6 +95061,7 @@ const previewPlugin = createPlugin("preview", (ctx) => {
+@@ -154820,6 +154820,7 @@ const previewPlugin = createPlugin("preview", (ctx) => {
  		};
  		const { miniflareOptions, containerOptionsByWorker } = await getPreviewMiniflareOptions(ctx, vitePreviewServer);
  		await ctx.startOrUpdateMiniflare(miniflareOptions);
