@@ -1600,7 +1600,6 @@
             "enum": [
               "AUTH_MISSING",
               "AUTH_AK_INVALID",
-              "AUTH_AK_SURFACE_REQUIRED",
               "RELEASE_SERVICE_REQUIRED"
             ]
           },
@@ -62088,7 +62087,6 @@
               "revoked",
               "rejected",
               "missing_scope",
-              "surface_required",
               "wrong_workspace",
               "wrong_region",
               "wrong_kind",
@@ -65380,7 +65378,7 @@
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
           },
           "409": {
-            "description": "The named Worker is not linked to the key's App, or the workspace has reached its service limit",
+            "description": "The workspace has reached its service limit",
             "content": {
               "application/json": {
                 "schema": {
@@ -65389,7 +65387,6 @@
                     "code": {
                       "type": "string",
                       "enum": [
-                        "RELEASE_DESTINATION_UNLINKED",
                         "RELEASE_SERVICE_UNLINKED"
                       ]
                     },
