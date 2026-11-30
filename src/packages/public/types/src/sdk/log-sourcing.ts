@@ -4,7 +4,7 @@ import { normalizeEnv } from "./runtime.ts";
 
 /**
  * Global stamped into the server bundle at build time (via `withInterfere`'s
- * value-injection loader) from the surface's remote config. Read at cold
+ * value-injection loader) from the service's remote config. Read at cold
  * start so the mode is known synchronously, before the console bridge and
  * logger provider register.
  */
@@ -25,7 +25,7 @@ export type LogSourcingMode = z.infer<typeof logSourcingModeSchema>;
 
 export const DEFAULT_LOG_SOURCING_MODE = "sdk" satisfies LogSourcingMode;
 
-/** The build-injected surface configuration wins; otherwise {@link DEFAULT_LOG_SOURCING_MODE}. */
+/** The build-injected service configuration wins; otherwise {@link DEFAULT_LOG_SOURCING_MODE}. */
 // oxlint-disable-next-line anti-slop/no-unknown-parameters -- Injected settings are untrusted host values; non-mode values fall back to the default.
 export function resolveLogSourcingMode(injected?: unknown) {
   const parsed = logSourcingModeSchema.safeParse(normalizeEnv(injected));

@@ -275,6 +275,31 @@ describe("interfere vite plugin", () => {
       ).toStrictEqual([PRODUCER_VERSION]);
     });
 
+    test("names the OTEL_SERVICE_NAME service on every release request when no option names one", async () => {
+      vi.stubEnv("OTEL_SERVICE_NAME", "otel-storefront");
+
+      const plugin = interfere();
+
+      await resolvePluginConfig(plugin, { command: "build" });
+
+      const closeBundle = plugin.closeBundle as () => Promise<void>;
+
+      await closeBundle();
+
+      const requests = [
+        ...configRequests,
+        ...releaseRequests,
+        ...uploadRequests,
+        ...finalizeRequests,
+      ];
+
+      expect(requests.length).toBeGreaterThan(configRequests.length);
+
+      expect(
+        requests.map((request) => request.headers.get("x-interfere-service")),
+      ).toStrictEqual(Array.from(requests, () => "otel-storefront"));
+    });
+
     test.each([
       ["AUTH_MISSING", "Secret key could not be read"],
       ["AUTH_AK_INVALID", "Secret key rejected by server"],

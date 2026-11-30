@@ -4,7 +4,7 @@
 interface ImportMetaEnv {
   readonly VITE_INTERFERE_SERVER_TRACING?: string;
   readonly VITE_INTERFERE_LOG_SOURCING?: string;
-  /** Build-injected hosting platform from the surface configuration; `null` when the surface has none. */
+  /** Build-injected hosting platform from the service configuration; `null` when the service has none. */
   readonly VITE_INTERFERE_PLATFORM?: string | null;
   /** Build-injected ingest endpoint, retained during SSR document rendering. */
   readonly VITE_INTERFERE_API_HOST?: string | null;
@@ -17,7 +17,7 @@ interface ImportMetaEnv {
   /** Build-injected plugin configuration encoded as JSON. */
   readonly VITE_INTERFERE_BACKEND_HOSTS?: string | null;
   readonly VITE_INTERFERE_PLUGINS?: string | null;
-  /** Build-injected anonymous session replay policy from the surface configuration. */
+  /** Build-injected anonymous session replay policy from the service configuration. */
   readonly VITE_INTERFERE_ANONYMOUS_REPLAY?: string | null;
   /** Build-injected release slug derived from the commit SHA. */
   readonly VITE_INTERFERE_RELEASE_SLUG?: string | null;

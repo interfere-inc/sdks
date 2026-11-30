@@ -98,6 +98,8 @@ export function interfere(options: InterfereViteOptions = {}) {
 
   let localDevReleaseFailed = false;
 
+  let loadedEnv: Record<string, string> = {};
+
   const resolveBuildConfig = createBuildConfigResolver((result) => {
     receipt?.observeConfig(result);
 
@@ -228,6 +230,8 @@ export function interfere(options: InterfereViteOptions = {}) {
     async config(userConfig, { command, isPreview, mode }) {
       const env = loadEnv(mode, resolveEnvDir(userConfig), "");
 
+      loadedEnv = env;
+
       mirrorKeysForDevServer(command, env);
 
       const browser = resolveBrowserConfig(
@@ -353,7 +357,7 @@ export function interfere(options: InterfereViteOptions = {}) {
     async configResolved(config) {
       const browser = resolveBrowserConfig(
         options,
-        config.env,
+        { ...config.env, ...loadedEnv },
         config.command,
         config.root,
       );

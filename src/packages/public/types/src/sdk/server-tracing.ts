@@ -8,7 +8,7 @@ import { normalizeEnv, readProcessEnv } from "./runtime.ts";
 
 /**
  * Global stamped into the server bundle at build time (via `withInterfere`'s
- * value-injection loader) from the surface's remote config. Read at cold
+ * value-injection loader) from the service's remote config. Read at cold
  * start so the mode is known synchronously, before instrumentation registers.
  */
 export const SERVER_TRACING_GLOBAL = "__INTERFERE_SERVER_TRACING__";
@@ -33,7 +33,7 @@ export const VERCEL_EXPORT_TIMEOUT_MS = 2000;
 
 /**
  * Resolve the server tracing mode and hosting platform from the
- * build-injected surface configuration. Unrecognised or absent modes resolve
+ * build-injected service configuration. Unrecognised or absent modes resolve
  * to {@link DEFAULT_SERVER_TRACING_MODE}. `vercel` reports whether the
  * injected platform is Vercel, which callers use to cap direct export
  * timeouts; `VERCEL` is read only when the build injected no platform.

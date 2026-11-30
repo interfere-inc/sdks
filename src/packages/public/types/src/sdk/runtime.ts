@@ -7,7 +7,7 @@ export type Env = string | null;
  * Fallback environment when no environment variable and no bundler build mode
  * is available, such as unbundled code on a developer's laptop. `development`
  * (not `production`, which is what Sentry defaults to) because the collector
- * has an always-on per-surface environment filter, so a filtered-by-default
+ * has an always-on per-service environment filter, so a filtered-by-default
  * label keeps local noise out of product data. Built bundles report their
  * build mode (`production` for `vite build`) instead, so a production deploy
  * needs no configuration and only preview or staging deploys set

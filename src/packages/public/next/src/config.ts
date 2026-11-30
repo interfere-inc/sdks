@@ -22,10 +22,10 @@ import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 import {
   createBuildPreflight,
   preflightMode,
-  surfaceGlobals,
+  serviceGlobals,
 } from "./internal/build/preflight.js";
 import { resolveBrowserApiHost } from "./internal/build/browser-api-host.js";
-import type { SurfaceConfig } from "./internal/build/preflight.js";
+import type { ServiceConfig } from "./internal/build/preflight.js";
 import { configureBuild } from "./internal/build/configure-build.js";
 import { interfereCompilerConfig } from "./internal/build/production-publication.js";
 import { withLegacyWebpackPublication } from "./internal/build/legacy-webpack-publication.js";
@@ -131,12 +131,12 @@ export interface ResolvedBuildConfig {
    */
   readonly releaseSlug: ReleaseSlug | null;
   /**
-   * The surface configuration snapshot a production build resolves once by
-   * public key. The server globals baked by the value-injection loader read
+   * The service configuration snapshot a production build resolves once by
+   * release token. The server globals baked by the value-injection loader read
    * this object, so one build cannot see two different responses. Absent
-   * for the dev server and for builds without a public key; the dev server's only preflight result is its minted token.
+   * for the dev server and for builds without a release token; the dev server's only preflight result is its minted token.
    */
-  readonly surfaceConfig?: SurfaceConfig | undefined;
+  readonly surfaceConfig?: ServiceConfig | undefined;
 }
 
 type InterfereConfigFn = (
@@ -321,7 +321,7 @@ function buildResolvedInterfereConfig(
     projectDir,
     values: {
       ...interfereInjectedValues(config, apiHost, config.serviceName),
-      ...surfaceGlobals(config.surfaceConfig),
+      ...serviceGlobals(config.surfaceConfig),
     },
   });
 

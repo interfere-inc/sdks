@@ -27,14 +27,14 @@ import type { NextConfig } from "next";
 import { log } from "../logger.js";
 import { PRODUCER_VERSION } from "../version.js";
 
-/** The surface configuration snapshot one production build resolves from `/v3/config`. */
-export type SurfaceConfig = Awaited<
+/** The service configuration snapshot one production build resolves from `/v3/config`. */
+export type ServiceConfig = Awaited<
   ReturnType<ReturnType<typeof createBuildConfigResolver>>
 >;
 
 interface BuildPreflight {
   readonly releaseConfig: ResolvedBuildConfig["releaseConfig"];
-  readonly surfaceConfig: SurfaceConfig | undefined;
+  readonly surfaceConfig: ServiceConfig | undefined;
   readonly registeredRelease: ResolvedBuildConfig["registeredRelease"];
   readonly releaseSlug?: ReleaseSlug;
 }
@@ -61,7 +61,7 @@ const WITHOUT_PREFLIGHT: BuildPreflight = {
 
 let fallbackLogged = false;
 
-const resolveSurfaceConfig = createBuildConfigResolver((result) => {
+const resolveServiceConfig = createBuildConfigResolver((result) => {
   if (result.status !== "fallback" || fallbackLogged) {
     return;
   }
@@ -73,8 +73,8 @@ const resolveSurfaceConfig = createBuildConfigResolver((result) => {
   ]);
 });
 
-/** The server-bundle globals a surface snapshot bakes, keyed like the loader renders them. */
-export function surfaceGlobals(config: SurfaceConfig | undefined) {
+/** The server-bundle globals a service snapshot bakes, keyed like the loader renders them. */
+export function serviceGlobals(config: ServiceConfig | undefined) {
   return omitUndefined({
     [SERVER_TRACING_GLOBAL]: config?.serverTracing,
     [LOG_SOURCING_GLOBAL]: config?.logSourcing,
@@ -217,7 +217,7 @@ function preflightBuild(config: ResolvedBuildConfig) {
       releaseConfig: releaseConfig ?? undefined,
       registeredRelease,
       surfaceConfig: registeredRelease?.token
-        ? await resolveSurfaceConfig(
+        ? await resolveServiceConfig(
             config.apiUrl,
             { releaseToken: registeredRelease.token },
             crypto.randomUUID(),

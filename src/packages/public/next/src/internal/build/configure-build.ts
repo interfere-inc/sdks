@@ -7,9 +7,9 @@ import { basename, join, normalize, resolve } from "node:path";
 
 import type { NextConfig } from "next";
 
-import type { surfaceGlobals } from "./preflight.js";
+import type { serviceGlobals } from "./preflight.js";
 
-/** Globals the loader assigns before the instrumentation module body: the build-time values plus the surface configuration snapshot. */
+/** Globals the loader assigns before the instrumentation module body: the build-time values plus the service configuration snapshot. */
 interface InterfereInjectedValues {
   readonly __INTERFERE_API_URL__?: string;
   readonly __INTERFERE_BUILD__?: boolean;
@@ -20,9 +20,9 @@ interface InterfereInjectedValues {
   readonly __INTERFERE_SERVICE_NAME__?: string;
 }
 
-/** The build-time values plus the surface snapshot globals the loader assigns. */
+/** The build-time values plus the service snapshot globals the loader assigns. */
 export type InjectedValues = InterfereInjectedValues &
-  Partial<ReturnType<typeof surfaceGlobals>>;
+  Partial<ReturnType<typeof serviceGlobals>>;
 
 const INSTRUMENTATION_EXTENSIONS = ["ts", "tsx", "js", "jsx"] as const;
 
