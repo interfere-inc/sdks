@@ -9,6 +9,9 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTen
     #[serde(rename = "confirmationId")]
     #[serde(default)]
     pub confirmation_id: String,
+    #[serde(rename = "problemId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub problem_id: Option<String>,
     #[serde(default)]
     pub statement: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -35,6 +38,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTenConfir
 pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTenConfirmationIdBuilder {
     version: Option<String>,
     confirmation_id: Option<String>,
+    problem_id: Option<String>,
     statement: Option<String>,
     metadata: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTenConfirmationIdMetadata>,
     fact_ids: Option<Vec<String>>,
@@ -50,6 +54,11 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTenConfir
 
     pub fn confirmation_id(mut self, value: impl Into<String>) -> Self {
         self.confirmation_id = Some(value.into());
+        self
+    }
+
+    pub fn problem_id(mut self, value: impl Into<String>) -> Self {
+        self.problem_id = Some(value.into());
         self
     }
 
@@ -89,6 +98,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTenConfir
         Ok(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTenConfirmationId {
             version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
             confirmation_id: self.confirmation_id.ok_or_else(|| BuildError::missing_field("confirmation_id"))?,
+            problem_id: self.problem_id,
             statement: self.statement.ok_or_else(|| BuildError::missing_field("statement"))?,
             metadata: self.metadata,
             fact_ids: self.fact_ids.ok_or_else(|| BuildError::missing_field("fact_ids"))?,

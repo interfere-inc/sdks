@@ -36,6 +36,8 @@ pub enum ProblemEvidenceResponseObservationsItemEvidenceItem {
         ProblemEvidenceResponseObservationsItemEvidenceItemContentDigest(ProblemEvidenceResponseObservationsItemEvidenceItemContentDigest),
 
         ProblemEvidenceResponseObservationsItemEvidenceItemHeadSha(ProblemEvidenceResponseObservationsItemEvidenceItemHeadSha),
+
+        ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest(ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest),
 }
 
 impl ProblemEvidenceResponseObservationsItemEvidenceItem {
@@ -101,6 +103,10 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItem {
 
     pub fn is_problem_evidence_response_observations_item_evidence_item_head_sha(&self) -> bool {
         matches!(self, Self::ProblemEvidenceResponseObservationsItemEvidenceItemHeadSha(_))
+    }
+
+    pub fn is_problem_evidence_response_observations_item_evidence_item_events_digest(&self) -> bool {
+        matches!(self, Self::ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest(_))
     }
 
 
@@ -327,6 +333,20 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItem {
                     _ => None,
                 }
     }
+
+    pub fn as_problem_evidence_response_observations_item_evidence_item_events_digest(&self) -> Option<&ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest> {
+        match self {
+                    Self::ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_problem_evidence_response_observations_item_evidence_item_events_digest(self) -> Option<ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest> {
+        match self {
+                    Self::ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for ProblemEvidenceResponseObservationsItemEvidenceItem {
@@ -348,6 +368,7 @@ impl fmt::Display for ProblemEvidenceResponseObservationsItemEvidenceItem {
             Self::ProblemEvidenceResponseObservationsItemEvidenceItemLimit(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ProblemEvidenceResponseObservationsItemEvidenceItemContentDigest(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ProblemEvidenceResponseObservationsItemEvidenceItemHeadSha(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

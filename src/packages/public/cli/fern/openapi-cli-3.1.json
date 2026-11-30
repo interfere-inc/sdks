@@ -9521,6 +9521,10 @@
                         "type": "string",
                         "format": "uuid"
                       },
+                      "problemId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
                       "statement": {
                         "type": "string",
                         "minLength": 1,
@@ -39188,6 +39192,10 @@
                                 "type": "string",
                                 "format": "uuid"
                               },
+                              "problemId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
                               "statement": {
                                 "type": "string",
                                 "minLength": 1,
@@ -44592,6 +44600,10 @@
                                   "const": 1
                                 },
                                 "confirmationId": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "problemId": {
                                   "type": "string",
                                   "format": "uuid"
                                 },
@@ -60562,6 +60574,45 @@
                           "number",
                           "state",
                           "headSha"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "replay-frames"
+                          },
+                          "sessionId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "windowId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "timestamps": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 3,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "eventsDigest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "sessionId",
+                          "windowId",
+                          "timestamps",
+                          "eventsDigest"
                         ],
                         "additionalProperties": false
                       }

@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2258 types for API operations
+//! - **Request/Response Types**: 2260 types for API operations
 //! - **Model Types**: 668 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2677,6 +2677,8 @@ pub mod problem_evidence_response_observations_item_evidence_item_content_digest
 pub mod problem_evidence_response_observations_item_evidence_item_head_sha_kind;
 pub mod problem_evidence_response_observations_item_evidence_item_head_sha_state;
 pub mod problem_evidence_response_observations_item_evidence_item_head_sha;
+pub mod problem_evidence_response_observations_item_evidence_item_events_digest_kind;
+pub mod problem_evidence_response_observations_item_evidence_item_events_digest;
 pub mod problem_evidence_response_observations_item_evidence_item;
 pub mod problem_evidence_response_observations_item;
 pub mod problem_evidence_response;
@@ -5604,6 +5606,8 @@ pub use problem_evidence_response_observations_item_evidence_item_content_digest
 pub use problem_evidence_response_observations_item_evidence_item_head_sha_kind::ProblemEvidenceResponseObservationsItemEvidenceItemHeadShaKind;
 pub use problem_evidence_response_observations_item_evidence_item_head_sha_state::ProblemEvidenceResponseObservationsItemEvidenceItemHeadShaState;
 pub use problem_evidence_response_observations_item_evidence_item_head_sha::ProblemEvidenceResponseObservationsItemEvidenceItemHeadSha;
+pub use problem_evidence_response_observations_item_evidence_item_events_digest_kind::ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigestKind;
+pub use problem_evidence_response_observations_item_evidence_item_events_digest::ProblemEvidenceResponseObservationsItemEvidenceItemEventsDigest;
 pub use problem_evidence_response_observations_item_evidence_item::ProblemEvidenceResponseObservationsItemEvidenceItem;
 pub use problem_evidence_response_observations_item::ProblemEvidenceResponseObservationsItem;
 pub use problem_evidence_response::ProblemEvidenceResponse;
