@@ -1,3 +1,7 @@
+import {
+  classifyRequestFailure,
+  unavailableBuildConfig,
+} from "@interfere/build/config";
 import { resolveReleaseRequest } from "@interfere/build/release-request";
 import type { Interfere } from "@interfere/javascript";
 import { InterfereClient } from "@interfere/javascript";
@@ -17,10 +21,13 @@ interface ReleaseCredentials {
   serviceName: string | undefined;
 }
 
+type ReleaseUnavailable = ReturnType<typeof unavailableBuildConfig>;
+
 async function createRelease(
   input: ReleaseCredentials,
   request: CreateReleaseRequest,
   budgetMs: number,
+  onUnavailable?: (result: ReleaseUnavailable) => void,
 ) {
   const client = new InterfereClient({
     baseUrl: input.apiUrl,
@@ -39,7 +46,9 @@ async function createRelease(
         abortSignal: AbortSignal.timeout(budgetMs),
       }),
     );
-  } catch {
+  } catch (error) {
+    onUnavailable?.(unavailableBuildConfig(classifyRequestFailure(error)));
+
     return null;
   }
 }
@@ -50,6 +59,7 @@ export async function registerBuildRelease(
     environment: string | null;
     releaseSlug: ReleaseSlug;
     releasesConfig: Interfere.ReleasesConfigResponse | null;
+    onUnavailable?: (result: ReleaseUnavailable) => void;
   },
 ) {
   return createRelease(
@@ -63,6 +73,7 @@ export async function registerBuildRelease(
       service: input.serviceName ? { name: input.serviceName } : undefined,
     }),
     RELEASE_REQUEST_BUDGET_MS,
+    input.onUnavailable,
   );
 }
 

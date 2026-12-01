@@ -66,6 +66,12 @@ pub struct TraceSpan {
     #[serde(rename = "httpStatusCode")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub http_status_code: Option<i64>,
+    #[serde(rename = "httpResponseErrorCodes")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub http_response_error_codes: Option<Vec<String>>,
+    #[serde(rename = "httpResponseErrorDetail")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub http_response_error_detail: Option<String>,
     #[serde(rename = "occurrenceCount")]
     #[serde(default)]
     pub occurrence_count: i64,
@@ -103,6 +109,8 @@ pub struct TraceSpanBuilder {
     dangling_parent_span_id: Option<String>,
     http_route: Option<String>,
     http_status_code: Option<i64>,
+    http_response_error_codes: Option<Vec<String>>,
+    http_response_error_detail: Option<String>,
     occurrence_count: Option<i64>,
     capture_conflict: Option<bool>,
 }
@@ -208,6 +216,16 @@ impl TraceSpanBuilder {
         self
     }
 
+    pub fn http_response_error_codes(mut self, value: Vec<String>) -> Self {
+        self.http_response_error_codes = Some(value);
+        self
+    }
+
+    pub fn http_response_error_detail(mut self, value: impl Into<String>) -> Self {
+        self.http_response_error_detail = Some(value.into());
+        self
+    }
+
     pub fn occurrence_count(mut self, value: i64) -> Self {
         self.occurrence_count = Some(value);
         self
@@ -252,6 +270,8 @@ impl TraceSpanBuilder {
             dangling_parent_span_id: self.dangling_parent_span_id,
             http_route: self.http_route,
             http_status_code: self.http_status_code,
+            http_response_error_codes: self.http_response_error_codes,
+            http_response_error_detail: self.http_response_error_detail,
             occurrence_count: self.occurrence_count.ok_or_else(|| BuildError::missing_field("occurrence_count"))?,
             capture_conflict: self.capture_conflict.ok_or_else(|| BuildError::missing_field("capture_conflict"))?,
         })

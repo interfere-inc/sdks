@@ -1067,6 +1067,17 @@
             "minimum": 0,
             "maximum": 65535
           },
+          "httpResponseErrorCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9
+          },
+          "httpResponseErrorDetail": {
+            "type": "string",
+            "maxLength": 1024
+          },
           "occurrenceCount": {
             "type": "integer",
             "minimum": 0

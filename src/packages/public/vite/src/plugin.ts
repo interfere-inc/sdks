@@ -13,6 +13,7 @@ import {
   buildConfigNotice,
   createBuildConfigResolver,
 } from "@interfere/build/config";
+import type { unavailableBuildConfig } from "@interfere/build/config";
 import { API_URL } from "@interfere/constants/api";
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { LOCAL_DEV_RELEASE_SLUG } from "@interfere/types/releases/slug";
@@ -92,6 +93,11 @@ export function interfere(options: InterfereViteOptions = {}) {
     : undefined;
 
   let remoteConfigNotice: string | null = null;
+
+  let registrationUnavailable: ReturnType<
+    typeof unavailableBuildConfig
+  > | null = null;
+
   let releaseConfig: Interfere.ReleasesConfigResponse | null = null;
 
   let registeredRelease: Awaited<ReturnType<typeof registerBuildRelease>> =
@@ -300,6 +306,9 @@ export function interfere(options: InterfereViteOptions = {}) {
               environment: browser.environment,
               releaseSlug: browser.releaseSlug,
               releasesConfig: releaseConfig,
+              onUnavailable(result) {
+                registrationUnavailable = result;
+              },
             })
           : null;
 
@@ -319,6 +328,17 @@ export function interfere(options: InterfereViteOptions = {}) {
 
       const credential = buildConfigCredential(registeredRelease?.token);
 
+      const unavailable =
+        command === "build" && !credential && !isTestEnv()
+          ? registrationUnavailable
+          : null;
+
+      if (unavailable) {
+        receipt?.observeConfig(unavailable);
+
+        remoteConfigNotice ??= buildConfigNotice(unavailable);
+      }
+
       const baked =
         command === "build" && credential && !isTestEnv()
           ? await resolveBuildConfig(
@@ -327,7 +347,7 @@ export function interfere(options: InterfereViteOptions = {}) {
               undefined,
               { serviceName: browser.serviceName },
             )
-          : null;
+          : (unavailable?.config ?? null);
 
       const define = omitUndefined({
         ...browserDefine(browser, registeredRelease?.token ?? null, command),

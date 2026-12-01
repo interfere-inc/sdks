@@ -2,7 +2,9 @@ import { BACKEND_HOSTS_GLOBAL } from "@interfere/types/sdk/remote-config/backend
 import { ANONYMOUS_REPLAY_GLOBAL } from "@interfere/types/sdk/remote-config/anonymous-replay";
 import {
   buildConfigNotice,
+  classifyRequestFailure,
   createBuildConfigResolver,
+  unavailableBuildConfig,
 } from "@interfere/build/config";
 import {
   preflightReleaseBinding,
@@ -64,7 +66,7 @@ const WITHOUT_PREFLIGHT: BuildPreflight = {
 
 let fallbackLogged = false;
 
-const resolveServiceConfig = createBuildConfigResolver((result) => {
+function warnSafeSettings(result: Parameters<typeof buildConfigNotice>[0]) {
   const notice = buildConfigNotice(result);
 
   if (!notice || fallbackLogged) {
@@ -74,7 +76,9 @@ const resolveServiceConfig = createBuildConfigResolver((result) => {
   fallbackLogged = true;
 
   log.warn("Using safe SDK settings", [notice]);
-});
+}
+
+const resolveServiceConfig = createBuildConfigResolver(warnSafeSettings);
 
 /** The server-bundle globals a service snapshot bakes, keyed like the loader renders them. */
 export function serviceGlobals(config: ServiceConfig | undefined) {
@@ -117,7 +121,7 @@ async function registerRelease(
   releaseConfig: Interfere.ReleasesConfigResponse | null,
 ) {
   if (!config.buildId || !config.releaseSlug) {
-    return;
+    return { registered: undefined, unavailable: undefined };
   }
 
   const request = resolveReleaseRequest({
@@ -130,13 +134,19 @@ async function registerRelease(
   });
 
   try {
-    return createReleaseResponse.parse(
-      await client.releases.createRelease(request, {
-        abortSignal: AbortSignal.timeout(60_000),
-      }),
-    );
-  } catch {
-    return;
+    return {
+      registered: createReleaseResponse.parse(
+        await client.releases.createRelease(request, {
+          abortSignal: AbortSignal.timeout(60_000),
+        }),
+      ),
+      unavailable: undefined,
+    };
+  } catch (error) {
+    return {
+      registered: undefined,
+      unavailable: unavailableBuildConfig(classifyRequestFailure(error)),
+    };
   }
 }
 
@@ -210,23 +220,27 @@ function preflightBuild(config: ResolvedBuildConfig) {
   }
 
   return preflightReleaseBinding(client).then(async (releaseConfig) => {
-    const registeredRelease = await registerRelease(
+    const { registered, unavailable } = await registerRelease(
       client,
       config,
       releaseConfig ?? null,
     );
 
+    if (unavailable) {
+      warnSafeSettings(unavailable);
+    }
+
     return {
       releaseConfig: releaseConfig ?? undefined,
-      registeredRelease,
-      surfaceConfig: registeredRelease?.token
+      registeredRelease: registered,
+      surfaceConfig: registered?.token
         ? await resolveServiceConfig(
             config.apiUrl,
-            { releaseToken: registeredRelease.token },
+            { releaseToken: registered.token },
             crypto.randomUUID(),
             { serviceName: config.serviceName },
           )
-        : undefined,
+        : unavailable?.config,
     } satisfies BuildPreflight;
   });
 }

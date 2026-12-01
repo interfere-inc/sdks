@@ -40,6 +40,53 @@ function unavailableConfig() {
   );
 }
 
+export function unavailableBuildConfig(failure: {
+  readonly reason: BuildConfigUnavailableReason;
+  readonly statusCode: number | undefined;
+}) {
+  return {
+    reason: failure.reason,
+    statusCode: failure.statusCode,
+    config: unavailableConfig(),
+    status: "unavailable" as const,
+  };
+}
+
+// oxlint-disable-next-line anti-slop/no-unknown-parameters -- This is the catch boundary of a release or settings request and must classify any thrown value.
+export function classifyRequestFailure(error: unknown) {
+  const cause = error instanceof InterfereError ? error.cause : undefined;
+
+  if (
+    error instanceof InterfereTimeoutError ||
+    cause === "timeout" ||
+    (error instanceof Error &&
+      (error.name === "AbortError" || error.name === "TimeoutError")) ||
+    (cause instanceof Error &&
+      (cause.name === "AbortError" || cause.name === "TimeoutError"))
+  ) {
+    return {
+      reason: "timeout" as const,
+      statusCode: undefined,
+      retryable: true,
+    };
+  }
+
+  if (error instanceof InterfereError && error.statusCode !== undefined) {
+    return {
+      reason: "http" as const,
+      statusCode: error.statusCode,
+      retryable:
+        error.statusCode >= 500 || RETRYABLE_STATUSES.has(error.statusCode),
+    };
+  }
+
+  return {
+    reason: "network" as const,
+    statusCode: undefined,
+    retryable: true,
+  };
+}
+
 export function buildConfigNotice(
   result: Awaited<ReturnType<typeof fetchBuildConfig>>,
 ) {
@@ -130,44 +177,7 @@ async function readConfig(
       failure: undefined,
     };
   } catch (error) {
-    const cause = error instanceof InterfereError ? error.cause : undefined;
-
-    if (
-      error instanceof InterfereTimeoutError ||
-      cause === "timeout" ||
-      (cause instanceof Error &&
-        (cause.name === "AbortError" || cause.name === "TimeoutError"))
-    ) {
-      return {
-        response: undefined,
-        failure: {
-          reason: "timeout" as const,
-          statusCode: undefined,
-          retryable: true,
-        },
-      };
-    }
-
-    if (error instanceof InterfereError && error.statusCode !== undefined) {
-      return {
-        response: undefined,
-        failure: {
-          reason: "http" as const,
-          statusCode: error.statusCode,
-          retryable:
-            error.statusCode >= 500 || RETRYABLE_STATUSES.has(error.statusCode),
-        },
-      };
-    }
-
-    return {
-      response: undefined,
-      failure: {
-        reason: "network" as const,
-        statusCode: undefined,
-        retryable: true,
-      },
-    };
+    return { response: undefined, failure: classifyRequestFailure(error) };
   }
 }
 
@@ -201,20 +211,14 @@ async function fetchBuildConfig(
   /* oxlint-enable no-await-in-loop */
 
   if (read.failure) {
-    return {
-      reason: read.failure.reason,
-      statusCode: read.failure.statusCode,
-      config: unavailableConfig(),
-      status: "unavailable" as const,
-    };
+    return unavailableBuildConfig(read.failure);
   }
 
   const config = buildConfigSchema.parse(read.response);
 
-  return {
-    config: { ...config, platform: config.platform ?? null },
-    status: remoteConfigInputSchema.safeParse(read.response).success
-      ? ("fetched" as const)
-      : ("fallback" as const),
-  };
+  const resolved = { ...config, platform: config.platform ?? null };
+
+  return remoteConfigInputSchema.safeParse(read.response).success
+    ? { config: resolved, status: "fetched" as const }
+    : { config: resolved, status: "fallback" as const };
 }

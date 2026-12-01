@@ -215,6 +215,53 @@ test("bakes the modes that cannot double-send when settings are unavailable", as
   );
 });
 
+test.each([
+  { respond: () => HttpResponse.json({}, { status: 503 }) },
+  { respond: () => HttpResponse.json({}, { status: 401 }) },
+  { respond: () => HttpResponse.error() },
+])(
+  "bakes the modes that cannot double-send when the release registration fails on Vercel",
+  async ({ respond }) => {
+    vi.stubEnv("VERCEL", "1");
+
+    server.use(http.post("https://release.test/v3/releases", respond));
+
+    const config = await configure(interfere(options));
+
+    expect(
+      config.define?.["import.meta.env.VITE_INTERFERE_SERVER_TRACING"],
+    ).toBe(JSON.stringify("drain"));
+
+    expect(config.define?.["import.meta.env.VITE_INTERFERE_LOG_SOURCING"]).toBe(
+      JSON.stringify("drain"),
+    );
+
+    expect(config.define?.["import.meta.env.VITE_INTERFERE_PLATFORM"]).toBe(
+      "undefined",
+    );
+  },
+);
+
+test("keeps the SDK's own export on when the release registration fails off Vercel", async () => {
+  vi.stubEnv("VERCEL", undefined);
+
+  server.use(
+    http.post("https://release.test/v3/releases", () =>
+      HttpResponse.json({}, { status: 503 }),
+    ),
+  );
+
+  const config = await configure(interfere(options));
+
+  expect(config.define?.["import.meta.env.VITE_INTERFERE_SERVER_TRACING"]).toBe(
+    JSON.stringify("full"),
+  );
+
+  expect(config.define?.["import.meta.env.VITE_INTERFERE_LOG_SOURCING"]).toBe(
+    JSON.stringify("sdk"),
+  );
+});
+
 test("warns with the reason only when there is a notice", () => {
   const logger = createLogger("silent");
   const warn = vi.spyOn(logger, "warn");

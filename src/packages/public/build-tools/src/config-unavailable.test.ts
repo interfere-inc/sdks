@@ -1,9 +1,15 @@
 import { setupServer } from "msw/node";
 import { HttpResponse, delay, http } from "msw";
 
+import { InterfereError } from "@interfere/javascript";
 import { resolveServerTracing } from "@interfere/types/sdk/server-tracing";
 
-import { createBuildConfigResolver } from "./config";
+import {
+  buildConfigNotice,
+  classifyRequestFailure,
+  createBuildConfigResolver,
+  unavailableBuildConfig,
+} from "./config";
 import {
   afterAll,
   afterEach,
@@ -231,5 +237,60 @@ describe("when the API cannot answer", () => {
     ).resolves.toStrictEqual([DRAIN, DRAIN]);
 
     expect(calls).toBe(3);
+  });
+});
+
+describe("when the release registration cannot answer", () => {
+  test("classifies a rejected request by its status and a dropped one as network", () => {
+    expect(
+      classifyRequestFailure(
+        new InterfereError({ message: "unavailable", statusCode: 503 }),
+      ),
+    ).toStrictEqual({ reason: "http", retryable: true, statusCode: 503 });
+
+    expect(
+      classifyRequestFailure(
+        new InterfereError({ message: "unauthorized", statusCode: 401 }),
+      ),
+    ).toStrictEqual({ reason: "http", retryable: false, statusCode: 401 });
+
+    expect(classifyRequestFailure(new TypeError("fetch failed"))).toStrictEqual(
+      { reason: "network", retryable: true, statusCode: undefined },
+    );
+
+    expect(
+      classifyRequestFailure(new DOMException("aborted", "TimeoutError")),
+    ).toStrictEqual({
+      reason: "timeout",
+      retryable: true,
+      statusCode: undefined,
+    });
+  });
+
+  test("a build on Vercel resolves to drain and names the reason", () => {
+    vi.stubEnv("VERCEL", "1");
+
+    const result = unavailableBuildConfig({
+      reason: "http",
+      statusCode: 503,
+    });
+
+    expect(result).toStrictEqual({
+      config: DRAIN,
+      reason: "http",
+      statusCode: 503,
+      status: "unavailable",
+    });
+
+    expect(buildConfigNotice(result)).toContain("(http, HTTP 503)");
+  });
+
+  test("a build off Vercel resolves to full SDK telemetry", () => {
+    vi.stubEnv("VERCEL", undefined);
+
+    expect(
+      unavailableBuildConfig({ reason: "timeout", statusCode: undefined })
+        .config,
+    ).toStrictEqual(FULL);
   });
 });
