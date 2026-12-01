@@ -1,10 +1,6 @@
 import { z } from "zod";
 
-export const routableCategorySchema = z.enum([
-  "problems",
-  "team",
-  "collaboration",
-]);
+export const routableCategorySchema = z.enum(["problems"]);
 
 export type RoutableCategory = z.infer<typeof routableCategorySchema>;
 
@@ -21,7 +17,7 @@ export const slackIntegration = z.object({
     teamName: z.string(),
     installationUrl: z.string().nullable(),
     chatRouting: z
-      .partialRecord(routableCategorySchema, slackChatRoutingEntrySchema)
+      .object({ problems: slackChatRoutingEntrySchema.optional() })
       .default({}),
   }),
   name: z.literal("slack"),

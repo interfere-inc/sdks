@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRouting {
     #[serde(rename = "teamId")]
     #[serde(default)]
@@ -15,7 +15,7 @@ pub struct QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataCh
     pub installation_url: Option<String>,
     #[serde(rename = "chatRouting")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chat_routing: Option<HashMap<String, QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingValue>>,
+    pub chat_routing: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRouting>,
     pub provider: QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingProvider,
     #[serde(rename = "oauthScopes")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataCh
     team_id: Option<String>,
     team_name: Option<String>,
     installation_url: Option<String>,
-    chat_routing: Option<HashMap<String, QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingValue>>,
+    chat_routing: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRouting>,
     provider: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingProvider>,
     oauth_scopes: Option<Vec<String>>,
 }
@@ -55,7 +55,7 @@ impl QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRout
         self
     }
 
-    pub fn chat_routing(mut self, value: HashMap<String, QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingValue>) -> Self {
+    pub fn chat_routing(mut self, value: QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRouting) -> Self {
         self.chat_routing = Some(value);
         self
     }

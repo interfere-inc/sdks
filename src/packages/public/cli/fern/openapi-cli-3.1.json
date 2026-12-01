@@ -6110,36 +6110,30 @@
                   },
                   "chatRouting": {
                     "type": "object",
-                    "propertyNames": {
-                      "enum": [
-                        "problems",
-                        "team",
-                        "collaboration"
-                      ],
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "type": "object",
-                      "properties": {
-                        "channelId": {
-                          "type": "string"
+                    "properties": {
+                      "problems": {
+                        "type": "object",
+                        "properties": {
+                          "channelId": {
+                            "type": "string"
+                          },
+                          "channelName": {
+                            "type": "string"
+                          },
+                          "threshold": {
+                            "enum": [
+                              "HIGH",
+                              "MEDIUM",
+                              "ALL"
+                            ],
+                            "type": "string"
+                          }
                         },
-                        "channelName": {
-                          "type": "string"
-                        },
-                        "threshold": {
-                          "enum": [
-                            "HIGH",
-                            "MEDIUM",
-                            "ALL"
-                          ],
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "channelId",
-                        "channelName"
-                      ]
+                        "required": [
+                          "channelId",
+                          "channelName"
+                        ]
+                      }
                     },
                     "default": {}
                   },
@@ -19258,36 +19252,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -20984,36 +20972,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -22716,36 +22698,30 @@
                     },
                     "chatRouting": {
                       "type": "object",
-                      "propertyNames": {
-                        "enum": [
-                          "problems",
-                          "team",
-                          "collaboration"
-                        ],
-                        "type": "string"
-                      },
-                      "additionalProperties": {
-                        "type": "object",
-                        "properties": {
-                          "channelId": {
-                            "type": "string"
+                      "properties": {
+                        "problems": {
+                          "type": "object",
+                          "properties": {
+                            "channelId": {
+                              "type": "string"
+                            },
+                            "channelName": {
+                              "type": "string"
+                            },
+                            "threshold": {
+                              "enum": [
+                                "HIGH",
+                                "MEDIUM",
+                                "ALL"
+                              ],
+                              "type": "string"
+                            }
                           },
-                          "channelName": {
-                            "type": "string"
-                          },
-                          "threshold": {
-                            "enum": [
-                              "HIGH",
-                              "MEDIUM",
-                              "ALL"
-                            ],
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "channelId",
-                          "channelName"
-                        ]
+                          "required": [
+                            "channelId",
+                            "channelName"
+                          ]
+                        }
                       },
                       "default": {}
                     },
@@ -24653,36 +24629,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -26379,36 +26349,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -28105,36 +28069,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -29837,36 +29795,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -31563,36 +31515,30 @@
                     },
                     "chatRouting": {
                       "type": "object",
-                      "propertyNames": {
-                        "enum": [
-                          "problems",
-                          "team",
-                          "collaboration"
-                        ],
-                        "type": "string"
-                      },
-                      "additionalProperties": {
-                        "type": "object",
-                        "properties": {
-                          "channelId": {
-                            "type": "string"
+                      "properties": {
+                        "problems": {
+                          "type": "object",
+                          "properties": {
+                            "channelId": {
+                              "type": "string"
+                            },
+                            "channelName": {
+                              "type": "string"
+                            },
+                            "threshold": {
+                              "enum": [
+                                "HIGH",
+                                "MEDIUM",
+                                "ALL"
+                              ],
+                              "type": "string"
+                            }
                           },
-                          "channelName": {
-                            "type": "string"
-                          },
-                          "threshold": {
-                            "enum": [
-                              "HIGH",
-                              "MEDIUM",
-                              "ALL"
-                            ],
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "channelId",
-                          "channelName"
-                        ]
+                          "required": [
+                            "channelId",
+                            "channelName"
+                          ]
+                        }
                       },
                       "default": {}
                     },
@@ -33506,36 +33452,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -35232,36 +35172,30 @@
                       },
                       "chatRouting": {
                         "type": "object",
-                        "propertyNames": {
-                          "enum": [
-                            "problems",
-                            "team",
-                            "collaboration"
-                          ],
-                          "type": "string"
-                        },
-                        "additionalProperties": {
-                          "type": "object",
-                          "properties": {
-                            "channelId": {
-                              "type": "string"
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
                             },
-                            "channelName": {
-                              "type": "string"
-                            },
-                            "threshold": {
-                              "enum": [
-                                "HIGH",
-                                "MEDIUM",
-                                "ALL"
-                              ],
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "channelId",
-                            "channelName"
-                          ]
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
                         },
                         "default": {}
                       },
@@ -75448,9 +75382,7 @@
                       },
                       "category": {
                         "enum": [
-                          "problems",
-                          "team",
-                          "collaboration"
+                          "problems"
                         ],
                         "type": "string"
                       },
@@ -85079,9 +85011,7 @@
                 "properties": {
                   "category": {
                     "enum": [
-                      "problems",
-                      "team",
-                      "collaboration"
+                      "problems"
                     ],
                     "type": "string"
                   },

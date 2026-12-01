@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct QueryIntegrationsSlackInstallationResponseProviderMetadataChatRouting {
     #[serde(rename = "teamId")]
     #[serde(default)]
@@ -15,7 +15,7 @@ pub struct QueryIntegrationsSlackInstallationResponseProviderMetadataChatRouting
     pub installation_url: Option<String>,
     #[serde(rename = "chatRouting")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chat_routing: Option<HashMap<String, QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingChatRoutingValue>>,
+    pub chat_routing: Option<QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingChatRouting>,
     pub provider: QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingProvider,
     #[serde(rename = "oauthScopes")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct QueryIntegrationsSlackInstallationResponseProviderMetadataChatRouting
     team_id: Option<String>,
     team_name: Option<String>,
     installation_url: Option<String>,
-    chat_routing: Option<HashMap<String, QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingChatRoutingValue>>,
+    chat_routing: Option<QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingChatRouting>,
     provider: Option<QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingProvider>,
     oauth_scopes: Option<Vec<String>>,
 }
@@ -55,7 +55,7 @@ impl QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingBuilde
         self
     }
 
-    pub fn chat_routing(mut self, value: HashMap<String, QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingChatRoutingValue>) -> Self {
+    pub fn chat_routing(mut self, value: QueryIntegrationsSlackInstallationResponseProviderMetadataChatRoutingChatRouting) -> Self {
         self.chat_routing = Some(value);
         self
     }

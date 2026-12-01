@@ -4,7 +4,7 @@ use super::*;
 
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+pub enum QueryIntegrationsVercelInstallationResponseProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     High,
     Medium,
     All,
@@ -13,7 +13,7 @@ pub enum QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRout
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+impl Serialize for QueryIntegrationsVercelInstallationResponseProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::High => serializer.serialize_str("HIGH"),
@@ -24,7 +24,7 @@ impl Serialize for QueryIntegrationsCloudflareInstallationResponseProviderMetada
     }
 }
 
-impl<'de> Deserialize<'de> for QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+impl<'de> Deserialize<'de> for QueryIntegrationsVercelInstallationResponseProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -36,7 +36,7 @@ impl<'de> Deserialize<'de> for QueryIntegrationsCloudflareInstallationResponsePr
     }
 }
 
-impl fmt::Display for QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+impl fmt::Display for QueryIntegrationsVercelInstallationResponseProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::High => write!(f, "HIGH"),

@@ -4,7 +4,7 @@ use super::*;
 
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum QueryIntegrationsInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+pub enum QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     High,
     Medium,
     All,
@@ -13,7 +13,7 @@ pub enum QueryIntegrationsInstallationResponseProviderMetadataChatRoutingChatRou
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for QueryIntegrationsInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+impl Serialize for QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::High => serializer.serialize_str("HIGH"),
@@ -24,7 +24,7 @@ impl Serialize for QueryIntegrationsInstallationResponseProviderMetadataChatRout
     }
 }
 
-impl<'de> Deserialize<'de> for QueryIntegrationsInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+impl<'de> Deserialize<'de> for QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -36,7 +36,7 @@ impl<'de> Deserialize<'de> for QueryIntegrationsInstallationResponseProviderMeta
     }
 }
 
-impl fmt::Display for QueryIntegrationsInstallationResponseProviderMetadataChatRoutingChatRoutingValueThreshold {
+impl fmt::Display for QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRoutingChatRoutingProblemsThreshold {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::High => write!(f, "HIGH"),

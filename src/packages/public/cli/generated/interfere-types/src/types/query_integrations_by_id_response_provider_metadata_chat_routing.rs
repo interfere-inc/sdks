@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct QueryIntegrationsByIdResponseProviderMetadataChatRouting {
     #[serde(rename = "teamId")]
     #[serde(default)]
@@ -15,7 +15,7 @@ pub struct QueryIntegrationsByIdResponseProviderMetadataChatRouting {
     pub installation_url: Option<String>,
     #[serde(rename = "chatRouting")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chat_routing: Option<HashMap<String, QueryIntegrationsByIdResponseProviderMetadataChatRoutingChatRoutingValue>>,
+    pub chat_routing: Option<QueryIntegrationsByIdResponseProviderMetadataChatRoutingChatRouting>,
     pub provider: QueryIntegrationsByIdResponseProviderMetadataChatRoutingProvider,
     #[serde(rename = "oauthScopes")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct QueryIntegrationsByIdResponseProviderMetadataChatRoutingBuilder {
     team_id: Option<String>,
     team_name: Option<String>,
     installation_url: Option<String>,
-    chat_routing: Option<HashMap<String, QueryIntegrationsByIdResponseProviderMetadataChatRoutingChatRoutingValue>>,
+    chat_routing: Option<QueryIntegrationsByIdResponseProviderMetadataChatRoutingChatRouting>,
     provider: Option<QueryIntegrationsByIdResponseProviderMetadataChatRoutingProvider>,
     oauth_scopes: Option<Vec<String>>,
 }
@@ -55,7 +55,7 @@ impl QueryIntegrationsByIdResponseProviderMetadataChatRoutingBuilder {
         self
     }
 
-    pub fn chat_routing(mut self, value: HashMap<String, QueryIntegrationsByIdResponseProviderMetadataChatRoutingChatRoutingValue>) -> Self {
+    pub fn chat_routing(mut self, value: QueryIntegrationsByIdResponseProviderMetadataChatRoutingChatRouting) -> Self {
         self.chat_routing = Some(value);
         self
     }

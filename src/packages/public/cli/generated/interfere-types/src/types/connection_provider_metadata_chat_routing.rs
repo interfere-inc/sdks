@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ConnectionProviderMetadataChatRouting {
     #[serde(rename = "teamId")]
     #[serde(default)]
@@ -15,7 +15,7 @@ pub struct ConnectionProviderMetadataChatRouting {
     pub installation_url: Option<String>,
     #[serde(rename = "chatRouting")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chat_routing: Option<HashMap<String, ConnectionProviderMetadataChatRoutingChatRoutingValue>>,
+    pub chat_routing: Option<ConnectionProviderMetadataChatRoutingChatRouting>,
     pub provider: ConnectionProviderMetadataChatRoutingProvider,
     #[serde(rename = "oauthScopes")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct ConnectionProviderMetadataChatRoutingBuilder {
     team_id: Option<String>,
     team_name: Option<String>,
     installation_url: Option<String>,
-    chat_routing: Option<HashMap<String, ConnectionProviderMetadataChatRoutingChatRoutingValue>>,
+    chat_routing: Option<ConnectionProviderMetadataChatRoutingChatRouting>,
     provider: Option<ConnectionProviderMetadataChatRoutingProvider>,
     oauth_scopes: Option<Vec<String>>,
 }
@@ -55,7 +55,7 @@ impl ConnectionProviderMetadataChatRoutingBuilder {
         self
     }
 
-    pub fn chat_routing(mut self, value: HashMap<String, ConnectionProviderMetadataChatRoutingChatRoutingValue>) -> Self {
+    pub fn chat_routing(mut self, value: ConnectionProviderMetadataChatRoutingChatRouting) -> Self {
         self.chat_routing = Some(value);
         self
     }
