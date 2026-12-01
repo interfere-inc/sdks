@@ -10,6 +10,7 @@ import {
 import type { Interfere } from "@interfere/javascript";
 import {
   buildConfigCredential,
+  buildConfigNotice,
   createBuildConfigResolver,
 } from "@interfere/build/config";
 import { API_URL } from "@interfere/constants/api";
@@ -90,7 +91,7 @@ export function interfere(options: InterfereViteOptions = {}) {
     ? createBuildReceipt(options.buildReceipt)
     : undefined;
 
-  let remoteConfigFallback = false;
+  let remoteConfigNotice: string | null = null;
   let releaseConfig: Interfere.ReleasesConfigResponse | null = null;
 
   let registeredRelease: Awaited<ReturnType<typeof registerBuildRelease>> =
@@ -103,7 +104,7 @@ export function interfere(options: InterfereViteOptions = {}) {
   const resolveBuildConfig = createBuildConfigResolver((result) => {
     receipt?.observeConfig(result);
 
-    remoteConfigFallback ||= result.status === "fallback";
+    remoteConfigNotice ??= buildConfigNotice(result);
   });
 
   let state: PluginState | null = null;
@@ -189,7 +190,7 @@ export function interfere(options: InterfereViteOptions = {}) {
           );
         }
 
-        warnBuildPreflight(state.logger, remoteConfigFallback);
+        warnBuildPreflight(state.logger, remoteConfigNotice);
 
         announced = true;
       }

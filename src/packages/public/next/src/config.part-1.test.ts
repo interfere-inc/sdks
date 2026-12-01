@@ -16,6 +16,7 @@ import {
   withTempProject,
 } from "../test/fixtures/build.js";
 import { withInterfere } from "./config.js";
+import { log } from "./internal/logger.js";
 import {
   afterEach,
   assert,
@@ -205,11 +206,20 @@ describe(withInterfere, () => {
     });
   });
 
-  test("keeps client trace metadata on when the surface configuration cannot be fetched", async () => {
-    expect.assertions(1);
+  test("bakes the modes that cannot double-send and warns once when the surface configuration cannot be fetched", async () => {
+    expect.assertions(5);
 
     await withTempProject("next-config-owner-outage-", async (projectDir) => {
       stubProductionPreflightEnv(projectDir);
+
+      vi.stubEnv("VERCEL", "1");
+
+      writeFileSync(
+        path.join(projectDir, "instrumentation.ts"),
+        "export {};\n",
+      );
+
+      const warn = vi.spyOn(log, "warn");
 
       releaseNetwork.use(http.get("*/v3/config", () => HttpResponse.error()));
 
@@ -219,6 +229,29 @@ describe(withInterfere, () => {
         "traceparent",
         "tracestate",
         "baggage",
+      ]);
+
+      expect(
+        JSON.parse(
+          instrumentationOptions(output, "**/instrumentation.ts")
+            .serializedValues,
+        ),
+      ).toMatchObject({
+        __INTERFERE_LOG_SOURCING__: "drain",
+        __INTERFERE_SERVER_TRACING__: "drain",
+      });
+
+      expect(
+        JSON.parse(
+          instrumentationOptions(output, "**/instrumentation.ts")
+            .serializedValues,
+        ),
+      ).not.toHaveProperty("__INTERFERE_PLATFORM__");
+
+      expect(warn).toHaveBeenCalledTimes(1);
+
+      expect(warn).toHaveBeenCalledWith("Using safe SDK settings", [
+        expect.stringContaining("(network)"),
       ]);
     });
   });

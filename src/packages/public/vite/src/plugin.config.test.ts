@@ -4,8 +4,9 @@ import { HttpResponse, http } from "msw";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { build, resolveConfig } from "vite";
+import { build, createLogger, resolveConfig } from "vite";
 
+import { warnBuildPreflight } from "./internal/build/preflight";
 import { interfere } from "./plugin";
 import {
   afterAll,
@@ -161,7 +162,7 @@ test("embeds all remote settings into a production SSR build", async () => {
   expect(calls).toHaveLength(1);
 });
 
-test("leaves malformed or unavailable settings to runtime fallbacks", async () => {
+test("leaves malformed settings to runtime fallbacks", async () => {
   server.use(
     http.get("https://config.test/v3/config", () =>
       HttpResponse.json(
@@ -188,6 +189,10 @@ test("leaves malformed or unavailable settings to runtime fallbacks", async () =
   expect(config.define).not.toHaveProperty(
     "import.meta.env?.VITE_INTERFERE_LOG_SOURCING",
   );
+});
+
+test("bakes the modes that cannot double-send when settings are unavailable", async () => {
+  vi.stubEnv("VERCEL", "1");
 
   server.use(
     http.get("https://config.test/v3/config", () =>
@@ -195,26 +200,34 @@ test("leaves malformed or unavailable settings to runtime fallbacks", async () =
     ),
   );
 
-  const unavailable = await configure(interfere(options));
+  const config = await configure(interfere(options));
 
-  const {
-    "import.meta.env.VITE_INTERFERE_PLATFORM": fetchedPlatform,
-    ...fetched
-  } = config.define ?? {};
+  expect(config.define?.["import.meta.env.VITE_INTERFERE_SERVER_TRACING"]).toBe(
+    JSON.stringify("drain"),
+  );
 
-  const {
-    "import.meta.env.VITE_INTERFERE_PLATFORM": unavailablePlatform,
-    ...rest
-  } = unavailable.define ?? {};
+  expect(config.define?.["import.meta.env.VITE_INTERFERE_LOG_SOURCING"]).toBe(
+    JSON.stringify("drain"),
+  );
 
-  expect(rest).toStrictEqual(fetched);
+  expect(config.define?.["import.meta.env.VITE_INTERFERE_PLATFORM"]).toBe(
+    "undefined",
+  );
+});
 
-  expect(
-    unavailable.define?.["import.meta.env.VITE_INTERFERE_SERVER_TRACING"],
-  ).toBe("null");
+test("warns with the reason only when there is a notice", () => {
+  const logger = createLogger("silent");
+  const warn = vi.spyOn(logger, "warn");
 
-  expect(fetchedPlatform).toBe("null");
-  expect(unavailablePlatform).toBe("undefined");
+  warnBuildPreflight(logger, null);
+
+  expect(warn).not.toHaveBeenCalled();
+
+  warnBuildPreflight(logger, "Could not load SDK settings (http, HTTP 503).");
+
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    "[interfere] Could not load SDK settings (http, HTTP 503).",
+  );
 });
 
 test("uses the hosted config endpoint when apiHost is omitted", async () => {

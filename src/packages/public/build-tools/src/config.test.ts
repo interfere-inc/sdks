@@ -107,26 +107,6 @@ describe("build config", () => {
       createBuildConfigResolver()(url, { releaseToken: "first" }),
     ).resolves.toStrictEqual(expected);
   });
-
-  test("preserves runtime fallbacks when config is unavailable", async () => {
-    server.use(
-      http.get("https://config.test/v3/config", () =>
-        HttpResponse.json({}, { status: 503 }),
-      ),
-    );
-
-    await expect(
-      createBuildConfigResolver()(url, { releaseToken: "first" }),
-    ).resolves.toStrictEqual({});
-
-    server.use(
-      http.get("https://config.test/v3/config", () => HttpResponse.error()),
-    );
-
-    await expect(
-      createBuildConfigResolver()(url, { releaseToken: "first" }),
-    ).resolves.toStrictEqual({});
-  });
 });
 
 beforeAll(() => {

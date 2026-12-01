@@ -1,6 +1,9 @@
 import { BACKEND_HOSTS_GLOBAL } from "@interfere/types/sdk/remote-config/backend-hosts";
 import { ANONYMOUS_REPLAY_GLOBAL } from "@interfere/types/sdk/remote-config/anonymous-replay";
-import { createBuildConfigResolver } from "@interfere/build/config";
+import {
+  buildConfigNotice,
+  createBuildConfigResolver,
+} from "@interfere/build/config";
 import {
   preflightReleaseBinding,
   resolveReleaseRequest,
@@ -62,15 +65,15 @@ const WITHOUT_PREFLIGHT: BuildPreflight = {
 let fallbackLogged = false;
 
 const resolveServiceConfig = createBuildConfigResolver((result) => {
-  if (result.status !== "fallback" || fallbackLogged) {
+  const notice = buildConfigNotice(result);
+
+  if (!notice || fallbackLogged) {
     return;
   }
 
   fallbackLogged = true;
 
-  log.warn("Using default SDK settings", [
-    "Could not load SDK settings from Interfere. The build continues with the default settings.",
-  ]);
+  log.warn("Using safe SDK settings", [notice]);
 });
 
 /** The server-bundle globals a service snapshot bakes, keyed like the loader renders them. */

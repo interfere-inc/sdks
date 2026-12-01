@@ -5,11 +5,9 @@ import { InterfereClient } from "@interfere/javascript";
 import type { Logger } from "vite";
 import { PRODUCER_VERSION } from "../../version";
 
-export function warnBuildPreflight(logger: Logger, fallback: boolean) {
-  if (fallback) {
-    logger.warn(
-      "[interfere] Could not load SDK settings from Interfere. The build uses the default settings.",
-    );
+export function warnBuildPreflight(logger: Logger, notice: string | null) {
+  if (notice) {
+    logger.warn(`[interfere] ${notice}`);
   }
 }
 
