@@ -62364,6 +62364,33 @@
             ],
             "description": "The repository linked to the failing code; null when none is linked"
           },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "workingDirectory": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "workingDirectory"
+              ]
+            },
+            "default": [],
+            "description": "Every repository linked to a service this Problem spans, the Problem's primary service first; a Problem on several services lists each one's repository"
+          },
           "failingCommit": {
             "anyOf": [
               {

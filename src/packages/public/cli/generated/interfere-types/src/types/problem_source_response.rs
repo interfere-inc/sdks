@@ -11,6 +11,9 @@ pub struct ProblemSourceResponse {
     /// The repository linked to the failing code; null when none is linked
     #[serde(skip_serializing_if = "Option::is_none")]
     pub repository: Option<ProblemSourceResponseRepository>,
+    /// Every repository linked to a service this Problem spans, the Problem's primary service first; a Problem on several services lists each one's repository
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<ProblemSourceResponseRepositoriesItem>>,
     /// Commit of the newest captured occurrence: the service.version a server reported, or the release a browser bundle shipped in
     #[serde(rename = "failingCommit")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -35,6 +38,7 @@ pub struct ProblemSourceResponseBuilder {
     truncated: Option<bool>,
     ownership: Option<ProblemSourceResponseOwnership>,
     repository: Option<ProblemSourceResponseRepository>,
+    repositories: Option<Vec<ProblemSourceResponseRepositoriesItem>>,
     failing_commit: Option<String>,
     failing_commit_unavailable: Option<ProblemSourceResponseFailingCommitUnavailable>,
     builds: Option<Vec<ProblemSourceResponseBuildsItem>>,
@@ -53,6 +57,11 @@ impl ProblemSourceResponseBuilder {
 
     pub fn repository(mut self, value: ProblemSourceResponseRepository) -> Self {
         self.repository = Some(value);
+        self
+    }
+
+    pub fn repositories(mut self, value: Vec<ProblemSourceResponseRepositoriesItem>) -> Self {
+        self.repositories = Some(value);
         self
     }
 
@@ -80,6 +89,7 @@ impl ProblemSourceResponseBuilder {
             truncated: self.truncated,
             ownership: self.ownership.ok_or_else(|| BuildError::missing_field("ownership"))?,
             repository: self.repository,
+            repositories: self.repositories,
             failing_commit: self.failing_commit,
             failing_commit_unavailable: self.failing_commit_unavailable,
             builds: self.builds.ok_or_else(|| BuildError::missing_field("builds"))?,

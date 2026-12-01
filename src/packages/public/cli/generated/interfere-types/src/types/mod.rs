@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2288 types for API operations
+//! - **Request/Response Types**: 2289 types for API operations
 //! - **Model Types**: 671 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2715,6 +2715,7 @@ pub mod problem_evidence_response_observations_item;
 pub mod problem_evidence_response;
 pub mod problem_source_response_ownership;
 pub mod problem_source_response_repository;
+pub mod problem_source_response_repositories_item;
 pub mod problem_source_response_failing_commit_unavailable;
 pub mod problem_source_response_builds_item;
 pub mod problem_source_response;
@@ -5675,6 +5676,7 @@ pub use problem_evidence_response_observations_item::ProblemEvidenceResponseObse
 pub use problem_evidence_response::ProblemEvidenceResponse;
 pub use problem_source_response_ownership::ProblemSourceResponseOwnership;
 pub use problem_source_response_repository::ProblemSourceResponseRepository;
+pub use problem_source_response_repositories_item::ProblemSourceResponseRepositoriesItem;
 pub use problem_source_response_failing_commit_unavailable::ProblemSourceResponseFailingCommitUnavailable;
 pub use problem_source_response_builds_item::ProblemSourceResponseBuildsItem;
 pub use problem_source_response::ProblemSourceResponse;
