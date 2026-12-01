@@ -59531,8 +59531,7 @@
                     "IN_RECOVERY",
                     "NEEDS_ATTENTION",
                     "RESOLVED",
-                    "DISMISSED",
-                    "NOT_A_PROBLEM"
+                    "DISMISSED"
                   ],
                   "type": "string"
                 },
@@ -59970,8 +59969,7 @@
                     "IN_RECOVERY",
                     "NEEDS_ATTENTION",
                     "RESOLVED",
-                    "DISMISSED",
-                    "NOT_A_PROBLEM"
+                    "DISMISSED"
                   ],
                   "type": "string"
                 },
@@ -60396,8 +60394,7 @@
                           "IN_RECOVERY",
                           "NEEDS_ATTENTION",
                           "RESOLVED",
-                          "DISMISSED",
-                          "NOT_A_PROBLEM"
+                          "DISMISSED"
                         ],
                         "type": "string"
                       },
@@ -63090,8 +63087,7 @@
                     "IN_RECOVERY",
                     "NEEDS_ATTENTION",
                     "RESOLVED",
-                    "DISMISSED",
-                    "NOT_A_PROBLEM"
+                    "DISMISSED"
                   ],
                   "type": "string"
                 },
@@ -63198,8 +63194,7 @@
                     "IN_RECOVERY",
                     "NEEDS_ATTENTION",
                     "RESOLVED",
-                    "DISMISSED",
-                    "NOT_A_PROBLEM"
+                    "DISMISSED"
                   ],
                   "type": "string"
                 },
@@ -63285,8 +63280,7 @@
                     "IN_RECOVERY",
                     "NEEDS_ATTENTION",
                     "RESOLVED",
-                    "DISMISSED",
-                    "NOT_A_PROBLEM"
+                    "DISMISSED"
                   ],
                   "type": "string"
                 },
@@ -64264,7 +64258,7 @@
         "required": true,
         "style": "form",
         "explode": true,
-        "description": "Repeat this parameter for multiple app (surface) UUID:session ID identities. CSV values are also accepted, with a total limit of 10 identities after splitting.",
+        "description": "Repeat this parameter for multiple session recording identities: the recordingKey a sessions list returns, device ID:session ID. An App UUID:session ID from a session recorded before services replaced Apps still resolves. CSV values are also accepted, with a total limit of 10 identities after splitting.",
         "schema": {
           "type": "array",
           "minItems": 1,

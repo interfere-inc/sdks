@@ -173,7 +173,7 @@ impl SessionsClient {
     /// # Arguments
     ///
     /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
-    /// * `session_record_ids` - Repeat this parameter for multiple app (surface) UUID:session ID identities. CSV values are also accepted, with a total limit of 10 identities after splitting.
+    /// * `session_record_ids` - Repeat this parameter for multiple session recording identities: the recordingKey a sessions list returns, device ID:session ID. An App UUID:session ID from a session recorded before services replaced Apps still resolves. CSV values are also accepted, with a total limit of 10 identities after splitting.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns

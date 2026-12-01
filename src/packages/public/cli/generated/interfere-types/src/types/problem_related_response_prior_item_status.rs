@@ -14,7 +14,6 @@ pub enum ProblemRelatedResponsePriorItemStatus {
     NeedsAttention,
     Resolved,
     Dismissed,
-    NotAProblem,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -32,7 +31,6 @@ impl Serialize for ProblemRelatedResponsePriorItemStatus {
             Self::NeedsAttention => serializer.serialize_str("NEEDS_ATTENTION"),
             Self::Resolved => serializer.serialize_str("RESOLVED"),
             Self::Dismissed => serializer.serialize_str("DISMISSED"),
-            Self::NotAProblem => serializer.serialize_str("NOT_A_PROBLEM"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -51,7 +49,6 @@ impl<'de> Deserialize<'de> for ProblemRelatedResponsePriorItemStatus {
             "NEEDS_ATTENTION" => Ok(Self::NeedsAttention),
             "RESOLVED" => Ok(Self::Resolved),
             "DISMISSED" => Ok(Self::Dismissed),
-            "NOT_A_PROBLEM" => Ok(Self::NotAProblem),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -69,7 +66,6 @@ impl fmt::Display for ProblemRelatedResponsePriorItemStatus {
             Self::NeedsAttention => write!(f, "NEEDS_ATTENTION"),
             Self::Resolved => write!(f, "RESOLVED"),
             Self::Dismissed => write!(f, "DISMISSED"),
-            Self::NotAProblem => write!(f, "NOT_A_PROBLEM"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

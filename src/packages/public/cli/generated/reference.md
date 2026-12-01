@@ -1866,7 +1866,7 @@ Returns events keyed by session recording identity. Supply at most 10 identities
 | `--end-user-id` | `string (uuid)` | Yes |  |
 | `--date-from` | `string` | Yes |  |
 | `--date-to` | `string` | Yes |  |
-| `--session-record-ids` | `string[]` | Yes | Repeat this parameter for multiple app (surface) UUID:session ID identities. CSV values are also accepted, with a total limit of 10 identities after splitting. |
+| `--session-record-ids` | `string[]` | Yes | Repeat this parameter for multiple session recording identities: the recordingKey a sessions list returns, device ID:session ID. An App UUID:session ID from a session recorded before services replaced Apps still resolves. CSV values are also accepted, with a total limit of 10 identities after splitting. |
 
 #### `interfere sessions session-detail`
 

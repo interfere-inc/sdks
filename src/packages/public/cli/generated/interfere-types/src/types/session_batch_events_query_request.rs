@@ -9,7 +9,7 @@ pub struct SessionBatchEventsQueryRequest {
     pub date_from: String,
     #[serde(default)]
     pub date_to: String,
-    /// Repeat this parameter for multiple app (surface) UUID:session ID identities. CSV values are also accepted, with a total limit of 10 identities after splitting.
+    /// Repeat this parameter for multiple session recording identities: the recordingKey a sessions list returns, device ID:session ID. An App UUID:session ID from a session recorded before services replaced Apps still resolves. CSV values are also accepted, with a total limit of 10 identities after splitting.
     #[serde(default)]
     pub session_record_ids: Vec<Option<String>>,
 }
