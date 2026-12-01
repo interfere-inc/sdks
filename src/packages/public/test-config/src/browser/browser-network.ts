@@ -8,23 +8,59 @@ const unexpectedRequests: string[] = [];
 
 const inflight = new Set<Promise<Response>>();
 
+const abortedThisTest = new Set<string>();
+
+const abandoned = new Set<string>();
+
+function requestKey(input: RequestInfo | URL, init?: RequestInit) {
+  const method = (
+    init?.method ?? (input instanceof Request ? input.method : "GET")
+  ).toUpperCase();
+
+  const url = new URL(
+    input instanceof Request ? input.url : String(input),
+    location.href,
+  ).href;
+
+  return `${method} ${url}`;
+}
+
+function aborted(input: RequestInfo | URL, init?: RequestInit) {
+  return (
+    init?.signal?.aborted === true ||
+    (input instanceof Request && input.signal.aborted)
+  );
+}
+
 const originalFetch = globalThis.fetch;
 
-async function forget(response: Promise<Response>) {
-  await Promise.allSettled([response]);
+async function forget(
+  response: Promise<Response>,
+  key: string,
+  abortedOnFailure: () => boolean,
+) {
+  const [settled] = await Promise.allSettled([response]);
+
+  if (settled.status === "rejected" && abortedOnFailure()) {
+    abortedThisTest.add(key);
+  }
 
   inflight.delete(response);
 }
 
-// WARNING: the service worker relays a request to this page a few milliseconds after fetch() is called, so a request the previous test fired and forgot reaches the handler lookup after resetHandlers() and is reported as the next test's unexpected request; every fetch the page started is awaited before the reset (held responses are released in onTestFinished, which runs before the next beforeEach).
+// WARNING: the service worker relays a request to this page a few milliseconds after fetch() is called, so a request the previous test fired and forgot reaches the handler lookup after resetHandlers() and is reported as the next test's unexpected request; every fetch the page started is awaited before the reset (held responses are released in onTestFinished, which runs before the next beforeEach). An aborted fetch settles at once while its relay is still on the way, so the next test ignores an unhandled relay of a request the previous test aborted, unless it fetched that request itself.
 // oxlint-disable-next-line landmines/no-test-doubles -- Observation only: every call is delegated to the real fetch and only its returned promise is recorded so the reset can wait for it.
 globalThis.fetch = Object.assign(
   async (input: RequestInfo | URL, init?: RequestInit) => {
+    const key = requestKey(input, init);
+
+    abandoned.delete(key);
+
     const response = originalFetch(input, init);
 
     inflight.add(response);
 
-    void forget(response);
+    void forget(response, key, () => aborted(input, init));
 
     return response;
   },
@@ -92,7 +128,12 @@ beforeAll(async () => {
   await network.start({
     quiet: true,
     onUnhandledFrame({ frame }) {
-      checkUnhandledBrowserFrame(frame, location, unexpectedRequests);
+      checkUnhandledBrowserFrame(
+        frame,
+        location,
+        unexpectedRequests,
+        abandoned,
+      );
     },
     serviceWorker: { url: "/mockServiceWorker.js" },
   });
@@ -106,6 +147,14 @@ beforeEach(async ({ onTestFinished }) => {
   arrivals.clear();
 
   unexpectedRequests.length = 0;
+
+  abandoned.clear();
+
+  for (const key of abortedThisTest) {
+    abandoned.add(key);
+  }
+
+  abortedThisTest.clear();
 
   network.resetHandlers();
 

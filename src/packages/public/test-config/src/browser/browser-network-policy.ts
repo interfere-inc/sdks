@@ -4,6 +4,7 @@ export function checkUnhandledBrowserFrame(
   frame: { protocol: string },
   page: Pick<Location, "host" | "origin">,
   unexpectedRequests: string[],
+  abandoned: ReadonlySet<string> = new Set(),
 ) {
   if (frame instanceof WebSocketNetworkFrame) {
     const { url } = frame.data.connection.client;
@@ -23,6 +24,10 @@ export function checkUnhandledBrowserFrame(
 
   const { request } = frame.data;
   const url = new URL(request.url);
+
+  if (abandoned.has(`${request.method} ${request.url}`)) {
+    return;
+  }
 
   if (
     (url.origin === page.origin &&

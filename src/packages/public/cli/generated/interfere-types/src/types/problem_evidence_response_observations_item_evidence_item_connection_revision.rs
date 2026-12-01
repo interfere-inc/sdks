@@ -9,8 +9,8 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevision
     #[serde(default)]
     pub connection_revision: i64,
     pub operation: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionOperation,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenance>,
+    #[serde(default)]
+    pub provenance: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenanceOne,
     #[serde(rename = "contentDigest")]
     #[serde(default)]
     pub content_digest: String,
@@ -28,7 +28,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevision
     kind: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionKind>,
     connection_revision: Option<i64>,
     operation: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionOperation>,
-    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenance>,
+    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenanceOne>,
     content_digest: Option<String>,
 }
 
@@ -48,7 +48,7 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilde
         self
     }
 
-    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenance) -> Self {
+    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenanceOne) -> Self {
         self.provenance = Some(value);
         self
     }
@@ -63,13 +63,14 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilde
     /// - [`kind`](ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilder::kind)
     /// - [`connection_revision`](ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilder::connection_revision)
     /// - [`operation`](ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilder::operation)
+    /// - [`provenance`](ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilder::provenance)
     /// - [`content_digest`](ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilder::content_digest)
     pub fn build(self) -> Result<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevision, BuildError> {
         Ok(ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevision {
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             connection_revision: self.connection_revision.ok_or_else(|| BuildError::missing_field("connection_revision"))?,
             operation: self.operation.ok_or_else(|| BuildError::missing_field("operation"))?,
-            provenance: self.provenance,
+            provenance: self.provenance.ok_or_else(|| BuildError::missing_field("provenance"))?,
             content_digest: self.content_digest.ok_or_else(|| BuildError::missing_field("content_digest"))?,
         })
     }

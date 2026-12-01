@@ -106,3 +106,34 @@ test("rejects unsupported protocols", () => {
     checkUnhandledBrowserFrame({ protocol: "custom" }, page, []),
   ).toThrow("Unexpected network protocol: custom");
 });
+
+test("passes through a late relay of a request an earlier test aborted, and still records the same request otherwise", async () => {
+  const unexpected: string[] = [];
+  const relayed = new URL("/replay/chunks/session/w0/0", page);
+  const abandoned = new Set<string>();
+
+  const network = fetchNetwork();
+
+  network.configure({
+    onUnhandledFrame: ({ frame }) =>
+      checkUnhandledBrowserFrame(frame, page, unexpected, abandoned),
+  });
+
+  network.enable();
+
+  try {
+    abandoned.add(`GET ${relayed.href}`);
+
+    await expect((await fetch(relayed)).text()).resolves.toBe("local");
+
+    expect(unexpected).toStrictEqual([]);
+
+    abandoned.clear();
+
+    expect((await fetch(relayed)).status).toBe(500);
+
+    expect(unexpected).toStrictEqual([`GET ${relayed.href}`]);
+  } finally {
+    network.disable();
+  }
+});

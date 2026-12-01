@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLine {
     #[serde(rename = "endLine")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -21,7 +21,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLine {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_line: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenance>,
+    pub provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne>,
     #[serde(rename = "surfaceId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub surface_id: Option<String>,
@@ -43,7 +43,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineBuilder {
     repository: Option<String>,
     snapshot_key: Option<String>,
     start_line: Option<i64>,
-    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenance>,
+    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne>,
     surface_id: Option<String>,
 }
 
@@ -83,7 +83,7 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineBuilder {
         self
     }
 
-    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenance) -> Self {
+    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne) -> Self {
         self.provenance = Some(value);
         self
     }
