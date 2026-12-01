@@ -114,9 +114,6 @@ pub struct QueryProblemsPreviousAccountsResponseItem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub service_id: Option<String>,
     pub status: QueryProblemsPreviousAccountsResponseItemStatus,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "titleTaintedAt")]
@@ -185,7 +182,6 @@ pub struct QueryProblemsPreviousAccountsResponseItemBuilder {
     sequence: Option<i64>,
     service_id: Option<String>,
     status: Option<QueryProblemsPreviousAccountsResponseItemStatus>,
-    surface_id: Option<String>,
     title: Option<String>,
     title_tainted_at: Option<f64>,
     created_at: Option<f64>,
@@ -365,11 +361,6 @@ impl QueryProblemsPreviousAccountsResponseItemBuilder {
         self
     }
 
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
-        self
-    }
-
     pub fn title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
@@ -447,7 +438,6 @@ impl QueryProblemsPreviousAccountsResponseItemBuilder {
             sequence: self.sequence,
             service_id: self.service_id,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
-            surface_id: self.surface_id,
             title: self.title,
             title_tainted_at: self.title_tainted_at,
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,

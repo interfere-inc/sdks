@@ -38,9 +38,6 @@ pub struct QueryFindingsListByProblemResponseItem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub service_id: Option<String>,
     pub status: QueryFindingsListByProblemResponseItemStatus,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
     #[serde(rename = "topInAppFile")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub top_in_app_file: Option<String>,
@@ -83,7 +80,6 @@ pub struct QueryFindingsListByProblemResponseItemBuilder {
     retry_count: Option<i64>,
     service_id: Option<String>,
     status: Option<QueryFindingsListByProblemResponseItemStatus>,
-    surface_id: Option<String>,
     top_in_app_file: Option<String>,
     top_in_app_function: Option<String>,
     created_at: Option<f64>,
@@ -152,11 +148,6 @@ impl QueryFindingsListByProblemResponseItemBuilder {
         self
     }
 
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
-        self
-    }
-
     pub fn top_in_app_file(mut self, value: impl Into<String>) -> Self {
         self.top_in_app_file = Some(value.into());
         self
@@ -206,7 +197,6 @@ impl QueryFindingsListByProblemResponseItemBuilder {
             retry_count: self.retry_count.ok_or_else(|| BuildError::missing_field("retry_count"))?,
             service_id: self.service_id,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
-            surface_id: self.surface_id,
             top_in_app_file: self.top_in_app_file,
             top_in_app_function: self.top_in_app_function,
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,

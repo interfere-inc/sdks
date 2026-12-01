@@ -43,9 +43,6 @@ pub struct QueryApiKeysForOrgResponseItem {
     #[serde(rename = "organizationId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub organization_id: Option<String>,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
 }
 
 impl QueryApiKeysForOrgResponseItem {
@@ -68,7 +65,6 @@ pub struct QueryApiKeysForOrgResponseItemBuilder {
     managed_at: Option<f64>,
     name: Option<String>,
     organization_id: Option<String>,
-    surface_id: Option<String>,
 }
 
 impl QueryApiKeysForOrgResponseItemBuilder {
@@ -127,11 +123,6 @@ impl QueryApiKeysForOrgResponseItemBuilder {
         self
     }
 
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
-        self
-    }
-
     /// Consumes the builder and constructs a [`QueryApiKeysForOrgResponseItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`created_at`](QueryApiKeysForOrgResponseItemBuilder::created_at)
@@ -152,7 +143,6 @@ impl QueryApiKeysForOrgResponseItemBuilder {
             managed_at: self.managed_at,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             organization_id: self.organization_id,
-            surface_id: self.surface_id,
         })
     }
 }

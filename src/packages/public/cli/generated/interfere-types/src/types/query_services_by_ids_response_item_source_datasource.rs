@@ -12,9 +12,6 @@ pub struct QueryServicesByIdsResponseItemSourceDatasource {
     #[serde(rename = "connectionId")]
     #[serde(default)]
     pub connection_id: String,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
     #[serde(default)]
     pub kind: String,
     #[serde(default)]
@@ -50,7 +47,6 @@ pub struct QueryServicesByIdsResponseItemSourceDatasourceBuilder {
     id: Option<String>,
     organization_id: Option<String>,
     connection_id: Option<String>,
-    surface_id: Option<String>,
     kind: Option<String>,
     name: Option<String>,
     url: Option<String>,
@@ -73,11 +69,6 @@ impl QueryServicesByIdsResponseItemSourceDatasourceBuilder {
 
     pub fn connection_id(mut self, value: impl Into<String>) -> Self {
         self.connection_id = Some(value.into());
-        self
-    }
-
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
         self
     }
 
@@ -132,7 +123,6 @@ impl QueryServicesByIdsResponseItemSourceDatasourceBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,
             connection_id: self.connection_id.ok_or_else(|| BuildError::missing_field("connection_id"))?,
-            surface_id: self.surface_id,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             url: self.url.ok_or_else(|| BuildError::missing_field("url"))?,

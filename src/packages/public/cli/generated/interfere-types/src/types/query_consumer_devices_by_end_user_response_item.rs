@@ -30,9 +30,6 @@ pub struct QueryConsumerDevicesByEndUserResponseItem {
     #[serde(rename = "organizationId")]
     #[serde(default)]
     pub organization_id: String,
-    #[serde(rename = "surfaceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub surface_id: Option<String>,
     #[serde(rename = "updatedAt")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -55,7 +52,6 @@ pub struct QueryConsumerDevicesByEndUserResponseItemBuilder {
     first_seen_at: Option<f64>,
     last_seen_at: Option<f64>,
     organization_id: Option<String>,
-    surface_id: Option<String>,
     updated_at: Option<f64>,
 }
 
@@ -95,11 +91,6 @@ impl QueryConsumerDevicesByEndUserResponseItemBuilder {
         self
     }
 
-    pub fn surface_id(mut self, value: impl Into<String>) -> Self {
-        self.surface_id = Some(value.into());
-        self
-    }
-
     pub fn updated_at(mut self, value: f64) -> Self {
         self.updated_at = Some(value);
         self
@@ -120,7 +111,6 @@ impl QueryConsumerDevicesByEndUserResponseItemBuilder {
             first_seen_at: self.first_seen_at,
             last_seen_at: self.last_seen_at,
             organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,
-            surface_id: self.surface_id,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
         })
     }

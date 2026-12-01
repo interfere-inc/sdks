@@ -824,7 +824,7 @@ Reads a workspace or app key's grants and expiration without retrieving its secr
 
 #### `interfere keys private list`
 
-List private API-key metadata across the workspace. This does not recover secret key material; use keys.private.listForSurface to narrow the result to one app. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+List private API-key metadata across the workspace. This does not recover secret key material. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/apiKeys.forOrg`
 
@@ -835,7 +835,7 @@ List private API-key metadata across the workspace. This does not recover secret
 
 #### `interfere keys private list-for-surface`
 
-List private API-key metadata for an app (surface) with a known slug; secret key material is not returned. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Retired: Apps no longer own API keys, so this returns no rows. Use apiKeys.forOrg for the workspace's API-key metadata. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/apiKeys.forSurface`
 
@@ -857,7 +857,7 @@ List the services a private API key registered at least one release for at or af
 
 #### `interfere keys private revoke`
 
-Revoke a private API key identified from keys.private.listForSurface. Clients using it may lose access. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Revoke a private API key identified from apiKeys.forOrg. Clients using it may lose access. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/apiKeys.revoke`
 
@@ -868,7 +868,7 @@ Revoke a private API key identified from keys.private.listForSurface. Clients us
 
 #### `interfere keys private update-name`
 
-Rename a private API key identified from keys.private.listForSurface. The secret and its access are unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Rename a private API key identified from apiKeys.forOrg. The secret and its access are unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/apiKeys.updateName`
 
