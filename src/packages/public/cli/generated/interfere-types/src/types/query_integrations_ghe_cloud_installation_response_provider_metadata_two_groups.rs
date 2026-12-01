@@ -9,6 +9,8 @@ pub struct QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroup
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub failure: Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsFailure>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsStatus>,
     /// Milliseconds since the Unix epoch in UTC.
     #[serde(rename = "syncedAt")]
@@ -27,6 +29,7 @@ impl QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroups {
 pub struct QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsBuilder {
     account: Option<String>,
     enabled: Option<bool>,
+    failure: Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsFailure>,
     status: Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsStatus>,
     synced_at: Option<i64>,
 }
@@ -39,6 +42,11 @@ impl QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsBuild
 
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
+        self
+    }
+
+    pub fn failure(mut self, value: QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsFailure) -> Self {
+        self.failure = Some(value);
         self
     }
 
@@ -57,6 +65,7 @@ impl QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroupsBuild
         Ok(QueryIntegrationsGheCloudInstallationResponseProviderMetadataTwoGroups {
             account: self.account,
             enabled: self.enabled,
+            failure: self.failure,
             status: self.status,
             synced_at: self.synced_at,
         })

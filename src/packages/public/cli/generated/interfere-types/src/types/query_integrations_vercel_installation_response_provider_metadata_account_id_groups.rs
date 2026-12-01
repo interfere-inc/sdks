@@ -9,6 +9,8 @@ pub struct QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdG
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub failure: Option<QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsFailure>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsStatus>,
     /// Milliseconds since the Unix epoch in UTC.
     #[serde(rename = "syncedAt")]
@@ -27,6 +29,7 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroups 
 pub struct QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsBuilder {
     account: Option<String>,
     enabled: Option<bool>,
+    failure: Option<QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsFailure>,
     status: Option<QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsStatus>,
     synced_at: Option<i64>,
 }
@@ -39,6 +42,11 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsB
 
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
+        self
+    }
+
+    pub fn failure(mut self, value: QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsFailure) -> Self {
+        self.failure = Some(value);
         self
     }
 
@@ -57,6 +65,7 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroupsB
         Ok(QueryIntegrationsVercelInstallationResponseProviderMetadataAccountIdGroups {
             account: self.account,
             enabled: self.enabled,
+            failure: self.failure,
             status: self.status,
             synced_at: self.synced_at,
         })

@@ -9,6 +9,8 @@ pub struct QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGr
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub failure: Option<QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsFailure>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsStatus>,
     /// Milliseconds since the Unix epoch in UTC.
     #[serde(rename = "syncedAt")]
@@ -27,6 +29,7 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroups {
 pub struct QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsBuilder {
     account: Option<String>,
     enabled: Option<bool>,
+    failure: Option<QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsFailure>,
     status: Option<QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsStatus>,
     synced_at: Option<i64>,
 }
@@ -39,6 +42,11 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsBu
 
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
+        self
+    }
+
+    pub fn failure(mut self, value: QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsFailure) -> Self {
+        self.failure = Some(value);
         self
     }
 
@@ -57,6 +65,7 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroupsBu
         Ok(QueryIntegrationsGheServerInstallationResponseProviderMetadataThreeGroups {
             account: self.account,
             enabled: self.enabled,
+            failure: self.failure,
             status: self.status,
             synced_at: self.synced_at,
         })

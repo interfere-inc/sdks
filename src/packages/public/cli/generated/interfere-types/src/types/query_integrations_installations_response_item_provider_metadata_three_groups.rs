@@ -9,6 +9,8 @@ pub struct QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroups
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub failure: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsFailure>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsStatus>,
     /// Milliseconds since the Unix epoch in UTC.
     #[serde(rename = "syncedAt")]
@@ -27,6 +29,7 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroups {
 pub struct QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsBuilder {
     account: Option<String>,
     enabled: Option<bool>,
+    failure: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsFailure>,
     status: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsStatus>,
     synced_at: Option<i64>,
 }
@@ -39,6 +42,11 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsBuilde
 
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
+        self
+    }
+
+    pub fn failure(mut self, value: QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsFailure) -> Self {
+        self.failure = Some(value);
         self
     }
 
@@ -57,6 +65,7 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroupsBuilde
         Ok(QueryIntegrationsInstallationsResponseItemProviderMetadataThreeGroups {
             account: self.account,
             enabled: self.enabled,
+            failure: self.failure,
             status: self.status,
             synced_at: self.synced_at,
         })
