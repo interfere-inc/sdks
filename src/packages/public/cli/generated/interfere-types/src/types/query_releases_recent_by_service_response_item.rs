@@ -14,6 +14,17 @@ pub struct QueryReleasesRecentByServiceResponseItem {
     #[serde(rename = "organizationId")]
     #[serde(default)]
     pub organization_id: String,
+    #[serde(rename = "createdByApiKeyId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub created_by_api_key_id: Option<String>,
+    #[serde(rename = "lastRegisteredByApiKeyId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_registered_by_api_key_id: Option<String>,
+    #[serde(rename = "lastRegisteredAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub last_registered_at: Option<f64>,
     #[serde(rename = "buildId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub build_id: Option<String>,
@@ -87,6 +98,9 @@ pub struct QueryReleasesRecentByServiceResponseItemBuilder {
     slug: Option<String>,
     service_id: Option<String>,
     organization_id: Option<String>,
+    created_by_api_key_id: Option<String>,
+    last_registered_by_api_key_id: Option<String>,
+    last_registered_at: Option<f64>,
     build_id: Option<String>,
     source_metadata: Option<QueryReleasesRecentByServiceResponseItemSourceMetadata>,
     destination_metadata: Option<QueryReleasesRecentByServiceResponseItemDestinationMetadata>,
@@ -125,6 +139,21 @@ impl QueryReleasesRecentByServiceResponseItemBuilder {
 
     pub fn organization_id(mut self, value: impl Into<String>) -> Self {
         self.organization_id = Some(value.into());
+        self
+    }
+
+    pub fn created_by_api_key_id(mut self, value: impl Into<String>) -> Self {
+        self.created_by_api_key_id = Some(value.into());
+        self
+    }
+
+    pub fn last_registered_by_api_key_id(mut self, value: impl Into<String>) -> Self {
+        self.last_registered_by_api_key_id = Some(value.into());
+        self
+    }
+
+    pub fn last_registered_at(mut self, value: f64) -> Self {
+        self.last_registered_at = Some(value);
         self
     }
 
@@ -234,6 +263,9 @@ impl QueryReleasesRecentByServiceResponseItemBuilder {
             slug: self.slug.ok_or_else(|| BuildError::missing_field("slug"))?,
             service_id: self.service_id.ok_or_else(|| BuildError::missing_field("service_id"))?,
             organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,
+            created_by_api_key_id: self.created_by_api_key_id,
+            last_registered_by_api_key_id: self.last_registered_by_api_key_id,
+            last_registered_at: self.last_registered_at,
             build_id: self.build_id,
             source_metadata: self.source_metadata,
             destination_metadata: self.destination_metadata,

@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2289 types for API operations
+//! - **Request/Response Types**: 2296 types for API operations
 //! - **Model Types**: 671 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -140,6 +140,7 @@ pub mod feedback_submit_workspace_feedback_request_kind;
 pub mod feedback_submit_workspace_feedback_request_attachments_item;
 pub mod surface_keys_validate_key_request_expected;
 pub mod consumers_devices_by_end_user_devices_request_args;
+pub mod keys_private_registered_services_private_request_args;
 pub mod keys_private_list_for_surface_private_request_args;
 pub mod keys_private_revoke_private_request_args;
 pub mod keys_private_update_name_private_request_args;
@@ -927,6 +928,11 @@ pub mod query_workspace_audit_events_by_id_response_metadata_value;
 pub mod query_workspace_audit_events_by_id_response_actor_source;
 pub mod query_workspace_audit_events_by_id_response_actor;
 pub mod query_workspace_audit_events_by_id_response;
+pub mod query_api_keys_registered_services_response_item_website_settings_anonymous_replay_policy;
+pub mod query_api_keys_registered_services_response_item_website_settings_plugins;
+pub mod query_api_keys_registered_services_response_item_website_settings;
+pub mod query_api_keys_registered_services_response_item;
+pub mod query_api_keys_registered_services_response;
 pub mod query_api_keys_for_org_response_item;
 pub mod query_api_keys_for_org_response;
 pub mod query_api_keys_for_surface_response_item;
@@ -2907,6 +2913,7 @@ pub mod submit_workspace_feedback_request;
 pub mod validate_key_request;
 pub mod list_invoices_request;
 pub mod by_end_user_devices_request;
+pub mod registered_services_private_request;
 pub mod list_private_request;
 pub mod list_for_surface_private_request;
 pub mod revoke_private_request;
@@ -3101,6 +3108,7 @@ pub use feedback_submit_workspace_feedback_request_kind::SubmitWorkspaceFeedback
 pub use feedback_submit_workspace_feedback_request_attachments_item::SubmitWorkspaceFeedbackRequestAttachmentsItem;
 pub use surface_keys_validate_key_request_expected::ValidateKeyRequestExpected;
 pub use consumers_devices_by_end_user_devices_request_args::ByEndUserDevicesRequestArgs;
+pub use keys_private_registered_services_private_request_args::RegisteredServicesPrivateRequestArgs;
 pub use keys_private_list_for_surface_private_request_args::ListForSurfacePrivateRequestArgs;
 pub use keys_private_revoke_private_request_args::RevokePrivateRequestArgs;
 pub use keys_private_update_name_private_request_args::UpdateNamePrivateRequestArgs;
@@ -3888,6 +3896,11 @@ pub use query_workspace_audit_events_by_id_response_metadata_value::QueryWorkspa
 pub use query_workspace_audit_events_by_id_response_actor_source::QueryWorkspaceAuditEventsByIdResponseActorSource;
 pub use query_workspace_audit_events_by_id_response_actor::QueryWorkspaceAuditEventsByIdResponseActor;
 pub use query_workspace_audit_events_by_id_response::QueryWorkspaceAuditEventsByIdResponse;
+pub use query_api_keys_registered_services_response_item_website_settings_anonymous_replay_policy::QueryApiKeysRegisteredServicesResponseItemWebsiteSettingsAnonymousReplayPolicy;
+pub use query_api_keys_registered_services_response_item_website_settings_plugins::QueryApiKeysRegisteredServicesResponseItemWebsiteSettingsPlugins;
+pub use query_api_keys_registered_services_response_item_website_settings::QueryApiKeysRegisteredServicesResponseItemWebsiteSettings;
+pub use query_api_keys_registered_services_response_item::QueryApiKeysRegisteredServicesResponseItem;
+pub use query_api_keys_registered_services_response::QueryApiKeysRegisteredServicesResponse;
 pub use query_api_keys_for_org_response_item::QueryApiKeysForOrgResponseItem;
 pub use query_api_keys_for_org_response::QueryApiKeysForOrgResponse;
 pub use query_api_keys_for_surface_response_item::QueryApiKeysForSurfaceResponseItem;
@@ -5868,6 +5881,7 @@ pub use submit_workspace_feedback_request::SubmitWorkspaceFeedbackRequest;
 pub use validate_key_request::ValidateKeyRequest;
 pub use list_invoices_request::ListInvoicesRequest;
 pub use by_end_user_devices_request::ByEndUserDevicesRequest;
+pub use registered_services_private_request::RegisteredServicesPrivateRequest;
 pub use list_private_request::ListPrivateRequest;
 pub use list_for_surface_private_request::ListForSurfacePrivateRequest;
 pub use revoke_private_request::RevokePrivateRequest;

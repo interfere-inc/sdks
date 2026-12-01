@@ -12677,6 +12677,301 @@
           }
         ]
       },
+      "Query_apiKeys_registeredServicesResponse": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "namespace": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "connectionId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resource": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sourceDatasourceId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sourceWorkingDirectory": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reportableEnvironment": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "type": "string"
+            },
+            "typeSource": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "updatedAt": {
+              "type": "number"
+            },
+            "lastSeenAt": {
+              "type": "number"
+            },
+            "firstTelemetryAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "websiteSettings": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "anonymousReplayPolicy": {
+                      "enum": [
+                        "always",
+                        "on_error",
+                        "never"
+                      ],
+                      "type": "string",
+                      "description": "When sessions without an identified user record replay: always, only once an error occurs, or never."
+                    },
+                    "anonymousUserTracking": {
+                      "type": "boolean"
+                    },
+                    "environmentFiltering": {
+                      "type": "boolean"
+                    },
+                    "plugins": {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "boolean"
+                        },
+                        "device": {
+                          "type": "boolean"
+                        },
+                        "pageEvents": {
+                          "type": "boolean"
+                        },
+                        "rageClick": {
+                          "type": "boolean"
+                        },
+                        "replay": {
+                          "type": "boolean"
+                        },
+                        "logs": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "anonymousReplayPolicy",
+                    "anonymousUserTracking",
+                    "environmentFiltering"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "destinationResource": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pausedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mergedIntoId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "archivedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "organizationId",
+            "namespace",
+            "name",
+            "connectionId",
+            "resource",
+            "sourceDatasourceId",
+            "sourceWorkingDirectory",
+            "reportableEnvironment",
+            "type",
+            "typeSource",
+            "createdAt",
+            "updatedAt",
+            "lastSeenAt",
+            "firstTelemetryAt",
+            "websiteSettings",
+            "destinationResource",
+            "pausedAt",
+            "mergedIntoId",
+            "archivedAt"
+          ],
+          "additionalProperties": false
+        }
+      },
       "Query_apiKeys_forOrgResponse": {
         "type": "array",
         "items": {
@@ -42450,6 +42745,52 @@
                                           "type": "string",
                                           "format": "uuid"
                                         },
+                                        "createdByApiKeyId": {
+                                          "anyOf": [
+                                            {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string",
+                                                  "format": "uuid"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "lastRegisteredByApiKeyId": {
+                                          "anyOf": [
+                                            {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string",
+                                                  "format": "uuid"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "lastRegisteredAt": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
                                         "buildId": {
                                           "anyOf": [
                                             {
@@ -43125,6 +43466,9 @@
                                         "slug",
                                         "serviceId",
                                         "organizationId",
+                                        "createdByApiKeyId",
+                                        "lastRegisteredByApiKeyId",
+                                        "lastRegisteredAt",
                                         "buildId",
                                         "sourceMetadata",
                                         "destinationMetadata",
@@ -48075,6 +48419,52 @@
                                             "type": "string",
                                             "format": "uuid"
                                           },
+                                          "createdByApiKeyId": {
+                                            "anyOf": [
+                                              {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "lastRegisteredByApiKeyId": {
+                                            "anyOf": [
+                                              {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "lastRegisteredAt": {
+                                            "anyOf": [
+                                              {
+                                                "type": "number"
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
                                           "buildId": {
                                             "anyOf": [
                                               {
@@ -48750,6 +49140,9 @@
                                           "slug",
                                           "serviceId",
                                           "organizationId",
+                                          "createdByApiKeyId",
+                                          "lastRegisteredByApiKeyId",
+                                          "lastRegisteredAt",
                                           "buildId",
                                           "sourceMetadata",
                                           "destinationMetadata",
@@ -51598,6 +51991,52 @@
               "type": "string",
               "format": "uuid"
             },
+            "createdByApiKeyId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastRegisteredByApiKeyId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastRegisteredAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "buildId": {
               "anyOf": [
                 {
@@ -52812,6 +53251,9 @@
             "slug",
             "serviceId",
             "organizationId",
+            "createdByApiKeyId",
+            "lastRegisteredByApiKeyId",
+            "lastRegisteredAt",
             "buildId",
             "sourceMetadata",
             "destinationMetadata",
@@ -52851,6 +53293,52 @@
               "organizationId": {
                 "type": "string",
                 "format": "uuid"
+              },
+              "createdByApiKeyId": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lastRegisteredByApiKeyId": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lastRegisteredAt": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "buildId": {
                 "anyOf": [
@@ -54066,6 +54554,9 @@
               "slug",
               "serviceId",
               "organizationId",
+              "createdByApiKeyId",
+              "lastRegisteredByApiKeyId",
+              "lastRegisteredAt",
               "buildId",
               "sourceMetadata",
               "destinationMetadata",
@@ -54109,6 +54600,52 @@
             "organizationId": {
               "type": "string",
               "format": "uuid"
+            },
+            "createdByApiKeyId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastRegisteredByApiKeyId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastRegisteredAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "buildId": {
               "anyOf": [
@@ -55324,6 +55861,9 @@
             "slug",
             "serviceId",
             "organizationId",
+            "createdByApiKeyId",
+            "lastRegisteredByApiKeyId",
+            "lastRegisteredAt",
             "buildId",
             "sourceMetadata",
             "destinationMetadata",
@@ -68179,6 +68719,100 @@
         "x-internal": false,
         "x-fern-sdk-group-name": [
           "audit"
+        ]
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/queries/apiKeys.registeredServices": {
+      "post": {
+        "operationId": "keys_private_registeredServices",
+        "summary": "keys private registeredServices",
+        "description": "List the services a private API key registered at least one release for at or after `since` (epoch milliseconds), ordered by name. Resolve the key ID with apiKeys.forOrg first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "tags": [
+          "keys.private"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object",
+                    "properties": {
+                      "apiKeyId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "since": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "apiKeyId",
+                      "since"
+                    ]
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Query_apiKeys_registeredServicesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "registered-services",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "keys",
+          "private"
         ]
       }
     },

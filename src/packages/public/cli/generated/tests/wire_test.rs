@@ -1956,6 +1956,11 @@ async fn wire_by_end_user() {
 }
 
 #[tokio::test]
+async fn wire_registered_services() {
+    run_case("registered_services").await;
+}
+
+#[tokio::test]
 async fn wire_list_10() {
     run_case("list_10").await;
 }
@@ -3073,6 +3078,11 @@ async fn wire_list_9_error() {
 #[tokio::test]
 async fn wire_by_end_user_error() {
     run_case("by_end_user_error").await;
+}
+
+#[tokio::test]
+async fn wire_registered_services_error() {
+    run_case("registered_services_error").await;
 }
 
 #[tokio::test]
