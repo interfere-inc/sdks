@@ -6797,11 +6797,28 @@
                                 "type": "object",
                                 "properties": {
                                   "kind": {
-                                    "enum": [
-                                      "tools",
-                                      "resources"
-                                    ],
-                                    "type": "string"
+                                    "const": "tools"
+                                  },
+                                  "cursor": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4096
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "resources"
                                   },
                                   "cursor": {
                                     "type": "string",
@@ -39427,11 +39444,28 @@
                                         "type": "object",
                                         "properties": {
                                           "kind": {
-                                            "enum": [
-                                              "tools",
-                                              "resources"
-                                            ],
-                                            "type": "string"
+                                            "const": "tools"
+                                          },
+                                          "cursor": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 4096
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          }
+                                        },
+                                        "required": [
+                                          "kind"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "resources"
                                           },
                                           "cursor": {
                                             "type": "string",
@@ -44623,11 +44657,28 @@
                                           "type": "object",
                                           "properties": {
                                             "kind": {
-                                              "enum": [
-                                                "tools",
-                                                "resources"
-                                              ],
-                                              "type": "string"
+                                              "const": "tools"
+                                            },
+                                            "cursor": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 4096
+                                            },
+                                            "name": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            }
+                                          },
+                                          "required": [
+                                            "kind"
+                                          ]
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "const": "resources"
                                             },
                                             "cursor": {
                                               "type": "string",
@@ -61869,11 +61920,28 @@
                                 "type": "object",
                                 "properties": {
                                   "kind": {
-                                    "enum": [
-                                      "tools",
-                                      "resources"
-                                    ],
-                                    "type": "string"
+                                    "const": "tools"
+                                  },
+                                  "cursor": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4096
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "resources"
                                   },
                                   "cursor": {
                                     "type": "string",

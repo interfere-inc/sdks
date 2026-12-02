@@ -3,11 +3,11 @@ pub use crate::prelude::*;
 use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKindKind {
+pub enum TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperationUriKind {
     #[serde(rename = "resource")]
     Resource,
 }
-impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKindKind {
+impl fmt::Display for TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperationUriKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
             Self::Resource => "resource",

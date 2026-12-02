@@ -5,37 +5,57 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperation {
-        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor),
+        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero),
+
+        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne),
 
         QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationArguments(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationArguments),
 
-        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind),
+        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri),
 }
 
 impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperation {
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_cursor(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor(_))
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_zero(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero(_))
+    }
+
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_one(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne(_))
     }
 
     pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_arguments(&self) -> bool {
         matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationArguments(_))
     }
 
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_kind(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind(_))
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_uri(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri(_))
     }
 
 
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_cursor(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor> {
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_zero(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_cursor(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor> {
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_zero(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_one(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne> {
+        match self {
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_one(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne> {
+        match self {
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne(value) => Some(value),
                     _ => None,
                 }
     }
@@ -54,16 +74,16 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWith
                 }
     }
 
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_kind(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind> {
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_uri(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_kind(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind> {
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_operation_uri(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri(value) => Some(value),
                     _ => None,
                 }
     }
@@ -72,9 +92,10 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWith
 impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperation {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationCursor(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationZero(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationArguments(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationKind(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperationUri(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

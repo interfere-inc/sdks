@@ -3,14 +3,14 @@ pub use crate::prelude::*;
 use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub enum TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperationKindKind {
-    #[serde(rename = "resource")]
-    Resource,
+pub enum TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperationOneKind {
+    #[serde(rename = "resources")]
+    Resources,
 }
-impl fmt::Display for TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperationKindKind {
+impl fmt::Display for TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperationOneKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
-            Self::Resource => "resource",
+            Self::Resources => "resources",
         };
         write!(f, "{}", s)
     }
