@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2314 types for API operations
+//! - **Request/Response Types**: 2323 types for API operations
 //! - **Model Types**: 674 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -83,6 +83,7 @@ pub mod problems_editable_properties_problems_request_args;
 pub mod problems_previous_accounts_problems_request_args;
 pub mod problems_get_problems_request_args;
 pub mod problems_kanban_problems_request_args;
+pub mod problems_merge_partners_problems_request_args;
 pub mod problems_dismiss_problems_request_args_reason_zero_kind;
 pub mod problems_dismiss_problems_request_args_reason_zero;
 pub mod problems_dismiss_problems_request_args_reason_problem_id_kind;
@@ -2327,6 +2328,13 @@ pub mod query_problems_kanban_response_item_assignee_source;
 pub mod query_problems_kanban_response_item_assignee;
 pub mod query_problems_kanban_response_item;
 pub mod query_problems_kanban_response;
+pub mod query_problems_merge_partners_response_item_category;
+pub mod query_problems_merge_partners_response_item_priority;
+pub mod query_problems_merge_partners_response_item_priority_floor;
+pub mod query_problems_merge_partners_response_item_priority_floor_basis;
+pub mod query_problems_merge_partners_response_item_status;
+pub mod query_problems_merge_partners_response_item;
+pub mod query_problems_merge_partners_response;
 pub mod query_problems_list_response_item_category;
 pub mod query_problems_list_response_item_priority;
 pub mod query_problems_list_response_item_priority_floor;
@@ -2896,6 +2904,7 @@ pub mod action_requests_problems_request;
 pub mod previous_accounts_problems_request;
 pub mod get_problems_request;
 pub mod kanban_problems_request;
+pub mod merge_partners_problems_request;
 pub mod list_problems_request;
 pub mod navigable_problems_request;
 pub mod dismiss_problems_request;
@@ -3072,6 +3081,7 @@ pub use problems_editable_properties_problems_request_args::EditablePropertiesPr
 pub use problems_previous_accounts_problems_request_args::PreviousAccountsProblemsRequestArgs;
 pub use problems_get_problems_request_args::GetProblemsRequestArgs;
 pub use problems_kanban_problems_request_args::KanbanProblemsRequestArgs;
+pub use problems_merge_partners_problems_request_args::MergePartnersProblemsRequestArgs;
 pub use problems_dismiss_problems_request_args_reason_zero_kind::DismissProblemsRequestArgsReasonZeroKind;
 pub use problems_dismiss_problems_request_args_reason_zero::DismissProblemsRequestArgsReasonZero;
 pub use problems_dismiss_problems_request_args_reason_problem_id_kind::DismissProblemsRequestArgsReasonProblemIdKind;
@@ -5316,6 +5326,13 @@ pub use query_problems_kanban_response_item_assignee_source::QueryProblemsKanban
 pub use query_problems_kanban_response_item_assignee::QueryProblemsKanbanResponseItemAssignee;
 pub use query_problems_kanban_response_item::QueryProblemsKanbanResponseItem;
 pub use query_problems_kanban_response::QueryProblemsKanbanResponse;
+pub use query_problems_merge_partners_response_item_category::QueryProblemsMergePartnersResponseItemCategory;
+pub use query_problems_merge_partners_response_item_priority::QueryProblemsMergePartnersResponseItemPriority;
+pub use query_problems_merge_partners_response_item_priority_floor::QueryProblemsMergePartnersResponseItemPriorityFloor;
+pub use query_problems_merge_partners_response_item_priority_floor_basis::QueryProblemsMergePartnersResponseItemPriorityFloorBasis;
+pub use query_problems_merge_partners_response_item_status::QueryProblemsMergePartnersResponseItemStatus;
+pub use query_problems_merge_partners_response_item::QueryProblemsMergePartnersResponseItem;
+pub use query_problems_merge_partners_response::QueryProblemsMergePartnersResponse;
 pub use query_problems_list_response_item_category::QueryProblemsListResponseItemCategory;
 pub use query_problems_list_response_item_priority::QueryProblemsListResponseItemPriority;
 pub use query_problems_list_response_item_priority_floor::QueryProblemsListResponseItemPriorityFloor;
@@ -5885,6 +5902,7 @@ pub use action_requests_problems_request::ActionRequestsProblemsRequest;
 pub use previous_accounts_problems_request::PreviousAccountsProblemsRequest;
 pub use get_problems_request::GetProblemsRequest;
 pub use kanban_problems_request::KanbanProblemsRequest;
+pub use merge_partners_problems_request::MergePartnersProblemsRequest;
 pub use list_problems_request::ListProblemsRequest;
 pub use navigable_problems_request::NavigableProblemsRequest;
 pub use dismiss_problems_request::DismissProblemsRequest;

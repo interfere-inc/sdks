@@ -2540,6 +2540,28 @@
       }
     },
     {
+      "id": "merge_partners",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/problems.mergePartners",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "problemIds": [
+            "problemIds"
+          ]
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"affectedUsers\": 1,\n    \"assigneeGroupId\": \"assigneeGroupId\",\n    \"assigneeUserId\": \"assigneeUserId\",\n    \"awaitingInputSince\": 1.1,\n    \"category\": \"RUNTIME_ERROR\",\n    \"categoryTaintedAt\": 1.1,\n    \"compactTitle\": \"compactTitle\",\n    \"description\": \"description\",\n    \"descriptionTaintedAt\": 1.1,\n    \"dismissReason\": \"dismissReason\",\n    \"dismissedAt\": 1.1,\n    \"dismissedBy\": \"dismissedBy\",\n    \"dismissedDuplicateOfId\": \"dismissedDuplicateOfId\",\n    \"duplicateOfId\": \"duplicateOfId\",\n    \"fingerprint\": \"fingerprint\",\n    \"firstSeenAt\": 1.1,\n    \"hasLiveFindings\": true,\n    \"icon\": \"icon\",\n    \"id\": \"id\",\n    \"investigationOutcome\": \"investigationOutcome\",\n    \"lastError\": \"lastError\",\n    \"lastSeenAt\": 1.1,\n    \"nextRecoveryCheckAt\": 1.1,\n    \"occurrences\": 1,\n    \"organizationId\": \"organizationId\",\n    \"priority\": \"HIGH\",\n    \"priorityFloor\": \"HIGH\",\n    \"priorityFloorBasis\": {\n      \"activeUsers\": 1,\n      \"affectedUsers\": 1,\n      \"evaluatedAt\": 1,\n      \"raised\": true,\n      \"share\": 1.1,\n      \"stale\": true\n    },\n    \"priorityTaintedAt\": 1.1,\n    \"regressionProbability\": 1.1,\n    \"resolvedAt\": 1.1,\n    \"sequence\": 1,\n    \"serviceId\": \"serviceId\",\n    \"status\": \"DRAFT\",\n    \"title\": \"title\",\n    \"titleTaintedAt\": 1.1,\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+      }
+    },
+    {
       "id": "list_7",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/problems.list",
@@ -7083,6 +7105,29 @@
         "workspace": "workspaceSlug"
       },
       "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "merge_partners_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/problems.mergePartners",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "problemIds": [
+            "problemIds"
+          ]
+        }
+      },
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,

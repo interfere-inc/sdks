@@ -1706,6 +1706,11 @@ async fn wire_kanban() {
 }
 
 #[tokio::test]
+async fn wire_merge_partners() {
+    run_case("merge_partners").await;
+}
+
+#[tokio::test]
 async fn wire_list_7() {
     run_case("list_7").await;
 }
@@ -2833,6 +2838,11 @@ async fn wire_get_5_error() {
 #[tokio::test]
 async fn wire_kanban_error() {
     run_case("kanban_error").await;
+}
+
+#[tokio::test]
+async fn wire_merge_partners_error() {
+    run_case("merge_partners_error").await;
 }
 
 #[tokio::test]
