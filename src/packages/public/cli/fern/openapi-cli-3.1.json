@@ -64107,6 +64107,43 @@
           }
         }
       },
+      "ErrorResponse_0894ef52": {
+        "description": "Upload capacity is unavailable",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "string",
+              "description": "Seconds to wait before retrying"
+            },
+            "required": true,
+            "description": "Seconds to wait before retrying"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "INGEST_BACKPRESSURE"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                },
+                "service": {
+                  "$ref": "#/components/schemas/ErrorService"
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          }
+        }
+      },
       "ErrorResponse_fc6fa6a7": {
         "description": "A dependency failed while recording the release; retry with backoff after the Retry-After delay",
         "headers": {
@@ -64138,43 +64175,6 @@
                   "type": "string",
                   "enum": [
                     "RELEASE_UPLOAD_CONFLICT"
-                  ]
-                },
-                "message": {
-                  "type": "string"
-                },
-                "service": {
-                  "$ref": "#/components/schemas/ErrorService"
-                }
-              },
-              "required": [
-                "code"
-              ]
-            }
-          }
-        }
-      },
-      "ErrorResponse_0894ef52": {
-        "description": "Upload capacity is unavailable",
-        "headers": {
-          "Retry-After": {
-            "schema": {
-              "type": "string",
-              "description": "Seconds to wait before retrying"
-            },
-            "required": true,
-            "description": "Seconds to wait before retrying"
-          }
-        },
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string",
-                  "enum": [
-                    "INGEST_BACKPRESSURE"
                   ]
                 },
                 "message": {
@@ -66843,6 +66843,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse_0894ef52"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_fc6fa6a7"

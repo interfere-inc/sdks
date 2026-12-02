@@ -35,6 +35,7 @@ export class ReleasesClient {
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ConflictError}
      * @throws {@link Interfere.UnprocessableEntityError}
+     * @throws {@link Interfere.TooManyRequestsError}
      * @throws {@link Interfere.ServiceUnavailableError}
      * @throws {@link errors.InterfereError}
      * @throws {@link errors.InterfereTimeoutError}
@@ -117,6 +118,8 @@ export class ReleasesClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new Interfere.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
                     throw new Interfere.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
