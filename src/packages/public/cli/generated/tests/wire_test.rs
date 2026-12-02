@@ -1506,6 +1506,11 @@ async fn wire_github_repositories() {
 }
 
 #[tokio::test]
+async fn wire_group_integrations() {
+    run_case("group_integrations").await;
+}
+
+#[tokio::test]
 async fn wire_installation() {
     run_case("installation").await;
 }
@@ -2628,6 +2633,11 @@ async fn wire_github_installation_error() {
 #[tokio::test]
 async fn wire_github_repositories_error() {
     run_case("github_repositories_error").await;
+}
+
+#[tokio::test]
+async fn wire_group_integrations_error() {
+    run_case("group_integrations_error").await;
 }
 
 #[tokio::test]

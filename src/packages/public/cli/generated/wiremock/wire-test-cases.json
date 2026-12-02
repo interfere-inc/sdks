@@ -1800,6 +1800,22 @@
       }
     },
     {
+      "id": "group_integrations",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/integrations.groupIntegrations",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"enabledByUserId\": \"enabledByUserId\",\n    \"externalAccountId\": \"externalAccountId\",\n    \"id\": \"id\",\n    \"organizationId\": \"organizationId\",\n    \"provider\": \"github\",\n    \"providerMetadata\": {\n      \"provider\": \"opentelemetry\",\n      \"name\": \"name\",\n      \"installationUrl\": \"installationUrl\"\n    },\n    \"status\": \"connected\",\n    \"statusReason\": \"provider_suspended\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+      }
+    },
+    {
       "id": "installation",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/integrations.installation",
@@ -6283,6 +6299,23 @@
       "id": "github_repositories_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/integrations.githubRepositories",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "group_integrations_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/integrations.groupIntegrations",
       "params": {
         "workspace": "workspaceSlug"
       },

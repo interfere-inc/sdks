@@ -565,6 +565,17 @@ Legacy alias for connections.githubRepositories. List GitHub repository records 
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere integrations group-integrations`
+
+Legacy alias for connections.groupIntegrations. List connected GitHub-family installations that can supply groups. Check each installation's groups metadata for whether group sync is enabled and its sync status. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/integrations.groupIntegrations`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere integrations installation`
 
 Legacy alias for connections.installation. Read one integration installation by its documented arguments. Discover candidates with integrations.installations. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.

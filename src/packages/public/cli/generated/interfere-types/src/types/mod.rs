@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2306 types for API operations
+//! - **Request/Response Types**: 2308 types for API operations
 //! - **Model Types**: 672 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -1472,6 +1472,7 @@ pub mod query_integrations_github_installation_response_status;
 pub mod query_integrations_github_installation_response_status_reason;
 pub mod query_integrations_github_installation_response;
 pub mod query_integrations_github_repositories_response;
+pub mod query_integrations_group_integrations_response;
 pub mod query_integrations_installation_response_provider;
 pub mod query_integrations_installation_response_provider_metadata_zero_provider;
 pub mod query_integrations_installation_response_provider_metadata_zero;
@@ -2851,6 +2852,7 @@ pub mod ghe_cloud_installation_integrations_request;
 pub mod ghe_server_installation_integrations_request;
 pub mod github_installation_integrations_request;
 pub mod github_repositories_integrations_request;
+pub mod group_integrations_integrations_request;
 pub mod installation_integrations_request;
 pub mod installations_integrations_request;
 pub mod repositories_integrations_request;
@@ -4451,6 +4453,7 @@ pub use query_integrations_github_installation_response_status::QueryIntegration
 pub use query_integrations_github_installation_response_status_reason::QueryIntegrationsGithubInstallationResponseStatusReason;
 pub use query_integrations_github_installation_response::QueryIntegrationsGithubInstallationResponse;
 pub use query_integrations_github_repositories_response::QueryIntegrationsGithubRepositoriesResponse;
+pub use query_integrations_group_integrations_response::QueryIntegrationsGroupIntegrationsResponse;
 pub use query_integrations_installation_response_provider::QueryIntegrationsInstallationResponseProvider;
 pub use query_integrations_installation_response_provider_metadata_zero_provider::QueryIntegrationsInstallationResponseProviderMetadataZeroProvider;
 pub use query_integrations_installation_response_provider_metadata_zero::QueryIntegrationsInstallationResponseProviderMetadataZero;
@@ -5830,6 +5833,7 @@ pub use ghe_cloud_installation_integrations_request::GheCloudInstallationIntegra
 pub use ghe_server_installation_integrations_request::GheServerInstallationIntegrationsRequest;
 pub use github_installation_integrations_request::GithubInstallationIntegrationsRequest;
 pub use github_repositories_integrations_request::GithubRepositoriesIntegrationsRequest;
+pub use group_integrations_integrations_request::GroupIntegrationsIntegrationsRequest;
 pub use installation_integrations_request::InstallationIntegrationsRequest;
 pub use installations_integrations_request::InstallationsIntegrationsRequest;
 pub use repositories_integrations_request::RepositoriesIntegrationsRequest;

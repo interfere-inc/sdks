@@ -28400,6 +28400,12 @@
           "$ref": "#/components/schemas/Connection"
         }
       },
+      "Query_integrations_groupIntegrationsResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Connection"
+        }
+      },
       "Query_integrations_installationResponse": {
         "anyOf": [
           {
@@ -70934,6 +70940,82 @@
           }
         },
         "x-fern-sdk-method-name": "github-repositories",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ]
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/queries/integrations.groupIntegrations": {
+      "post": {
+        "operationId": "integrations_groupIntegrations",
+        "summary": "integrations groupIntegrations",
+        "description": "Legacy alias for connections.groupIntegrations. List connected GitHub-family installations that can supply groups. Check each installation's groups metadata for whether group sync is enabled and its sync status. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "tags": [
+          "integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Query_integrations_groupIntegrationsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "group-integrations",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],
