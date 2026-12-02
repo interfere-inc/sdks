@@ -1434,7 +1434,7 @@ impl ProblemsClient {
             .await
     }
 
-    /// Records the root cause a workspace member established. It supersedes the investigation's root cause, which is kept as the superseded version. Name code by repository, path and line range; never paste code. With completeEnding, an investigation that failed or is waiting for an answer completes with this root cause and its open questions are withdrawn. Refused while the investigation is running. Retry with the same request ID: a retry finishes a completion the first attempt started.
+    /// Records the root cause a workspace member established. Use this, not a timeline comment, when you have found why a problem happens: a comment does not change the problem. It supersedes the investigation's root cause, which is kept as the superseded version. Name code by repository, path and line range; never paste code. With completeEnding, an investigation that failed or is waiting for an answer completes with this root cause and its open questions are withdrawn. Refused while the investigation is running. Retry with the same request ID: a retry finishes a completion the first attempt started.
     ///
     /// # Arguments
     ///

@@ -1086,7 +1086,7 @@ Records the fix a workspace member established. It supersedes the investigation'
 
 #### `interfere problems correct-root-cause`
 
-Records the root cause a workspace member established. It supersedes the investigation's root cause, which is kept as the superseded version. Name code by repository, path and line range; never paste code. With completeEnding, an investigation that failed or is waiting for an answer completes with this root cause and its open questions are withdrawn. Refused while the investigation is running. Retry with the same request ID: a retry finishes a completion the first attempt started.
+Records the root cause a workspace member established. Use this, not a timeline comment, when you have found why a problem happens: a comment does not change the problem. It supersedes the investigation's root cause, which is kept as the superseded version. Name code by repository, path and line range; never paste code. With completeEnding, an investigation that failed or is waiting for an answer completes with this root cause and its open questions are withdrawn. Refused while the investigation is running. Retry with the same request ID: a retry finishes a completion the first attempt started.
 
 `POST /v3/workspaces/{workspaceSlug}/problems/{problemId}/root-cause/correction`
 
@@ -1323,7 +1323,7 @@ Change a confirmed problem's priority using a value allowed by the input schema.
 
 #### `interfere problems timeline create-comment`
 
-Post a comment to a problem timeline. Resolve problemId first; this publishes content to other workspace members. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Post a comment to a problem timeline. Resolve problemId first; this publishes content to other workspace members. A comment does not change the problem: to record a root cause you established, use correctRootCause with completeEnding, and put the problem URL in the pull request that fixes it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/timelineEvents.createComment`
 

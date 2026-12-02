@@ -13,7 +13,7 @@ impl TimelineClient {
         })
     }
 
-    /// Post a comment to a problem timeline. Resolve problemId first; this publishes content to other workspace members. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    /// Post a comment to a problem timeline. Resolve problemId first; this publishes content to other workspace members. A comment does not change the problem: to record a root cause you established, use correctRootCause with completeEnding, and put the problem URL in the pull request that fixes it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
     ///
