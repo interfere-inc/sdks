@@ -90,4 +90,5 @@ export const THIRD_PARTY_IGNORE: readonly RegExp[] = [
   /\/i\/v0\/e\/?(?:[?#]|$)/u,
   /\/(?:decide|flags)\/?\?v=/u,
   /\/__nextjs_/u,
+  /\/\/[^/?#]+\/cdn-cgi\/(?:challenge-platform|rum|zaraz|bm|scripts)(?:[/?#]|$)/u,
 ];

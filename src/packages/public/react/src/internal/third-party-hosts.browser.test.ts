@@ -32,6 +32,11 @@ describe("third-party host ignore list", () => {
     "https://app.example.com/_vercel/insights/view",
     "https://app.example.com/.well-known/vercel/jwe",
     "https://clerk.example.com/v1/client",
+    "https://app.example.com/cdn-cgi/challenge-platform/h/b/precursor/8a1f3c2d9e/1764700000/abc123",
+    "https://app.example.com/cdn-cgi/rum?ray=9a8b7c",
+    "https://app.example.com/cdn-cgi/zaraz/t",
+    "https://app.example.com/cdn-cgi/bm/cv/result",
+    "https://app.example.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
   ])("ignores vendor traffic %s", (url) => {
     expect(ignored(url)).toBe(true);
   });
@@ -43,6 +48,10 @@ describe("third-party host ignore list", () => {
     "https://notsegment.io.example.com/api",
     "https://app.example.com/api/events?ref=analytics.google.com",
     "https://app.example.com/api/view",
+    "https://app.example.com/cdn-cgi/image/width=80/logo.png",
+    "https://app.example.com/cdn-cgi/imagedelivery/abc/def/public",
+    "https://cloudflare.com/cdn-cgi/trace",
+    "https://app.example.com/api/cdn-cgi/rum",
   ])("leaves application traffic instrumented: %s", (url) => {
     expect(ignored(url)).toBe(false);
   });

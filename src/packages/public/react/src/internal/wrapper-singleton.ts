@@ -5,6 +5,7 @@ import type {
 } from "@interfere/types/sdk/plugins/manifest";
 
 import { isBotUserAgent } from "../util/bot.js";
+import { isBlockedFileOrigin } from "../util/origin.js";
 import { createLogger } from "../util/log.js";
 import { hasIngestCredential, isForceEnableActive } from "./config/config.js";
 import { registerKernel, unregisterKernel } from "./kernel-registry.js";
@@ -241,6 +242,10 @@ export function createWrapperSingleton(input: WrapperSingletonInput) {
       }
 
       if (!isForceEnableActive() && isBotUserAgent()) {
+        return null;
+      }
+
+      if (isBlockedFileOrigin(isForceEnableActive())) {
         return null;
       }
 
