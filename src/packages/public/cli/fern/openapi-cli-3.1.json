@@ -1078,6 +1078,14 @@
             "type": "string",
             "maxLength": 1024
           },
+          "errorType": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "serverAddress": {
+            "type": "string",
+            "maxLength": 253
+          },
           "occurrenceCount": {
             "type": "integer",
             "minimum": 0
