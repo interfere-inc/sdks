@@ -12,6 +12,7 @@ pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentActionBasis {
     SessionRoute,
     PageLoadRefusal,
     ConnectionOutage,
+    SuccessorDatasource,
     Manual,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -28,6 +29,7 @@ impl Serialize for QueryProblemsGetByIdResponseTimelineEventsItemContentActionBa
             Self::SessionRoute => serializer.serialize_str("session-route"),
             Self::PageLoadRefusal => serializer.serialize_str("page-load-refusal"),
             Self::ConnectionOutage => serializer.serialize_str("connection-outage"),
+            Self::SuccessorDatasource => serializer.serialize_str("successor-datasource"),
             Self::Manual => serializer.serialize_str("manual"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -45,6 +47,7 @@ impl<'de> Deserialize<'de> for QueryProblemsGetByIdResponseTimelineEventsItemCon
             "session-route" => Ok(Self::SessionRoute),
             "page-load-refusal" => Ok(Self::PageLoadRefusal),
             "connection-outage" => Ok(Self::ConnectionOutage),
+            "successor-datasource" => Ok(Self::SuccessorDatasource),
             "manual" => Ok(Self::Manual),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -61,6 +64,7 @@ impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentActio
             Self::SessionRoute => write!(f, "session-route"),
             Self::PageLoadRefusal => write!(f, "page-load-refusal"),
             Self::ConnectionOutage => write!(f, "connection-outage"),
+            Self::SuccessorDatasource => write!(f, "successor-datasource"),
             Self::Manual => write!(f, "manual"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
