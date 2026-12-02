@@ -9,6 +9,7 @@ export interface GithubReleaseSource {
     branch: string;
     commitMessage: string;
     commitSha: string | null;
+    repository?: (string | null) | undefined;
     runId?: (string | null) | undefined;
     runUrl?: (string | null) | undefined;
     runnerName?: (string | null) | undefined;

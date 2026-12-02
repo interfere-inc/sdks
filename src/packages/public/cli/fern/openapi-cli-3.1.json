@@ -2580,6 +2580,12 @@
               "github"
             ]
           },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "runId": {
             "type": [
               "string",
@@ -42695,6 +42701,16 @@
                                                     "provider": {
                                                       "const": "github"
                                                     },
+                                                    "repository": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    },
                                                     "runId": {
                                                       "anyOf": [
                                                         {
@@ -48351,6 +48367,16 @@
                                                       "provider": {
                                                         "const": "github"
                                                       },
+                                                      "repository": {
+                                                        "anyOf": [
+                                                          {
+                                                            "type": "string"
+                                                          },
+                                                          {
+                                                            "type": "null"
+                                                          }
+                                                        ]
+                                                      },
                                                       "runId": {
                                                         "anyOf": [
                                                           {
@@ -51865,6 +51891,16 @@
                         "provider": {
                           "const": "github"
                         },
+                        "repository": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "runId": {
                           "anyOf": [
                             {
@@ -53167,6 +53203,16 @@
                           },
                           "provider": {
                             "const": "github"
+                          },
+                          "repository": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "runId": {
                             "anyOf": [
@@ -54474,6 +54520,16 @@
                         },
                         "provider": {
                           "const": "github"
+                        },
+                        "repository": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "runId": {
                           "anyOf": [

@@ -20,6 +20,8 @@ pub struct QueryReleasesRecentByServiceResponseItemSourceMetadataAuthorAvatarUrl
     #[serde(skip_serializing_if = "Option::is_none")]
     pub commit_sha: Option<String>,
     pub provider: QueryReleasesRecentByServiceResponseItemSourceMetadataAuthorAvatarUrlProvider,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repository: Option<String>,
     #[serde(rename = "runId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub run_id: Option<String>,
@@ -46,6 +48,7 @@ pub struct QueryReleasesRecentByServiceResponseItemSourceMetadataAuthorAvatarUrl
     commit_message: Option<String>,
     commit_sha: Option<String>,
     provider: Option<QueryReleasesRecentByServiceResponseItemSourceMetadataAuthorAvatarUrlProvider>,
+    repository: Option<String>,
     run_id: Option<String>,
     run_url: Option<String>,
     runner_name: Option<String>,
@@ -82,6 +85,11 @@ impl QueryReleasesRecentByServiceResponseItemSourceMetadataAuthorAvatarUrlBuilde
         self
     }
 
+    pub fn repository(mut self, value: impl Into<String>) -> Self {
+        self.repository = Some(value.into());
+        self
+    }
+
     pub fn run_id(mut self, value: impl Into<String>) -> Self {
         self.run_id = Some(value.into());
         self
@@ -110,6 +118,7 @@ impl QueryReleasesRecentByServiceResponseItemSourceMetadataAuthorAvatarUrlBuilde
             commit_message: self.commit_message.ok_or_else(|| BuildError::missing_field("commit_message"))?,
             commit_sha: self.commit_sha,
             provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
+            repository: self.repository,
             run_id: self.run_id,
             run_url: self.run_url,
             runner_name: self.runner_name,

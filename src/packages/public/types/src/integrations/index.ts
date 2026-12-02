@@ -15,6 +15,7 @@ export const githubReleaseSourceSchema = z
     commitMessage: z.string(),
     commitSha: z.string().nullable(),
     provider: z.literal("github"),
+    repository: z.string().nullable().optional(),
     runId: z.string().nullable().optional(),
     runUrl: z.string().nullable().optional(),
     runnerName: z.string().nullable().optional(),

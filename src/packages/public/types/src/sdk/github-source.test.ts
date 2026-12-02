@@ -116,3 +116,45 @@ test("retains provider-reported GitHub Enterprise author metadata through the re
 
   expect(githubReleaseSourceSchema.parse(source)).toStrictEqual(source);
 });
+
+describe("repository", () => {
+  test("is read from GITHUB_REPOSITORY, which GitHub Enterprise sets the same way", () => {
+    expect(
+      resolveGithubReleaseSource({ GITHUB_REPOSITORY: "acme/web" }, noGit)
+        .repository,
+    ).toBe("acme/web");
+  });
+
+  test("is assembled from the Vercel git owner and slug", () => {
+    expect(
+      resolveGithubReleaseSource(
+        { VERCEL_GIT_REPO_OWNER: "acme", VERCEL_GIT_REPO_SLUG: "web" },
+        noGit,
+      ).repository,
+    ).toBe("acme/web");
+  });
+
+  test.each([
+    ["a bare name", "web"],
+    ["a URL", "https://github.com/acme/web"],
+    ["a path deeper than owner/name", "acme/web/extra"],
+    ["whitespace", "acme/ web"],
+  ])("is omitted when the environment holds %s", (_label, value) => {
+    expect(
+      "repository" in
+        resolveGithubReleaseSource({ GITHUB_REPOSITORY: value }, noGit),
+    ).toBe(false);
+  });
+
+  test("survives the release contract", () => {
+    const source = {
+      provider: "github",
+      branch: "main",
+      commitMessage: "ship",
+      commitSha: "abc123",
+      repository: "acme/web",
+    };
+
+    expect(githubReleaseSourceSchema.parse(source)).toStrictEqual(source);
+  });
+});

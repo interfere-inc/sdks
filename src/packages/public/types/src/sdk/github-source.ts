@@ -31,6 +31,22 @@ export function resolveReleaseCommitSha(
   );
 }
 
+const REPOSITORY_FULL_NAME = /^[^/\s]+\/[^/\s]+$/u;
+
+function resolveRepositoryFullName(env: Record<string, string | undefined>) {
+  const owner = parseEnvValue(env["VERCEL_GIT_REPO_OWNER"]);
+
+  const slug = parseEnvValue(env["VERCEL_GIT_REPO_SLUG"]);
+
+  const candidate =
+    parseEnvValue(env["GITHUB_REPOSITORY"]) ??
+    (owner && slug ? `${owner}/${slug}` : null);
+
+  return candidate && REPOSITORY_FULL_NAME.test(candidate)
+    ? candidate
+    : undefined;
+}
+
 export function resolveGithubReleaseSource(
   env: Record<string, string | undefined>,
   runGit: RunGitCommand,
@@ -50,5 +66,6 @@ export function resolveGithubReleaseSource(
       "",
     commitSha: resolveReleaseCommitSha(env, runGit),
     provider: "github" as const,
+    repository: resolveRepositoryFullName(env),
   }) satisfies GithubReleaseSource;
 }
