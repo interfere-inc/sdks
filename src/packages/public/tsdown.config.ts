@@ -18,7 +18,7 @@ const baseConfig: UserConfig = vendorOpenTelemetry({
       otelNeverBundle(id, importer) || id.startsWith("cloudflare:"),
   },
   dts: { generator: "tsrs", sourcemap: false },
-  entry: ["src/**/*.{ts,tsx}", "!**/*.{test,spec}.{ts,tsx}"],
+  entry: ["src/**/*.{ts,tsx}", "!**/*.{test,spec,fixture,test-utils}.{ts,tsx}"],
   failOnWarn: "ci-only",
   logLevel: "warn",
   minify: { codegen: true, compress: true, mangle: false },
