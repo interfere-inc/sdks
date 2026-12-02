@@ -1,6 +1,6 @@
 import type { IngestedFrame } from "@interfere/types/data/frame";
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
-import { toException } from "@interfere/types/sdk/errors";
+import { syntheticError, toException } from "@interfere/types/sdk/errors";
 import { recoverError } from "@interfere/types/sdk/errors/recover";
 
 const MESSAGE_ONLY_NOISE =
@@ -15,6 +15,11 @@ export interface UncaughtSite {
 
 // oxlint-disable-next-line anti-slop/no-unknown-parameters -- Uncaught handlers receive any thrown JavaScript value.
 export function normalizeThrown(value: unknown) {
+  // oxlint-disable-next-line anti-slop/no-runtime-typeof -- A rejected string has no Error, so the SDK's own stack is its only one.
+  if (typeof value === "string") {
+    return { exception: syntheticError(value), synthetic: true };
+  }
+
   const exception = toException(value);
 
   return {
@@ -38,7 +43,7 @@ export function uncaughtException(site: UncaughtSite, error: unknown) {
     return null;
   }
 
-  return { exception: new Error(site.message), synthetic: true };
+  return { exception: syntheticError(site.message), synthetic: true };
 }
 
 export function siteFallbackFrame(site: UncaughtSite) {

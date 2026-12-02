@@ -243,6 +243,19 @@ function tryUnwrapNestedError(record: object) {
   return;
 }
 
+/** Builds an Error for a global handler that received no Error; its own stack would be only SDK frames, so it carries the header line and no frames. */
+export function syntheticError(message: string) {
+  const error = new Error(message);
+
+  Object.defineProperty(error, "stack", {
+    configurable: true,
+    value: `Error: ${message}`,
+    writable: true,
+  });
+
+  return error;
+}
+
 function tagAsNonError(message: string) {
   const e = new Error(message);
 

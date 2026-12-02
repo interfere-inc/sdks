@@ -65,7 +65,7 @@ export function recordKernelException(
 
     if (
       shouldDropBrowserExtensionNoise(stacks) ||
-      shouldDropUnresolvableStack(stacks)
+      (opts.mechanism.synthetic !== true && shouldDropUnresolvableStack(stacks))
     ) {
       return;
     }

@@ -2,6 +2,7 @@ import type { ExceptionValue } from "./plugins/payload/errors";
 
 import {
   isNonErrorException,
+  syntheticError,
   toError,
   toException,
   toExceptions,
@@ -86,6 +87,31 @@ describe("sdk errors utilities", () => {
 
     expect(result).toBeInstanceOf(Error);
     expect(result).toHaveProperty("message", "boom");
+  });
+
+  test("syntheticError keeps the message and carries an own stack with no frames", () => {
+    expect.assertions(4);
+
+    const error = syntheticError("timeout");
+
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).toBe("timeout");
+    expect(error.stack).toBe("Error: timeout");
+
+    expect(Object.getOwnPropertyDescriptor(error, "stack")?.value).toBe(
+      "Error: timeout",
+    );
+  });
+
+  test("toError and toException keep the caller's frames for a thrown string", () => {
+    expect.assertions(2);
+
+    expect(toError("boom").stack).toMatch(/errors\.test/u);
+
+    expect(toException("boom")).toHaveProperty(
+      "stack",
+      expect.stringMatching(/errors\.test/u),
+    );
   });
 
   test("toException unwraps a nested Error on plain objects", () => {
