@@ -106,7 +106,6 @@ pub fn client(ctx: &AppContext) -> interfere_sdk::api::ApiClient {
             sessions: interfere_sdk::api::resources::replay::SessionsClient2 { http_client: http_client.clone() },
         },
         feedback: interfere_sdk::api::FeedbackClient { http_client: http_client.clone() },
-        surface_keys: interfere_sdk::api::SurfaceKeysClient { http_client: http_client.clone() },
         keys: interfere_sdk::api::KeysClient {
             http_client: http_client.clone(),
             private: interfere_sdk::api::resources::keys::PrivateClient { http_client: http_client.clone() },

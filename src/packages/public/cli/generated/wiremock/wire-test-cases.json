@@ -67,29 +67,6 @@
       }
     },
     {
-      "id": "traceactivity",
-      "method": "GET",
-      "path": "/v3/findings/{findingId}/traces/{traceId}/activity",
-      "params": {
-        "findingId": "findingId",
-        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-        "occurredAt": "occurredAt"
-      },
-      "body": null,
-      "queryMatchers": [
-        {
-          "name": "occurredAt",
-          "value": "occurredAt"
-        }
-      ],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"available\": true,\n  \"items\": [\n    {\n      \"kind\": \"span\",\n      \"timeUnixNano\": \"timeUnixNano\",\n      \"traceId\": \"traceId\",\n      \"spanId\": \"spanId\",\n      \"name\": \"name\",\n      \"serviceName\": \"serviceName\",\n      \"actionId\": \"actionId\",\n      \"durationMs\": 1.1,\n      \"status\": \"status\"\n    }\n  ],\n  \"truncated\": true,\n  \"windowStartUnixNano\": \"windowStartUnixNano\",\n  \"windowEndUnixNano\": \"windowEndUnixNano\"\n}"
-      }
-    },
-    {
       "id": "findingoccurrences",
       "method": "GET",
       "path": "/v3/findings/{findingId}/traces",
@@ -1032,6 +1009,24 @@
       }
     },
     {
+      "id": "validatekey",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/keys/validate",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "key": "key"
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"outcome\": \"valid\",\n  \"kind\": \"public\",\n  \"keyRegion\": \"us\",\n  \"surfaceSlug\": \"surfaceSlug\",\n  \"nextStep\": \"nextStep\"\n}"
+      }
+    },
+    {
       "id": "rules",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/networkAccess.rules",
@@ -1926,111 +1921,6 @@
       }
     },
     {
-      "id": "link_surface_to_destination",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.linkSurfaceToDestination",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "connectionId": "connectionId",
-          "projectId": "projectId",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "link_surface_to_repository",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.linkSurfaceToRepository",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "connectionId": "connectionId",
-          "repositoryId": "repositoryId",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "set_surface_destination_mapping",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.setSurfaceDestinationMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug",
-          "connected": true
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "unlink_surface_destination_mapping",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.unlinkSurfaceDestinationMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "unlink_surface_mapping",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.unlinkSurfaceMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
       "id": "update_groups_enabled",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateGroupsEnabled",
@@ -2063,27 +1953,6 @@
           "connectionId": "connectionId",
           "category": "problems",
           "entry": null
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "update_surface_mapping",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.updateSurfaceMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug",
-          "sourceWorkingDirectory": null
         }
       },
       "queryMatchers": [],
@@ -3501,24 +3370,6 @@
       }
     },
     {
-      "id": "validatekey",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/keys/validate",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "key": "key"
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"outcome\": \"valid\",\n  \"kind\": \"public\",\n  \"keyRegion\": \"us\",\n  \"surfaceSlug\": \"surfaceSlug\",\n  \"nextStep\": \"nextStep\"\n}"
-      }
-    },
-    {
       "id": "list_9",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/billingInvoices.forOrg",
@@ -3585,26 +3436,6 @@
       "body": {
         "args": {
           "key": "value"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"clerkApiKeyId\": \"clerkApiKeyId\",\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"keyHint\": \"keyHint\",\n    \"lastUsedAt\": 1.1,\n    \"managedAt\": 1.1,\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\"\n  }\n]"
-      }
-    },
-    {
-      "id": "list_for_surface",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/queries/apiKeys.forSurface",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
         }
       },
       "queryMatchers": [],
@@ -3714,47 +3545,6 @@
       }
     },
     {
-      "id": "list_for_surface_1",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/queries/publicKeys.forSurface",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"content\": \"content\",\n    \"id\": \"id\",\n    \"lastUsedAt\": 1.1,\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"surfaceId\": \"surfaceId\"\n  }\n]"
-      }
-    },
-    {
-      "id": "revoke_1",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/publicKeys.revoke",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "id": "id",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
       "id": "revoke_workspace_key",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/publicKeys.revokeWorkspaceKey",
@@ -3766,85 +3556,6 @@
           "id": "id"
         }
       },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "update_name_2",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/publicKeys.updateName",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "id": "id",
-          "name": "name",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true\n}"
-      }
-    },
-    {
-      "id": "rotate",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}/roll",
-      "params": {
-        "workspace": "workspaceSlug",
-        "surfaceSlug": "surfaceSlug",
-        "publicKeyId": "publicKeyId"
-      },
-      "body": {
-        "expectedUpdatedAt": 1,
-        "retireAfterSeconds": "retireAfterSeconds"
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"content\": \"content\",\n  \"name\": \"name\"\n}"
-      }
-    },
-    {
-      "id": "get_8",
-      "method": "GET",
-      "path": "/v3/workspaces/{workspace}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}",
-      "params": {
-        "workspace": "workspaceSlug",
-        "surfaceSlug": "surfaceSlug",
-        "publicKeyId": "publicKeyId"
-      },
-      "body": null,
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"content\": \"content\",\n  \"name\": \"name\",\n  \"id\": \"id\",\n  \"surfaceSlug\": \"surfaceSlug\",\n  \"revoked\": true\n}"
-      }
-    },
-    {
-      "id": "delete_3",
-      "method": "DELETE",
-      "path": "/v3/workspaces/{workspace}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}",
-      "params": {
-        "workspace": "workspaceSlug",
-        "surfaceSlug": "surfaceSlug",
-        "publicKeyId": "publicKeyId"
-      },
-      "body": null,
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,
@@ -4079,7 +3790,7 @@
       }
     },
     {
-      "id": "delete_4",
+      "id": "delete_3",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/replaySessions.delete",
       "params": {
@@ -4208,7 +3919,7 @@
       }
     },
     {
-      "id": "get_9",
+      "id": "get_8",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/supportThreads.byId",
       "params": {
@@ -4373,7 +4084,7 @@
       }
     },
     {
-      "id": "revoke_2",
+      "id": "revoke_1",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/members.revokeInvitation",
       "params": {
@@ -4507,30 +4218,6 @@
       "params": {},
       "body": null,
       "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "traceactivity_error",
-      "method": "GET",
-      "path": "/v3/findings/{findingId}/traces/{traceId}/activity",
-      "params": {
-        "findingId": "findingId",
-        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-        "occurredAt": "occurredAt"
-      },
-      "body": null,
-      "queryMatchers": [
-        {
-          "name": "occurredAt",
-          "value": "occurredAt"
-        }
-      ],
       "headerMatchers": [],
       "requiresAuth": true,
       "response": {
@@ -5526,6 +5213,25 @@
       "expectError": true
     },
     {
+      "id": "validatekey_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/keys/validate",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "key": "key"
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "rules_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/networkAccess.rules",
@@ -6468,116 +6174,6 @@
       "expectError": true
     },
     {
-      "id": "link_surface_to_destination_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.linkSurfaceToDestination",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "connectionId": "connectionId",
-          "projectId": "projectId",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "link_surface_to_repository_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.linkSurfaceToRepository",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "connectionId": "connectionId",
-          "repositoryId": "repositoryId",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "set_surface_destination_mapping_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.setSurfaceDestinationMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug",
-          "connected": true
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "unlink_surface_destination_mapping_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.unlinkSurfaceDestinationMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "unlink_surface_mapping_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.unlinkSurfaceMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
       "id": "update_groups_enabled_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateGroupsEnabled",
@@ -6611,28 +6207,6 @@
           "connectionId": "connectionId",
           "category": "problems",
           "entry": null
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "update_surface_mapping_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/integrations.updateSurfaceMapping",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug",
-          "sourceWorkingDirectory": null
         }
       },
       "queryMatchers": [],
@@ -8125,25 +7699,6 @@
       "expectError": true
     },
     {
-      "id": "validatekey_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/keys/validate",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "key": "key"
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
       "id": "list_9_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/billingInvoices.forOrg",
@@ -8213,27 +7768,6 @@
       "body": {
         "args": {
           "key": "value"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "list_for_surface_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/queries/apiKeys.forSurface",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
         }
       },
       "queryMatchers": [],
@@ -8349,49 +7883,6 @@
       "expectError": true
     },
     {
-      "id": "list_for_surface_1_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/queries/publicKeys.forSurface",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "revoke_1_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/publicKeys.revoke",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "id": "id",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
       "id": "revoke_workspace_key_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/publicKeys.revokeWorkspaceKey",
@@ -8403,89 +7894,6 @@
           "id": "id"
         }
       },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "update_name_2_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/actions/publicKeys.updateName",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "args": {
-          "id": "id",
-          "name": "name",
-          "surfaceSlug": "surfaceSlug"
-        }
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "rotate_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}/roll",
-      "params": {
-        "workspace": "workspaceSlug",
-        "surfaceSlug": "surfaceSlug",
-        "publicKeyId": "publicKeyId"
-      },
-      "body": {
-        "expectedUpdatedAt": 1,
-        "retireAfterSeconds": "retireAfterSeconds"
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "get_8_error",
-      "method": "GET",
-      "path": "/v3/workspaces/{workspace}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}",
-      "params": {
-        "workspace": "workspaceSlug",
-        "surfaceSlug": "surfaceSlug",
-        "publicKeyId": "publicKeyId"
-      },
-      "body": null,
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "delete_3_error",
-      "method": "DELETE",
-      "path": "/v3/workspaces/{workspace}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}",
-      "params": {
-        "workspace": "workspaceSlug",
-        "surfaceSlug": "surfaceSlug",
-        "publicKeyId": "publicKeyId"
-      },
-      "body": null,
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,
@@ -8731,7 +8139,7 @@
       "expectError": true
     },
     {
-      "id": "delete_4_error",
+      "id": "delete_3_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/replaySessions.delete",
       "params": {
@@ -8867,7 +8275,7 @@
       "expectError": true
     },
     {
-      "id": "get_9_error",
+      "id": "get_8_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/supportThreads.byId",
       "params": {
@@ -9041,7 +8449,7 @@
       "expectError": true
     },
     {
-      "id": "revoke_2_error",
+      "id": "revoke_1_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/members.revokeInvitation",
       "params": {

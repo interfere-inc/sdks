@@ -4,13 +4,13 @@ use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub enum NotFoundErrorBodyOneCode {
-    #[serde(rename = "SURFACE_NOT_FOUND")]
-    SurfaceNotFound,
+    #[serde(rename = "WORKSPACE_NOT_FOUND")]
+    WorkspaceNotFound,
 }
 impl fmt::Display for NotFoundErrorBodyOneCode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
-            Self::SurfaceNotFound => "SURFACE_NOT_FOUND",
+            Self::WorkspaceNotFound => "WORKSPACE_NOT_FOUND",
         };
         write!(f, "{}", s)
     }

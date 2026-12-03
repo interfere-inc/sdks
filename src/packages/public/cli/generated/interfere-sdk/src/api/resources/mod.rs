@@ -24,7 +24,6 @@
 //! - **Manage the tiers that label companies**
 //! - **Replay**
 //! - **Feedback**
-//! - **Surface keys**
 //! - **Keys**
 //! - **Scim**
 //! - **Sso**
@@ -53,7 +52,6 @@ pub mod services;
 pub mod sessions;
 pub mod sso;
 pub mod support;
-pub mod surface_keys;
 pub mod tenants;
 pub mod tiers;
 pub mod traces;
@@ -83,7 +81,6 @@ pub struct ApiClient {
     pub tiers: TiersClient,
     pub replay: ReplayClient,
     pub feedback: FeedbackClient,
-    pub surface_keys: SurfaceKeysClient,
     pub keys: KeysClient,
     pub scim: ScimClient,
     pub sso: SsoClient,
@@ -116,7 +113,6 @@ impl ApiClient {
             tiers: TiersClient::new(config.clone())?,
             replay: ReplayClient::new(config.clone())?,
             feedback: FeedbackClient::new(config.clone())?,
-            surface_keys: SurfaceKeysClient::new(config.clone())?,
             keys: KeysClient::new(config.clone())?,
             scim: ScimClient::new(config.clone())?,
             sso: SsoClient::new(config.clone())?,
@@ -146,7 +142,6 @@ pub use services::ServicesClient;
 pub use sessions::SessionsClient;
 pub use sso::SsoClient;
 pub use support::SupportClient;
-pub use surface_keys::SurfaceKeysClient;
 pub use tenants::TenantsClient;
 pub use tiers::TiersClient;
 pub use traces::TracesClient;

@@ -26,7 +26,7 @@
     },
     {
       "name": "configuration",
-      "description": "SDK configuration for a surface"
+      "description": "SDK configuration for a service"
     },
     {
       "name": "Domains",
@@ -72,11 +72,6 @@
     {
       "name": "Sessions",
       "description": "Session identity, activity, and events"
-    },
-    {
-      "name": "Surface keys",
-      "description": "App (surface) credential issuance and rotation",
-      "x-displayName": "App keys"
     },
     {
       "name": "Traces",
@@ -151,9 +146,6 @@
       "name": "problems"
     },
     {
-      "name": "keys.public"
-    },
-    {
       "name": "releases"
     },
     {
@@ -173,6 +165,9 @@
     },
     {
       "name": "support.threads"
+    },
+    {
+      "name": "keys.public"
     },
     {
       "name": "problems.timeline"
@@ -409,101 +404,6 @@
           "code"
         ]
       },
-      "TraceActivity": {
-        "type": "object",
-        "properties": {
-          "available": {
-            "type": "boolean"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "kind": {
-                  "type": "string",
-                  "enum": [
-                    "span",
-                    "log",
-                    "navigation",
-                    "action"
-                  ]
-                },
-                "timeUnixNano": {
-                  "$ref": "#/components/schemas/UInt64String"
-                },
-                "traceId": {
-                  "type": [
-                    "string",
-                    "null"
-                  ],
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "spanId": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "name": {
-                  "type": "string"
-                },
-                "serviceName": {
-                  "type": "string"
-                },
-                "actionId": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "durationMs": {
-                  "type": "number",
-                  "minimum": 0
-                },
-                "status": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                }
-              },
-              "required": [
-                "kind",
-                "timeUnixNano",
-                "traceId",
-                "spanId",
-                "name",
-                "serviceName",
-                "actionId",
-                "durationMs",
-                "status"
-              ]
-            }
-          },
-          "truncated": {
-            "type": "boolean"
-          },
-          "windowStartUnixNano": {
-            "$ref": "#/components/schemas/UInt64String"
-          },
-          "windowEndUnixNano": {
-            "$ref": "#/components/schemas/UInt64String"
-          }
-        },
-        "required": [
-          "available",
-          "items",
-          "truncated",
-          "windowStartUnixNano",
-          "windowEndUnixNano"
-        ]
-      },
-      "UInt64String": {
-        "type": "string",
-        "pattern": "^(?:0|[1-9]\\d{0,19})$",
-        "description": "Unsigned 64-bit integer serialized as a decimal string. Parse with an arbitrary-precision integer type; JSON numbers cannot represent the full range exactly."
-      },
       "TraceForbiddenProblem": {
         "anyOf": [
           {
@@ -553,114 +453,6 @@
                 "type": "string",
                 "enum": [
                   "NETWORK_ACCESS_DENIED"
-                ]
-              },
-              "message": {
-                "type": "string"
-              },
-              "service": {
-                "$ref": "#/components/schemas/ErrorService"
-              }
-            },
-            "required": [
-              "code"
-            ]
-          }
-        ]
-      },
-      "TraceNotFoundProblem": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string",
-                "enum": [
-                  "FINDING_NOT_FOUND"
-                ]
-              },
-              "message": {
-                "type": "string"
-              },
-              "service": {
-                "$ref": "#/components/schemas/ErrorService"
-              }
-            },
-            "required": [
-              "code"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string",
-                "enum": [
-                  "TRACE_NOT_FOUND"
-                ]
-              },
-              "message": {
-                "type": "string"
-              },
-              "service": {
-                "$ref": "#/components/schemas/ErrorService"
-              }
-            },
-            "required": [
-              "code"
-            ]
-          }
-        ]
-      },
-      "TraceQueryUnavailableProblem": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string",
-                "enum": [
-                  "FINDING_CONTEXT_QUERY_FAILED"
-                ]
-              },
-              "message": {
-                "type": "string"
-              },
-              "service": {
-                "$ref": "#/components/schemas/ErrorService"
-              }
-            },
-            "required": [
-              "code"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string",
-                "enum": [
-                  "NETWORK_ACCESS_UNAVAILABLE"
-                ]
-              },
-              "message": {
-                "type": "string"
-              },
-              "service": {
-                "$ref": "#/components/schemas/ErrorService"
-              }
-            },
-            "required": [
-              "code"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string",
-                "enum": [
-                  "TRACE_QUERY_FAILED"
                 ]
               },
               "message": {
@@ -875,6 +667,11 @@
           "unknownSpanCount",
           "wallDurationMs"
         ]
+      },
+      "UInt64String": {
+        "type": "string",
+        "pattern": "^(?:0|[1-9]\\d{0,19})$",
+        "description": "Unsigned 64-bit integer serialized as a decimal string. Parse with an arbitrary-precision integer type; JSON numbers cannot represent the full range exactly."
       },
       "TraceDetail": {
         "type": "object",
@@ -1112,6 +909,114 @@
           "httpStatusCode",
           "occurrenceCount",
           "captureConflict"
+        ]
+      },
+      "TraceNotFoundProblem": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "FINDING_NOT_FOUND"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "service": {
+                "$ref": "#/components/schemas/ErrorService"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "TRACE_NOT_FOUND"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "service": {
+                "$ref": "#/components/schemas/ErrorService"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        ]
+      },
+      "TraceQueryUnavailableProblem": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "FINDING_CONTEXT_QUERY_FAILED"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "service": {
+                "$ref": "#/components/schemas/ErrorService"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "NETWORK_ACCESS_UNAVAILABLE"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "service": {
+                "$ref": "#/components/schemas/ErrorService"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "TRACE_QUERY_FAILED"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "service": {
+                "$ref": "#/components/schemas/ErrorService"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
         ]
       },
       "TraceLogs": {
@@ -13010,127 +12915,6 @@
         }
       },
       "Query_apiKeys_forOrgResponse": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "createdAt": {
-              "type": "number"
-            },
-            "deletedAt": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "updatedAt": {
-              "type": "number"
-            },
-            "clerkApiKeyId": {
-              "type": "string"
-            },
-            "createdByUserId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "id": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "keyHint": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "lastUsedAt": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "managedAt": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "name": {
-              "type": "string"
-            },
-            "organizationId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            }
-          },
-          "required": [
-            "createdAt",
-            "deletedAt",
-            "updatedAt",
-            "clerkApiKeyId",
-            "createdByUserId",
-            "id",
-            "keyHint",
-            "lastUsedAt",
-            "managedAt",
-            "name",
-            "organizationId"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "Query_apiKeys_forSurfaceResponse": {
         "type": "array",
         "items": {
           "type": "object",
@@ -52374,84 +52158,6 @@
           "additionalProperties": false
         }
       },
-      "Query_publicKeys_forSurfaceResponse": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "createdAt": {
-              "type": "number"
-            },
-            "deletedAt": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "updatedAt": {
-              "type": "number"
-            },
-            "content": {
-              "type": "string"
-            },
-            "id": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "lastUsedAt": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "name": {
-              "type": "string"
-            },
-            "organizationId": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "surfaceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            }
-          },
-          "required": [
-            "createdAt",
-            "deletedAt",
-            "updatedAt",
-            "content",
-            "id",
-            "lastUsedAt",
-            "name",
-            "organizationId",
-            "surfaceId"
-          ],
-          "additionalProperties": false
-        }
-      },
       "Query_releases_forServiceResponse": {
         "type": "array",
         "items": {
@@ -58578,66 +58284,6 @@
           "success"
         ]
       },
-      "Mutation_integrations_linkSurfaceToDestinationResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
-      "Mutation_integrations_linkSurfaceToRepositoryResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
-      "Mutation_integrations_setSurfaceDestinationMappingResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
-      "Mutation_integrations_unlinkSurfaceDestinationMappingResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
-      "Mutation_integrations_unlinkSurfaceMappingResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
       "Mutation_integrations_updateGroupsEnabledResponse": {
         "type": "object",
         "properties": {
@@ -58651,18 +58297,6 @@
         ]
       },
       "Mutation_integrations_updateSlackChatRoutingResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
-      "Mutation_integrations_updateSurfaceMappingResponse": {
         "type": "object",
         "properties": {
           "success": {
@@ -58974,31 +58608,7 @@
           "success"
         ]
       },
-      "Mutation_publicKeys_revokeResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
       "Mutation_publicKeys_revokeWorkspaceKeyResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
-      "Mutation_publicKeys_updateNameResponse": {
         "type": "object",
         "properties": {
           "success": {
@@ -64612,67 +64222,6 @@
           "success"
         ]
       },
-      "RollSurfacePublicKeyResponse": {
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "string",
-            "description": "Publishable credential for browser SDK configuration."
-          },
-          "name": {
-            "type": "string",
-            "description": "Display name of the key."
-          }
-        },
-        "required": [
-          "content",
-          "name"
-        ]
-      },
-      "ReadPublicKeyResponse": {
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "string",
-            "description": "Publishable credential for browser SDK configuration."
-          },
-          "name": {
-            "type": "string",
-            "description": "Display name of the key."
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Unique publishable key identifier."
-          },
-          "surfaceSlug": {
-            "type": "string",
-            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-            "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-          },
-          "revoked": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "content",
-          "name",
-          "id",
-          "surfaceSlug",
-          "revoked"
-        ]
-      },
-      "RevokeSurfacePublicKeyResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
       "ValidateKeyResponse": {
         "type": "object",
         "properties": {
@@ -65352,45 +64901,6 @@
           }
         }
       },
-      "ErrorResponse_088cb092": {
-        "description": "Request conflicts with current state",
-        "content": {
-          "application/json": {
-            "schema": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "defined": {
-                      "const": true
-                    },
-                    "code": {
-                      "const": "SURFACE_KEY_CONFLICT"
-                    },
-                    "status": {
-                      "const": 409
-                    },
-                    "message": {
-                      "type": "string",
-                      "default": "This key name or revision is no longer available. Refresh the keys before trying again."
-                    },
-                    "data": {}
-                  },
-                  "required": [
-                    "defined",
-                    "code",
-                    "status",
-                    "message"
-                  ]
-                },
-                {
-                  "$ref": "#/components/schemas/RpcUnexpectedError"
-                }
-              ]
-            }
-          }
-        }
-      },
       "ErrorResponse_b7d254f6": {
         "description": "Service temporarily unavailable; retry after the indicated delay",
         "content": {
@@ -65457,45 +64967,6 @@
         "headers": {
           "Retry-After": {
             "$ref": "#/components/headers/RetryAfter"
-          }
-        }
-      },
-      "ErrorResponse_89ad83ad": {
-        "description": "Resource not found",
-        "content": {
-          "application/json": {
-            "schema": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "defined": {
-                      "const": true
-                    },
-                    "code": {
-                      "const": "SURFACE_KEY_NOT_FOUND"
-                    },
-                    "status": {
-                      "const": 404
-                    },
-                    "message": {
-                      "type": "string",
-                      "default": "Surface key not found."
-                    },
-                    "data": {}
-                  },
-                  "required": [
-                    "defined",
-                    "code",
-                    "status",
-                    "message"
-                  ]
-                },
-                {
-                  "$ref": "#/components/schemas/RpcUnexpectedError"
-                }
-              ]
-            }
           }
         }
       },
@@ -66643,7 +66114,7 @@
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
           },
           "403": {
-            "description": "The surface filters this deployment environment",
+            "description": "The service filters this deployment environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -66688,7 +66159,7 @@
             }
           },
           "429": {
-            "description": "The surface exceeded its hourly ingest volume; retry after the Retry-After delay",
+            "description": "The service exceeded its hourly ingest volume; retry after the Retry-After delay",
             "content": {
               "application/json": {
                 "schema": {
@@ -66734,7 +66205,7 @@
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],
-        "description": "Plugin and sourcing configuration for the authenticated surface's browser SDK.",
+        "description": "Plugin and sourcing configuration for the authenticated service's browser SDK.",
         "operationId": "getSdkConfig",
         "summary": "Get SDK config",
         "tags": [
@@ -66787,102 +66258,6 @@
         "x-fern-sdk-group-name": [
           "configuration"
         ]
-      }
-    },
-    "/v3/findings/{findingId}/traces/{traceId}/activity": {
-      "get": {
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "description": "Reads nearby activity correlated to a finding occurrence by session and page view. These records can belong to separate execution traces.",
-        "operationId": "traceActivity",
-        "summary": "Get finding page activity",
-        "tags": [
-          "Traces"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "description": "Finding whose traces are requested"
-            },
-            "required": true,
-            "description": "Finding whose traces are requested",
-            "in": "path",
-            "name": "findingId"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "description": "W3C trace id",
-              "example": "4bf92f3577b34da6a3ce929d0e0e4736"
-            },
-            "required": true,
-            "description": "W3C trace id",
-            "in": "path",
-            "name": "traceId"
-          },
-          {
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2000
-            },
-            "required": false,
-            "name": "limit",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "number"
-                }
-              ],
-              "description": "occurredAt is required: pass the trace's firstAtUnixNano from GET /v3/findings/{findingId}/traces"
-            },
-            "required": true,
-            "description": "occurredAt is required: pass the trace's firstAtUnixNano from GET /v3/findings/{findingId}/traces",
-            "name": "occurredAt",
-            "in": "query"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Correlated page activity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TraceActivity"
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_d03f543f"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_e1c49b8b"
-          },
-          "404": {
-            "$ref": "#/components/responses/ErrorResponse_a6d61fd0"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_899a86df"
-          }
-        },
-        "x-interfere-read-only": false,
-        "x-fern-retries": {
-          "disabled": true
-        }
       }
     },
     "/v3/findings/{findingId}/traces": {
@@ -69367,96 +68742,6 @@
           }
         },
         "x-fern-sdk-method-name": "list",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": true,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "private"
-        ]
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/queries/apiKeys.forSurface": {
-      "post": {
-        "operationId": "keys_private_listForSurface",
-        "summary": "keys private listForSurface",
-        "description": "Retired: Apps no longer own API keys, so this returns no rows. Use apiKeys.forOrg for the workspace's API-key metadata. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
-        "tags": [
-          "keys.private"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Query_apiKeys_forSurfaceResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "list-for-surface",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],
@@ -73401,7 +72686,7 @@
       "post": {
         "operationId": "problems_get",
         "summary": "problems get",
-        "description": "Read a visible problem with its app (surface), assignee and timeline, including comments and references. Obtain problemId from problems.list before investigating details. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Read a visible problem with its assignee and timeline, including comments and references. Obtain problemId from problems.list before investigating details. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "problems"
         ],
@@ -73489,7 +72774,7 @@
       "post": {
         "operationId": "problems_kanban",
         "summary": "problems kanban",
-        "description": "List visible problems for a board, optionally filtered by environmentNames from environments.list. The app (surface)-scoped environments filter is deprecated. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "List visible problems for a board, optionally filtered by environmentNames from environments.list. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "problems"
         ],
@@ -73814,96 +73099,6 @@
         "x-internal": false,
         "x-fern-sdk-group-name": [
           "problems"
-        ]
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/queries/publicKeys.forSurface": {
-      "post": {
-        "operationId": "keys_public_listForSurface",
-        "summary": "keys public listForSurface",
-        "description": "List publishable key records for an app (surface). These are separate from private build API keys. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
-        "tags": [
-          "keys.public"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Query_publicKeys_forSurfaceResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "list-for-surface",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": true,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "public"
         ]
       }
     },
@@ -75690,510 +74885,6 @@
         }
       }
     },
-    "/v3/workspaces/{workspaceSlug}/actions/integrations.linkSurfaceToDestination": {
-      "post": {
-        "operationId": "integrations_linkSurfaceToDestination",
-        "summary": "integrations linkSurfaceToDestination",
-        "description": "Link an app (surface) to an integration destination. Inspect the existing installation and mapping first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "connectionId": {
-                        "type": "string",
-                        "format": "uuid",
-                        "description": "Identifier of the existing integration installation."
-                      },
-                      "projectId": {
-                        "type": "string",
-                        "description": "Destination project identifier exposed by the integration."
-                      },
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "connectionId",
-                      "projectId",
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_integrations_linkSurfaceToDestinationResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "link-surface-to-destination",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "integrations"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/integrations.linkSurfaceToRepository": {
-      "post": {
-        "operationId": "integrations_linkSurfaceToRepository",
-        "summary": "integrations linkSurfaceToRepository",
-        "description": "Link an app (surface) to a repository. Resolve repository and app IDs from their list queries first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "connectionId": {
-                        "type": "string",
-                        "format": "uuid",
-                        "description": "Identifier of the existing integration installation."
-                      },
-                      "repositoryId": {
-                        "type": "string",
-                        "description": "Repository identifier exposed by the integration."
-                      },
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      },
-                      "workingDirectory": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "description": "Repository-relative working directory. Omit for the repository root."
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "connectionId",
-                      "repositoryId",
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_integrations_linkSurfaceToRepositoryResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "link-surface-to-repository",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "integrations"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/integrations.setSurfaceDestinationMapping": {
-      "post": {
-        "operationId": "integrations_setSurfaceDestinationMapping",
-        "summary": "integrations setSurfaceDestinationMapping",
-        "description": "Set an app's integration destination mapping. Read the existing mapping before replacing it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      },
-                      "connected": {
-                        "type": "boolean"
-                      },
-                      "connectionId": {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      "mappingId": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "surfaceSlug",
-                      "connected"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_integrations_setSurfaceDestinationMappingResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "set-surface-destination-mapping",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "integrations"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/integrations.unlinkSurfaceDestinationMapping": {
-      "post": {
-        "operationId": "integrations_unlinkSurfaceDestinationMapping",
-        "summary": "integrations unlinkSurfaceDestinationMapping",
-        "description": "Remove an app's destination mapping. This changes integration routing. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_integrations_unlinkSurfaceDestinationMappingResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "unlink-surface-destination-mapping",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "integrations"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/integrations.unlinkSurfaceMapping": {
-      "post": {
-        "operationId": "integrations_unlinkSurfaceMapping",
-        "summary": "integrations unlinkSurfaceMapping",
-        "description": "Remove an app's integration mapping. Inspect the selected mapping before unlinking it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_integrations_unlinkSurfaceMappingResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "unlink-surface-mapping",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "integrations"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
     "/v3/workspaces/{workspaceSlug}/actions/integrations.updateGroupsEnabled": {
       "post": {
         "operationId": "integrations_updateGroupsEnabled",
@@ -76400,109 +75091,6 @@
           }
         },
         "x-fern-sdk-method-name": "update-slack-chat-routing",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "integrations"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/integrations.updateSurfaceMapping": {
-      "post": {
-        "operationId": "integrations_updateSurfaceMapping",
-        "summary": "integrations updateSurfaceMapping",
-        "description": "Update an existing app integration mapping using its current identifiers. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      },
-                      "sourceWorkingDirectory": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "surfaceSlug",
-                      "sourceWorkingDirectory"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_integrations_updateSurfaceMappingResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "update-surface-mapping",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],
@@ -79066,104 +77654,6 @@
         }
       }
     },
-    "/v3/workspaces/{workspaceSlug}/actions/publicKeys.revoke": {
-      "post": {
-        "operationId": "keys_public_revoke",
-        "summary": "keys public revoke",
-        "description": "Revoke a publishable app key. SDK clients using it may stop sending accepted telemetry. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "keys.public"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "id",
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_publicKeys_revokeResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "revoke",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "public"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
     "/v3/workspaces/{workspaceSlug}/actions/publicKeys.revokeWorkspaceKey": {
       "post": {
         "operationId": "keys_public_revokeWorkspaceKey",
@@ -79237,111 +77727,6 @@
           }
         },
         "x-fern-sdk-method-name": "revoke-workspace-key",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "public"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/publicKeys.updateName": {
-      "post": {
-        "operationId": "keys_public_updateName",
-        "summary": "keys public updateName",
-        "description": "Rename a publishable app key. The key content and accepted telemetry are unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "keys.public"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      "name": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 64,
-                        "description": "Display name of the key."
-                      },
-                      "surfaceSlug": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-                        "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-                      }
-                    },
-                    "required": [
-                      "id",
-                      "name",
-                      "surfaceSlug"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_publicKeys_updateNameResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "update-name",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],
@@ -81472,7 +79857,7 @@
       "post": {
         "operationId": "keys_private_create",
         "summary": "keys private create",
-        "description": "Creates a workspace secret API key with explicit scopes and expiration. One key with the release:write scope publishes releases for every app in the workspace. Grants cannot exceed the caller's permissions. Reuse the same idempotency key and request after an uncertain response.",
+        "description": "Creates a workspace secret API key with explicit scopes and expiration. One key with the release:write scope publishes releases for every service in the workspace. Grants cannot exceed the caller's permissions. Reuse the same idempotency key and request after an uncertain response.",
         "tags": [
           "keys.private"
         ],
@@ -81595,7 +79980,43 @@
             "$ref": "#/components/responses/ErrorResponse_10ef468d"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_088cb092"
+            "description": "Request conflicts with current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "SURFACE_KEY_CONFLICT"
+                        },
+                        "status": {
+                          "const": 409
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This key name or revision is no longer available. Refresh the keys before trying again."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -81624,7 +80045,7 @@
       "get": {
         "operationId": "keys_private_get",
         "summary": "keys private get",
-        "description": "Reads a workspace or app key's grants and expiration without retrieving its secret. Requires workspace authentication read permission for workspace keys or app read permission for app keys.",
+        "description": "Reads a workspace API key's grants and expiration without retrieving its secret. Requires workspace authentication read permission.",
         "tags": [
           "keys.private"
         ],
@@ -81671,7 +80092,43 @@
             "$ref": "#/components/responses/ErrorResponse_10ef468d"
           },
           "404": {
-            "$ref": "#/components/responses/ErrorResponse_89ad83ad"
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "SURFACE_KEY_NOT_FOUND"
+                        },
+                        "status": {
+                          "const": 404
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "Surface key not found."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -81698,7 +80155,7 @@
       "delete": {
         "operationId": "keys_private_delete",
         "summary": "keys private delete",
-        "description": "Revokes a workspace or app API key so it can no longer authorize API requests. Requires workspace authentication write permission for workspace keys or app write permission for app keys. A key the Vercel integration manages cannot be revoked while Vercel is connected; roll it instead.",
+        "description": "Revokes a workspace API key so it can no longer authorize API requests. Requires workspace authentication write permission. A key the Vercel integration manages cannot be revoked while Vercel is connected; roll it instead.",
         "tags": [
           "keys.private"
         ],
@@ -89249,389 +87706,13 @@
         }
       }
     },
-    "/v3/workspaces/{workspaceSlug}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}/roll": {
-      "post": {
-        "operationId": "keys_public_rotate",
-        "summary": "keys public rotate",
-        "description": "Rotates a publishable key for the app (surface).",
-        "tags": [
-          "keys.public"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          },
-          {
-            "name": "surfaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-            }
-          },
-          {
-            "name": "publicKeyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "expectedUpdatedAt": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  "retireAfterSeconds": {
-                    "anyOf": [
-                      {
-                        "const": 0
-                      },
-                      {
-                        "const": 3600
-                      },
-                      {
-                        "const": 86400
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "expectedUpdatedAt",
-                  "retireAfterSeconds"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RollSurfacePublicKeyResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_d7174de4"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "defined": {
-                          "const": true
-                        },
-                        "code": {
-                          "const": "SURFACE_KEY_NOT_FOUND"
-                        },
-                        "status": {
-                          "const": 404
-                        },
-                        "message": {
-                          "type": "string",
-                          "default": "Surface key not found."
-                        },
-                        "data": {}
-                      },
-                      "required": [
-                        "defined",
-                        "code",
-                        "status",
-                        "message"
-                      ]
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "defined": {
-                          "const": true
-                        },
-                        "code": {
-                          "const": "SURFACE_NOT_FOUND"
-                        },
-                        "status": {
-                          "const": 404
-                        },
-                        "message": {
-                          "type": "string",
-                          "default": "Surface not found."
-                        },
-                        "data": {}
-                      },
-                      "required": [
-                        "defined",
-                        "code",
-                        "status",
-                        "message"
-                      ]
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "defined": {
-                          "const": true
-                        },
-                        "code": {
-                          "const": "WORKSPACE_NOT_FOUND"
-                        },
-                        "status": {
-                          "const": 404
-                        },
-                        "message": {
-                          "type": "string",
-                          "default": "Workspace not found."
-                        },
-                        "data": {}
-                      },
-                      "required": [
-                        "defined",
-                        "code",
-                        "status",
-                        "message"
-                      ]
-                    },
-                    {
-                      "$ref": "#/components/schemas/RpcUnexpectedError"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/ErrorResponse_088cb092"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
-          }
-        },
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "public"
-        ],
-        "x-fern-sdk-method-name": "rotate",
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}": {
-      "get": {
-        "operationId": "keys_public_get",
-        "summary": "keys public get",
-        "description": "Reads a publishable key's identity, current value and revocation status. Requires app read permission. Revoked keys report revoked: true, and so do keys of a deleted app unless the key is still mapped to a service and keeps ingesting.",
-        "tags": [
-          "keys.public"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          },
-          {
-            "name": "surfaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-            }
-          },
-          {
-            "name": "publicKeyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReadPublicKeyResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "404": {
-            "$ref": "#/components/responses/ErrorResponse_89ad83ad"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
-          }
-        },
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": true,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "public"
-        ],
-        "x-fern-sdk-method-name": "get"
-      },
-      "delete": {
-        "operationId": "keys_public_delete",
-        "summary": "keys public delete",
-        "description": "Revokes a publishable key and all its rotation grace-period values. Requires app write permission. Repeating revocation of an existing key succeeds without changing its revocation time.",
-        "tags": [
-          "keys.public"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          },
-          {
-            "name": "surfaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
-            }
-          },
-          {
-            "name": "publicKeyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevokeSurfacePublicKeyResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "404": {
-            "$ref": "#/components/responses/ErrorResponse_89ad83ad"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
-          }
-        },
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-fern-sdk-group-name": [
-          "keys",
-          "public"
-        ],
-        "x-fern-sdk-method-name": "delete",
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
     "/v3/workspaces/{workspaceSlug}/keys/validate": {
       "post": {
         "operationId": "validateKey",
         "summary": "Validate a found Interfere key",
         "description": "Do not assume a found Interfere key works. Call this for every public or secret key found in environment variables, .env files, Worker secrets or CI secrets before reusing it. The key is checked live against the same authentication the SDKs and build plugins use and compared with this workspace; it is never stored, logged or returned. Act on outcome and nextStep: only `valid` means the key can be reused here.",
         "tags": [
-          "Surface keys"
+          "Workspaces"
         ],
         "parameters": [
           {
@@ -89812,7 +87893,7 @@
       "summary": "Manage public and private API keys"
     },
     "public": {
-      "summary": "Create, rotate, and revoke publishable keys"
+      "summary": "Manage publishable keys"
     },
     "private": {
       "summary": "Create, inspect, rotate, and revoke private keys"
@@ -89843,9 +87924,6 @@
     },
     "support": {
       "summary": "Read and manage support conversations"
-    },
-    "surfaces": {
-      "summary": "Manage applications and environments"
     },
     "traces": {
       "summary": "Inspect traces, spans, and stack frames"

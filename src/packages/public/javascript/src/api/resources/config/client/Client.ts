@@ -15,7 +15,7 @@ export declare namespace ConfigClient {
 }
 
 /**
- * SDK configuration for a surface
+ * SDK configuration for a service
  */
 export class ConfigClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ConfigClient.Options>;
@@ -25,7 +25,7 @@ export class ConfigClient {
     }
 
     /**
-     * Plugin and sourcing configuration for the authenticated surface's browser SDK.
+     * Plugin and sourcing configuration for the authenticated service's browser SDK.
      *
      * @param {ConfigClient.RequestOptions} requestOptions - Request-specific configuration.
      *

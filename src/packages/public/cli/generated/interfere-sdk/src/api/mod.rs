@@ -13,8 +13,8 @@ pub use resources::{
     ApiClient, AuditClient, BillingClient, ConfigurationClient, ConsumersClient, DomainsClient,
     DrainClient, EnvironmentsClient, FeedbackClient, FindingsClient, IntegrationsClient,
     KeysClient, NetworkClient, NotificationsClient, ProblemsClient, ReleasesClient, ReplayClient,
-    ScimClient, ServicesClient, SessionsClient, SsoClient, SupportClient, SurfaceKeysClient,
-    TenantsClient, TiersClient, TracesClient, UsersClient, WorkspacesClient,
+    ScimClient, ServicesClient, SessionsClient, SsoClient, SupportClient, TenantsClient,
+    TiersClient, TracesClient, UsersClient, WorkspacesClient,
 };
 
 pub use interfere_types::*;

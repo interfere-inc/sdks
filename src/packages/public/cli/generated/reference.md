@@ -33,7 +33,6 @@ Full command reference for `interfere`.
 - [`interfere sso connections`](#interfere-sso-connections)
 - [`interfere support messages`](#interfere-support-messages)
 - [`interfere support threads`](#interfere-support-threads)
-- [`interfere surface-keys`](#interfere-surface-keys)
 - [`interfere tenants`](#interfere-tenants)
 - [`interfere tenants tiers`](#interfere-tenants-tiers)
 - [`interfere tiers`](#interfere-tiers)
@@ -131,7 +130,7 @@ List workspace invoices to inspect billing history and payment status. Pass the 
 
 #### `interfere configuration get-sdk-config`
 
-Plugin and sourcing configuration for the authenticated surface's browser SDK.
+Plugin and sourcing configuration for the authenticated service's browser SDK.
 
 `GET /v3/config`
 
@@ -609,28 +608,6 @@ Links a service to the workspace's CLI integration.
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
-#### `interfere integrations link-surface-to-destination`
-
-Link an app (surface) to an integration destination. Inspect the existing installation and mapping first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/integrations.linkSurfaceToDestination`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere integrations link-surface-to-repository`
-
-Link an app (surface) to a repository. Resolve repository and app IDs from their list queries first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/integrations.linkSurfaceToRepository`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
 #### `interfere integrations list-slack-channels`
 
 Lists channels accessible through the workspace Slack integration.
@@ -685,17 +662,6 @@ Sends a test message through the workspace Slack integration.
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
-#### `interfere integrations set-surface-destination-mapping`
-
-Set an app's integration destination mapping. Read the existing mapping before replacing it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/integrations.setSurfaceDestinationMapping`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
 #### `interfere integrations slack-installation`
 
 Legacy alias for connections.slackInstallation. Read the Slack installation and configuration for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
@@ -719,28 +685,6 @@ Disconnects the specified integration from the workspace.
 | `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | cli | mcp` | Yes |  |
 | `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
-#### `interfere integrations unlink-surface-destination-mapping`
-
-Remove an app's destination mapping. This changes integration routing. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/integrations.unlinkSurfaceDestinationMapping`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere integrations unlink-surface-mapping`
-
-Remove an app's integration mapping. Inspect the selected mapping before unlinking it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/integrations.unlinkSurfaceMapping`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
 #### `interfere integrations update-groups-enabled`
 
 Turn platform-backed groups (GitHub teams) on or off for a GitHub integration. While off, its synced groups are hidden from assignee flows and ignored by automations. Turning it on needs the groups entitlement. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
@@ -757,17 +701,6 @@ Turn platform-backed groups (GitHub teams) on or off for a GitHub integration. W
 Change Slack chat routing for an integration. Inspect the installation and channel selection first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateSlackChatRouting`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere integrations update-surface-mapping`
-
-Update an existing app integration mapping using its current identifiers. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateSurfaceMapping`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
@@ -802,7 +735,7 @@ Legacy alias for connections.vercelInstallations. List Vercel installations avai
 
 #### `interfere keys private create`
 
-Creates a workspace secret API key with explicit scopes and expiration. One key with the release:write scope publishes releases for every app in the workspace. Grants cannot exceed the caller's permissions. Reuse the same idempotency key and request after an uncertain response.
+Creates a workspace secret API key with explicit scopes and expiration. One key with the release:write scope publishes releases for every service in the workspace. Grants cannot exceed the caller's permissions. Reuse the same idempotency key and request after an uncertain response.
 
 `POST /v3/workspaces/{workspaceSlug}/api-keys`
 
@@ -813,7 +746,7 @@ Creates a workspace secret API key with explicit scopes and expiration. One key 
 
 #### `interfere keys private delete`
 
-Revokes a workspace or app API key so it can no longer authorize API requests. Requires workspace authentication write permission for workspace keys or app write permission for app keys. A key the Vercel integration manages cannot be revoked while Vercel is connected; roll it instead.
+Revokes a workspace API key so it can no longer authorize API requests. Requires workspace authentication write permission. A key the Vercel integration manages cannot be revoked while Vercel is connected; roll it instead.
 
 `DELETE /v3/workspaces/{workspaceSlug}/api-keys/{apiKeyId}`
 
@@ -824,7 +757,7 @@ Revokes a workspace or app API key so it can no longer authorize API requests. R
 
 #### `interfere keys private get`
 
-Reads a workspace or app key's grants and expiration without retrieving its secret. Requires workspace authentication read permission for workspace keys or app read permission for app keys.
+Reads a workspace API key's grants and expiration without retrieving its secret. Requires workspace authentication read permission.
 
 `GET /v3/workspaces/{workspaceSlug}/api-keys/{apiKeyId}`
 
@@ -838,17 +771,6 @@ Reads a workspace or app key's grants and expiration without retrieving its secr
 List private API-key metadata across the workspace. This does not recover secret key material. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/apiKeys.forOrg`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere keys private list-for-surface`
-
-Retired: Apps no longer own API keys, so this returns no rows. Use apiKeys.forOrg for the workspace's API-key metadata. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
-
-`POST /v3/workspaces/{workspaceSlug}/queries/apiKeys.forSurface`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
@@ -892,81 +814,11 @@ Rename a private API key identified from apiKeys.forOrg. The secret and its acce
 
 ### `interfere keys public`
 
-#### `interfere keys public delete`
-
-Revokes a publishable key and all its rotation grace-period values. Requires app write permission. Repeating revocation of an existing key succeeds without changing its revocation time.
-
-`DELETE /v3/workspaces/{workspaceSlug}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--surface-slug` | `string` | Yes |  |
-| `--public-key-id` | `string (uuid)` | Yes |  |
-
-#### `interfere keys public get`
-
-Reads a publishable key's identity, current value and revocation status. Requires app read permission. Revoked keys report revoked: true, and so do keys of a deleted app unless the key is still mapped to a service and keeps ingesting.
-
-`GET /v3/workspaces/{workspaceSlug}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--surface-slug` | `string` | Yes |  |
-| `--public-key-id` | `string (uuid)` | Yes |  |
-
-#### `interfere keys public list-for-surface`
-
-List publishable key records for an app (surface). These are separate from private build API keys. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
-
-`POST /v3/workspaces/{workspaceSlug}/queries/publicKeys.forSurface`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere keys public revoke`
-
-Revoke a publishable app key. SDK clients using it may stop sending accepted telemetry. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/publicKeys.revoke`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
 #### `interfere keys public revoke-workspace-key`
 
 Revoke a workspace publishable key. Every app shipping it stops authenticating; confirm before revoking the last live key. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/publicKeys.revokeWorkspaceKey`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere keys public rotate`
-
-Rotates a publishable key for the app (surface).
-
-`POST /v3/workspaces/{workspaceSlug}/surfaces/{surfaceSlug}/publicKeys/{publicKeyId}/roll`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--surface-slug` | `string` | Yes |  |
-| `--public-key-id` | `string (uuid)` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
-#### `interfere keys public update-name`
-
-Rename a publishable app key. The key content and accepted telemetry are unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/publicKeys.updateName`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
@@ -1120,7 +972,7 @@ Get a problem whose category, priority, and assignee can be edited after investi
 
 #### `interfere problems get`
 
-Read a visible problem with its app (surface), assignee and timeline, including comments and references. Obtain problemId from problems.list before investigating details. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Read a visible problem with its assignee and timeline, including comments and references. Obtain problemId from problems.list before investigating details. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/problems.getById`
 
@@ -1131,7 +983,7 @@ Read a visible problem with its app (surface), assignee and timeline, including 
 
 #### `interfere problems kanban`
 
-List visible problems for a board, optionally filtered by environmentNames from environments.list. The app (surface)-scoped environments filter is deprecated. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+List visible problems for a board, optionally filtered by environmentNames from environments.list. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/problems.kanban`
 
@@ -1985,21 +1837,6 @@ List workspace support conversations and their state. Reading does not contact s
 
 ---
 
-### `interfere surface-keys`
-
-#### `interfere surface-keys validate-key`
-
-Do not assume a found Interfere key works. Call this for every public or secret key found in environment variables, .env files, Worker secrets or CI secrets before reusing it. The key is checked live against the same authentication the SDKs and build plugins use and compared with this workspace; it is never stored, logged or returned. Act on outcome and nextStep: only `valid` means the key can be reused here.
-
-`POST /v3/workspaces/{workspaceSlug}/keys/validate`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
----
-
 ### `interfere tenants`
 
 #### `interfere tenants get`
@@ -2216,19 +2053,6 @@ Reads exception frames for the selected span within its trace window.
 | `--started-at-unix-nano` | `string` | No | Optional startedAtUnixNano from GET /v3/findings/{findingId}/traces/{traceId}; narrows the read to the trace's extent within the window days |
 | `--window-end` | `string (date)` | Yes | windowEnd is required: pass windowEnd from GET /v3/findings/{findingId}/traces/{traceId} |
 | `--window-start` | `string (date)` | Yes | windowStart is required: pass windowStart from GET /v3/findings/{findingId}/traces/{traceId} |
-
-#### `interfere traces trace-activity`
-
-Reads nearby activity correlated to a finding occurrence by session and page view. These records can belong to separate execution traces.
-
-`GET /v3/findings/{findingId}/traces/{traceId}/activity`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--finding-id` | `string` | Yes | Finding whose traces are requested |
-| `--trace-id` | `string` | Yes | W3C trace id |
-| `--limit` | `integer` | No |  |
-| `--occurred-at` | `string` | Yes | occurredAt is required: pass the trace's firstAtUnixNano from GET /v3/findings/{findingId}/traces |
 
 #### `interfere traces trace-detail`
 
@@ -2713,6 +2537,17 @@ Update workspace name or other basic settings described by the input schema. Rea
 Update an enterprise authentication connection. Resolve its ID from sso.connections.list. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/workspaces.updateEnterpriseConnection`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere workspaces validate-key`
+
+Do not assume a found Interfere key works. Call this for every public or secret key found in environment variables, .env files, Worker secrets or CI secrets before reusing it. The key is checked live against the same authentication the SDKs and build plugins use and compared with this workspace; it is never stored, logged or returned. Act on outcome and nextStep: only `valid` means the key can be reused here.
+
+`POST /v3/workspaces/{workspaceSlug}/keys/validate`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|

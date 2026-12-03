@@ -13,7 +13,7 @@ impl ConfigurationClient {
         })
     }
 
-    /// Plugin and sourcing configuration for the authenticated surface's browser SDK.
+    /// Plugin and sourcing configuration for the authenticated service's browser SDK.
     ///
     /// # Arguments
     ///

@@ -148,73 +148,6 @@ impl PrivateClient {
             .await
     }
 
-    /// Retired: Apps no longer own API keys, so this returns no rows. Use apiKeys.forOrg for the workspace's API-key metadata. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
-    ///
-    /// # Arguments
-    ///
-    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use interfere_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         api_key: Some("<value>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = InterfereClient::new(config).expect("Failed to build client");
-    ///     client
-    ///         .keys
-    ///         .private
-    ///         .list_for_surface(
-    ///             &"workspaceSlug".to_string(),
-    ///             &ListForSurfacePrivateRequest {
-    ///                 args: ListForSurfacePrivateRequestArgs {
-    ///                     surface_slug: "surfaceSlug".to_string(),
-    ///                     ..Default::default()
-    ///                 },
-    ///             },
-    ///             None,
-    ///         )
-    ///         .await;
-    /// }
-    /// ```
-    pub async fn list_for_surface(
-        &self,
-        workspace: &str,
-        request: &ListForSurfacePrivateRequest,
-        options: Option<RequestOptions>,
-    ) -> Result<QueryApiKeysForSurfaceResponse, ApiError> {
-        let endpoint_auth_headers = self
-            .http_client
-            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
-            .await?;
-        let options = {
-            let mut o = options.unwrap_or_default();
-            for (header_key, header_value) in endpoint_auth_headers {
-                o.additional_headers.insert(header_key, header_value);
-            }
-            Some(o)
-        };
-        self.http_client
-            .execute_request(
-                Method::POST,
-                &format!("v3/workspaces/{}/queries/apiKeys.forSurface", workspace),
-                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
-                None,
-                options,
-            )
-            .await
-    }
-
     /// Revoke a private API key identified from apiKeys.forOrg. Clients using it may lose access. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
@@ -352,7 +285,7 @@ impl PrivateClient {
             .await
     }
 
-    /// Creates a workspace secret API key with explicit scopes and expiration. One key with the release:write scope publishes releases for every app in the workspace. Grants cannot exceed the caller's permissions. Reuse the same idempotency key and request after an uncertain response.
+    /// Creates a workspace secret API key with explicit scopes and expiration. One key with the release:write scope publishes releases for every service in the workspace. Grants cannot exceed the caller's permissions. Reuse the same idempotency key and request after an uncertain response.
     ///
     /// # Arguments
     ///
@@ -420,7 +353,7 @@ impl PrivateClient {
             .await
     }
 
-    /// Reads a workspace or app key's grants and expiration without retrieving its secret. Requires workspace authentication read permission for workspace keys or app read permission for app keys.
+    /// Reads a workspace API key's grants and expiration without retrieving its secret. Requires workspace authentication read permission.
     ///
     /// # Arguments
     ///
@@ -479,7 +412,7 @@ impl PrivateClient {
             .await
     }
 
-    /// Revokes a workspace or app API key so it can no longer authorize API requests. Requires workspace authentication write permission for workspace keys or app write permission for app keys. A key the Vercel integration manages cannot be revoked while Vercel is connected; roll it instead.
+    /// Revokes a workspace API key so it can no longer authorize API requests. Requires workspace authentication write permission. A key the Vercel integration manages cannot be revoked while Vercel is connected; roll it instead.
     ///
     /// # Arguments
     ///

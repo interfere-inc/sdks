@@ -1076,11 +1076,6 @@ async fn wire_getsdkconfig() {
 }
 
 #[tokio::test]
-async fn wire_traceactivity() {
-    run_case("traceactivity").await;
-}
-
-#[tokio::test]
 async fn wire_findingoccurrences() {
     run_case("findingoccurrences").await;
 }
@@ -1298,6 +1293,11 @@ async fn wire_setworkspaceavatar() {
 #[tokio::test]
 async fn wire_deleteworkspaceavatar() {
     run_case("deleteworkspaceavatar").await;
+}
+
+#[tokio::test]
+async fn wire_validatekey() {
+    run_case("validatekey").await;
 }
 
 #[tokio::test]
@@ -1541,31 +1541,6 @@ async fn wire_vercel_installations() {
 }
 
 #[tokio::test]
-async fn wire_link_surface_to_destination() {
-    run_case("link_surface_to_destination").await;
-}
-
-#[tokio::test]
-async fn wire_link_surface_to_repository() {
-    run_case("link_surface_to_repository").await;
-}
-
-#[tokio::test]
-async fn wire_set_surface_destination_mapping() {
-    run_case("set_surface_destination_mapping").await;
-}
-
-#[tokio::test]
-async fn wire_unlink_surface_destination_mapping() {
-    run_case("unlink_surface_destination_mapping").await;
-}
-
-#[tokio::test]
-async fn wire_unlink_surface_mapping() {
-    run_case("unlink_surface_mapping").await;
-}
-
-#[tokio::test]
 async fn wire_update_groups_enabled() {
     run_case("update_groups_enabled").await;
 }
@@ -1573,11 +1548,6 @@ async fn wire_update_groups_enabled() {
 #[tokio::test]
 async fn wire_update_slack_chat_routing() {
     run_case("update_slack_chat_routing").await;
-}
-
-#[tokio::test]
-async fn wire_update_surface_mapping() {
-    run_case("update_surface_mapping").await;
 }
 
 #[tokio::test]
@@ -1951,11 +1921,6 @@ async fn wire_submitworkspacefeedback() {
 }
 
 #[tokio::test]
-async fn wire_validatekey() {
-    run_case("validatekey").await;
-}
-
-#[tokio::test]
 async fn wire_list_9() {
     run_case("list_9").await;
 }
@@ -1973,11 +1938,6 @@ async fn wire_registered_services() {
 #[tokio::test]
 async fn wire_list_10() {
     run_case("list_10").await;
-}
-
-#[tokio::test]
-async fn wire_list_for_surface() {
-    run_case("list_for_surface").await;
 }
 
 #[tokio::test]
@@ -2006,38 +1966,8 @@ async fn wire_delete_2() {
 }
 
 #[tokio::test]
-async fn wire_list_for_surface_1() {
-    run_case("list_for_surface_1").await;
-}
-
-#[tokio::test]
-async fn wire_revoke_1() {
-    run_case("revoke_1").await;
-}
-
-#[tokio::test]
 async fn wire_revoke_workspace_key() {
     run_case("revoke_workspace_key").await;
-}
-
-#[tokio::test]
-async fn wire_update_name_2() {
-    run_case("update_name_2").await;
-}
-
-#[tokio::test]
-async fn wire_rotate() {
-    run_case("rotate").await;
-}
-
-#[tokio::test]
-async fn wire_get_8() {
-    run_case("get_8").await;
-}
-
-#[tokio::test]
-async fn wire_delete_3() {
-    run_case("delete_3").await;
 }
 
 #[tokio::test]
@@ -2091,8 +2021,8 @@ async fn wire_list_removed_by_keys() {
 }
 
 #[tokio::test]
-async fn wire_delete_4() {
-    run_case("delete_4").await;
+async fn wire_delete_3() {
+    run_case("delete_3").await;
 }
 
 #[tokio::test]
@@ -2126,8 +2056,8 @@ async fn wire_create_2() {
 }
 
 #[tokio::test]
-async fn wire_get_9() {
-    run_case("get_9").await;
+async fn wire_get_8() {
+    run_case("get_8").await;
 }
 
 #[tokio::test]
@@ -2171,8 +2101,8 @@ async fn wire_resend() {
 }
 
 #[tokio::test]
-async fn wire_revoke_2() {
-    run_case("revoke_2").await;
+async fn wire_revoke_1() {
+    run_case("revoke_1").await;
 }
 
 #[tokio::test]
@@ -2208,11 +2138,6 @@ async fn wire_otlpexport_error() {
 #[tokio::test]
 async fn wire_getsdkconfig_error() {
     run_case("getsdkconfig_error").await;
-}
-
-#[tokio::test]
-async fn wire_traceactivity_error() {
-    run_case("traceactivity_error").await;
 }
 
 #[tokio::test]
@@ -2433,6 +2358,11 @@ async fn wire_setworkspaceavatar_error() {
 #[tokio::test]
 async fn wire_deleteworkspaceavatar_error() {
     run_case("deleteworkspaceavatar_error").await;
+}
+
+#[tokio::test]
+async fn wire_validatekey_error() {
+    run_case("validatekey_error").await;
 }
 
 #[tokio::test]
@@ -2676,31 +2606,6 @@ async fn wire_vercel_installations_error() {
 }
 
 #[tokio::test]
-async fn wire_link_surface_to_destination_error() {
-    run_case("link_surface_to_destination_error").await;
-}
-
-#[tokio::test]
-async fn wire_link_surface_to_repository_error() {
-    run_case("link_surface_to_repository_error").await;
-}
-
-#[tokio::test]
-async fn wire_set_surface_destination_mapping_error() {
-    run_case("set_surface_destination_mapping_error").await;
-}
-
-#[tokio::test]
-async fn wire_unlink_surface_destination_mapping_error() {
-    run_case("unlink_surface_destination_mapping_error").await;
-}
-
-#[tokio::test]
-async fn wire_unlink_surface_mapping_error() {
-    run_case("unlink_surface_mapping_error").await;
-}
-
-#[tokio::test]
 async fn wire_update_groups_enabled_error() {
     run_case("update_groups_enabled_error").await;
 }
@@ -2708,11 +2613,6 @@ async fn wire_update_groups_enabled_error() {
 #[tokio::test]
 async fn wire_update_slack_chat_routing_error() {
     run_case("update_slack_chat_routing_error").await;
-}
-
-#[tokio::test]
-async fn wire_update_surface_mapping_error() {
-    run_case("update_surface_mapping_error").await;
 }
 
 #[tokio::test]
@@ -3086,11 +2986,6 @@ async fn wire_submitworkspacefeedback_error() {
 }
 
 #[tokio::test]
-async fn wire_validatekey_error() {
-    run_case("validatekey_error").await;
-}
-
-#[tokio::test]
 async fn wire_list_9_error() {
     run_case("list_9_error").await;
 }
@@ -3108,11 +3003,6 @@ async fn wire_registered_services_error() {
 #[tokio::test]
 async fn wire_list_10_error() {
     run_case("list_10_error").await;
-}
-
-#[tokio::test]
-async fn wire_list_for_surface_error() {
-    run_case("list_for_surface_error").await;
 }
 
 #[tokio::test]
@@ -3141,38 +3031,8 @@ async fn wire_delete_2_error() {
 }
 
 #[tokio::test]
-async fn wire_list_for_surface_1_error() {
-    run_case("list_for_surface_1_error").await;
-}
-
-#[tokio::test]
-async fn wire_revoke_1_error() {
-    run_case("revoke_1_error").await;
-}
-
-#[tokio::test]
 async fn wire_revoke_workspace_key_error() {
     run_case("revoke_workspace_key_error").await;
-}
-
-#[tokio::test]
-async fn wire_update_name_2_error() {
-    run_case("update_name_2_error").await;
-}
-
-#[tokio::test]
-async fn wire_rotate_error() {
-    run_case("rotate_error").await;
-}
-
-#[tokio::test]
-async fn wire_get_8_error() {
-    run_case("get_8_error").await;
-}
-
-#[tokio::test]
-async fn wire_delete_3_error() {
-    run_case("delete_3_error").await;
 }
 
 #[tokio::test]
@@ -3226,8 +3086,8 @@ async fn wire_list_removed_by_keys_error() {
 }
 
 #[tokio::test]
-async fn wire_delete_4_error() {
-    run_case("delete_4_error").await;
+async fn wire_delete_3_error() {
+    run_case("delete_3_error").await;
 }
 
 #[tokio::test]
@@ -3261,8 +3121,8 @@ async fn wire_create_2_error() {
 }
 
 #[tokio::test]
-async fn wire_get_9_error() {
-    run_case("get_9_error").await;
+async fn wire_get_8_error() {
+    run_case("get_8_error").await;
 }
 
 #[tokio::test]
@@ -3306,8 +3166,8 @@ async fn wire_resend_error() {
 }
 
 #[tokio::test]
-async fn wire_revoke_2_error() {
-    run_case("revoke_2_error").await;
+async fn wire_revoke_1_error() {
+    run_case("revoke_1_error").await;
 }
 
 #[tokio::test]
