@@ -119,6 +119,7 @@ export function interfere(options: InterfereViteOptions = {}) {
   const overriddenWorkerSourcemaps = new Map<string, SourcemapSetting>();
   let announced = false;
   let uploadAfterAppBuild = false;
+  let closing: Promise<void> | null = null;
 
   const writeReceipt = async () => {
     try {
@@ -128,6 +129,14 @@ export function interfere(options: InterfereViteOptions = {}) {
         "[interfere] Private build receipt could not be written.",
       );
     }
+  };
+
+  const closeBuild = async () => {
+    if (state && !uploadAfterAppBuild) {
+      await releaseBuildWhenReady(state);
+    }
+
+    await writeReceipt();
   };
 
   const returnValue: Plugin = {
@@ -174,7 +183,15 @@ export function interfere(options: InterfereViteOptions = {}) {
         await writeReceipt();
       },
     },
-    buildStart() {
+    async buildStart() {
+      if (closing) {
+        state?.logger.info(
+          "[interfere] waiting for the previous release to finish before rebuilding…",
+        );
+
+        await Promise.allSettled([closing]);
+      }
+
       if (state?.watch && state.releaseStarted) {
         state.releaseStarted = false;
         state.uploadComplete = false;
@@ -202,11 +219,13 @@ export function interfere(options: InterfereViteOptions = {}) {
       }
     },
     async closeBundle() {
-      if (state && !uploadAfterAppBuild) {
-        await releaseBuildWhenReady(state);
-      }
+      closing = closeBuild();
 
-      await writeReceipt();
+      try {
+        await closing;
+      } finally {
+        closing = null;
+      }
     },
     async writeBundle(output, bundle) {
       if (output.dir) {

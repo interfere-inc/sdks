@@ -120,6 +120,25 @@ export function serveReleaseToken(token: string) {
   );
 }
 
+export function holdFinalize(until: Promise<unknown>) {
+  server.use(
+    http.post(
+      `${RELEASE_API}/v3/releases/:slug/source-maps/finalize`,
+      async ({ request }) => {
+        await until;
+
+        const body = (await request.json()) as {
+          files: { path: string; debugId: string }[];
+        };
+
+        finalized.push(...body.files);
+
+        return HttpResponse.json({ ok: true, fileCount: body.files.length });
+      },
+    ),
+  );
+}
+
 export function resetRecordedRequests() {
   server.resetHandlers();
 
