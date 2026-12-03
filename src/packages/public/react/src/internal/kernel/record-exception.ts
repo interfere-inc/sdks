@@ -12,6 +12,7 @@ import type { SessionTracker } from "../../tracking/api.js";
 import { identityAttributes } from "../../tracking/view.js";
 import type { ViewIds } from "../../tracking/view.js";
 import type { InteractionWindows } from "../otel/interactions.js";
+import { apiScope } from "../api-scope.js";
 import {
   buildExceptionEventAttrs,
   recordExceptionOnSpan,
@@ -87,7 +88,8 @@ export function recordKernelException(
     }),
   };
 
-  const active = context.active();
+  const host = context.active();
+  const active = apiScope() ?? host;
   const parent = kernel.interactions.parent(active);
 
   if (
@@ -114,6 +116,6 @@ export function recordKernelException(
     exception,
     attrs,
     opts.mechanism.handled,
-    parent === active ? undefined : { context: parent },
+    parent === host ? undefined : { context: parent },
   );
 }

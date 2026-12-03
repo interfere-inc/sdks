@@ -1,8 +1,9 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { build, createLogger } from "vite";
-import type { Logger } from "vite";
+import type { Logger, Plugin } from "vite";
 import {
   afterAll,
   afterEach,
@@ -114,38 +115,84 @@ test("uploads and removes source maps on every vite build --watch rebuild", asyn
 
   await writeFile(entry, 'console.log("first");');
 
-  let confirmed = Promise.withResolvers<string>();
+  const overlapping = Promise.withResolvers<undefined>();
+
+  const rebuilding = Promise.withResolvers<undefined>();
+
+  let renders = 0;
+
+  const overlap: Plugin = {
+    name: "overlapping-change",
+    renderStart: {
+      order: "post",
+      async handler() {
+        renders += 1;
+
+        if (renders === 2) {
+          await writeFile(entry, 'console.log("third");');
+        }
+
+        if (renders === 3) {
+          rebuilding.resolve(undefined);
+
+          await overlapping.promise;
+        }
+      },
+    },
+  };
+
+  const distDir = path.join(root, "dist");
+
+  interface Confirmed {
+    chunk: string | undefined;
+    files: string[];
+  }
+
+  let confirmed: PromiseWithResolvers<Confirmed> | undefined;
 
   const logger: Logger = {
     ...createLogger("silent"),
     info(message) {
-      if (message.includes("confirmed")) {
-        confirmed.resolve(message);
+      if (message.includes("confirmed") && confirmed) {
+        const files = readdirSync(distDir);
+
+        const chunk = files.find((file) => file.endsWith(".js"));
+
+        confirmed.resolve({
+          chunk:
+            chunk === undefined
+              ? undefined
+              : readFileSync(path.join(distDir, chunk), "utf8"),
+          files,
+        });
+
+        confirmed = undefined;
       }
     },
   };
 
-  async function nextOutput(trigger: () => Promise<void>) {
-    confirmed = Promise.withResolvers<string>();
+  async function nextOutput(
+    trigger: () => Promise<void>,
+    later: Promise<undefined> = Promise.resolve(undefined),
+  ) {
+    const pending = Promise.withResolvers<Confirmed>();
+
+    confirmed = pending;
 
     await trigger();
 
-    await confirmed.promise;
+    const { chunk, files } = await pending.promise;
 
-    const files = await readdir(distDir);
+    await later;
 
     expect(files.filter((file) => file.endsWith(".map"))).toStrictEqual([]);
 
-    const chunk = files.find((file) => file.endsWith(".js"));
-
-    if (!chunk) {
+    if (chunk === undefined) {
       throw new Error("Built chunk missing");
     }
 
-    return readFile(path.join(distDir, chunk), "utf8");
+    return chunk;
   }
-
-  const distDir = path.join(root, "dist");
 
   const first = await nextOutput(async () => {
     const watcher = await build({
@@ -153,7 +200,7 @@ test("uploads and removes source maps on every vite build --watch rebuild", asyn
       root,
       envDir: root,
       customLogger: logger,
-      plugins: [interfere({ commitSha: "deadbeef12345678" })],
+      plugins: [interfere({ commitSha: "deadbeef12345678" }), overlap],
       build: {
         watch: {},
         rolldownOptions: {
@@ -167,13 +214,18 @@ test("uploads and removes source maps on every vite build --watch rebuild", asyn
       throw new Error("Expected a watcher");
     }
 
-    onTestFinished(async () => watcher.close());
+    onTestFinished(async () => {
+      overlapping.resolve(undefined);
+
+      await watcher.close();
+    });
   });
 
   expect(first).not.toContain("sourceMappingURL");
 
-  const second = await nextOutput(async () =>
-    writeFile(entry, 'console.log("second");'),
+  const second = await nextOutput(
+    async () => writeFile(entry, 'console.log("second");'),
+    rebuilding.promise,
   );
 
   expect(second).toContain("second");

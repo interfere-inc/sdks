@@ -4,14 +4,19 @@ import {
   toException,
 } from "@interfere/types/sdk/errors";
 
-import { SpanStatusCode, context, trace } from "@opentelemetry/api";
-import type { Context, Span, SpanOptions } from "@opentelemetry/api";
+import {
+  SpanStatusCode,
+  context,
+  isSpanContextValid,
+  trace,
+} from "@opentelemetry/api";
+import type { Span, SpanOptions } from "@opentelemetry/api";
 
+import { apiScope, withApiScope } from "./internal/api-scope.js";
 import { activeKernel } from "./internal/kernel-registry.js";
+import { readTraceContext } from "./internal/otel/trace-headers.js";
 
 const TRACER_NAME = "@interfere/react";
-
-let scope: Context | undefined;
 
 function tracer() {
   return activeKernel()?.getTracer(TRACER_NAME) ?? trace.getTracer(TRACER_NAME);
@@ -53,21 +58,11 @@ export function span(
   fn: (span: Span) => unknown,
   options?: SpanOptions,
 ) {
-  const parent = scope ?? context.active();
+  const parent = apiScope() ?? context.active();
 
   return tracer().startActiveSpan(name, options ?? {}, parent, (s) => {
     try {
-      const previous = scope;
-
-      scope = trace.setSpan(parent, s);
-
-      let result: unknown;
-
-      try {
-        result = fn(s);
-      } finally {
-        scope = previous;
-      }
+      const result = withApiScope(trace.setSpan(parent, s), () => fn(s));
 
       if (isPromise(result)) {
         return result.then(
@@ -106,6 +101,29 @@ export function span(
       throw error;
     }
   });
+}
+
+/**
+ * Runs `fn` as part of the trace that a W3C `traceparent` names, so the spans
+ * it starts and the errors captured while it runs are children of that span.
+ * Use it when an error arrives later than the request it belongs to, for
+ * example over a WebSocket, and the failure names the request's
+ * `traceparent`. Like `span()`, the trace applies to the synchronous part of
+ * `fn`. An empty or invalid `traceparent` runs `fn` unchanged.
+ */
+export function continueTrace<T>(traceparent: string, fn: () => T) {
+  const remote = readTraceContext({
+    get: (name) => (name === "traceparent" ? traceparent : null),
+  });
+
+  if (!remote || !isSpanContextValid(remote)) {
+    return fn();
+  }
+
+  return withApiScope(
+    trace.setSpanContext(apiScope() ?? context.active(), remote),
+    fn,
+  );
 }
 
 /** Captures any thrown value; calls before initialization are dropped. */
