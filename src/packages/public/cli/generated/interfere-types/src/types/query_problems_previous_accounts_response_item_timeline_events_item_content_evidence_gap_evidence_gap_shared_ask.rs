@@ -9,6 +9,9 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvi
     pub problem_id: String,
     #[serde(default)]
     pub sequence: i64,
+    #[serde(rename = "requestId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAsk {
@@ -22,6 +25,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceG
 pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAskBuilder {
     problem_id: Option<String>,
     sequence: Option<i64>,
+    request_id: Option<String>,
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAskBuilder {
@@ -35,6 +39,11 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceG
         self
     }
 
+    pub fn request_id(mut self, value: impl Into<String>) -> Self {
+        self.request_id = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAsk`].
     /// This method will fail if any of the following fields are not set:
     /// - [`problem_id`](QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAskBuilder::problem_id)
@@ -43,6 +52,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceG
         Ok(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAsk {
             problem_id: self.problem_id.ok_or_else(|| BuildError::missing_field("problem_id"))?,
             sequence: self.sequence.ok_or_else(|| BuildError::missing_field("sequence"))?,
+            request_id: self.request_id,
         })
     }
 }
