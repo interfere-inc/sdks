@@ -19,6 +19,8 @@ const violation = {
   blockedURI: "https://cdn.evil.example.com/blocked.png",
   columnNumber: 7,
   disposition: "enforce",
+  documentURI: "https://app.example.com/workspaces/acme?code=hunter2&tab=a",
+  effectiveDirective: "img-src",
   lineNumber: 12,
   sourceFile: "https://app.example.com/page.js",
   violatedDirective: "img-src",
@@ -65,6 +67,8 @@ test.each([
           "interfere.exception.serialized": JSON.stringify({
             ...violation,
             blockedURI,
+            documentURI:
+              "https://app.example.com/workspaces/acme?code=REDACTED&tab=a",
           }),
           "interfere.exception.handled": false,
           "interfere.exception.mechanism":

@@ -272,6 +272,8 @@ const errorsPlugin: Plugin = {
             blockedURI: event.blockedURI,
             columnNumber: event.columnNumber,
             disposition: event.disposition,
+            documentURI: ctx.redactUrl(event.documentURI),
+            effectiveDirective: event.effectiveDirective,
             lineNumber: event.lineNumber,
             sourceFile: event.sourceFile,
             violatedDirective: event.violatedDirective,
