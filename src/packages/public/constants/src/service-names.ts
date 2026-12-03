@@ -9,3 +9,5 @@ export const SDK_DEFAULT_SERVICE_NAMES = {
   react: "interfere-sdk",
   vite: "interfere-sdk-vite-server",
 } as const;
+
+export const SDK_DEFAULT_SERVICE_NAMESPACE = "interfere";
