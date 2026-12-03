@@ -161,6 +161,30 @@ test("uses the native exporter fallback in drain mode without a Vercel runtime",
   expect(JSON.stringify(requests)).toContain("application-work");
 });
 
+test("exports nothing to the OTLP localhost default in drain mode off Vercel with no endpoint", async () => {
+  vi.stubEnv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", undefined);
+
+  const localDefault = mswServer(collector);
+
+  localDefault.listen(4318, "localhost");
+
+  await once(localDefault, "listening");
+
+  try {
+    const { register, flush } = await import("./instrumentation.js");
+
+    await register(options);
+
+    await exportSpan("opennext-work", flush);
+
+    expect(requests).toHaveLength(0);
+  } finally {
+    localDefault.closeAllConnections();
+
+    await localDefault[Symbol.asyncDispose]();
+  }
+});
+
 test.each([undefined, "1"])(
   "exports directly when the build baked no trace drain, VERCEL=%s",
   async (vercel) => {

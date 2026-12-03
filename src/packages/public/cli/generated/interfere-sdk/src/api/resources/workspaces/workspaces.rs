@@ -669,7 +669,7 @@ impl WorkspacesClient {
             .await
     }
 
-    /// Turn automatic app creation from workspace-key telemetry on or off. Unknown services then land in the default app. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    /// Retired. Automatic app creation no longer exists, so this operation always fails without changing the workspace. Do not call it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
     ///

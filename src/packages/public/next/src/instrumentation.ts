@@ -30,6 +30,8 @@ export { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-
 
 export type { ServerInstrumentationOptions } from "./internal/server/instrumentation-options.js";
 
+const VERCEL_DEFAULT_EXPORTERS = "auto";
+
 /** Flushes Interfere's server providers within the platform export budget. */
 export async function flush() {
   await runtime.flush();
@@ -104,13 +106,23 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
       }) => {
         const { registerOTel } = await import("@vercel/otel");
 
+        const otlpEndpointConfigured = Boolean(
+          getStringFromEnv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") ||
+          getStringFromEnv("OTEL_EXPORTER_OTLP_ENDPOINT"),
+        );
+
+        const vercelExportersHaveDestination =
+          tracing.vercel || otlpEndpointConfigured;
+
         const config: Configuration = {
           serviceName: String(resourceAttributes["service.name"]),
           attributes: resourceAttributes,
           idGenerator,
           instrumentations: [],
           propagators: ["auto", ...propagators],
-          spanProcessors: ["auto", ...spanProcessors],
+          spanProcessors: vercelExportersHaveDestination
+            ? [VERCEL_DEFAULT_EXPORTERS, ...spanProcessors]
+            : spanProcessors,
           traceSampler: sampler ?? "auto",
         };
 
