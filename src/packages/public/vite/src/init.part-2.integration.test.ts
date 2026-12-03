@@ -291,6 +291,20 @@ test("offline capture is delivered after a native background sync", async () => 
 test("an unknown release halts export without a retry storm or breaking the host", async () => {
   await open();
 
+  const dispatched = new Set<string>();
+
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+
+    if (request.method() === "POST" && pathname.startsWith("/drain/")) {
+      dispatched.add(pathname);
+    }
+  });
+
+  const rejections = Promise.withResolvers<undefined>();
+
+  collector.hold("/drain/", rejections.promise);
+
   collector.fail(
     "/drain/",
     422,
@@ -301,16 +315,19 @@ test("an unknown release halts export without a retry storm or breaking the host
   await click("Span result");
 
   await expect
-    .poll(
-      () =>
-        collector.requests.filter((request) => request.status === 422).length,
-      { timeout: 15_000 },
-    )
-    .toBeGreaterThanOrEqual(1);
+    .poll(() => [...dispatched].toSorted(), { timeout: 15_000 })
+    .toStrictEqual(["/drain/v1/logs", "/drain/v1/metrics", "/drain/v1/traces"]);
 
-  const rejected = collector.requests.filter(
-    (request) => request.status === 422,
-  ).length;
+  rejections.resolve(undefined);
+
+  const haltWarnings = () =>
+    pageEvents.filter((event) =>
+      event.includes("does not recognize this build's release"),
+    );
+
+  await expect.poll(haltWarnings, { timeout: 15_000 }).toHaveLength(1);
+
+  const haltedAt = await page.evaluate(() => Date.now());
 
   await click("Span result");
 
@@ -322,9 +339,30 @@ test("an unknown release halts export without a retry storm or breaking the host
     .poll(async () => page.getByLabel("Result").textContent())
     .toBe("closed");
 
+  const exports = collector.requests.filter((request) =>
+    request.url.startsWith("/drain/"),
+  );
+
+  expect(new Set(exports.map((request) => request.url))).toStrictEqual(
+    new Set(["/drain/v1/logs", "/drain/v1/metrics", "/drain/v1/traces"]),
+  );
+
+  expect(exports.filter((request) => request.status !== 422)).toStrictEqual([]);
+
+  expect(new Set(exports.map((request) => request.body)).size).toBe(
+    exports.length,
+  );
+
   expect(
-    collector.requests.filter((request) => request.status === 422),
-  ).toHaveLength(rejected);
+    exports
+      .map((request) => ({
+        url: request.url,
+        sentAt: request.headers.get("x-interfere-sent-at"),
+      }))
+      .filter(({ sentAt }) => sentAt === null || Number(sentAt) > haltedAt),
+  ).toStrictEqual([]);
+
+  expect(haltWarnings()).toHaveLength(1);
 
   await click("Count 0");
 
