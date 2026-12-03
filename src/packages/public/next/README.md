@@ -366,12 +366,13 @@ Most apps need none of these.
 
 Pass settings as the first argument: `withInterfere({ serviceName: "storefront" }, nextConfig)`.
 
-| Setting             | Default                            | What it does                                                                                           |
-| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `serviceName`       | Your `package.json` name, unscoped | Names the service in Interfere. `OTEL_SERVICE_NAME` overrides the package name.                        |
-| `sourceMaps.upload` | `true`                             | Uploads source maps at build time.                                                                     |
-| `sourceMaps.purge`  | `true`                             | Deletes source maps from the build output afterwards, so they aren't served. Set `false` to keep them. |
-| `disable`           | `false`                            | Turns Interfere off for this build. No release, no upload, no events.                                  |
+| Setting             | Default                            | What it does                                                                                                                                  |
+| ------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `serviceName`       | Your `package.json` name, unscoped | Names the service in Interfere. `OTEL_SERVICE_NAME` overrides the package name.                                                               |
+| `sourceMaps.upload` | `true`                             | Uploads source maps at build time.                                                                                                            |
+| `sourceMaps.ignore` | `[]`                               | A glob or list of globs for build files whose maps are never uploaded, such as `"**/webpack-runtime.js*"`. Paths are relative to the project. |
+| `sourceMaps.purge`  | `true`                             | Deletes source maps from the build output afterwards, so they aren't served. Set `false` to keep them.                                        |
+| `disable`           | `false`                            | Turns Interfere off for this build. No release, no upload, no events.                                                                         |
 
 ### Browser `init()`
 

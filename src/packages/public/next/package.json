@@ -103,6 +103,7 @@
     "@interfere/types": "workspace:^",
     "@vercel/otel": "catalog:",
     "chalk": "catalog:",
+    "minimatch": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

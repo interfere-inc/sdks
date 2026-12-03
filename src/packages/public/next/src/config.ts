@@ -81,6 +81,8 @@ export interface NextPluginConfig {
     readonly upload?: boolean;
     /** Delete discovered source maps and their references after the build hook, including upload failures or disabled uploads. Defaults to true. */
     readonly purge?: boolean;
+    /** Globs for build artifacts whose source maps are never uploaded, matched like Sentry's `sourcemaps.ignore` against paths relative to the project. */
+    readonly ignore?: string | readonly string[];
   };
   /** Turns Interfere off for this build: no release, no source-map upload, and the browser and server SDKs send no events. */
   readonly disable?: boolean;
@@ -122,6 +124,8 @@ export interface ResolvedBuildConfig {
    */
   readonly purgeSourceMaps: boolean;
   readonly uploadSourceMaps: boolean;
+  /** Project-relative globs from `NextPluginConfig.sourceMaps.ignore`, matched with dot folders included, whose source maps are never uploaded. */
+  readonly ignoreSourceMaps?: readonly string[];
   /**
    * Deterministically derived from the leading 16 hex of the commit SHA, so
    * the build step and the collector arrive at the same
@@ -393,6 +397,7 @@ function resolveBuildConfig(settings: NextPluginConfig, phase: string) {
     }),
     purgeSourceMaps: settings.sourceMaps?.purge ?? true,
     uploadSourceMaps: settings.sourceMaps?.upload ?? true,
+    ignoreSourceMaps: [settings.sourceMaps?.ignore ?? []].flat(),
     releaseSlug:
       isProductionBuild && commitSha
         ? resolveBuildReleaseSlug({

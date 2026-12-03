@@ -24,6 +24,7 @@ import type { SourceMapFile } from "./source-maps/discover.js";
 import { discoverSourceMaps } from "./source-maps/discover.js";
 import { cleanupBuildSourceMaps } from "./source-maps/cleanup.js";
 import { reportUnmappedChunks } from "./source-maps/guard.js";
+import { uploadableSourceMaps } from "./source-maps/ignore.js";
 import { EMPTY_TELEMETRY } from "./telemetry.js";
 
 const MILLIS_PER_SECOND = 1000;
@@ -76,6 +77,12 @@ export async function runBuildPipeline(
 
     const { sourceFileCount } = discovered;
 
+    const uploads = uploadableSourceMaps(
+      files,
+      context.projectDir,
+      metadata.ignoreSourceMaps ?? [],
+    );
+
     if (metadata.uploadSourceMaps) {
       await reportUnmappedChunks({ discovered: files, ...context });
     }
@@ -87,7 +94,7 @@ export async function runBuildPipeline(
     }
 
     timing.discover = Math.round(performance.now() - start);
-    timing.fileCount = files.length;
+    timing.fileCount = uploads.length;
 
     const request = resolveReleaseRequest(
       metadata.buildId,
@@ -100,7 +107,7 @@ export async function runBuildPipeline(
       metadata.serviceName ? { name: metadata.serviceName } : undefined,
     );
 
-    if (metadata.uploadSourceMaps && files.length === 0) {
+    if (metadata.uploadSourceMaps && uploads.length === 0) {
       reportResult = "no_source_maps";
 
       return {
@@ -127,7 +134,7 @@ export async function runBuildPipeline(
     timing.createRelease = Math.round(registered - registering);
 
     if (metadata.uploadSourceMaps) {
-      const signFiles = files.map((file) => ({
+      const signFiles = uploads.map((file) => ({
         path: file.path,
         sizeBytes: new TextEncoder().encode(file.content).byteLength,
         sha256: file.hash,
@@ -146,7 +153,7 @@ export async function runBuildPipeline(
         client,
         environment,
         releaseSlug,
-        files,
+        files: uploads,
         signed,
       });
 
@@ -157,7 +164,7 @@ export async function runBuildPipeline(
             environment,
             bundler,
             sourceFileCount,
-            files: files.map(({ path, hash, debugId, chunkUrl, chunkUrls }) =>
+            files: uploads.map(({ path, hash, debugId, chunkUrl, chunkUrls }) =>
               omitUndefined({
                 path,
                 hash,
@@ -178,7 +185,7 @@ export async function runBuildPipeline(
       if (
         !accepted.success ||
         !accepted.data.ok ||
-        accepted.data.fileCount !== files.length
+        accepted.data.fileCount !== uploads.length
       ) {
         throw new Error("Source-map server did not accept the complete batch");
       }
@@ -194,7 +201,7 @@ export async function runBuildPipeline(
       accepted: true as const,
       buildId: release.build.hash,
       cleanupFailures,
-      fileCount: metadata.uploadSourceMaps ? files.length : 0,
+      fileCount: metadata.uploadSourceMaps ? uploads.length : 0,
       release,
       timing,
     };
