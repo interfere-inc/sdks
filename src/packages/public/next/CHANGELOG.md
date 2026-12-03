@@ -1,5 +1,46 @@
 # @interfere/next
 
+## 13.4.0
+
+### Minor Changes
+
+- 92c922b: A production build that cannot read your SDK settings from Interfere now retries the read, then keeps the SDK's own server trace and log export on, or turns them off only when it detects Vercel, where a platform drain could send them a second time, and prints one warning naming the reason.
+
+- d05c28b: Adds `continueTrace(traceparent, fn)`, which runs `fn` inside the trace a W3C `traceparent` names so errors captured and spans started there join that request's trace, and errors captured inside `span()` now record on that span even when no OpenTelemetry context manager is registered.
+- 152f283: A production build that cannot register its release with Interfere now keeps the SDK's own server trace and log export on, or turns them off only when it detects Vercel, where a platform drain could send them a second time, and prints one warning naming the reason.
+
+### Patch Changes
+
+- 2b65154: The SDK no longer starts on a page opened from a file (a saved copy of your site opened with `file://`), so the browser's own errors from such a page, such as a blocked Cloudflare analytics beacon, no longer arrive as findings with no service or release.
+
+- 04013cb: A source-map upload or release request that outlives its client timeout now fails with an error naming the request (for example `PUT /v3/releases/{releaseSlug}/source-maps/batch`) instead of a bare `"timeout"`, with upload retries unchanged.
+
+- Updated dependencies [92c922b]
+- Updated dependencies [b88b3bc]
+- Updated dependencies [d05c28b]
+- Updated dependencies [00bb87c]
+- Updated dependencies [2b65154]
+- Updated dependencies [152f283]
+- Updated dependencies [0be3059]
+- Updated dependencies [04013cb]
+- Updated dependencies [2245793]
+- Updated dependencies [e357bef]
+  - @interfere/build@0.8.0
+  - @interfere/react@13.4.0
+  - @interfere/types@11.4.0
+  - @interfere/javascript@0.8.0
+  - @interfere/server-core@0.3.1
+
+### Network
+
+- Retries:
+  - 92c922b: the build retries a failed settings read up to three times within about ten seconds before it falls back.
+- Data sent and consent:
+  - 92c922b: on a build that still cannot read them on Vercel, the server-side SDK sends no traces or logs of its own, where it used to send them a second time next to a platform drain.
+  - 152f283: on a build whose release registration fails on Vercel, the server-side SDK sends no traces or logs of its own, where it used to send them a second time next to a platform drain.
+  - 2b65154: nothing is sent from a `file://` page; every other origin, including `tauri://` and `capacitor://` apps, starts as before.
+  - 04013cb: nothing new is sent; only the text of the build warning and error changes.
+
 ## 13.3.0
 
 ### Patch Changes

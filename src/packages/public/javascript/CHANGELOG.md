@@ -1,5 +1,14 @@
 # @interfere/javascript
 
+## 0.8.0
+
+### Minor Changes
+
+- 0be3059: A release registered from a build now names the GitHub repository it was built from (`owner/name`, read from `GITHUB_REPOSITORY` or the Vercel git owner and slug), so Interfere can link the service to that repository when your workspace has installed it.
+
+  ### Network
+  - Data sent and consent: the repository's `owner/name`, already visible in the build environment, is added to the release registration request to the Interfere API.
+
 ## 0.7.0
 
 ### Minor Changes

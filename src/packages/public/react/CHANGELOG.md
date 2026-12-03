@@ -1,5 +1,34 @@
 # @interfere/react
 
+## 13.4.0
+
+### Minor Changes
+
+- d05c28b: Adds `continueTrace(traceparent, fn)`, which runs `fn` inside the trace a W3C `traceparent` names so errors captured and spans started there join that request's trace, and errors captured inside `span()` now record on that span even when no OpenTelemetry context manager is registered.
+- 00bb87c: A content security policy violation now records the page it happened on and the directive that applied, so a report-only notice can be traced to its document and policy.
+
+- e357bef: An error Interfere builds from a rejected string or an `onerror` message with no error object now carries a stack with no frames, so those problems stop listing Interfere's own SDK code as the place your app failed.
+
+### Patch Changes
+
+- b88b3bc: Requests the page's own Cloudflare zone makes to `/cdn-cgi/challenge-platform`, `/cdn-cgi/rum`, `/cdn-cgi/zaraz`, `/cdn-cgi/bm` and `/cdn-cgi/scripts` are no longer recorded as request spans, failed-request errors or resource errors, so a bot challenge or RUM beacon that fails no longer creates a new finding per random URL.
+
+- 2b65154: The SDK no longer starts on a page opened from a file (a saved copy of your site opened with `file://`), so the browser's own errors from such a page, such as a blocked Cloudflare analytics beacon, no longer arrive as findings with no service or release.
+
+- Updated dependencies [0be3059]
+- Updated dependencies [2245793]
+- Updated dependencies [e357bef]
+  - @interfere/types@11.4.0
+  - @interfere/javascript@0.8.0
+
+### Network
+
+- Data sent and consent:
+  - 00bb87c: the SDK adds the violating document's URL, with sensitive query values redacted by the configured URL redaction, and the effective directive name to the existing security policy violation error; no new request is sent.
+  - e357bef: these synthetic errors send a one-line stack with no frames, where they used to send the SDK's own frames.
+  - b88b3bc: the SDK sends no request span, failed-request error or resource error for these Cloudflare-owned paths.
+  - 2b65154: nothing is sent from a `file://` page; every other origin, including `tauri://` and `capacitor://` apps, starts as before.
+
 ## 13.3.0
 
 ### Minor Changes

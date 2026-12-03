@@ -1,5 +1,23 @@
 # @interfere/types
 
+## 11.4.0
+
+### Minor Changes
+
+- 0be3059: A release registered from a build now names the GitHub repository it was built from (`owner/name`, read from `GITHUB_REPOSITORY` or the Vercel git owner and slug), so Interfere can link the service to that repository when your workspace has installed it.
+
+- e357bef: An error Interfere builds from a rejected string or an `onerror` message with no error object now carries a stack with no frames, so those problems stop listing Interfere's own SDK code as the place your app failed.
+
+### Patch Changes
+
+- 2245793: Slack chat routing accepts only the `problems` category, and parsing integration metadata drops stored `team` and `collaboration` routing entries.
+
+### Network
+
+- Data sent and consent:
+  - 0be3059: the repository's `owner/name`, already visible in the build environment, is added to the release registration request to the Interfere API.
+  - e357bef: these synthetic errors send a one-line stack with no frames, where they used to send the SDK's own frames.
+
 ## 11.3.0
 
 ### Minor Changes

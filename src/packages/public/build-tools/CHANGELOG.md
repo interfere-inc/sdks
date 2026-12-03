@@ -1,5 +1,38 @@
 # @interfere/build
 
+## 0.8.0
+
+### Minor Changes
+
+- 92c922b: A production build that cannot read your SDK settings from Interfere now retries the read, then keeps the SDK's own server trace and log export on, or turns them off only when it detects Vercel, where a platform drain could send them a second time, and prints one warning naming the reason.
+
+  ### Network
+  - Retries: the build retries a failed settings read up to three times within about ten seconds before it falls back.
+  - Data sent and consent: on a build that still cannot read them on Vercel, the server-side SDK sends no traces or logs of its own, where it used to send them a second time next to a platform drain.
+
+- 152f283: A production build that cannot register its release with Interfere now keeps the SDK's own server trace and log export on, or turns them off only when it detects Vercel, where a platform drain could send them a second time, and prints one warning naming the reason.
+
+  ### Network
+  - Data sent and consent: on a build whose release registration fails on Vercel, the server-side SDK sends no traces or logs of its own, where it used to send them a second time next to a platform drain.
+
+- 0be3059: A release registered from a build now names the GitHub repository it was built from (`owner/name`, read from `GITHUB_REPOSITORY` or the Vercel git owner and slug), so Interfere can link the service to that repository when your workspace has installed it.
+
+  ### Network
+  - Data sent and consent: the repository's `owner/name`, already visible in the build environment, is added to the release registration request to the Interfere API.
+
+### Patch Changes
+
+- 04013cb: A source-map upload or release request that outlives its client timeout now fails with an error naming the request (for example `PUT /v3/releases/{releaseSlug}/source-maps/batch`) instead of a bare `"timeout"`, with upload retries unchanged.
+
+  ### Network
+  - Data sent and consent: nothing new is sent; only the text of the build warning and error changes.
+
+- Updated dependencies [0be3059]
+- Updated dependencies [2245793]
+- Updated dependencies [e357bef]
+  - @interfere/types@11.4.0
+  - @interfere/javascript@0.8.0
+
 ## 0.7.0
 
 ### Minor Changes
