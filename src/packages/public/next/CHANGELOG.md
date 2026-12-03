@@ -1,5 +1,22 @@
 # @interfere/next
 
+## 13.5.0
+
+### Minor Changes
+
+- 42e2817: `withInterfere` accepts `sourceMaps.ignore` globs for build files whose source maps should never be uploaded.
+
+### Patch Changes
+
+- ddd71be: Outside Vercel, server tracing in drain mode no longer falls back to a default local OTLP endpoint, and an endpoint set through the standard `OTEL_EXPORTER_OTLP_*` variables still receives traces.
+
+- @interfere/react@13.5.0
+
+### Network
+
+- Data sent and consent:
+  - ddd71be: the SDK sends no request to `localhost:4318` unless you configure that endpoint.
+
 ## 13.4.0
 
 ### Minor Changes

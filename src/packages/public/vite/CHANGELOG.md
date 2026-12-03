@@ -1,5 +1,11 @@
 # @interfere/vite
 
+## 13.5.0
+
+### Patch Changes
+
+- @interfere/react@13.5.0
+
 ## 13.4.0
 
 ### Minor Changes
