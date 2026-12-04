@@ -5048,10 +5048,17 @@
                           ]
                         },
                         "directories": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "errorMessage": {
                           "anyOf": [
@@ -5352,10 +5359,17 @@
                           ]
                         },
                         "directories": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "errorMessage": {
                           "anyOf": [
@@ -5656,10 +5670,17 @@
                           ]
                         },
                         "directories": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "errorMessage": {
                           "anyOf": [
@@ -18096,10 +18117,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -18400,10 +18428,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -18704,10 +18739,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -19816,10 +19858,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -20120,10 +20169,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -20424,10 +20480,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -21542,10 +21605,17 @@
                             ]
                           },
                           "directories": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "errorMessage": {
                             "anyOf": [
@@ -21846,10 +21916,17 @@
                             ]
                           },
                           "directories": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "errorMessage": {
                             "anyOf": [
@@ -22150,10 +22227,17 @@
                             ]
                           },
                           "directories": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "errorMessage": {
                             "anyOf": [
@@ -23473,10 +23557,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -23777,10 +23868,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -24081,10 +24179,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -25193,10 +25298,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -25497,10 +25609,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -25801,10 +25920,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -26913,10 +27039,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -27217,10 +27350,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -27521,10 +27661,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -28645,10 +28792,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -28949,10 +29103,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -29253,10 +29414,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -30365,10 +30533,17 @@
                             ]
                           },
                           "directories": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "errorMessage": {
                             "anyOf": [
@@ -30669,10 +30844,17 @@
                             ]
                           },
                           "directories": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "errorMessage": {
                             "anyOf": [
@@ -30973,10 +31155,17 @@
                             ]
                           },
                           "directories": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "errorMessage": {
                             "anyOf": [
@@ -32302,10 +32491,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -32606,10 +32802,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -32910,10 +33113,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -34022,10 +34232,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -34326,10 +34543,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
@@ -34630,10 +34854,17 @@
                               ]
                             },
                             "directories": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "errorMessage": {
                               "anyOf": [
