@@ -1606,6 +1606,11 @@ async fn wire_list_6() {
 }
 
 #[tokio::test]
+async fn wire_assignable() {
+    run_case("assignable").await;
+}
+
+#[tokio::test]
 async fn wire_memberships() {
     run_case("memberships").await;
 }
@@ -2683,6 +2688,11 @@ async fn wire_uninstallintegration_error() {
 #[tokio::test]
 async fn wire_list_6_error() {
     run_case("list_6_error").await;
+}
+
+#[tokio::test]
+async fn wire_assignable_error() {
+    run_case("assignable_error").await;
 }
 
 #[tokio::test]

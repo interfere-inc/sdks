@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2317 types for API operations
+//! - **Request/Response Types**: 2321 types for API operations
 //! - **Model Types**: 668 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -1778,6 +1778,9 @@ pub mod query_memberships_for_org_response_item_user_source;
 pub mod query_memberships_for_org_response_item_user;
 pub mod query_memberships_for_org_response_item;
 pub mod query_memberships_for_org_response;
+pub mod query_memberships_assignable_response_item_source;
+pub mod query_memberships_assignable_response_item;
+pub mod query_memberships_assignable_response;
 pub mod query_memberships_mine_response_item_organization_data_residency_location;
 pub mod query_memberships_mine_response_item_organization_default_website_settings_anonymous_replay_policy;
 pub mod query_memberships_mine_response_item_organization_default_website_settings_plugins;
@@ -2884,6 +2887,7 @@ pub mod refresh_github_repositories_request;
 pub mod send_slack_test_message_request;
 pub mod uninstall_integration_request;
 pub mod list_users_request;
+pub mod assignable_users_request;
 pub mod memberships_users_request;
 pub mod membership_users_request;
 pub mod me_users_request;
@@ -4764,6 +4768,9 @@ pub use query_memberships_for_org_response_item_user_source::QueryMembershipsFor
 pub use query_memberships_for_org_response_item_user::QueryMembershipsForOrgResponseItemUser;
 pub use query_memberships_for_org_response_item::QueryMembershipsForOrgResponseItem;
 pub use query_memberships_for_org_response::QueryMembershipsForOrgResponse;
+pub use query_memberships_assignable_response_item_source::QueryMembershipsAssignableResponseItemSource;
+pub use query_memberships_assignable_response_item::QueryMembershipsAssignableResponseItem;
+pub use query_memberships_assignable_response::QueryMembershipsAssignableResponse;
 pub use query_memberships_mine_response_item_organization_data_residency_location::QueryMembershipsMineResponseItemOrganizationDataResidencyLocation;
 pub use query_memberships_mine_response_item_organization_default_website_settings_anonymous_replay_policy::QueryMembershipsMineResponseItemOrganizationDefaultWebsiteSettingsAnonymousReplayPolicy;
 pub use query_memberships_mine_response_item_organization_default_website_settings_plugins::QueryMembershipsMineResponseItemOrganizationDefaultWebsiteSettingsPlugins;
@@ -5870,6 +5877,7 @@ pub use refresh_github_repositories_request::RefreshGithubRepositoriesRequest;
 pub use send_slack_test_message_request::SendSlackTestMessageRequest;
 pub use uninstall_integration_request::UninstallIntegrationRequest;
 pub use list_users_request::ListUsersRequest;
+pub use assignable_users_request::AssignableUsersRequest;
 pub use memberships_users_request::MembershipsUsersRequest;
 pub use membership_users_request::MembershipUsersRequest;
 pub use me_users_request::MeUsersRequest;

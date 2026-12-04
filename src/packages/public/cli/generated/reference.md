@@ -2131,6 +2131,17 @@ Reads the log records emitted within one trace of a finding, oldest first. A gen
 
 ### `interfere users`
 
+#### `interfere users assignable`
+
+List the users in this workspace who can be assigned a problem, as user rows without role or membership fields. Readable with problems write access without members read. Use memberships.forOrg for roles. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/memberships.assignable`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere users list`
 
 List workspace members and roles. Use member IDs from this result when assigning problems or proposing membership changes. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.

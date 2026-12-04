@@ -2152,6 +2152,22 @@
       }
     },
     {
+      "id": "assignable",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/memberships.assignable",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"clerkUserId\": \"clerkUserId\",\n    \"deactivatedAt\": 1.1,\n    \"department\": \"department\",\n    \"desktopAppSeenAt\": 1.1,\n    \"displayName\": \"displayName\",\n    \"emailPrimary\": \"emailPrimary\",\n    \"firstName\": \"firstName\",\n    \"id\": \"id\",\n    \"imageUrl\": \"imageUrl\",\n    \"initials\": \"initials\",\n    \"lastName\": \"lastName\",\n    \"locale\": \"locale\",\n    \"openLinksInDesktop\": true,\n    \"source\": \"clerk\",\n    \"timezone\": \"timezone\",\n    \"title\": \"title\"\n  }\n]"
+      }
+    },
+    {
       "id": "memberships",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/memberships.mine",
@@ -6459,6 +6475,23 @@
       "id": "list_6_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/memberships.forOrg",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "assignable_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/memberships.assignable",
       "params": {
         "workspace": "workspaceSlug"
       },
