@@ -42,3 +42,30 @@ fn internal_groups_are_absent_from_discovery() {
         assert!(!help.contains(name), "Internal group leaked: {name}");
     }
 }
+
+#[test]
+fn retired_app_commands_are_absent_from_discovery() {
+    let output = Command::new(env!("CARGO_BIN_EXE_interfere"))
+        .arg("--help")
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let help = String::from_utf8(output.stdout).unwrap();
+    for name in ["surface-keys", "surfaces"] {
+        assert!(
+            !help.lines().any(|line| line.trim_start().starts_with(name)),
+            "Retired App group listed: {name}"
+        );
+    }
+
+    let workspaces = Command::new(env!("CARGO_BIN_EXE_interfere"))
+        .args(["workspaces", "--help"])
+        .output()
+        .unwrap();
+    assert!(workspaces.status.success());
+    let help = String::from_utf8(workspaces.stdout).unwrap();
+    assert!(
+        !help.contains("update-auto-create-apps"),
+        "Retired App command listed: {help}"
+    );
+}

@@ -49,6 +49,22 @@ interfere problems inspect PROBLEM_ID --dry-run
 
 `problems inspect` combines problem details, its timeline, and related findings. It exits with an error if either request fails. Its dry run lists the planned requests without contacting the API. This composite command supports `--help`; use `problems get --schema` and `findings list-by-problem --schema` for the underlying API schemas.
 
+## Call any API path
+
+`interfere api` sends a request to any Interfere API path with the same sign-in, keys and profiles as the other commands. `{workspace}` in the path becomes the workspace from `--workspace`, `INTERFERE_WORKSPACE` or the active profile.
+
+```sh
+interfere api GET /v3/workspaces
+interfere api POST /v3/workspaces/{workspace}/queries/problems.getById -f 'args[problemId]=PROBLEM_ID'
+interfere api GET /v3/findings/FINDING_ID/traces -F limit=50 --paginate --query 'traces[*].traceId'
+```
+
+- `-f key=value` adds a string field and `-F key=value` a typed one: `true`, `false`, `null` and integers become JSON values, and `@file` reads the value from a file. Brackets nest fields (`args[problemId]`) and `[]` appends to an array.
+- Fields become a JSON body, or query parameters for `GET` and `HEAD` and when `--input FILE` (or `--input -` for standard input) supplies the body.
+- `-H 'Name: value'` adds a header, and `--include` prints the status line and response headers before the body.
+- `--paginate` requests each following page while the response returns a `cursor`, and prints every page; `--query` applies to each page.
+- `--dry-run` prints the request without sending it or your credentials. The path must start with `/`; use `--base-url` to change the host.
+
 ## Output for scripts and agents
 
 Piped output defaults to JSON. Use `--format json` to request JSON explicitly, or `--query` to select fields with JMESPath. Errors in machine output modes are JSON on stdout with a nonzero exit status. Check the exit status before using the output as a successful response.

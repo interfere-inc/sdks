@@ -982,6 +982,7 @@ dependencies = [
  "clap",
  "interfere-cli-runtime",
  "interfere_sdk",
+ "reqwest",
  "serde",
  "serde_json",
  "tokio",

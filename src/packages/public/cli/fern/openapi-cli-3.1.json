@@ -883,6 +883,10 @@
             "type": "string",
             "maxLength": 253
           },
+          "dependencySystem": {
+            "type": "string",
+            "maxLength": 64
+          },
           "occurrenceCount": {
             "type": "integer",
             "minimum": 0
@@ -58775,18 +58779,6 @@
           "success"
         ]
       },
-      "Mutation_workspaces_updateAutoCreateAppsResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "const": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
       "Mutation_workspaces_updateBasicsResponse": {
         "type": "object",
         "properties": {
@@ -76937,96 +76929,6 @@
           }
         },
         "x-fern-sdk-method-name": "update-auto-assign-problems",
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-internal": false,
-        "x-fern-sdk-group-name": [
-          "workspaces"
-        ],
-        "x-fern-retries": {
-          "disabled": true
-        }
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/actions/workspaces.updateAutoCreateApps": {
-      "post": {
-        "operationId": "workspaces_updateAutoCreateApps",
-        "summary": "workspaces updateAutoCreateApps",
-        "description": "Retired. Automatic app creation no longer exists, so this operation always fails without changing the workspace. Do not call it. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
-        "tags": [
-          "workspaces"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "args": {
-                    "type": "object",
-                    "properties": {
-                      "autoCreateApps": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "autoCreateApps"
-                    ]
-                  }
-                },
-                "required": [
-                  "args"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Mutation_workspaces_updateAutoCreateAppsResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
-          }
-        },
-        "x-fern-sdk-method-name": "update-auto-create-apps",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],

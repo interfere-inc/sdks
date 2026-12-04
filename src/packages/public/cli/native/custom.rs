@@ -36,6 +36,10 @@ pub fn register(app: CliApp, login: Arc<InterfereLoginFlow>) -> CliApp {
             login.run_with(&ctx, select_method(device, &Host::detect()))
         }),
     )
+    .command(
+        super::api::command(),
+        OpenApiBinding::handler(super::api::run),
+    )
     .command_under(
         &["problems"],
         Command::new("inspect")

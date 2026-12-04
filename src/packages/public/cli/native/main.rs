@@ -1,3 +1,4 @@
+mod api;
 mod custom;
 mod environment;
 mod inspect;
@@ -14,14 +15,13 @@ use fern_cli_sdk::openapi::discovery::{
 use fern_cli_sdk::openapi::OpenApiBinding;
 use fern_cli_sdk::profiles::ProfilesConfig;
 
+const SPECIFICATION: &str = include_str!("../generated/cli/interfere/openapi0.json");
+
 fn application() -> Result<CliApp, String> {
     let name = std::env::var("INTERFERE_ENVIRONMENT").unwrap_or_else(|_| "production".into());
     let environment = Environment::load(&name)?;
     let scheme = format!("oauth-{name}");
-    let spec = environment.specification(
-        include_str!("../generated/cli/interfere/openapi0.json"),
-        &scheme,
-    )?;
+    let spec = environment.specification(SPECIFICATION, &scheme)?;
     let login = Arc::new(environment.login(&scheme));
     Ok(custom::register(
         CliApp::new("interfere")

@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2285 types for API operations
+//! - **Request/Response Types**: 2282 types for API operations
 //! - **Model Types**: 671 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -23,7 +23,6 @@ pub mod workspaces_confirm_domain_ownership_workspaces_request_args;
 pub mod workspaces_remove_proxy_domain_workspaces_request_args;
 pub mod workspaces_set_enterprise_connection_active_workspaces_request_args;
 pub mod workspaces_update_auto_assign_problems_workspaces_request_args;
-pub mod workspaces_update_auto_create_apps_workspaces_request_args;
 pub mod workspaces_update_basics_workspaces_request_args;
 pub mod workspaces_update_enterprise_connection_workspaces_request_args;
 pub mod workspaces_save_network_rules_request_rules_item;
@@ -2477,7 +2476,6 @@ pub mod mutation_workspaces_remove_proxy_domain_response;
 pub mod mutation_workspaces_set_enterprise_connection_active_response;
 pub mod mutation_workspaces_set_scim_directory_enabled_response;
 pub mod mutation_workspaces_update_auto_assign_problems_response;
-pub mod mutation_workspaces_update_auto_create_apps_response;
 pub mod mutation_workspaces_update_basics_response;
 pub mod mutation_workspaces_update_enterprise_connection_response;
 pub mod mutation_problems_dismiss_response;
@@ -2799,7 +2797,6 @@ pub mod destroy_workspaces_request;
 pub mod remove_proxy_domain_workspaces_request;
 pub mod set_enterprise_connection_active_workspaces_request;
 pub mod update_auto_assign_problems_workspaces_request;
-pub mod update_auto_create_apps_workspaces_request;
 pub mod update_basics_workspaces_request;
 pub mod update_enterprise_connection_workspaces_request;
 pub mod roll_workspace_identity_secret_request;
@@ -2980,7 +2977,6 @@ pub use workspaces_confirm_domain_ownership_workspaces_request_args::ConfirmDoma
 pub use workspaces_remove_proxy_domain_workspaces_request_args::RemoveProxyDomainWorkspacesRequestArgs;
 pub use workspaces_set_enterprise_connection_active_workspaces_request_args::SetEnterpriseConnectionActiveWorkspacesRequestArgs;
 pub use workspaces_update_auto_assign_problems_workspaces_request_args::UpdateAutoAssignProblemsWorkspacesRequestArgs;
-pub use workspaces_update_auto_create_apps_workspaces_request_args::UpdateAutoCreateAppsWorkspacesRequestArgs;
 pub use workspaces_update_basics_workspaces_request_args::UpdateBasicsWorkspacesRequestArgs;
 pub use workspaces_update_enterprise_connection_workspaces_request_args::UpdateEnterpriseConnectionWorkspacesRequestArgs;
 pub use workspaces_save_network_rules_request_rules_item::SaveNetworkRulesRequestRulesItem;
@@ -5434,7 +5430,6 @@ pub use mutation_workspaces_remove_proxy_domain_response::MutationWorkspacesRemo
 pub use mutation_workspaces_set_enterprise_connection_active_response::MutationWorkspacesSetEnterpriseConnectionActiveResponse;
 pub use mutation_workspaces_set_scim_directory_enabled_response::MutationWorkspacesSetScimDirectoryEnabledResponse;
 pub use mutation_workspaces_update_auto_assign_problems_response::MutationWorkspacesUpdateAutoAssignProblemsResponse;
-pub use mutation_workspaces_update_auto_create_apps_response::MutationWorkspacesUpdateAutoCreateAppsResponse;
 pub use mutation_workspaces_update_basics_response::MutationWorkspacesUpdateBasicsResponse;
 pub use mutation_workspaces_update_enterprise_connection_response::MutationWorkspacesUpdateEnterpriseConnectionResponse;
 pub use mutation_problems_dismiss_response::MutationProblemsDismissResponse;
@@ -5756,7 +5751,6 @@ pub use destroy_workspaces_request::DestroyWorkspacesRequest;
 pub use remove_proxy_domain_workspaces_request::RemoveProxyDomainWorkspacesRequest;
 pub use set_enterprise_connection_active_workspaces_request::SetEnterpriseConnectionActiveWorkspacesRequest;
 pub use update_auto_assign_problems_workspaces_request::UpdateAutoAssignProblemsWorkspacesRequest;
-pub use update_auto_create_apps_workspaces_request::UpdateAutoCreateAppsWorkspacesRequest;
 pub use update_basics_workspaces_request::UpdateBasicsWorkspacesRequest;
 pub use update_enterprise_connection_workspaces_request::UpdateEnterpriseConnectionWorkspacesRequest;
 pub use roll_workspace_identity_secret_request::RollWorkspaceIdentitySecretRequest;

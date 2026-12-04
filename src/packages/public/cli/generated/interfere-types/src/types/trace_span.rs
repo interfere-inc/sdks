@@ -78,6 +78,9 @@ pub struct TraceSpan {
     #[serde(rename = "serverAddress")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub server_address: Option<String>,
+    #[serde(rename = "dependencySystem")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dependency_system: Option<String>,
     #[serde(rename = "occurrenceCount")]
     #[serde(default)]
     pub occurrence_count: i64,
@@ -119,6 +122,7 @@ pub struct TraceSpanBuilder {
     http_response_error_detail: Option<String>,
     error_type: Option<String>,
     server_address: Option<String>,
+    dependency_system: Option<String>,
     occurrence_count: Option<i64>,
     capture_conflict: Option<bool>,
 }
@@ -244,6 +248,11 @@ impl TraceSpanBuilder {
         self
     }
 
+    pub fn dependency_system(mut self, value: impl Into<String>) -> Self {
+        self.dependency_system = Some(value.into());
+        self
+    }
+
     pub fn occurrence_count(mut self, value: i64) -> Self {
         self.occurrence_count = Some(value);
         self
@@ -292,6 +301,7 @@ impl TraceSpanBuilder {
             http_response_error_detail: self.http_response_error_detail,
             error_type: self.error_type,
             server_address: self.server_address,
+            dependency_system: self.dependency_system,
             occurrence_count: self.occurrence_count.ok_or_else(|| BuildError::missing_field("occurrence_count"))?,
             capture_conflict: self.capture_conflict.ok_or_else(|| BuildError::missing_field("capture_conflict"))?,
         })

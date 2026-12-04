@@ -1236,11 +1236,6 @@ async fn wire_update_auto_assign_problems() {
 }
 
 #[tokio::test]
-async fn wire_update_auto_create_apps() {
-    run_case("update_auto_create_apps").await;
-}
-
-#[tokio::test]
 async fn wire_update_basics() {
     run_case("update_basics").await;
 }
@@ -2298,11 +2293,6 @@ async fn wire_set_enterprise_connection_active_error() {
 #[tokio::test]
 async fn wire_update_auto_assign_problems_error() {
     run_case("update_auto_assign_problems_error").await;
-}
-
-#[tokio::test]
-async fn wire_update_auto_create_apps_error() {
-    run_case("update_auto_create_apps_error").await;
 }
 
 #[tokio::test]
