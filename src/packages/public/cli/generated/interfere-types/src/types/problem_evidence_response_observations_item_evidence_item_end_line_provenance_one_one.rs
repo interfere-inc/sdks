@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne {
+pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOne {
     #[serde(rename = "datasourceId")]
     #[serde(default)]
     pub datasource_id: String,
@@ -23,15 +23,15 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceO
     pub retrieved_at: DateTime<FixedOffset>,
 }
 
-impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne {
-    pub fn builder() -> ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder {
-        <ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder as Default>::default()
+impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOne {
+    pub fn builder() -> ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder {
+        <ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder as Default>::default()
     }
 }
 
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
-pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder {
+pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder {
     datasource_id: Option<String>,
     connection_id: Option<String>,
     external_id: Option<String>,
@@ -39,7 +39,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceO
     retrieved_at: Option<DateTime<FixedOffset>>,
 }
 
-impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder {
+impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder {
     pub fn datasource_id(mut self, value: impl Into<String>) -> Self {
         self.datasource_id = Some(value.into());
         self
@@ -65,15 +65,15 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuil
         self
     }
 
-    /// Consumes the builder and constructs a [`ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne`].
+    /// Consumes the builder and constructs a [`ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOne`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`datasource_id`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder::datasource_id)
-    /// - [`connection_id`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder::connection_id)
-    /// - [`external_id`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder::external_id)
-    /// - [`observed_at`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder::observed_at)
-    /// - [`retrieved_at`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneBuilder::retrieved_at)
-    pub fn build(self) -> Result<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne, BuildError> {
-        Ok(ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne {
+    /// - [`datasource_id`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder::datasource_id)
+    /// - [`connection_id`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder::connection_id)
+    /// - [`external_id`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder::external_id)
+    /// - [`observed_at`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder::observed_at)
+    /// - [`retrieved_at`](ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOneBuilder::retrieved_at)
+    pub fn build(self) -> Result<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOne, BuildError> {
+        Ok(ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOneOne {
             datasource_id: self.datasource_id.ok_or_else(|| BuildError::missing_field("datasource_id"))?,
             connection_id: self.connection_id.ok_or_else(|| BuildError::missing_field("connection_id"))?,
             external_id: self.external_id.ok_or_else(|| BuildError::missing_field("external_id"))?,

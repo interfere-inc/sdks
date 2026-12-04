@@ -21,7 +21,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLine {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_line: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne>,
+    pub provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenance>,
     #[serde(rename = "surfaceId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub surface_id: Option<String>,
@@ -43,7 +43,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineBuilder {
     repository: Option<String>,
     snapshot_key: Option<String>,
     start_line: Option<i64>,
-    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne>,
+    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenance>,
     surface_id: Option<String>,
 }
 
@@ -83,7 +83,7 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineBuilder {
         self
     }
 
-    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceOne) -> Self {
+    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenance) -> Self {
         self.provenance = Some(value);
         self
     }
