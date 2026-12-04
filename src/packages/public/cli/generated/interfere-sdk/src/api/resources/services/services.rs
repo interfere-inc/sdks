@@ -277,7 +277,7 @@ impl ServicesClient {
             .await
     }
 
-    /// Link a service to the Vercel project, Cloudflare Worker or CLI it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for the CLI, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    /// Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for a Custom destination, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
     ///

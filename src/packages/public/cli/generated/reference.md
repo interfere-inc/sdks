@@ -516,7 +516,7 @@ During setup, call once with no signals to get the signal catalogue (signal id a
 
 #### `interfere integrations enable-cli-integration`
 
-Enables the CLI integration for the workspace.
+Enables the Custom integration for the workspace.
 
 `POST /v3/workspaces/{workspaceSlug}/integrations/cli/enable`
 
@@ -624,7 +624,7 @@ Legacy alias for connections.installations. List integration installations to di
 
 #### `interfere integrations link-cli-destination`
 
-Links a service to the workspace's CLI integration.
+Links a service to the workspace's Custom integration.
 
 `POST /v3/workspaces/{workspaceSlug}/integrations/cli/destination`
 
@@ -1580,7 +1580,7 @@ Read one OpenTelemetry service in this workspace by its ID. Requires integration
 
 #### `interfere services link-destination`
 
-Link a service to the Vercel project, Cloudflare Worker or CLI it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for the CLI, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for a Custom destination, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/services.linkDestination`
 

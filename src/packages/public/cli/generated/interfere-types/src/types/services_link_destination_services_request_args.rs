@@ -8,7 +8,7 @@ pub struct LinkDestinationServicesRequestArgs {
     #[serde(rename = "connectionId")]
     #[serde(default)]
     pub connection_id: String,
-    /// Destination project or Worker identifier exposed by the integration, or "cli" for the CLI.
+    /// Destination project or Worker identifier exposed by the integration, or "cli" for a Custom destination.
     #[serde(rename = "resourceId")]
     #[serde(default)]
     pub resource_id: String,

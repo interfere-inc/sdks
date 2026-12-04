@@ -162,7 +162,11 @@ pub fn run(matches: &ArgMatches, ctx: &AppContext) -> Result<(), CliError> {
                 status.canonical_reason().unwrap_or_default()
             );
             for (name, value) in response.headers() {
-                head.push_str(&format!("{}: {}\n", name, String::from_utf8_lossy(value.as_bytes())));
+                head.push_str(&format!(
+                    "{}: {}\n",
+                    name,
+                    String::from_utf8_lossy(value.as_bytes())
+                ));
             }
             head
         });
@@ -260,11 +264,15 @@ fn request_path(matches: &ArgMatches) -> Result<String, CliError> {
         )
     })?;
     if slug.contains(['/', '?', '#', '%']) {
-        return Err(CliError::Validation(format!("Invalid workspace slug: {slug}")));
+        return Err(CliError::Validation(format!(
+            "Invalid workspace slug: {slug}"
+        )));
     }
     Ok(WORKSPACE_PLACEHOLDERS
         .iter()
-        .fold(raw.clone(), |path, placeholder| path.replace(placeholder, &slug)))
+        .fold(raw.clone(), |path, placeholder| {
+            path.replace(placeholder, &slug)
+        }))
 }
 
 fn path_only(path: &str) -> &str {
@@ -283,8 +291,10 @@ fn request_base(ctx: &AppContext) -> Result<String, CliError> {
 }
 
 fn parse_url(raw: &str, base: &str) -> Result<Url, CliError> {
-    let url = Url::parse(raw).map_err(|error| CliError::Validation(format!("Invalid API path: {error}")))?;
-    let expected = Url::parse(base).map_err(|error| CliError::Validation(format!("Invalid API base URL: {error}")))?;
+    let url = Url::parse(raw)
+        .map_err(|error| CliError::Validation(format!("Invalid API path: {error}")))?;
+    let expected = Url::parse(base)
+        .map_err(|error| CliError::Validation(format!("Invalid API base URL: {error}")))?;
     if url.origin() != expected.origin() {
         return Err(CliError::Validation(
             "The API path must stay on the Interfere API host.".into(),
@@ -312,33 +322,40 @@ fn with_query(mut url: Url, query: &[(String, String)], cursor: &[(String, Strin
 fn read_source(file: &str) -> Result<Vec<u8>, CliError> {
     if file == "-" {
         let mut bytes = Vec::new();
-        std::io::stdin()
-            .read_to_end(&mut bytes)
-            .map_err(|error| CliError::Validation(format!("Cannot read standard input: {error}")))?;
+        std::io::stdin().read_to_end(&mut bytes).map_err(|error| {
+            CliError::Validation(format!("Cannot read standard input: {error}"))
+        })?;
         return Ok(bytes);
     }
-    std::fs::read(file).map_err(|error| CliError::Validation(format!("Cannot read {file}: {error}")))
+    std::fs::read(file)
+        .map_err(|error| CliError::Validation(format!("Cannot read {file}: {error}")))
 }
 
 fn fields(matches: &ArgMatches) -> Result<Vec<(String, Value)>, CliError> {
     let mut indexed: Vec<(usize, String, Value)> = Vec::new();
     for (id, typed) in [("raw-field", false), ("field", true)] {
-        let (Some(values), Some(indices)) = (
-            matches.get_many::<String>(id),
-            matches.indices_of(id),
-        ) else {
+        let (Some(values), Some(indices)) =
+            (matches.get_many::<String>(id), matches.indices_of(id))
+        else {
             continue;
         };
         for (index, entry) in indices.zip(values) {
             let (key, raw) = entry.split_once('=').ok_or_else(|| {
                 CliError::Validation(format!("Fields take KEY=VALUE, got: {entry}"))
             })?;
-            let value = if typed { typed_value(raw)? } else { Value::String(raw.to_string()) };
+            let value = if typed {
+                typed_value(raw)?
+            } else {
+                Value::String(raw.to_string())
+            };
             indexed.push((index, key.to_string(), value));
         }
     }
     indexed.sort_by_key(|(index, _, _)| *index);
-    Ok(indexed.into_iter().map(|(_, key, value)| (key, value)).collect())
+    Ok(indexed
+        .into_iter()
+        .map(|(_, key, value)| (key, value))
+        .collect())
 }
 
 fn typed_value(raw: &str) -> Result<Value, CliError> {
@@ -369,7 +386,10 @@ fn key_path(key: &str) -> Result<Vec<String>, CliError> {
     }
     let mut parts = vec![head.to_string()];
     while !rest.is_empty() {
-        let close = rest.find(']').filter(|_| rest.starts_with('[')).ok_or_else(invalid)?;
+        let close = rest
+            .find(']')
+            .filter(|_| rest.starts_with('['))
+            .ok_or_else(invalid)?;
         parts.push(rest[1..close].to_string());
         rest = &rest[close + 1..];
     }
@@ -422,7 +442,8 @@ fn request_headers(matches: &ArgMatches) -> Result<Vec<(HeaderName, HeaderValue)
         .into_iter()
         .flatten()
         .map(|entry| {
-            let invalid = || CliError::Validation(format!("Headers take 'Name: value', got: {entry}"));
+            let invalid =
+                || CliError::Validation(format!("Headers take 'Name: value', got: {entry}"));
             let (name, value) = entry.split_once(':').ok_or_else(invalid)?;
             Ok((
                 HeaderName::from_bytes(name.trim().as_bytes()).map_err(|_| invalid())?,
@@ -515,7 +536,9 @@ fn cursor_parameter(method: &Method, path: &str) -> Result<String, CliError> {
     let method_key = method.as_str().to_ascii_lowercase();
     let (_, item) = paths
         .iter()
-        .find(|(template, item)| item.get(&method_key).is_some() && template_matches(template, path))
+        .find(|(template, item)| {
+            item.get(&method_key).is_some() && template_matches(template, path)
+        })
         .ok_or_else(undeclared)?;
     let names: Vec<&str> = [&item["parameters"], &item[&method_key]["parameters"]]
         .into_iter()

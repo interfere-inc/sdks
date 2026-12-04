@@ -46,7 +46,11 @@ fn api_is_discoverable_with_gh_style_flags() {
         .unwrap();
     assert!(root.status.success());
     let help = String::from_utf8(root.stdout).unwrap();
-    assert!(help.lines().any(|line| line.trim_start().starts_with("api ")), "{help}");
+    assert!(
+        help.lines()
+            .any(|line| line.trim_start().starts_with("api ")),
+        "{help}"
+    );
 
     let output = Command::new(env!("CARGO_BIN_EXE_interfere"))
         .args(["api", "--help"])
@@ -181,7 +185,8 @@ async fn api_reads_the_request_body_from_input() {
         .expect(1)
         .mount(&server)
         .await;
-    let file = std::env::temp_dir().join(format!("interfere-api-input-{}.json", std::process::id()));
+    let file =
+        std::env::temp_dir().join(format!("interfere-api-input-{}.json", std::process::id()));
     std::fs::write(&file, body.to_string()).unwrap();
     let output = api(
         &[
@@ -233,7 +238,10 @@ async fn api_include_prints_the_status_line_and_headers_before_the_body() {
     let stdout = String::from_utf8(output.stdout).unwrap();
     let (head, body) = stdout.split_once("\n\n").unwrap();
     assert!(head.starts_with("HTTP/1.1 200 OK"), "{stdout}");
-    assert!(head.lines().any(|line| line == "x-request-id: req-1"), "{stdout}");
+    assert!(
+        head.lines().any(|line| line == "x-request-id: req-1"),
+        "{stdout}"
+    );
     let parsed: Value = serde_json::from_str(body).unwrap();
     assert_eq!(parsed, json!([{ "slug": "acme" }]));
 }
@@ -244,9 +252,10 @@ async fn api_paginate_follows_a_scalar_cursor_and_queries_each_page() {
     Mock::given(method("GET"))
         .and(path("/v3/findings/f1/traces"))
         .and(query_param_is_missing("cursor"))
-        .respond_with(ResponseTemplate::new(200).set_body_json(
-            json!({ "cursor": "page-2", "traces": [{ "id": 1 }, { "id": 2 }] }),
-        ))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({ "cursor": "page-2", "traces": [{ "id": 1 }, { "id": 2 }] })),
+        )
         .expect(1)
         .mount(&server)
         .await;
@@ -330,9 +339,7 @@ async fn api_reports_http_errors_with_a_nonzero_exit() {
     let server = MockServer::start().await;
     Mock::given(method("GET"))
         .and(path("/v3/workspaces/acme/services"))
-        .respond_with(
-            ResponseTemplate::new(404).set_body_json(json!({ "message": "Not found" })),
-        )
+        .respond_with(ResponseTemplate::new(404).set_body_json(json!({ "message": "Not found" })))
         .expect(1)
         .mount(&server)
         .await;
@@ -391,12 +398,18 @@ fn api_dry_run_uses_the_selected_environment() {
         .unwrap();
     succeeded(&output);
     let plan: Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(plan["url"], "https://api.preview.interfere.com/v3/workspaces");
+    assert_eq!(
+        plan["url"],
+        "https://api.preview.interfere.com/v3/workspaces"
+    );
 }
 
 #[test]
 fn api_refuses_absolute_urls_so_credentials_stay_on_the_api_host() {
-    let output = api(&["GET", "https://example.com/v3/workspaces", "--dry-run"], None);
+    let output = api(
+        &["GET", "https://example.com/v3/workspaces", "--dry-run"],
+        None,
+    );
     assert!(!output.status.success());
     assert!(!String::from_utf8_lossy(&output.stdout).contains("cli-test-token"));
     assert!(!String::from_utf8_lossy(&output.stderr).contains("cli-test-token"));

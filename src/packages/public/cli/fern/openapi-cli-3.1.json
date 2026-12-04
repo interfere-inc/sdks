@@ -79288,7 +79288,7 @@
       "post": {
         "operationId": "services_linkDestination",
         "summary": "services linkDestination",
-        "description": "Link a service to the Vercel project, Cloudflare Worker or CLI it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for the CLI, pass resourceId \"cli\"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "description": "Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for a Custom destination, pass resourceId \"cli\"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
         "tags": [
           "services"
         ],
@@ -79322,7 +79322,7 @@
                       },
                       "resourceId": {
                         "type": "string",
-                        "description": "Destination project or Worker identifier exposed by the integration, or \"cli\" for the CLI."
+                        "description": "Destination project or Worker identifier exposed by the integration, or \"cli\" for a Custom destination."
                       },
                       "serviceId": {
                         "type": "string",
@@ -84964,8 +84964,8 @@
     "/v3/workspaces/{workspaceSlug}/integrations/cli/destination": {
       "post": {
         "operationId": "linkCliDestination",
-        "summary": "Link CLI destination",
-        "description": "Links a service to the workspace's CLI integration.",
+        "summary": "Link Custom destination",
+        "description": "Links a service to the workspace's Custom integration.",
         "tags": [
           "Integrations"
         ],
@@ -85106,8 +85106,8 @@
     "/v3/workspaces/{workspaceSlug}/integrations/cli/enable": {
       "post": {
         "operationId": "enableCliIntegration",
-        "summary": "Enable CLI integration",
-        "description": "Enables the CLI integration for the workspace.",
+        "summary": "Enable Custom integration",
+        "description": "Enables the Custom integration for the workspace.",
         "tags": [
           "Integrations"
         ],

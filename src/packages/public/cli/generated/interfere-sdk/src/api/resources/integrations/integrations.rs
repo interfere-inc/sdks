@@ -1157,7 +1157,7 @@ impl IntegrationsClient {
             .await
     }
 
-    /// Links a service to the workspace's CLI integration.
+    /// Links a service to the workspace's Custom integration.
     ///
     /// # Arguments
     ///
@@ -1221,7 +1221,7 @@ impl IntegrationsClient {
             .await
     }
 
-    /// Enables the CLI integration for the workspace.
+    /// Enables the Custom integration for the workspace.
     ///
     /// # Arguments
     ///
