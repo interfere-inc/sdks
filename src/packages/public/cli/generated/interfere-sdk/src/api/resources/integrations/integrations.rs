@@ -1718,6 +1718,7 @@ impl IntegrationsClient {
                     .string("returnPath", request.return_path.clone())
                     .string("host", request.host.clone())
                     .string("accountId", request.account_id.clone())
+                    .serialize("surface", request.surface.clone())
                     .build(),
                 options,
             )

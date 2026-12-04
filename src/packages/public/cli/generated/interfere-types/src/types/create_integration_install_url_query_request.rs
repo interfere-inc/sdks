@@ -13,6 +13,8 @@ pub struct CreateIntegrationInstallUrlQueryRequest {
     #[serde(rename = "accountId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub surface: Option<CreateIntegrationInstallUrlRequestSurface>,
 }
 
 impl CreateIntegrationInstallUrlQueryRequest {
@@ -27,6 +29,7 @@ pub struct CreateIntegrationInstallUrlQueryRequestBuilder {
     return_path: Option<String>,
     host: Option<String>,
     account_id: Option<String>,
+    surface: Option<CreateIntegrationInstallUrlRequestSurface>,
 }
 
 impl CreateIntegrationInstallUrlQueryRequestBuilder {
@@ -45,12 +48,18 @@ impl CreateIntegrationInstallUrlQueryRequestBuilder {
         self
     }
 
+    pub fn surface(mut self, value: CreateIntegrationInstallUrlRequestSurface) -> Self {
+        self.surface = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`CreateIntegrationInstallUrlQueryRequest`].
     pub fn build(self) -> Result<CreateIntegrationInstallUrlQueryRequest, BuildError> {
         Ok(CreateIntegrationInstallUrlQueryRequest {
             return_path: self.return_path,
             host: self.host,
             account_id: self.account_id,
+            surface: self.surface,
         })
     }
 }

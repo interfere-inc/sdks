@@ -38,6 +38,9 @@ pub struct QueryApiKeysForOrgResponseItem {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub managed_at: Option<f64>,
+    #[serde(rename = "managedByConnectionId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub managed_by_connection_id: Option<String>,
     #[serde(default)]
     pub name: String,
     #[serde(rename = "organizationId")]
@@ -63,6 +66,7 @@ pub struct QueryApiKeysForOrgResponseItemBuilder {
     key_hint: Option<String>,
     last_used_at: Option<f64>,
     managed_at: Option<f64>,
+    managed_by_connection_id: Option<String>,
     name: Option<String>,
     organization_id: Option<String>,
 }
@@ -113,6 +117,11 @@ impl QueryApiKeysForOrgResponseItemBuilder {
         self
     }
 
+    pub fn managed_by_connection_id(mut self, value: impl Into<String>) -> Self {
+        self.managed_by_connection_id = Some(value.into());
+        self
+    }
+
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
         self
@@ -141,6 +150,7 @@ impl QueryApiKeysForOrgResponseItemBuilder {
             key_hint: self.key_hint,
             last_used_at: self.last_used_at,
             managed_at: self.managed_at,
+            managed_by_connection_id: self.managed_by_connection_id,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             organization_id: self.organization_id,
         })

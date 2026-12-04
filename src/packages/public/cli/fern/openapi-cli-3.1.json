@@ -13045,6 +13045,24 @@
                 }
               ]
             },
+            "managedByConnectionId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "name": {
               "type": "string"
             },
@@ -13077,6 +13095,7 @@
             "keyHint",
             "lastUsedAt",
             "managedAt",
+            "managedByConnectionId",
             "name",
             "organizationId"
           ],
@@ -14663,6 +14682,406 @@
           }
         ]
       },
+      "Query_tenants_countryUsersResponse": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "anonymousNumber": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "avatar": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "country": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "email": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endUserOrgId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "erroredAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "firstSeenAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "identifier": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastSeenAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mergedIntoId": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "const": "Clerk"
+                        },
+                        "type": {
+                          "const": "clerk"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "title": "ClerkIdentifySource"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "const": "Auth0"
+                        },
+                        "type": {
+                          "const": "auth0"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "title": "Auth0IdentifySource"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "const": "WorkOS"
+                        },
+                        "type": {
+                          "const": "workos"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "title": "WorkOSIdentifySource"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "const": "custom"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "title": "CustomIdentifySource"
+                    }
+                  ],
+                  "title": "IdentifySource",
+                  "description": "Auth provider that surfaced this identification."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "traits": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {},
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {}
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {},
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {}
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedAt": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "anonymousNumber",
+            "avatar",
+            "country",
+            "email",
+            "endUserOrgId",
+            "erroredAt",
+            "firstSeenAt",
+            "id",
+            "identifier",
+            "lastSeenAt",
+            "mergedIntoId",
+            "name",
+            "organizationId",
+            "source",
+            "traits",
+            "createdAt",
+            "deletedAt",
+            "updatedAt"
+          ],
+          "additionalProperties": false
+        }
+      },
       "Query_tenants_getByIdResponse": {
         "anyOf": [
           {
@@ -14758,6 +15177,9 @@
                   }
                 ]
               },
+              "workspaceCompany": {
+                "type": "boolean"
+              },
               "createdAt": {
                 "type": "number"
               },
@@ -14852,6 +15274,7 @@
               "name",
               "organizationId",
               "tier",
+              "workspaceCompany",
               "createdAt",
               "deletedAt",
               "updatedAt",
@@ -14958,6 +15381,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "workspaceCompany": {
+              "type": "boolean"
             },
             "createdAt": {
               "type": "number"
@@ -15453,6 +15879,7 @@
             "name",
             "organizationId",
             "tier",
+            "workspaceCompany",
             "createdAt",
             "deletedAt",
             "updatedAt",
@@ -15557,6 +15984,9 @@
                 }
               ]
             },
+            "workspaceCompany": {
+              "type": "boolean"
+            },
             "createdAt": {
               "type": "number"
             },
@@ -15651,6 +16081,7 @@
             "name",
             "organizationId",
             "tier",
+            "workspaceCompany",
             "createdAt",
             "deletedAt",
             "updatedAt",
@@ -16169,6 +16600,9 @@
                           }
                         ]
                       },
+                      "workspaceCompany": {
+                        "type": "boolean"
+                      },
                       "createdAt": {
                         "type": "number"
                       },
@@ -16195,6 +16629,7 @@
                       "name",
                       "organizationId",
                       "tier",
+                      "workspaceCompany",
                       "createdAt",
                       "deletedAt",
                       "updatedAt"
@@ -16705,6 +17140,9 @@
                         }
                       ]
                     },
+                    "workspaceCompany": {
+                      "type": "boolean"
+                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -16731,6 +17169,7 @@
                     "name",
                     "organizationId",
                     "tier",
+                    "workspaceCompany",
                     "createdAt",
                     "deletedAt",
                     "updatedAt"
@@ -17237,6 +17676,9 @@
                         }
                       ]
                     },
+                    "workspaceCompany": {
+                      "type": "boolean"
+                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -17263,6 +17705,7 @@
                     "name",
                     "organizationId",
                     "tier",
+                    "workspaceCompany",
                     "createdAt",
                     "deletedAt",
                     "updatedAt"
@@ -69666,6 +70109,94 @@
         ]
       }
     },
+    "/v3/workspaces/{workspaceSlug}/queries/tenants.countryUsers": {
+      "post": {
+        "operationId": "tenants_countryUsers",
+        "summary": "companies countryUsers",
+        "description": "List up to 100 live users of a company that carry a country, most recently seen first, to see where the company is located. Supply its endUserOrgId. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "tags": [
+          "tenants"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object",
+                    "properties": {
+                      "endUserOrgId": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    },
+                    "required": [
+                      "endUserOrgId"
+                    ]
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Query_tenants_countryUsersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "country-users",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "tenants"
+        ]
+      }
+    },
     "/v3/workspaces/{workspaceSlug}/queries/tenants.getById": {
       "post": {
         "operationId": "tenants_get",
@@ -85059,6 +85590,19 @@
             "schema": {
               "type": "string",
               "pattern": "^[a-f0-9]{32}$"
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
+            "name": "surface",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "web",
+                "desktop"
+              ],
+              "type": "string"
             },
             "allowEmptyValue": true,
             "allowReserved": true

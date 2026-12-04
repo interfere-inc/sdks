@@ -1361,6 +1361,11 @@ async fn wire_seen_user() {
 }
 
 #[tokio::test]
+async fn wire_country_users() {
+    run_case("country_users").await;
+}
+
+#[tokio::test]
 async fn wire_get_2() {
     run_case("get_2").await;
 }
@@ -2418,6 +2423,11 @@ async fn wire_inspectdomaindns_error() {
 #[tokio::test]
 async fn wire_seen_user_error() {
     run_case("seen_user_error").await;
+}
+
+#[tokio::test]
+async fn wire_country_users_error() {
+    run_case("country_users_error").await;
 }
 
 #[tokio::test]

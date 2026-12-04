@@ -1256,6 +1256,26 @@
       }
     },
     {
+      "id": "country_users",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/tenants.countryUsers",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "endUserOrgId": "endUserOrgId"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"anonymousNumber\": 1,\n    \"avatar\": \"avatar\",\n    \"country\": \"country\",\n    \"email\": \"email\",\n    \"endUserOrgId\": \"endUserOrgId\",\n    \"erroredAt\": 1.1,\n    \"firstSeenAt\": 1.1,\n    \"id\": \"id\",\n    \"identifier\": \"identifier\",\n    \"lastSeenAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"source\": {\n      \"name\": \"Clerk\",\n      \"type\": \"clerk\"\n    },\n    \"traits\": \"traits\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+      }
+    },
+    {
       "id": "get_2",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/tenants.getById",
@@ -1272,7 +1292,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"domain\": \"domain\",\n  \"id\": \"id\",\n  \"lastSeenAt\": 1.1,\n  \"logoUrl\": \"logoUrl\",\n  \"mergedIntoId\": \"mergedIntoId\",\n  \"name\": \"name\",\n  \"organizationId\": \"organizationId\",\n  \"tier\": \"tier\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1,\n  \"domains\": [\n    {\n      \"domain\": \"domain\",\n      \"id\": \"id\",\n      \"kind\": \"kind\",\n      \"organizationId\": \"organizationId\",\n      \"source\": \"source\",\n      \"tenantId\": \"tenantId\",\n      \"verifiedAt\": 1.1,\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  ]\n}"
+        "body": "{\n  \"domain\": \"domain\",\n  \"id\": \"id\",\n  \"lastSeenAt\": 1.1,\n  \"logoUrl\": \"logoUrl\",\n  \"mergedIntoId\": \"mergedIntoId\",\n  \"name\": \"name\",\n  \"organizationId\": \"organizationId\",\n  \"tier\": \"tier\",\n  \"workspaceCompany\": true,\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1,\n  \"domains\": [\n    {\n      \"domain\": \"domain\",\n      \"id\": \"id\",\n      \"kind\": \"kind\",\n      \"organizationId\": \"organizationId\",\n      \"source\": \"source\",\n      \"tenantId\": \"tenantId\",\n      \"verifiedAt\": 1.1,\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  ]\n}"
       }
     },
     {
@@ -1292,7 +1312,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"domains\": [\n      {\n        \"domain\": \"domain\",\n        \"id\": \"id\",\n        \"kind\": \"kind\",\n        \"organizationId\": \"organizationId\",\n        \"source\": \"source\",\n        \"tenantId\": \"tenantId\",\n        \"verifiedAt\": null,\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1\n      }\n    ],\n    \"consumers\": [\n      {\n        \"anonymousNumber\": null,\n        \"avatar\": null,\n        \"country\": null,\n        \"email\": null,\n        \"endUserOrgId\": null,\n        \"erroredAt\": null,\n        \"firstSeenAt\": null,\n        \"id\": \"id\",\n        \"identifier\": null,\n        \"lastSeenAt\": null,\n        \"mergedIntoId\": null,\n        \"name\": null,\n        \"organizationId\": \"organizationId\",\n        \"source\": null,\n        \"traits\": null,\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1\n      }\n    ]\n  }\n]"
+        "body": "[\n  {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"workspaceCompany\": true,\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"domains\": [\n      {\n        \"domain\": \"domain\",\n        \"id\": \"id\",\n        \"kind\": \"kind\",\n        \"organizationId\": \"organizationId\",\n        \"source\": \"source\",\n        \"tenantId\": \"tenantId\",\n        \"verifiedAt\": null,\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1\n      }\n    ],\n    \"consumers\": [\n      {\n        \"anonymousNumber\": null,\n        \"avatar\": null,\n        \"country\": null,\n        \"email\": null,\n        \"endUserOrgId\": null,\n        \"erroredAt\": null,\n        \"firstSeenAt\": null,\n        \"id\": \"id\",\n        \"identifier\": null,\n        \"lastSeenAt\": null,\n        \"mergedIntoId\": null,\n        \"name\": null,\n        \"organizationId\": \"organizationId\",\n        \"source\": null,\n        \"traits\": null,\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1\n      }\n    ]\n  }\n]"
       }
     },
     {
@@ -1308,7 +1328,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"domains\": [\n      {\n        \"domain\": \"domain\",\n        \"id\": \"id\",\n        \"kind\": \"kind\",\n        \"organizationId\": \"organizationId\",\n        \"source\": \"source\",\n        \"tenantId\": \"tenantId\",\n        \"verifiedAt\": null,\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1\n      }\n    ]\n  }\n]"
+        "body": "[\n  {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"workspaceCompany\": true,\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"domains\": [\n      {\n        \"domain\": \"domain\",\n        \"id\": \"id\",\n        \"kind\": \"kind\",\n        \"organizationId\": \"organizationId\",\n        \"source\": \"source\",\n        \"tenantId\": \"tenantId\",\n        \"verifiedAt\": null,\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1\n      }\n    ]\n  }\n]"
       }
     },
     {
@@ -1406,7 +1426,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"anonymousNumber\": 1,\n  \"avatar\": \"avatar\",\n  \"country\": \"country\",\n  \"email\": \"email\",\n  \"endUserOrgId\": \"endUserOrgId\",\n  \"erroredAt\": 1.1,\n  \"firstSeenAt\": 1.1,\n  \"id\": \"id\",\n  \"identifier\": \"identifier\",\n  \"lastSeenAt\": 1.1,\n  \"mergedIntoId\": \"mergedIntoId\",\n  \"name\": \"name\",\n  \"organizationId\": \"organizationId\",\n  \"source\": {\n    \"name\": \"Clerk\",\n    \"type\": \"clerk\"\n  },\n  \"traits\": \"traits\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1,\n  \"tenant\": {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n}"
+        "body": "{\n  \"anonymousNumber\": 1,\n  \"avatar\": \"avatar\",\n  \"country\": \"country\",\n  \"email\": \"email\",\n  \"endUserOrgId\": \"endUserOrgId\",\n  \"erroredAt\": 1.1,\n  \"firstSeenAt\": 1.1,\n  \"id\": \"id\",\n  \"identifier\": \"identifier\",\n  \"lastSeenAt\": 1.1,\n  \"mergedIntoId\": \"mergedIntoId\",\n  \"name\": \"name\",\n  \"organizationId\": \"organizationId\",\n  \"source\": {\n    \"name\": \"Clerk\",\n    \"type\": \"clerk\"\n  },\n  \"traits\": \"traits\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1,\n  \"tenant\": {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"workspaceCompany\": true,\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n}"
       }
     },
     {
@@ -1428,7 +1448,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"anonymousNumber\": 1,\n    \"avatar\": \"avatar\",\n    \"country\": \"country\",\n    \"email\": \"email\",\n    \"endUserOrgId\": \"endUserOrgId\",\n    \"erroredAt\": 1.1,\n    \"firstSeenAt\": 1.1,\n    \"id\": \"id\",\n    \"identifier\": \"identifier\",\n    \"lastSeenAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"source\": {\n      \"name\": \"Clerk\",\n      \"type\": \"clerk\"\n    },\n    \"traits\": \"traits\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"tenant\": {\n      \"domain\": \"domain\",\n      \"id\": \"id\",\n      \"lastSeenAt\": 1.1,\n      \"logoUrl\": \"logoUrl\",\n      \"mergedIntoId\": \"mergedIntoId\",\n      \"name\": \"name\",\n      \"organizationId\": \"organizationId\",\n      \"tier\": \"tier\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
+        "body": "[\n  {\n    \"anonymousNumber\": 1,\n    \"avatar\": \"avatar\",\n    \"country\": \"country\",\n    \"email\": \"email\",\n    \"endUserOrgId\": \"endUserOrgId\",\n    \"erroredAt\": 1.1,\n    \"firstSeenAt\": 1.1,\n    \"id\": \"id\",\n    \"identifier\": \"identifier\",\n    \"lastSeenAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"source\": {\n      \"name\": \"Clerk\",\n      \"type\": \"clerk\"\n    },\n    \"traits\": \"traits\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"tenant\": {\n      \"domain\": \"domain\",\n      \"id\": \"id\",\n      \"lastSeenAt\": 1.1,\n      \"logoUrl\": \"logoUrl\",\n      \"mergedIntoId\": \"mergedIntoId\",\n      \"name\": \"name\",\n      \"organizationId\": \"organizationId\",\n      \"tier\": \"tier\",\n      \"workspaceCompany\": true,\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
       }
     },
     {
@@ -1444,7 +1464,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"anonymousNumber\": 1,\n    \"avatar\": \"avatar\",\n    \"country\": \"country\",\n    \"email\": \"email\",\n    \"endUserOrgId\": \"endUserOrgId\",\n    \"erroredAt\": 1.1,\n    \"firstSeenAt\": 1.1,\n    \"id\": \"id\",\n    \"identifier\": \"identifier\",\n    \"lastSeenAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"source\": {\n      \"name\": \"Clerk\",\n      \"type\": \"clerk\"\n    },\n    \"traits\": \"traits\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"tenant\": {\n      \"domain\": \"domain\",\n      \"id\": \"id\",\n      \"lastSeenAt\": 1.1,\n      \"logoUrl\": \"logoUrl\",\n      \"mergedIntoId\": \"mergedIntoId\",\n      \"name\": \"name\",\n      \"organizationId\": \"organizationId\",\n      \"tier\": \"tier\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
+        "body": "[\n  {\n    \"anonymousNumber\": 1,\n    \"avatar\": \"avatar\",\n    \"country\": \"country\",\n    \"email\": \"email\",\n    \"endUserOrgId\": \"endUserOrgId\",\n    \"erroredAt\": 1.1,\n    \"firstSeenAt\": 1.1,\n    \"id\": \"id\",\n    \"identifier\": \"identifier\",\n    \"lastSeenAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"source\": {\n      \"name\": \"Clerk\",\n      \"type\": \"clerk\"\n    },\n    \"traits\": \"traits\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"tenant\": {\n      \"domain\": \"domain\",\n      \"id\": \"id\",\n      \"lastSeenAt\": 1.1,\n      \"logoUrl\": \"logoUrl\",\n      \"mergedIntoId\": \"mergedIntoId\",\n      \"name\": \"name\",\n      \"organizationId\": \"organizationId\",\n      \"tier\": \"tier\",\n      \"workspaceCompany\": true,\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
       }
     },
     {
@@ -3423,7 +3443,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"clerkApiKeyId\": \"clerkApiKeyId\",\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"keyHint\": \"keyHint\",\n    \"lastUsedAt\": 1.1,\n    \"managedAt\": 1.1,\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\"\n  }\n]"
+        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"clerkApiKeyId\": \"clerkApiKeyId\",\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"keyHint\": \"keyHint\",\n    \"lastUsedAt\": 1.1,\n    \"managedAt\": 1.1,\n    \"managedByConnectionId\": \"managedByConnectionId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\"\n  }\n]"
       }
     },
     {
@@ -5440,6 +5460,27 @@
       "body": {
         "args": {
           "edge": "first",
+          "endUserOrgId": "endUserOrgId"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "country_users_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/tenants.countryUsers",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
           "endUserOrgId": "endUserOrgId"
         }
       },

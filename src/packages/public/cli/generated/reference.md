@@ -477,6 +477,7 @@ Returns an installation URL for the requested integration and workspace.
 | `--return-path` | `string` | No |  |
 | `--host` | `string` | No |  |
 | `--account-id` | `string` | No |  |
+| `--surface` | `web | desktop` | No |  |
 
 #### `interfere integrations detect-integrations`
 
@@ -1838,6 +1839,17 @@ List workspace support conversations and their state. Reading does not contact s
 ---
 
 ### `interfere tenants`
+
+#### `interfere tenants country-users`
+
+List up to 100 live users of a company that carry a country, most recently seen first, to see where the company is located. Supply its endUserOrgId. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/tenants.countryUsers`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
 #### `interfere tenants get`
 

@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2282 types for API operations
+//! - **Request/Response Types**: 2302 types for API operations
 //! - **Model Types**: 668 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -35,6 +35,7 @@ pub mod domains_by_id_include_deleted_domains_request_args;
 pub mod domains_get_domains_request_args;
 pub mod tenants_seen_user_tenants_request_args_edge;
 pub mod tenants_seen_user_tenants_request_args;
+pub mod tenants_country_users_tenants_request_args;
 pub mod tenants_get_tenants_request_args;
 pub mod tenants_page_tenants_request_args_sort;
 pub mod tenants_page_tenants_request_args_direction;
@@ -64,6 +65,7 @@ pub mod integrations_detect_integrations_request_signals_item_signal;
 pub mod integrations_detect_integrations_request_signals_item;
 pub mod integrations_send_slack_test_message_request_category;
 pub mod integrations_create_integration_install_url_request_connection_id;
+pub mod integrations_create_integration_install_url_request_surface;
 pub mod integrations_uninstall_integration_request_connection_id;
 pub mod users_remove_users_request_args;
 pub mod users_update_role_users_request_args_role;
@@ -966,6 +968,23 @@ pub mod query_tenants_seen_user_response_traits_three_item;
 pub mod query_tenants_seen_user_response_traits_four_value;
 pub mod query_tenants_seen_user_response_traits;
 pub mod query_tenants_seen_user_response;
+pub mod query_tenants_country_users_response_item_source_zero_name;
+pub mod query_tenants_country_users_response_item_source_zero_type;
+pub mod query_tenants_country_users_response_item_source_zero;
+pub mod query_tenants_country_users_response_item_source_one_name;
+pub mod query_tenants_country_users_response_item_source_one_type;
+pub mod query_tenants_country_users_response_item_source_one;
+pub mod query_tenants_country_users_response_item_source_two_name;
+pub mod query_tenants_country_users_response_item_source_two_type;
+pub mod query_tenants_country_users_response_item_source_two;
+pub mod query_tenants_country_users_response_item_source_three_type;
+pub mod query_tenants_country_users_response_item_source_three;
+pub mod query_tenants_country_users_response_item_source;
+pub mod query_tenants_country_users_response_item_traits_three_item;
+pub mod query_tenants_country_users_response_item_traits_four_value;
+pub mod query_tenants_country_users_response_item_traits;
+pub mod query_tenants_country_users_response_item;
+pub mod query_tenants_country_users_response;
 pub mod query_tenants_get_by_id_response_domains_item;
 pub mod query_tenants_get_by_id_response;
 pub mod query_tenants_get_page_query_response_item_domains_item;
@@ -2810,6 +2829,7 @@ pub mod get_domains_request;
 pub mod list_domains_request;
 pub mod proxy_in_use_domains_request;
 pub mod seen_user_tenants_request;
+pub mod country_users_tenants_request;
 pub mod get_tenants_request;
 pub mod page_tenants_request;
 pub mod list_tenants_request;
@@ -2986,6 +3006,7 @@ pub use domains_by_id_include_deleted_domains_request_args::ByIdIncludeDeletedDo
 pub use domains_get_domains_request_args::GetDomainsRequestArgs;
 pub use tenants_seen_user_tenants_request_args_edge::SeenUserTenantsRequestArgsEdge;
 pub use tenants_seen_user_tenants_request_args::SeenUserTenantsRequestArgs;
+pub use tenants_country_users_tenants_request_args::CountryUsersTenantsRequestArgs;
 pub use tenants_get_tenants_request_args::GetTenantsRequestArgs;
 pub use tenants_page_tenants_request_args_sort::PageTenantsRequestArgsSort;
 pub use tenants_page_tenants_request_args_direction::PageTenantsRequestArgsDirection;
@@ -3015,6 +3036,7 @@ pub use integrations_detect_integrations_request_signals_item_signal::DetectInte
 pub use integrations_detect_integrations_request_signals_item::DetectIntegrationsRequestSignalsItem;
 pub use integrations_send_slack_test_message_request_category::SendSlackTestMessageRequestCategory;
 pub use integrations_create_integration_install_url_request_connection_id::CreateIntegrationInstallUrlRequestConnectionId;
+pub use integrations_create_integration_install_url_request_surface::CreateIntegrationInstallUrlRequestSurface;
 pub use integrations_uninstall_integration_request_connection_id::UninstallIntegrationRequestConnectionId;
 pub use users_remove_users_request_args::RemoveUsersRequestArgs;
 pub use users_update_role_users_request_args_role::UpdateRoleUsersRequestArgsRole;
@@ -3917,6 +3939,23 @@ pub use query_tenants_seen_user_response_traits_three_item::QueryTenantsSeenUser
 pub use query_tenants_seen_user_response_traits_four_value::QueryTenantsSeenUserResponseTraitsFourValue;
 pub use query_tenants_seen_user_response_traits::QueryTenantsSeenUserResponseTraits;
 pub use query_tenants_seen_user_response::QueryTenantsSeenUserResponse;
+pub use query_tenants_country_users_response_item_source_zero_name::QueryTenantsCountryUsersResponseItemSourceZeroName;
+pub use query_tenants_country_users_response_item_source_zero_type::QueryTenantsCountryUsersResponseItemSourceZeroType;
+pub use query_tenants_country_users_response_item_source_zero::QueryTenantsCountryUsersResponseItemSourceZero;
+pub use query_tenants_country_users_response_item_source_one_name::QueryTenantsCountryUsersResponseItemSourceOneName;
+pub use query_tenants_country_users_response_item_source_one_type::QueryTenantsCountryUsersResponseItemSourceOneType;
+pub use query_tenants_country_users_response_item_source_one::QueryTenantsCountryUsersResponseItemSourceOne;
+pub use query_tenants_country_users_response_item_source_two_name::QueryTenantsCountryUsersResponseItemSourceTwoName;
+pub use query_tenants_country_users_response_item_source_two_type::QueryTenantsCountryUsersResponseItemSourceTwoType;
+pub use query_tenants_country_users_response_item_source_two::QueryTenantsCountryUsersResponseItemSourceTwo;
+pub use query_tenants_country_users_response_item_source_three_type::QueryTenantsCountryUsersResponseItemSourceThreeType;
+pub use query_tenants_country_users_response_item_source_three::QueryTenantsCountryUsersResponseItemSourceThree;
+pub use query_tenants_country_users_response_item_source::QueryTenantsCountryUsersResponseItemSource;
+pub use query_tenants_country_users_response_item_traits_three_item::QueryTenantsCountryUsersResponseItemTraitsThreeItem;
+pub use query_tenants_country_users_response_item_traits_four_value::QueryTenantsCountryUsersResponseItemTraitsFourValue;
+pub use query_tenants_country_users_response_item_traits::QueryTenantsCountryUsersResponseItemTraits;
+pub use query_tenants_country_users_response_item::QueryTenantsCountryUsersResponseItem;
+pub use query_tenants_country_users_response::QueryTenantsCountryUsersResponse;
 pub use query_tenants_get_by_id_response_domains_item::QueryTenantsGetByIdResponseDomainsItem;
 pub use query_tenants_get_by_id_response::QueryTenantsGetByIdResponse;
 pub use query_tenants_get_page_query_response_item_domains_item::QueryTenantsGetPageQueryResponseItemDomainsItem;
@@ -5761,6 +5800,7 @@ pub use get_domains_request::GetDomainsRequest;
 pub use list_domains_request::ListDomainsRequest;
 pub use proxy_in_use_domains_request::ProxyInUseDomainsRequest;
 pub use seen_user_tenants_request::SeenUserTenantsRequest;
+pub use country_users_tenants_request::CountryUsersTenantsRequest;
 pub use get_tenants_request::GetTenantsRequest;
 pub use page_tenants_request::PageTenantsRequest;
 pub use list_tenants_request::ListTenantsRequest;

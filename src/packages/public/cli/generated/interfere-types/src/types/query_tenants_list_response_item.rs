@@ -26,6 +26,9 @@ pub struct QueryTenantsListResponseItem {
     pub organization_id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tier: Option<String>,
+    #[serde(rename = "workspaceCompany")]
+    #[serde(default)]
+    pub workspace_company: bool,
     #[serde(rename = "createdAt")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -60,6 +63,7 @@ pub struct QueryTenantsListResponseItemBuilder {
     name: Option<String>,
     organization_id: Option<String>,
     tier: Option<String>,
+    workspace_company: Option<bool>,
     created_at: Option<f64>,
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
@@ -107,6 +111,11 @@ impl QueryTenantsListResponseItemBuilder {
         self
     }
 
+    pub fn workspace_company(mut self, value: bool) -> Self {
+        self.workspace_company = Some(value);
+        self
+    }
+
     pub fn created_at(mut self, value: f64) -> Self {
         self.created_at = Some(value);
         self
@@ -132,6 +141,7 @@ impl QueryTenantsListResponseItemBuilder {
     /// - [`domain`](QueryTenantsListResponseItemBuilder::domain)
     /// - [`id`](QueryTenantsListResponseItemBuilder::id)
     /// - [`organization_id`](QueryTenantsListResponseItemBuilder::organization_id)
+    /// - [`workspace_company`](QueryTenantsListResponseItemBuilder::workspace_company)
     /// - [`created_at`](QueryTenantsListResponseItemBuilder::created_at)
     /// - [`updated_at`](QueryTenantsListResponseItemBuilder::updated_at)
     /// - [`domains`](QueryTenantsListResponseItemBuilder::domains)
@@ -145,6 +155,7 @@ impl QueryTenantsListResponseItemBuilder {
             name: self.name,
             organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,
             tier: self.tier,
+            workspace_company: self.workspace_company.ok_or_else(|| BuildError::missing_field("workspace_company"))?,
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
