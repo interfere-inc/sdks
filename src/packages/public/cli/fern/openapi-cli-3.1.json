@@ -5092,6 +5092,7 @@
                       },
                       "required": [
                         "apps",
+                        "directories",
                         "errorMessage",
                         "scannedAt",
                         "status"
@@ -5403,6 +5404,7 @@
                       },
                       "required": [
                         "apps",
+                        "directories",
                         "errorMessage",
                         "scannedAt",
                         "status"
@@ -5714,6 +5716,7 @@
                       },
                       "required": [
                         "apps",
+                        "directories",
                         "errorMessage",
                         "scannedAt",
                         "status"
@@ -18161,6 +18164,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -18472,6 +18476,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -18783,6 +18788,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -19902,6 +19908,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -20213,6 +20220,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -20524,6 +20532,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -21649,6 +21658,7 @@
                         },
                         "required": [
                           "apps",
+                          "directories",
                           "errorMessage",
                           "scannedAt",
                           "status"
@@ -21960,6 +21970,7 @@
                         },
                         "required": [
                           "apps",
+                          "directories",
                           "errorMessage",
                           "scannedAt",
                           "status"
@@ -22271,6 +22282,7 @@
                         },
                         "required": [
                           "apps",
+                          "directories",
                           "errorMessage",
                           "scannedAt",
                           "status"
@@ -23601,6 +23613,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -23912,6 +23925,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -24223,6 +24237,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -25342,6 +25357,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -25653,6 +25669,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -25964,6 +25981,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -27083,6 +27101,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -27394,6 +27413,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -27705,6 +27725,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -28836,6 +28857,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -29147,6 +29169,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -29458,6 +29481,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -30577,6 +30601,7 @@
                         },
                         "required": [
                           "apps",
+                          "directories",
                           "errorMessage",
                           "scannedAt",
                           "status"
@@ -30888,6 +30913,7 @@
                         },
                         "required": [
                           "apps",
+                          "directories",
                           "errorMessage",
                           "scannedAt",
                           "status"
@@ -31199,6 +31225,7 @@
                         },
                         "required": [
                           "apps",
+                          "directories",
                           "errorMessage",
                           "scannedAt",
                           "status"
@@ -32535,6 +32562,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -32846,6 +32874,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -33157,6 +33186,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -34276,6 +34306,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -34587,6 +34618,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
@@ -34898,6 +34930,7 @@
                           },
                           "required": [
                             "apps",
+                            "directories",
                             "errorMessage",
                             "scannedAt",
                             "status"
