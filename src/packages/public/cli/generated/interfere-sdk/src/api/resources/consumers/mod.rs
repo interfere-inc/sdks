@@ -157,7 +157,7 @@ impl ConsumersClient {
             .await
     }
 
-    /// List tracked application users to resolve an internal user ID before fetching activity, devices or sessions. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+    /// List the 100 most recently seen tracked application users to resolve an internal user ID before fetching activity, devices or sessions. Use consumers.getPageQuery to page further or filter. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
     ///
     /// # Arguments
     ///
