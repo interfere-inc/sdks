@@ -13082,6 +13082,9 @@
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
             },
+            "billingProvider": {
+              "type": "string"
+            },
             "currency": {
               "type": "string"
             },
@@ -13253,6 +13256,7 @@
           },
           "required": [
             "amountPaid",
+            "billingProvider",
             "currency",
             "hostedInvoiceUrl",
             "id",
@@ -80893,7 +80897,7 @@
       "get": {
         "operationId": "audit_count",
         "summary": "audit count",
-        "description": "Returns a capped count of matching audit events for workspace owners and administrators.",
+        "description": "Returns a capped count of matching audit events for workspace owners and administrators. Requires the audit-log plan feature.",
         "tags": [
           "audit"
         ],
@@ -81001,7 +81005,93 @@
             "$ref": "#/components/responses/ErrorResponse_b32e7e47"
           },
           "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+            "description": "Access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "NETWORK_ACCESS_DENIED"
+                        },
+                        "status": {
+                          "const": 403
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This network is not allowed to access the workspace. Connect to an allowed network and try again."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "PLAN_FEATURE_REQUIRED"
+                        },
+                        "status": {
+                          "const": 403
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This feature isn't included in the workspace's plan. Upgrade the plan or add the feature to turn it on."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "WORKSPACE_ACCESS_DENIED"
+                        },
+                        "status": {
+                          "const": 403
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "Workspace access is unavailable for this session."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/ErrorResponse_aacd3110"

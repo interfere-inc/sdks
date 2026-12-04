@@ -3362,7 +3362,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"amountPaid\": 1,\n    \"currency\": \"currency\",\n    \"hostedInvoiceUrl\": \"hostedInvoiceUrl\",\n    \"id\": \"id\",\n    \"invoicePdf\": \"invoicePdf\",\n    \"lines\": [\n      {}\n    ],\n    \"organizationId\": \"organizationId\",\n    \"periodEnd\": 1.1,\n    \"periodStart\": 1.1,\n    \"status\": \"draft\",\n    \"stripeInvoiceId\": \"stripeInvoiceId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+        "body": "[\n  {\n    \"amountPaid\": 1,\n    \"billingProvider\": \"billingProvider\",\n    \"currency\": \"currency\",\n    \"hostedInvoiceUrl\": \"hostedInvoiceUrl\",\n    \"id\": \"id\",\n    \"invoicePdf\": \"invoicePdf\",\n    \"lines\": [\n      {}\n    ],\n    \"organizationId\": \"organizationId\",\n    \"periodEnd\": 1.1,\n    \"periodStart\": 1.1,\n    \"status\": \"draft\",\n    \"stripeInvoiceId\": \"stripeInvoiceId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
       }
     },
     {

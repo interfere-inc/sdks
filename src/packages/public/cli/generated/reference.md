@@ -48,7 +48,7 @@ Full command reference for `interfere`.
 
 #### `interfere audit count`
 
-Returns a capped count of matching audit events for workspace owners and administrators.
+Returns a capped count of matching audit events for workspace owners and administrators. Requires the audit-log plan feature.
 
 `GET /v3/workspaces/{workspaceSlug}/audit/count`
 

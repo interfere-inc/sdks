@@ -7,6 +7,9 @@ pub struct QueryBillingInvoicesForOrgResponseItem {
     #[serde(rename = "amountPaid")]
     #[serde(default)]
     pub amount_paid: i64,
+    #[serde(rename = "billingProvider")]
+    #[serde(default)]
+    pub billing_provider: String,
     #[serde(default)]
     pub currency: String,
     #[serde(rename = "hostedInvoiceUrl")]
@@ -62,6 +65,7 @@ impl QueryBillingInvoicesForOrgResponseItem {
 #[non_exhaustive]
 pub struct QueryBillingInvoicesForOrgResponseItemBuilder {
     amount_paid: Option<i64>,
+    billing_provider: Option<String>,
     currency: Option<String>,
     hosted_invoice_url: Option<String>,
     id: Option<String>,
@@ -80,6 +84,11 @@ pub struct QueryBillingInvoicesForOrgResponseItemBuilder {
 impl QueryBillingInvoicesForOrgResponseItemBuilder {
     pub fn amount_paid(mut self, value: i64) -> Self {
         self.amount_paid = Some(value);
+        self
+    }
+
+    pub fn billing_provider(mut self, value: impl Into<String>) -> Self {
+        self.billing_provider = Some(value.into());
         self
     }
 
@@ -151,6 +160,7 @@ impl QueryBillingInvoicesForOrgResponseItemBuilder {
     /// Consumes the builder and constructs a [`QueryBillingInvoicesForOrgResponseItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`amount_paid`](QueryBillingInvoicesForOrgResponseItemBuilder::amount_paid)
+    /// - [`billing_provider`](QueryBillingInvoicesForOrgResponseItemBuilder::billing_provider)
     /// - [`currency`](QueryBillingInvoicesForOrgResponseItemBuilder::currency)
     /// - [`id`](QueryBillingInvoicesForOrgResponseItemBuilder::id)
     /// - [`lines`](QueryBillingInvoicesForOrgResponseItemBuilder::lines)
@@ -161,6 +171,7 @@ impl QueryBillingInvoicesForOrgResponseItemBuilder {
     pub fn build(self) -> Result<QueryBillingInvoicesForOrgResponseItem, BuildError> {
         Ok(QueryBillingInvoicesForOrgResponseItem {
             amount_paid: self.amount_paid.ok_or_else(|| BuildError::missing_field("amount_paid"))?,
+            billing_provider: self.billing_provider.ok_or_else(|| BuildError::missing_field("billing_provider"))?,
             currency: self.currency.ok_or_else(|| BuildError::missing_field("currency"))?,
             hosted_invoice_url: self.hosted_invoice_url,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,

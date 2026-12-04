@@ -150,7 +150,7 @@ impl AuditClient {
             .await
     }
 
-    /// Returns a capped count of matching audit events for workspace owners and administrators.
+    /// Returns a capped count of matching audit events for workspace owners and administrators. Requires the audit-log plan feature.
     ///
     /// # Arguments
     ///
