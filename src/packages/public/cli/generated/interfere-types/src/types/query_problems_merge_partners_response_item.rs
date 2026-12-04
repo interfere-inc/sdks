@@ -65,6 +65,9 @@ pub struct QueryProblemsMergePartnersResponseItem {
     pub icon: Option<String>,
     #[serde(default)]
     pub id: String,
+    #[serde(rename = "inferenceEntitlement")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inference_entitlement: Option<String>,
     #[serde(rename = "investigationOutcome")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub investigation_outcome: Option<String>,
@@ -164,6 +167,7 @@ pub struct QueryProblemsMergePartnersResponseItemBuilder {
     has_live_findings: Option<bool>,
     icon: Option<String>,
     id: Option<String>,
+    inference_entitlement: Option<String>,
     investigation_outcome: Option<String>,
     last_error: Option<String>,
     last_seen_at: Option<f64>,
@@ -279,6 +283,11 @@ impl QueryProblemsMergePartnersResponseItemBuilder {
 
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
+        self
+    }
+
+    pub fn inference_entitlement(mut self, value: impl Into<String>) -> Self {
+        self.inference_entitlement = Some(value.into());
         self
     }
 
@@ -413,6 +422,7 @@ impl QueryProblemsMergePartnersResponseItemBuilder {
             has_live_findings: self.has_live_findings,
             icon: self.icon,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            inference_entitlement: self.inference_entitlement,
             investigation_outcome: self.investigation_outcome,
             last_error: self.last_error,
             last_seen_at: self.last_seen_at.ok_or_else(|| BuildError::missing_field("last_seen_at"))?,

@@ -38641,6 +38641,23 @@
                 "type": "string",
                 "format": "uuid"
               },
+              "inferenceEntitlement": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "investigationOutcome": {
                 "anyOf": [
                   {
@@ -38971,6 +38988,7 @@
               "hasLiveFindings",
               "icon",
               "id",
+              "inferenceEntitlement",
               "investigationOutcome",
               "lastError",
               "lastSeenAt",
@@ -39282,6 +39300,23 @@
             "id": {
               "type": "string",
               "format": "uuid"
+            },
+            "inferenceEntitlement": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "investigationOutcome": {
               "anyOf": [
@@ -43987,6 +44022,7 @@
             "hasLiveFindings",
             "icon",
             "id",
+            "inferenceEntitlement",
             "investigationOutcome",
             "lastError",
             "lastSeenAt",
@@ -44289,6 +44325,23 @@
               "id": {
                 "type": "string",
                 "format": "uuid"
+              },
+              "inferenceEntitlement": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "investigationOutcome": {
                 "anyOf": [
@@ -49679,6 +49732,7 @@
               "hasLiveFindings",
               "icon",
               "id",
+              "inferenceEntitlement",
               "investigationOutcome",
               "lastError",
               "lastSeenAt",
@@ -49986,6 +50040,23 @@
               "type": "string",
               "format": "uuid"
             },
+            "inferenceEntitlement": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "investigationOutcome": {
               "anyOf": [
                 {
@@ -50537,6 +50608,7 @@
             "hasLiveFindings",
             "icon",
             "id",
+            "inferenceEntitlement",
             "investigationOutcome",
             "lastError",
             "lastSeenAt",
@@ -50840,6 +50912,23 @@
               "type": "string",
               "format": "uuid"
             },
+            "inferenceEntitlement": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "investigationOutcome": {
               "anyOf": [
                 {
@@ -51170,6 +51259,7 @@
             "hasLiveFindings",
             "icon",
             "id",
+            "inferenceEntitlement",
             "investigationOutcome",
             "lastError",
             "lastSeenAt",
@@ -51471,6 +51561,23 @@
             "id": {
               "type": "string",
               "format": "uuid"
+            },
+            "inferenceEntitlement": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "investigationOutcome": {
               "anyOf": [
@@ -52017,6 +52124,7 @@
             "hasLiveFindings",
             "icon",
             "id",
+            "inferenceEntitlement",
             "investigationOutcome",
             "lastError",
             "lastSeenAt",
@@ -52318,6 +52426,23 @@
             "id": {
               "type": "string",
               "format": "uuid"
+            },
+            "inferenceEntitlement": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "investigationOutcome": {
               "anyOf": [
@@ -52870,6 +52995,7 @@
             "hasLiveFindings",
             "icon",
             "id",
+            "inferenceEntitlement",
             "investigationOutcome",
             "lastError",
             "lastSeenAt",
