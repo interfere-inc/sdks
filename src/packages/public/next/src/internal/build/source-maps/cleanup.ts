@@ -1,5 +1,6 @@
 import { cleanupSourceMaps } from "@interfere/build/cleanup-source-maps";
 import { mapWithConcurrency } from "@interfere/helpers/map-with-concurrency";
+import { findSourceMapUrlComment } from "@interfere/types/data/source-maps";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import type { SourceMapFile } from "./discover.js";
@@ -27,9 +28,7 @@ export async function cleanupBuildSourceMaps(
   await mapWithConcurrency(chunks, 16, async (chunk) => {
     const content = await readFile(chunk, "utf8");
 
-    const reference = /\/\/[#@]\s*sourceMappingURL=(?<sourceMap>\S+)\s*$/u.exec(
-      content,
-    )?.groups?.["sourceMap"];
+    const reference = findSourceMapUrlComment(content)?.url;
 
     if (!reference || reference.startsWith("data:")) {
       return;

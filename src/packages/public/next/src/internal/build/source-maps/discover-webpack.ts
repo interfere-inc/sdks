@@ -1,6 +1,7 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { mapWithConcurrency } from "@interfere/helpers/map-with-concurrency";
 import {
+  findSourceMapUrlComment,
   injectDebugIdIntoJs,
   readDebugIdFromJs,
 } from "@interfere/types/data/source-maps";
@@ -9,12 +10,14 @@ import { createHash } from "node:crypto";
 import { readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 
+import { z } from "zod";
+
 import type { DiscoveryResult, SourceMapFile } from "./discover.js";
 import { resolveDistDir, toPublicPath, walkDistTrees } from "./paths.js";
 
-const SOURCEMAPPING_RE = /\/\/[#@]\s*sourceMappingURL=(?<sourceMap>\S+)\s*$/u;
-
 const DISCOVERY_CONCURRENCY = 16;
+
+const mapDebugIdSchema = z.object({ debugId: z.string() });
 
 function isInsideDir(root: string, candidate: string) {
   const rel = relative(root, candidate);
@@ -52,6 +55,41 @@ export function injectDebugIdIntoMap(content: string, debugId: string) {
   return JSON.stringify(json);
 }
 
+function readMapDebugId(content: string) {
+  try {
+    return (
+      mapDebugIdSchema.safeParse(JSON.parse(content)).data?.debugId ?? null
+    );
+  } catch {
+    return null;
+  }
+}
+
+async function unreferencedMapsByDebugId(
+  absDistDir: string,
+  referenced: ReadonlySet<string | null>,
+) {
+  const mapPaths = await walkDistTrees(absDistDir, ".js.map");
+
+  const byDebugId = new Map<string, string>();
+
+  await mapWithConcurrency(
+    mapPaths.filter((mapAbs) => !referenced.has(mapAbs)),
+    DISCOVERY_CONCURRENCY,
+    async (mapAbs) => {
+      const debugId = readMapDebugId(
+        await readFile(mapAbs, "utf8").catch(() => ""),
+      );
+
+      if (debugId !== null) {
+        byDebugId.set(debugId, mapAbs);
+      }
+    },
+  );
+
+  return byDebugId;
+}
+
 export async function discoverWebpack(opts: {
   projectDir: string;
   distDir: string;
@@ -70,60 +108,55 @@ export async function discoverWebpack(opts: {
     async (jsAbs) => {
       const content = await readFile(jsAbs, "utf8");
 
-      const match = SOURCEMAPPING_RE.exec(content);
+      const sourceMap = findSourceMapUrlComment(content)?.url;
 
-      if (
-        !match?.groups?.["sourceMap"] ||
-        match.groups["sourceMap"].startsWith("data:")
-      ) {
-        return null;
-      }
-
-      const mapAbs = await resolveContainedMap(
-        absDistDir,
-        realDistDir,
+      return {
+        existingDebugId: readDebugIdFromJs(content),
         jsAbs,
-        match.groups["sourceMap"],
-      );
-
-      if (mapAbs === null) {
-        return null;
-      }
-
-      const jsPublic = toPublicPath(
-        relative(opts.projectDir, jsAbs),
-        relDistDir,
-      );
-
-      const mapPublic = toPublicPath(
-        relative(opts.projectDir, mapAbs),
-        relDistDir,
-      );
-
-      return [
-        mapPublic,
-        {
-          existingDebugId: readDebugIdFromJs(content),
-          jsAbs,
-          jsContent: content,
-          jsPublic,
-          mapAbs,
-        },
-      ] as const;
+        jsContent: content,
+        jsPublic: toPublicPath(relative(opts.projectDir, jsAbs), relDistDir),
+        mapAbs:
+          !sourceMap || sourceMap.startsWith("data:")
+            ? null
+            : await resolveContainedMap(
+                absDistDir,
+                realDistDir,
+                jsAbs,
+                sourceMap,
+              ),
+      };
     },
   );
 
+  const hiddenMaps = discovered.some(
+    (pair) => pair.mapAbs === null && pair.existingDebugId !== null,
+  )
+    ? await unreferencedMapsByDebugId(
+        absDistDir,
+        new Set(discovered.map((pair) => pair.mapAbs)),
+      )
+    : new Map<string, string>();
+
   const pairs = new Map<
     string,
-    NonNullable<(typeof discovered)[number]>[1][]
+    ((typeof discovered)[number] & { mapAbs: string })[]
   >();
 
-  for (const [mapPublic, pair] of discovered.filter(
-    (entry) => entry !== null,
-  )) {
+  for (const pair of discovered) {
+    const mapAbs = pair.mapAbs ?? hiddenMaps.get(pair.existingDebugId ?? "");
+
+    if (mapAbs === undefined) {
+      continue;
+    }
+
+    const mapPublic = toPublicPath(
+      relative(opts.projectDir, mapAbs),
+      relDistDir,
+    );
+
     const chunks = pairs.get(mapPublic) ?? [];
 
-    chunks.push(pair);
+    chunks.push({ ...pair, mapAbs });
 
     pairs.set(mapPublic, chunks);
   }

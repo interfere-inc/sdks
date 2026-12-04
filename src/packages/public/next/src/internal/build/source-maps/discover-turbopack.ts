@@ -1,5 +1,6 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { mapWithConcurrency } from "@interfere/helpers/map-with-concurrency";
+import { findSourceMapUrlComment } from "@interfere/types/data/source-maps";
 
 import { createHash } from "node:crypto";
 import { open, readFile, stat } from "node:fs/promises";
@@ -12,8 +13,6 @@ import { normalizeTurbopackServerSources } from "./turbopack-server-sources.js";
 
 const DEBUG_ID_RE = /\/\/[#@]\s*debugId=(?<debugId>[0-9a-f-]+)\s*$/mu;
 
-const SOURCE_MAPPING_URL_RE = /\/\/[#@]\s*sourceMappingURL=\S+\s*$/mu;
-
 const DISCOVERY_CONCURRENCY = 16;
 
 const DEBUG_ID_TAIL_BYTES = 64 * 1024;
@@ -21,7 +20,7 @@ const DEBUG_ID_TAIL_BYTES = 64 * 1024;
 function readChunkMarkers(text: string) {
   return {
     debugId: DEBUG_ID_RE.exec(text)?.groups?.["debugId"] ?? null,
-    referencesMap: SOURCE_MAPPING_URL_RE.test(text),
+    referencesMap: findSourceMapUrlComment(text) !== null,
   };
 }
 

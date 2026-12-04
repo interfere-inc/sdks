@@ -202,13 +202,57 @@ export function debugIdRuntimeSnippet(debugId: string) {
   return `;!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&(e._debugIds=e._debugIds||{},e._debugIds[n]="${debugId}")}catch(e){}}();`;
 }
 
-const SOURCEMAPPING_RE = /\/\/[#@]\s*sourceMappingURL=\S+\s*$/u;
-
 const SPEC_LAST_DEBUG_ID_RE =
   /\/\/# debugId=(?<id>[a-fA-F0-9-]+)(?![\s\S]*\/\/# debugId=)/mu;
 
 const RUNTIME_DEBUG_ID_RE =
   /(?<prefix>_debugIds\[[^\]]*\]=")[a-fA-F0-9-]+(?<suffix>")/gu;
+
+const COMMENT_LINE_RE = /^[\t\v\f\uFEFF\p{Zs}]*(?<comment>\/\/.*)?$/u;
+
+const SOURCE_MAPPING_URL_RE = /^\/\/[@#]\s*sourceMappingURL=(?<url>\S*?)\s*$/u;
+
+const UNSAFE_COMMENT_RE = /["'`]|\*\//u;
+
+function lineStart(source: string, end: number) {
+  return (
+    Math.max(
+      source.lastIndexOf("\n", end - 1),
+      source.lastIndexOf("\r", end - 1),
+      source.lastIndexOf("\u2028", end - 1),
+      source.lastIndexOf("\u2029", end - 1),
+    ) + 1
+  );
+}
+
+/** Finds the `sourceMappingURL` comment as ECMA-426 extracts it without parsing: from the last line up, past blank lines and other `//` comments, stopping at code. */
+export function findSourceMapUrlComment(source: string) {
+  for (let end = source.length; end > 0;) {
+    const start = lineStart(source, end);
+
+    const line = COMMENT_LINE_RE.exec(source.slice(start, end));
+
+    if (line === null) {
+      return null;
+    }
+
+    const comment = line.groups?.["comment"] ?? "";
+
+    if (UNSAFE_COMMENT_RE.test(comment)) {
+      return null;
+    }
+
+    const url = SOURCE_MAPPING_URL_RE.exec(comment)?.groups?.["url"];
+
+    if (url !== undefined) {
+      return { end, start: end - comment.length, url };
+    }
+
+    end = start - 1;
+  }
+
+  return null;
+}
 
 /**
  * Reads an existing `//# debugId=…` comment from the bundle source.
@@ -247,12 +291,12 @@ export function injectDebugIdIntoJs(content: string, debugId: string) {
       .replaceAll(RUNTIME_DEBUG_ID_RE, `$1${debugId}$2`);
   }
 
-  const match = SOURCEMAPPING_RE.exec(content);
+  const reference = findSourceMapUrlComment(content);
 
-  if (match) {
-    const before = content.slice(0, match.index).trimEnd();
+  if (reference) {
+    const before = content.slice(0, reference.start).trimEnd();
 
-    return `${before}\n${snippet}\n${debugIdComment}\n${match[0]}`;
+    return `${before}\n${snippet}\n${debugIdComment}\n${content.slice(reference.start)}`;
   }
 
   return `${content}\n${snippet}\n${debugIdComment}`;

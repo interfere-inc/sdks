@@ -1,6 +1,6 @@
-import { readFile, unlink, writeFile } from "node:fs/promises";
+import { findSourceMapUrlComment } from "@interfere/types/data/source-maps";
 
-const SOURCE_MAPPING_URL_RE = /\n?\/\/[#@]\s*sourceMappingURL=\S+\s*$/u;
+import { readFile, unlink, writeFile } from "node:fs/promises";
 
 async function failuresOf(absolute: string, operation: Promise<void>) {
   try {
@@ -25,7 +25,15 @@ async function failuresOf(absolute: string, operation: Promise<void>) {
 async function stripSourceMappingUrl(chunk: string) {
   const content = await readFile(chunk, "utf8");
 
-  await writeFile(chunk, content.replace(SOURCE_MAPPING_URL_RE, ""));
+  const reference = findSourceMapUrlComment(content);
+
+  if (reference !== null) {
+    const code = content.slice(0, reference.start).trimEnd();
+
+    const comments = content.slice(reference.end).trimEnd();
+
+    await writeFile(chunk, `${code}${comments}`);
+  }
 }
 
 export async function cleanupSourceMaps(

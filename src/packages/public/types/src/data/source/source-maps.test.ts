@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   completeSourceMapsRequest,
   debugIdRuntimeSnippet,
+  findSourceMapUrlComment,
   injectDebugIdIntoJs,
   readDebugIdFromJs,
 } from "./source-maps";
@@ -151,3 +152,48 @@ test.each(["webpack", "turbopack", "rollup", "rolldown", "tsc"])(
     ).toBe(true);
   },
 );
+
+describe(findSourceMapUrlComment, () => {
+  test("skips a debug ID comment that follows the URL", () => {
+    const source =
+      "console.log(1);\n//# sourceMappingURL=page.js.map\n//# debugId=0aa6233b-0a3f-44fa-94a2-e320212ed075\n";
+
+    expect(findSourceMapUrlComment(source)?.url).toBe("page.js.map");
+  });
+
+  test("returns the offsets of the comment itself", () => {
+    const source = "a();\r\n  //# sourceMappingURL=a.js.map  \r\n\r\n";
+    const comment = findSourceMapUrlComment(source);
+
+    expect(comment).toMatchObject({ url: "a.js.map" });
+
+    expect(source.slice(comment?.start, comment?.end)).toBe(
+      "//# sourceMappingURL=a.js.map  ",
+    );
+  });
+
+  test.each([
+    [
+      "the legacy //@ prefix",
+      "a();\n//@ sourceMappingURL=a.js.map",
+      "a.js.map",
+    ],
+    ["a line separator", "a();\u2028//# sourceMappingURL=a.js.map", "a.js.map"],
+    ["an empty URL", "a();\n//# sourceMappingURL=", ""],
+  ])("reads %s", (_name, source, url) => {
+    expect(findSourceMapUrlComment(source)?.url).toBe(url);
+  });
+
+  test.each([
+    ["code after the comment", "//# sourceMappingURL=a.js.map\na();"],
+    [
+      "a quote in a trailing comment",
+      "//# sourceMappingURL=a.js.map\n// it's done",
+    ],
+    ["a block comment close", "//# sourceMappingURL=a.js.map */"],
+    ["a template literal", "let a = `\n//# sourceMappingURL=a.js.map\n// `"],
+    ["no comment", "a();\n"],
+  ])("returns null for %s", (_name, source) => {
+    expect(findSourceMapUrlComment(source)).toBeNull();
+  });
+});

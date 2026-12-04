@@ -1,6 +1,7 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { mapWithConcurrency } from "@interfere/helpers/map-with-concurrency";
 import {
+  findSourceMapUrlComment,
   injectDebugIdIntoJs,
   readDebugIdFromJs,
 } from "@interfere/types/data/source-maps";
@@ -14,8 +15,6 @@ export { injectDebugIdIntoJs } from "@interfere/types/data/source-maps";
 const DISCOVERY_CONCURRENCY = 16;
 
 const LEADING_DOT_SLASH_RE = /^(?:\.\/)+/u;
-
-const SOURCEMAPPING_RE = /\/\/[#@]\s*sourceMappingURL=(?<sourceMap>\S+)\s*$/u;
 
 const RUNTIME_DEBUG_ID_RE =
   /_debugIds\[[^\]]+\]\s*=\s*["'`](?<id>[a-fA-F0-9-]{36})["'`]/gu;
@@ -167,12 +166,9 @@ export async function discoverByPairing(opts: DiscoverByPairingOptions) {
     async (jsAbs) => {
       const content = await readFile(jsAbs, "utf8");
 
-      const match = SOURCEMAPPING_RE.exec(content);
+      const sourceMap = findSourceMapUrlComment(content)?.url;
 
-      if (
-        !match?.groups?.["sourceMap"] ||
-        match.groups["sourceMap"].startsWith("data:")
-      ) {
+      if (!sourceMap || sourceMap.startsWith("data:")) {
         if (
           readDebugIdFromJs(content) !== null ||
           [...content.matchAll(RUNTIME_DEBUG_ID_RE)].length > 0
@@ -187,7 +183,7 @@ export async function discoverByPairing(opts: DiscoverByPairingOptions) {
         absDistDir,
         realDistDir,
         jsAbs,
-        match.groups["sourceMap"],
+        sourceMap,
       );
 
       if (mapAbs === null) {
@@ -378,7 +374,7 @@ export async function pairSourceMapsForCleanup(
     async (jsAbs) => {
       const content = await readFile(jsAbs, "utf8").catch(() => "");
 
-      const sourceMap = SOURCEMAPPING_RE.exec(content)?.groups?.["sourceMap"];
+      const sourceMap = findSourceMapUrlComment(content)?.url;
 
       if (!sourceMap || sourceMap.startsWith("data:")) {
         return null;

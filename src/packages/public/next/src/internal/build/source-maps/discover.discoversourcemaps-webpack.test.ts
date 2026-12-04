@@ -107,6 +107,69 @@ describe("discoverSourceMaps (webpack)", () => {
     expect(paths).not.toContain("_next/static/chunks/no-map.js.map");
   });
 
+  test("pairs a chunk whose sourceMappingURL comment precedes a debug ID comment", async () => {
+    const debugId = "0aa6233b-0a3f-44fa-94a2-e320212ed075";
+
+    await writeFile(
+      join(projectDir, ".next/server/chunks/sentry-injected.js"),
+      `${JS_WITH_MAP("sentry-injected.js.map")}\n//# debugId=${debugId}\n`,
+    );
+
+    await writeFile(
+      join(projectDir, ".next/server/chunks/sentry-injected.js.map"),
+      SOURCE_MAP,
+    );
+
+    const result = await discoverSourceMaps({
+      bundler: "webpack",
+      distDir: ".next",
+      projectDir,
+    });
+
+    expect(
+      result.files.find(
+        (file) => file.path === "_next/server/chunks/sentry-injected.js.map",
+      ),
+    ).toMatchObject({ debugId });
+  });
+
+  test("pairs a hidden-map chunk with the map whose debugId matches its comment", async () => {
+    const debugId = "d7e70d44-1293-40a7-a217-de36d4714d86";
+    const chunks = join(projectDir, ".next/static/chunks");
+
+    await writeFile(
+      join(chunks, "58345-hidden.js"),
+      `function hidden(){}\n//# debugId=${debugId}\n`,
+    );
+
+    await writeFile(
+      join(chunks, "58345-hidden.js.map"),
+      SOURCE_MAP.replace("{", `{"debugId":"${debugId}",`),
+    );
+
+    await writeFile(
+      join(chunks, "decoy.js.map"),
+      SOURCE_MAP.replace(
+        "{",
+        '{"debugId":"00000000-0000-4000-8000-000000000000",',
+      ),
+    );
+
+    const result = await discoverSourceMaps({
+      bundler: "webpack",
+      distDir: ".next",
+      projectDir,
+    });
+
+    expect(
+      result.files.filter((file) =>
+        file.chunkAbsolutes.includes(join(chunks, "58345-hidden.js")),
+      ),
+    ).toMatchObject([
+      { debugId, path: "_next/static/chunks/58345-hidden.js.map" },
+    ]);
+  });
+
   test("works when distDir is an absolute path", async () => {
     const absDistDir = join(projectDir, ".next");
 

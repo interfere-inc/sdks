@@ -1,4 +1,7 @@
-import { readDebugIdFromJs } from "@interfere/types/data/source-maps";
+import {
+  findSourceMapUrlComment,
+  readDebugIdFromJs,
+} from "@interfere/types/data/source-maps";
 import { mapWithConcurrency } from "@interfere/helpers/map-with-concurrency";
 
 import { readFile } from "node:fs/promises";
@@ -34,7 +37,7 @@ export async function reportUnmappedChunks(opts: {
       const content = await readFile(jsAbs, "utf8").catch(() => "");
 
       return readDebugIdFromJs(content) !== null ||
-        /(?:^|\n)[\t ]*\/\/[#@]\s*sourceMappingURL=\S+\s*$/u.test(content)
+        findSourceMapUrlComment(content) !== null
         ? relative(absDistDir, jsAbs).replaceAll("\\", "/")
         : null;
     },

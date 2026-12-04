@@ -126,3 +126,28 @@ test("strips a chunk exactly once when many maps share it", async () => {
     await rm(root, { force: true, recursive: true });
   }
 });
+
+test("strips the sourceMappingURL comment and keeps a debug ID comment after it", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "map-cleanup-"));
+
+  try {
+    const map = path.join(root, "page.js.map");
+    const chunk = path.join(root, "page.js");
+    const debugId = "//# debugId=0aa6233b-0a3f-44fa-94a2-e320212ed075";
+
+    await writeFile(map, "{}");
+
+    await writeFile(
+      chunk,
+      `a();\n//# sourceMappingURL=page.js.map\n${debugId}\n`,
+    );
+
+    await expect(
+      cleanupSourceMaps([{ absolute: map, chunkAbsolutes: [chunk] }]),
+    ).resolves.toStrictEqual([]);
+
+    await expect(readFile(chunk, "utf8")).resolves.toBe(`a();\n${debugId}`);
+  } finally {
+    await rm(root, { force: true, recursive: true });
+  }
+});
