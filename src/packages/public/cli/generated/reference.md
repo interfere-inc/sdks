@@ -1171,7 +1171,7 @@ Update a problem's editable details. Read problems.get first and preserve fields
 
 #### `interfere problems update-priority`
 
-Change a confirmed problem's priority using a value allowed by the input schema. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Change a confirmed problem's priority to LOW, MEDIUM or HIGH. A priority cannot be cleared: null is rejected with PROBLEM_PRIORITY_REQUIRED. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/problems.updatePriority`
 
