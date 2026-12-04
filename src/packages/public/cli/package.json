@@ -7,7 +7,7 @@
     "test:wire": "cargo test --locked --manifest-path generated/Cargo.toml --target-dir target --test wire_test"
   },
   "name": "@interfere/cli",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "description": "Command-line access to the Interfere API for developers and coding agents.",
   "homepage": "https://interfere.com",
   "license": "MIT",
@@ -46,6 +46,6 @@
     "node": ">=20"
   },
   "interfere": {
-    "cliSchemaHash": "bf8a7fbe03cf4a31239e8aeb78368424e49bac1e9123012d9cb0ef1884d1fba8"
+    "cliSchemaHash": "4cba6cc193088d7c9d9be6ea91c49778b7da8072d452f911abaf58ace637335b"
   }
 }

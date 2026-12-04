@@ -1,5 +1,16 @@
 # @interfere/build
 
+## 0.9.0
+
+### Minor Changes
+
+- 25d4b8f: Source-map discovery reads `sourceMappingURL` per ECMA-426 and pairs hidden maps by debug ID, so chunks with a trailing `//# debugId=` comment or no URL comment get their maps uploaded.
+
+### Patch Changes
+
+- Updated dependencies [25d4b8f]
+  - @interfere/types@11.5.0
+
 ## 0.8.0
 
 ### Minor Changes

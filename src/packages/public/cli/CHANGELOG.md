@@ -1,5 +1,12 @@
 # @interfere/cli
 
+## 1.27.0
+
+### Minor Changes
+
+- f98c3ce: Add `interfere api <method> <path>` to call any Interfere API path with your sign-in, keys and profiles, with `{workspace}` in the path replaced by your workspace, `-f` and `-F` fields, `--input`, `-H`, `--include`, `--paginate`, `--query` and `--dry-run`.
+- Regenerate CLI commands and API types from the current API schema.
+
 ## 1.26.0
 
 ### Minor Changes

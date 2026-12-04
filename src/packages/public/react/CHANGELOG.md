@@ -1,5 +1,12 @@
 # @interfere/react
 
+## 13.6.0
+
+### Patch Changes
+
+- Updated dependencies [25d4b8f]
+  - @interfere/types@11.5.0
+
 ## 13.5.0
 
 No changes in this release.
