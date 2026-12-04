@@ -1766,6 +1766,11 @@ async fn wire_problemsessions() {
 }
 
 #[tokio::test]
+async fn wire_problemquestions() {
+    run_case("problemquestions").await;
+}
+
+#[tokio::test]
 async fn wire_correctrootcause() {
     run_case("correctrootcause").await;
 }
@@ -1913,6 +1918,16 @@ async fn wire_sessionreplayindex() {
 #[tokio::test]
 async fn wire_submitproblemfeedback() {
     run_case("submitproblemfeedback").await;
+}
+
+#[tokio::test]
+async fn wire_submitaskrating() {
+    run_case("submitaskrating").await;
+}
+
+#[tokio::test]
+async fn wire_clearaskrating() {
+    run_case("clearaskrating").await;
 }
 
 #[tokio::test]
@@ -2831,6 +2846,11 @@ async fn wire_problemsessions_error() {
 }
 
 #[tokio::test]
+async fn wire_problemquestions_error() {
+    run_case("problemquestions_error").await;
+}
+
+#[tokio::test]
 async fn wire_correctrootcause_error() {
     run_case("correctrootcause_error").await;
 }
@@ -2978,6 +2998,16 @@ async fn wire_sessionreplayindex_error() {
 #[tokio::test]
 async fn wire_submitproblemfeedback_error() {
     run_case("submitproblemfeedback_error").await;
+}
+
+#[tokio::test]
+async fn wire_submitaskrating_error() {
+    run_case("submitaskrating_error").await;
+}
+
+#[tokio::test]
+async fn wire_clearaskrating_error() {
+    run_case("clearaskrating_error").await;
 }
 
 #[tokio::test]

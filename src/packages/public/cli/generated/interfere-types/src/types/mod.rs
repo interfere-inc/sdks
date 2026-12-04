@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2306 types for API operations
+//! - **Request/Response Types**: 2317 types for API operations
 //! - **Model Types**: 668 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -132,6 +132,8 @@ pub mod tiers_update_tiers_request_patch_shade;
 pub mod tiers_update_tiers_request_patch;
 pub mod feedback_submit_problem_feedback_request_accuracy;
 pub mod feedback_submit_problem_feedback_request_actionability;
+pub mod feedback_submit_ask_rating_request_rating;
+pub mod feedback_submit_ask_rating_request_reasons_item;
 pub mod feedback_submit_workspace_feedback_request_kind;
 pub mod feedback_submit_workspace_feedback_request_attachments_item;
 pub mod consumers_devices_by_end_user_devices_request_args;
@@ -2778,6 +2780,14 @@ pub mod problem_sessions_response_sessions_item_surface_id;
 pub mod problem_sessions_response_sessions_item;
 pub mod problem_sessions_response;
 pub mod submit_problem_feedback_response;
+pub mod submit_ask_rating_response;
+pub mod problem_questions_response_questions_item_action_kind;
+pub mod problem_questions_response_questions_item_status;
+pub mod problem_questions_response_questions_item_rating_value;
+pub mod problem_questions_response_questions_item_rating_reasons_item;
+pub mod problem_questions_response_questions_item_rating;
+pub mod problem_questions_response_questions_item;
+pub mod problem_questions_response;
 pub mod correct_root_cause_response;
 pub mod mark_problem_duplicate_response;
 pub mod service_activity_response_services_item;
@@ -2923,6 +2933,7 @@ pub mod create_billing_portal_request;
 pub mod create_tiers_request;
 pub mod update_tiers_request;
 pub mod submit_problem_feedback_request;
+pub mod submit_ask_rating_request;
 pub mod submit_workspace_feedback_request;
 pub mod list_invoices_request;
 pub mod by_end_user_devices_request;
@@ -3107,6 +3118,8 @@ pub use tiers_update_tiers_request_patch_shade::UpdateTiersRequestPatchShade;
 pub use tiers_update_tiers_request_patch::UpdateTiersRequestPatch;
 pub use feedback_submit_problem_feedback_request_accuracy::SubmitProblemFeedbackRequestAccuracy;
 pub use feedback_submit_problem_feedback_request_actionability::SubmitProblemFeedbackRequestActionability;
+pub use feedback_submit_ask_rating_request_rating::SubmitAskRatingRequestRating;
+pub use feedback_submit_ask_rating_request_reasons_item::SubmitAskRatingRequestReasonsItem;
 pub use feedback_submit_workspace_feedback_request_kind::SubmitWorkspaceFeedbackRequestKind;
 pub use feedback_submit_workspace_feedback_request_attachments_item::SubmitWorkspaceFeedbackRequestAttachmentsItem;
 pub use consumers_devices_by_end_user_devices_request_args::ByEndUserDevicesRequestArgs;
@@ -5753,6 +5766,14 @@ pub use problem_sessions_response_sessions_item_surface_id::ProblemSessionsRespo
 pub use problem_sessions_response_sessions_item::ProblemSessionsResponseSessionsItem;
 pub use problem_sessions_response::ProblemSessionsResponse;
 pub use submit_problem_feedback_response::SubmitProblemFeedbackResponse;
+pub use submit_ask_rating_response::SubmitAskRatingResponse;
+pub use problem_questions_response_questions_item_action_kind::ProblemQuestionsResponseQuestionsItemActionKind;
+pub use problem_questions_response_questions_item_status::ProblemQuestionsResponseQuestionsItemStatus;
+pub use problem_questions_response_questions_item_rating_value::ProblemQuestionsResponseQuestionsItemRatingValue;
+pub use problem_questions_response_questions_item_rating_reasons_item::ProblemQuestionsResponseQuestionsItemRatingReasonsItem;
+pub use problem_questions_response_questions_item_rating::ProblemQuestionsResponseQuestionsItemRating;
+pub use problem_questions_response_questions_item::ProblemQuestionsResponseQuestionsItem;
+pub use problem_questions_response::ProblemQuestionsResponse;
 pub use correct_root_cause_response::CorrectRootCauseResponse;
 pub use mark_problem_duplicate_response::MarkProblemDuplicateResponse;
 pub use service_activity_response_services_item::ServiceActivityResponseServicesItem;
@@ -5898,6 +5919,7 @@ pub use create_billing_portal_request::CreateBillingPortalRequest;
 pub use create_tiers_request::CreateTiersRequest;
 pub use update_tiers_request::UpdateTiersRequest;
 pub use submit_problem_feedback_request::SubmitProblemFeedbackRequest;
+pub use submit_ask_rating_request::SubmitAskRatingRequest;
 pub use submit_workspace_feedback_request::SubmitWorkspaceFeedbackRequest;
 pub use list_invoices_request::ListInvoicesRequest;
 pub use by_end_user_devices_request::ByEndUserDevicesRequest;

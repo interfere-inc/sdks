@@ -2744,6 +2744,23 @@
       }
     },
     {
+      "id": "problemquestions",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/problems/{problemId}/questions",
+      "params": {
+        "workspace": "workspaceSlug",
+        "problemId": "problemId"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"questions\": [\n    {\n      \"askId\": \"askId\",\n      \"question\": \"question\",\n      \"actionKind\": \"access-request\",\n      \"status\": \"pending\",\n      \"askedAt\": 1,\n      \"rating\": {\n        \"value\": \"up\",\n        \"reasons\": [\n          \"cannot_provide\"\n        ],\n        \"comment\": null\n      }\n    }\n  ]\n}"
+      }
+    },
+    {
       "id": "correctrootcause",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/problems/{problemId}/root-cause/correction",
@@ -3340,6 +3357,44 @@
         "problemId": "problemId"
       },
       "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": \"success\"\n}"
+      }
+    },
+    {
+      "id": "submitaskrating",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/problems/{problemId}/ask-ratings",
+      "params": {
+        "workspace": "workspaceSlug",
+        "problemId": "problemId"
+      },
+      "body": {
+        "askId": "askId",
+        "rating": "up"
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": \"success\"\n}"
+      }
+    },
+    {
+      "id": "clearaskrating",
+      "method": "DELETE",
+      "path": "/v3/workspaces/{workspace}/problems/{problemId}/ask-ratings/{askId}",
+      "params": {
+        "workspace": "workspaceSlug",
+        "problemId": "problemId",
+        "askId": "askId"
+      },
+      "body": null,
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,
@@ -7042,6 +7097,24 @@
       "expectError": true
     },
     {
+      "id": "problemquestions_error",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/problems/{problemId}/questions",
+      "params": {
+        "workspace": "workspaceSlug",
+        "problemId": "problemId"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "correctrootcause_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/problems/{problemId}/root-cause/correction",
@@ -7667,6 +7740,46 @@
         "problemId": "problemId"
       },
       "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "submitaskrating_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/problems/{problemId}/ask-ratings",
+      "params": {
+        "workspace": "workspaceSlug",
+        "problemId": "problemId"
+      },
+      "body": {
+        "askId": "askId",
+        "rating": "up"
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "clearaskrating_error",
+      "method": "DELETE",
+      "path": "/v3/workspaces/{workspace}/problems/{problemId}/ask-ratings/{askId}",
+      "params": {
+        "workspace": "workspaceSlug",
+        "problemId": "problemId",
+        "askId": "askId"
+      },
+      "body": null,
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,

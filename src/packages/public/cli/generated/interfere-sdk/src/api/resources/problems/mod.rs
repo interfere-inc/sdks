@@ -1500,6 +1500,67 @@ impl ProblemsClient {
             .await
     }
 
+    /// Returns each question Interfere's investigator asked about a problem, oldest first, with its status and the caller's rating if they gave one.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .problems
+    ///         .problem_questions(&"workspaceSlug".to_string(), &"problemId".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn problem_questions(
+        &self,
+        workspace: &str,
+        problem_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<ProblemQuestionsResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::GET,
+                &format!(
+                    "v3/workspaces/{}/problems/{}/questions",
+                    workspace, problem_id
+                ),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Records the root cause a workspace member established. Use this, not a timeline comment, when you have found why a problem happens: a comment does not change the problem. It supersedes the investigation's root cause, which is kept as the superseded version. Name code by repository, path and line range; never paste code. With completeEnding, an investigation that failed or is waiting for an answer completes with this root cause and its open questions are withdrawn. Refused while the investigation is running. Retry with the same request ID: a retry finishes a completion the first attempt started.
     ///
     /// # Arguments

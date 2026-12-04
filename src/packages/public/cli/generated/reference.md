@@ -389,6 +389,30 @@ Turn Problem reporting for a workspace environment on or off, by name from envir
 
 ### `interfere feedback`
 
+#### `interfere feedback clear-ask-rating`
+
+Removes the caller's thumbs up or down, with its categories and comment, from a question Interfere's investigator asked. Undo only on the user's behalf.
+
+`DELETE /v3/workspaces/{workspaceSlug}/problems/{problemId}/ask-ratings/{askId}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--problem-id` | `string (uuid)` | Yes |  |
+| `--ask-id` | `string (uuid)` | Yes |  |
+
+#### `interfere feedback submit-ask-rating`
+
+Records a thumbs up or down on a question Interfere's investigator asked about a problem, with optional categories and an optional comment. Get question ids from problemQuestions. Rate only on the user's behalf: show them the rating first and send it once they agree.
+
+`POST /v3/workspaces/{workspaceSlug}/problems/{problemId}/ask-ratings`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--problem-id` | `string (uuid)` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere feedback submit-problem-feedback`
 
 Records feedback on a problem in the workspace.
@@ -1076,6 +1100,17 @@ Returns the findings grouped into a problem with their fingerprints, representat
 Returns the problem's measured impact over the last 7 days: occurrences, distinct sessions (null when the occurrences carry none, as for server and Datasource Problems), distinct traces, recorded affected users, its first and last seen times, and a computed summary line to cite.
 
 `GET /v3/workspaces/{workspaceSlug}/problems/{problemId}/impact`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--problem-id` | `string (uuid)` | Yes |  |
+
+#### `interfere problems problem-questions`
+
+Returns each question Interfere's investigator asked about a problem, oldest first, with its status and the caller's rating if they gave one.
+
+`GET /v3/workspaces/{workspaceSlug}/problems/{problemId}/questions`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
