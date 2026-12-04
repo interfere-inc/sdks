@@ -6,7 +6,7 @@
 //! ## Type Categories
 //!
 //! - **Request/Response Types**: 2282 types for API operations
-//! - **Model Types**: 671 types for data representation
+//! - **Model Types**: 668 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
 pub mod traces_trace_detail_request_occurred_at;
@@ -229,9 +229,6 @@ pub mod conflict_error_body_zero;
 pub mod conflict_error_body_one_code;
 pub mod conflict_error_body_one;
 pub mod conflict_error_body_code_data;
-pub mod conflict_error_body_zero_data_blockers_item;
-pub mod conflict_error_body_zero_data;
-pub mod conflict_error_body_one_data;
 pub mod bad_request_error_body_code_code;
 pub mod bad_request_error_body_code;
 pub mod bad_request_error_body;
@@ -3183,9 +3180,6 @@ pub use conflict_error_body_zero::ConflictErrorBodyZero;
 pub use conflict_error_body_one_code::ConflictErrorBodyOneCode;
 pub use conflict_error_body_one::ConflictErrorBodyOne;
 pub use conflict_error_body_code_data::ConflictErrorBodyCodeData;
-pub use conflict_error_body_zero_data_blockers_item::ConflictErrorBodyZeroDataBlockersItem;
-pub use conflict_error_body_zero_data::ConflictErrorBodyZeroData;
-pub use conflict_error_body_one_data::ConflictErrorBodyOneData;
 pub use bad_request_error_body_code_code::BadRequestErrorBodyCodeCode;
 pub use bad_request_error_body_code::BadRequestErrorBodyCode;
 pub use bad_request_error_body::BadRequestErrorBody;

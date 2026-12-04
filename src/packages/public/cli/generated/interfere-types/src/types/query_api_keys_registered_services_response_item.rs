@@ -68,6 +68,11 @@ pub struct QueryApiKeysRegisteredServicesResponseItem {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub archived_at: Option<f64>,
+    #[serde(rename = "deletedAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub deleted_at: Option<f64>,
 }
 
 impl QueryApiKeysRegisteredServicesResponseItem {
@@ -99,6 +104,7 @@ pub struct QueryApiKeysRegisteredServicesResponseItemBuilder {
     paused_at: Option<f64>,
     merged_into_id: Option<String>,
     archived_at: Option<f64>,
+    deleted_at: Option<f64>,
 }
 
 impl QueryApiKeysRegisteredServicesResponseItemBuilder {
@@ -202,6 +208,11 @@ impl QueryApiKeysRegisteredServicesResponseItemBuilder {
         self
     }
 
+    pub fn deleted_at(mut self, value: f64) -> Self {
+        self.deleted_at = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryApiKeysRegisteredServicesResponseItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](QueryApiKeysRegisteredServicesResponseItemBuilder::id)
@@ -233,6 +244,7 @@ impl QueryApiKeysRegisteredServicesResponseItemBuilder {
             paused_at: self.paused_at,
             merged_into_id: self.merged_into_id,
             archived_at: self.archived_at,
+            deleted_at: self.deleted_at,
         })
     }
 }

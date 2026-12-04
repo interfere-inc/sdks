@@ -68,6 +68,11 @@ pub struct QueryServicesByIdsResponseItem {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub archived_at: Option<f64>,
+    #[serde(rename = "deletedAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub deleted_at: Option<f64>,
     #[serde(rename = "sourceDatasource")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_datasource: Option<QueryServicesByIdsResponseItemSourceDatasource>,
@@ -102,6 +107,7 @@ pub struct QueryServicesByIdsResponseItemBuilder {
     paused_at: Option<f64>,
     merged_into_id: Option<String>,
     archived_at: Option<f64>,
+    deleted_at: Option<f64>,
     source_datasource: Option<QueryServicesByIdsResponseItemSourceDatasource>,
 }
 
@@ -206,6 +212,11 @@ impl QueryServicesByIdsResponseItemBuilder {
         self
     }
 
+    pub fn deleted_at(mut self, value: f64) -> Self {
+        self.deleted_at = Some(value);
+        self
+    }
+
     pub fn source_datasource(mut self, value: QueryServicesByIdsResponseItemSourceDatasource) -> Self {
         self.source_datasource = Some(value);
         self
@@ -242,6 +253,7 @@ impl QueryServicesByIdsResponseItemBuilder {
             paused_at: self.paused_at,
             merged_into_id: self.merged_into_id,
             archived_at: self.archived_at,
+            deleted_at: self.deleted_at,
             source_datasource: self.source_datasource,
         })
     }

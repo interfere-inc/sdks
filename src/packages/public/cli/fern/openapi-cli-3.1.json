@@ -12924,6 +12924,16 @@
                   "type": "null"
                 }
               ]
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -12946,7 +12956,8 @@
             "destinationResource",
             "pausedAt",
             "mergedIntoId",
-            "archivedAt"
+            "archivedAt",
+            "deletedAt"
           ],
           "additionalProperties": false
         }
@@ -57039,6 +57050,16 @@
                     "type": "null"
                   }
                 ]
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -57061,7 +57082,8 @@
               "destinationResource",
               "pausedAt",
               "mergedIntoId",
-              "archivedAt"
+              "archivedAt",
+              "deletedAt"
             ],
             "additionalProperties": false
           },
@@ -57339,6 +57361,16 @@
                 }
               ]
             },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "sourceDatasource": {
               "anyOf": [
                 {
@@ -57425,7 +57457,8 @@
             "destinationResource",
             "pausedAt",
             "mergedIntoId",
-            "archivedAt"
+            "archivedAt",
+            "deletedAt"
           ],
           "additionalProperties": false
         }
@@ -57699,6 +57732,16 @@
                 }
               ]
             },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "sourceDatasource": {
               "anyOf": [
                 {
@@ -57785,7 +57828,8 @@
             "destinationResource",
             "pausedAt",
             "mergedIntoId",
-            "archivedAt"
+            "archivedAt",
+            "deletedAt"
           ],
           "additionalProperties": false
         }
@@ -86839,7 +86883,7 @@
       "delete": {
         "operationId": "deleteService",
         "summary": "Delete a telemetry service",
-        "description": "Deletes an OpenTelemetry service and its release history: releases, release deployments and source-map uploads. A service that apps, keys, replay sessions, findings, problems or a destination integration still refer to answers SERVICE_IN_USE, whose details list those blockers. Stored telemetry is kept, and the service is created again when telemetry with the same namespace, name and resource arrives.",
+        "description": "Deletes a telemetry service and the services merged into it. Their public keys are revoked and their integration destination, provider bindings and repository datasources are detached. Releases, release deployments, source-map uploads, replay sessions, findings and problems are kept and still name the deleted service. Telemetry with the same namespace, name and resource that arrives after the delete brings the service back, without its revoked keys or detached integration.",
         "tags": [
           "Services"
         ],
@@ -86917,123 +86961,7 @@
             "$ref": "#/components/responses/ErrorResponse_0768de99"
           },
           "409": {
-            "description": "Request conflicts with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "defined": {
-                          "const": true
-                        },
-                        "code": {
-                          "const": "SERVICE_IN_USE"
-                        },
-                        "status": {
-                          "const": 409
-                        },
-                        "message": {
-                          "type": "string",
-                          "default": "A data source that apps, keys, sessions, findings, problems or an integration still refer to can't be deleted. Its release history is deleted with it."
-                        },
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "blockers": {
-                              "type": "array",
-                              "maxItems": 6,
-                              "items": {
-                                "enum": [
-                                  "integration",
-                                  "apps",
-                                  "keys",
-                                  "sessions",
-                                  "findings",
-                                  "problems"
-                                ],
-                                "type": "string",
-                                "description": "What still refers to the service: integration (a destination resource), apps, keys (public keys), sessions (replay sessions), findings or problems."
-                              },
-                              "description": "Each kind of record that still refers to the service. Remove these before deleting it."
-                            }
-                          },
-                          "required": [
-                            "blockers"
-                          ],
-                          "title": "ServiceInUseDetails"
-                        }
-                      },
-                      "required": [
-                        "defined",
-                        "code",
-                        "status",
-                        "message",
-                        "data"
-                      ]
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "defined": {
-                          "const": true
-                        },
-                        "code": {
-                          "const": "SERVICE_RESOURCE_REQUIRED"
-                        },
-                        "status": {
-                          "const": 409
-                        },
-                        "message": {
-                          "type": "string",
-                          "default": "Several services share this namespace and name. Send resource to choose one."
-                        },
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "resources": {
-                              "type": "array",
-                              "maxItems": 50,
-                              "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ]
-                              },
-                              "description": "Resources of the services sharing this namespace and name, null for the one without a resource, at most 50."
-                            },
-                            "truncated": {
-                              "type": "boolean",
-                              "description": "True when more services share the name than resources lists."
-                            }
-                          },
-                          "required": [
-                            "resources",
-                            "truncated"
-                          ],
-                          "title": "ServiceResourceRequiredDetails"
-                        }
-                      },
-                      "required": [
-                        "defined",
-                        "code",
-                        "status",
-                        "message",
-                        "data"
-                      ]
-                    },
-                    {
-                      "$ref": "#/components/schemas/RpcUnexpectedError"
-                    }
-                  ]
-                }
-              }
-            }
+            "$ref": "#/components/responses/ErrorResponse_8fc40817"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"

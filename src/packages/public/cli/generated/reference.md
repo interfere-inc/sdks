@@ -1511,7 +1511,7 @@ Creates the service before its first telemetry, or finds the one with this names
 
 #### `interfere services delete-service`
 
-Deletes an OpenTelemetry service and its release history: releases, release deployments and source-map uploads. A service that apps, keys, replay sessions, findings, problems or a destination integration still refer to answers SERVICE_IN_USE, whose details list those blockers. Stored telemetry is kept, and the service is created again when telemetry with the same namespace, name and resource arrives.
+Deletes a telemetry service and the services merged into it. Their public keys are revoked and their integration destination, provider bindings and repository datasources are detached. Releases, release deployments, source-map uploads, replay sessions, findings and problems are kept and still name the deleted service. Telemetry with the same namespace, name and resource that arrives after the delete brings the service back, without its revoked keys or detached integration.
 
 `DELETE /v3/workspaces/{workspaceSlug}/services`
 
