@@ -23,11 +23,6 @@ path = "cli/interfere/main.rs"
 
 [features]
 default = []
-native-tls = ["reqwest/native-tls", "tokio-tungstenite/native-tls"]
-rustls = [
-  "reqwest/rustls-tls-native-roots",
-  "tokio-tungstenite/rustls-tls-native-roots",
-]
 
 [dependencies]
 anyhow = "1"
@@ -47,6 +42,7 @@ reqwest = { version = "0.12", features = [
   "multipart",
   "stream",
   "gzip",
+  "rustls-tls-native-roots-no-provider",
 ], default-features = false }
 chrono = { version = "0.4", features = ["serde"], optional = true }
 num-bigint = { version = "0.4", features = ["serde"], optional = true }
@@ -68,6 +64,7 @@ tokio = { version = "1", features = ["full"] }
 tokio-tungstenite = { version = "0.24", default-features = false, features = [
   "connect",
   "handshake",
+  "rustls-tls-native-roots",
 ] }
 tokio-util = { version = "0.7", features = ["io"] }
 tracing = "0.1"
@@ -80,20 +77,7 @@ jmespath = "0.3"
 [dependencies.interfere_sdk]
 path = "interfere-sdk"
 
-[target."cfg(target_env = \"musl\")".dependencies]
-reqwest = { version = "0.12", default-features = false, features = [
-  "rustls-tls-native-roots",
-] }
-tokio-tungstenite = { version = "0.24", default-features = false, features = [
-  "rustls-tls-native-roots",
-] }
 [target."cfg(not(target_env = \"musl\"))".dependencies]
-reqwest = { version = "0.12", default-features = false, features = [
-  "native-tls",
-] }
-tokio-tungstenite = { version = "0.24", default-features = false, features = [
-  "native-tls",
-] }
 keyring = { version = "3", features = [
   "apple-native",
   "windows-native",

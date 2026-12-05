@@ -3,6 +3,7 @@ mod custom;
 mod environment;
 mod inspect;
 mod login;
+mod tls;
 
 use std::sync::Arc;
 
@@ -57,6 +58,10 @@ fn application() -> Result<CliApp, String> {
 }
 
 fn main() {
+    if let Err(error) = tls::install() {
+        eprintln!("{error}");
+        std::process::exit(2);
+    }
     match application() {
         Ok(app) => app.run(),
         Err(error) => {
