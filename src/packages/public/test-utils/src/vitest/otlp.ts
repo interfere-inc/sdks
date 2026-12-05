@@ -17,6 +17,7 @@ const span = z.object({
   traceId: z.string(),
   spanId: z.string(),
   parentSpanId: z.string().optional(),
+  kind: z.number().optional(),
   attributes: attributes.default([]),
   events: z
     .array(z.object({ name: z.string(), attributes: attributes.default([]) }))

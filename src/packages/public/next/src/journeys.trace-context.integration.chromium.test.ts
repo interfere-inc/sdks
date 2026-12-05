@@ -9,6 +9,8 @@ import { journey } from "../test/journeys.fixture";
 
 const { delivered } = journey;
 
+const SERVER = 2;
+
 let unsampled: Awaited<ReturnType<typeof journey.app.start>>;
 
 beforeAll(async () => {
@@ -46,6 +48,28 @@ test("the managed server continues a foreign traceparent and records the Interfe
   expect(attribute(span.attributes, "interfere.session.id")).toBe(session);
 
   expect(attribute(span.attributes, "vendor")).toBeUndefined();
+});
+
+test("the managed server records exactly one SERVER span for the request, parented by the caller's client span", async () => {
+  const traceId = randomBytes(16).toString("hex");
+
+  const caller = randomBytes(8).toString("hex");
+
+  await (
+    await fetch(`${journey.host.url}/api/journey?marker=server-span-parent`, {
+      headers: { traceparent: `00-${traceId}-${caller}-01` },
+    })
+  ).text();
+
+  await delivered("server-span-parent");
+
+  await expect
+    .poll(() =>
+      exportedSpans(journey.collector.requests)
+        .filter((span) => span.traceId === traceId && span.kind === SERVER)
+        .map(({ parentSpanId }) => parentSpanId),
+    )
+    .toStrictEqual([caller]);
 });
 
 test("a route that throws under -00 still delivers its exception", async () => {
