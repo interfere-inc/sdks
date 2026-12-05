@@ -1,5 +1,9 @@
 # @interfere/cli-darwin-x64
 
+## 1.28.0
+
+No changes in this release.
+
 ## 1.27.0
 
 No changes in this release.

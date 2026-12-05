@@ -977,7 +977,7 @@ dependencies = [
 
 [[package]]
 name = "interfere-cli"
-version = "1.27.0"
+version = "1.28.0"
 dependencies = [
  "clap",
  "interfere-cli-runtime",
@@ -991,7 +991,7 @@ dependencies = [
 
 [[package]]
 name = "interfere-cli-runtime"
-version = "1.27.0"
+version = "1.28.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
