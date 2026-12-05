@@ -9,7 +9,7 @@ const createPage = nativeBrowserFixture(
   [
     http.post("*/v3/session", () => HttpResponse.json({})),
     http.post("*/v3/replay/upload/:id", async ({ request }) => {
-      await replayUploads.record(request);
+      await replayUploads.record(request, { collapseTransportResends: true });
 
       return HttpResponse.json({ objectKey: "replays/recorded.json" });
     }),

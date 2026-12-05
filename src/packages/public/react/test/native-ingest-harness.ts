@@ -57,10 +57,13 @@ afterAll(async () => {
   await rm(directory, { recursive: true, force: true });
 });
 
-export async function createHarness() {
+export async function createHarness(
+  options: { collapseTransportResends?: boolean } = {},
+) {
   const requested: string[] = [];
   const received: { path: string; body: Buffer; headers: Headers }[] = [];
   const requestedSignal = createCountSignal(requested);
+  const sentOnce = new Set<string>();
 
   let respond: () => Response | Promise<Response> = async () =>
     new HttpResponse(null, { status: 503 });
@@ -119,11 +122,24 @@ export async function createHarness() {
         });
       }
 
-      received.push({
-        path,
-        body: Buffer.from(await request.arrayBuffer()),
-        headers: request.headers,
-      });
+      const body = Buffer.from(await request.arrayBuffer());
+
+      const sentAt = request.headers.get("x-interfere-sent-at");
+
+      const stamp = `${path}\0${sentAt}\0${body.toString("base64")}`;
+
+      const resent =
+        options.collapseTransportResends === true &&
+        sentAt !== null &&
+        sentOnce.has(stamp);
+
+      sentOnce.add(stamp);
+
+      if (resent) {
+        return respond();
+      }
+
+      received.push({ path, body, headers: request.headers });
 
       requested.push(path);
 

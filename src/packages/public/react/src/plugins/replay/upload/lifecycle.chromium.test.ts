@@ -1,6 +1,13 @@
 import { expect, onTestFinished, test } from "vitest";
 import { HttpResponse } from "msw";
+import type { Page } from "playwright";
 import { createHarness } from "../../../../test/native-ingest-harness.js";
+import {
+  holdReplayDrainLock,
+  startupDrainSettled,
+} from "../../../../test/drain-lock.js";
+
+type Runtime = Awaited<ReturnType<typeof createHarness>>;
 
 const body = JSON.stringify([
   { type: 2, timestamp: 123, data: "customer-view" },
@@ -9,7 +16,7 @@ const body = JSON.stringify([
 test.each([408, 429, 500, 502, 504])(
   "a replay rejected with HTTP %i recovers after reload with its exact payload and attribution",
   async (status) => {
-    const runtime = await createHarness();
+    const runtime = await createHarness({ collapseTransportResends: true });
 
     runtime.setResponse(() => new HttpResponse(null, { status }));
 
@@ -21,8 +28,9 @@ test.each([408, 429, 500, 502, 504])(
       body,
     );
 
-    expect(runtime.received).toHaveLength(1);
+    await startupDrainSettled(runtime.page, runtime.origin);
 
+    const delivered = runtime.received.length;
     const [first] = runtime.received;
 
     expect(first?.body.toString()).toBe(body);
@@ -39,9 +47,9 @@ test.each([408, 429, 500, 502, 504])(
       .poll(async () => runtime.page.evaluate(() => localStorage.length))
       .toBe(0);
 
-    expect(runtime.received).toHaveLength(2);
+    expect(runtime.received).toHaveLength(delivered + 1);
 
-    const [, second] = runtime.received;
+    const second = runtime.received[delivered];
 
     expect(second?.body).toStrictEqual(first?.body);
     expect(second?.path).toBe("/v3/replay/upload/original-session");
@@ -65,7 +73,7 @@ test.each([
 ])(
   "terminal replay HTTP $status is removed and classified as $result",
   async ({ status, result }) => {
-    const runtime = await createHarness();
+    const runtime = await createHarness({ collapseTransportResends: true });
 
     runtime.setResponse(() => new HttpResponse(null, { status }));
 
@@ -101,7 +109,7 @@ test.each([
 );
 
 test("an offline page retains replay for navigation and the next page delivers it", async () => {
-  const runtime = await createHarness();
+  const runtime = await createHarness({ collapseTransportResends: true });
 
   await runtime.page.goto(`${runtime.origin}/replay-carryover`);
 
@@ -156,6 +164,10 @@ test("two pages recover one retained replay under a shared browser lock without 
     ).scope;
   });
 
+  await startupDrainSettled(runtime.page, runtime.origin);
+
+  const delivered = runtime.received.length;
+
   await runtime.page.goto("about:blank");
 
   const acknowledged = Promise.withResolvers<Response>();
@@ -173,7 +185,7 @@ test("two pages recover one retained replay under a shared browser lock without 
     other.goto(`${runtime.origin}/replay-carryover`),
   ]);
 
-  await runtime.requestedReached(2);
+  await runtime.requestedReached(delivered + 1);
 
   acknowledged.resolve(HttpResponse.json({}));
 
@@ -188,28 +200,41 @@ test("two pages recover one retained replay under a shared browser lock without 
     );
   }, scope);
 
-  expect(runtime.received).toHaveLength(2);
-  expect(runtime.received[1]?.body).toStrictEqual(runtime.received[0]?.body);
+  expect(runtime.received).toHaveLength(delivered + 1);
+
+  expect(runtime.received[delivered]?.body).toStrictEqual(
+    runtime.received[0]?.body,
+  );
 });
 
-test("changing the collector destination cannot drain another destination's retained replay", async () => {
-  const runtime = await createHarness();
+const foreignDestination = "https://different-collector.invalid";
 
+async function retainThenChangeDestination(
+  runtime: Runtime,
+  holder: Page | undefined,
+) {
   await runtime.page.goto(`${runtime.origin}/replay-carryover`);
 
   await runtime.page.evaluate(async () =>
     globalThis.replayCarryoverFixture.send(),
   );
 
+  await holder?.close();
+
+  await startupDrainSettled(runtime.page, runtime.origin);
+
+  const delivered = runtime.received.length;
+
   await runtime.page.goto(
-    `${runtime.origin}/replay-carryover?destination=${encodeURIComponent("https://different-collector.invalid")}`,
+    `${runtime.origin}/replay-carryover?destination=${encodeURIComponent(foreignDestination)}`,
   );
 
-  await expect(runtime.page.evaluate(() => localStorage.length)).resolves.toBe(
-    1,
-  );
+  await startupDrainSettled(runtime.page, foreignDestination);
 
-  expect(runtime.received).toHaveLength(1);
+  const foreign = {
+    received: runtime.received.length,
+    retained: await runtime.page.evaluate(() => localStorage.length),
+  };
 
   runtime.setResponse(() => HttpResponse.json({}));
 
@@ -219,11 +244,33 @@ test("changing the collector destination cannot drain another destination's reta
     .poll(async () => runtime.page.evaluate(() => localStorage.length))
     .toBe(0);
 
-  expect(runtime.received).toHaveLength(2);
+  return { delivered, foreign, recovered: runtime.received.length };
+}
+
+test("changing the collector destination cannot drain another destination's retained replay", async () => {
+  const runtime = await createHarness({ collapseTransportResends: true });
+
+  const seen = await retainThenChangeDestination(runtime, undefined);
+
+  expect(seen.foreign).toStrictEqual({ received: seen.delivered, retained: 1 });
+  expect(seen.recovered).toBe(seen.delivered + 1);
+});
+
+test("changing the collector destination cannot drain another destination's retained replay while the first page's startup drain waits on another page", async () => {
+  const runtime = await createHarness({ collapseTransportResends: true });
+
+  const seen = await retainThenChangeDestination(
+    runtime,
+    await holdReplayDrainLock(runtime.context, runtime.origin),
+  );
+
+  expect(seen.delivered).toBe(2);
+  expect(seen.foreign).toStrictEqual({ received: seen.delivered, retained: 1 });
+  expect(seen.recovered).toBe(seen.delivered + 1);
 });
 
 test("corrupt and expired retained replay is discarded while a valid later segment still drains", async () => {
-  const runtime = await createHarness();
+  const runtime = await createHarness({ collapseTransportResends: true });
 
   await runtime.page.goto(`${runtime.origin}/replay-carryover`);
 
@@ -232,6 +279,10 @@ test("corrupt and expired retained replay is discarded while a valid later segme
       globalThis.replayCarryoverFixture.send({ body: payload }),
     body,
   );
+
+  await startupDrainSettled(runtime.page, runtime.origin);
+
+  const delivered = runtime.received.length;
 
   await runtime.page.goto(`${runtime.origin}/replay-carryover?allowed=false`);
 
@@ -281,12 +332,12 @@ test("corrupt and expired retained replay is discarded while a valid later segme
     .poll(async () => runtime.page.evaluate(() => localStorage.length))
     .toBe(0);
 
-  expect(runtime.received).toHaveLength(2);
-  expect(runtime.received[1]?.body.toString()).toBe(body);
+  expect(runtime.received).toHaveLength(delivered + 1);
+  expect(runtime.received[delivered]?.body.toString()).toBe(body);
 });
 
 test("queued segments keep their distinct session and segment identities through recovery", async () => {
-  const runtime = await createHarness();
+  const runtime = await createHarness({ collapseTransportResends: true });
 
   await runtime.page.goto(`${runtime.origin}/replay-carryover`);
 
@@ -303,6 +354,8 @@ test("queued segments keep their distinct session and segment identities through
       segmentId: 8,
     });
   });
+
+  await startupDrainSettled(runtime.page, runtime.origin);
 
   const before = runtime.received.length;
 

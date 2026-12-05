@@ -15,13 +15,31 @@ const uploads: {
 const uploadSignal = createCountSignal(uploads);
 const uploadMatchSignal = createMatchSignal(uploads);
 const requestSignal = createCountSignal(requests);
+const sentOnce = new Set<string>();
 
-async function record(request: Request) {
+async function record(
+  request: Request,
+  options: { collapseTransportResends?: boolean } = {},
+) {
+  const bytes = new Uint8Array(await request.clone().arrayBuffer());
+
+  const sentAt = request.headers.get("x-interfere-sent-at");
+  const stamp = `${request.url}\0${sentAt}\0${bytes.join(",")}`;
+
+  const resent =
+    options.collapseTransportResends === true &&
+    sentAt !== null &&
+    sentOnce.has(stamp);
+
+  sentOnce.add(stamp);
+
+  if (resent) {
+    return;
+  }
+
   requests.push(request);
 
   requestSignal.notify();
-
-  const bytes = new Uint8Array(await request.clone().arrayBuffer());
 
   const text = new TextDecoder().decode(
     request.headers.get("content-encoding") === "gzip"
@@ -53,6 +71,8 @@ async function record(request: Request) {
 export const replayUploadUrl = "https://replay.invalid/v3/replay/upload/:id";
 
 function reset() {
+  sentOnce.clear();
+
   requests.length = 0;
 
   uploads.length = 0;
