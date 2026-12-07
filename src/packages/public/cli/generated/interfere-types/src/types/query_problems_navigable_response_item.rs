@@ -114,8 +114,8 @@ pub struct QueryProblemsNavigableResponseItem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sequence: Option<i64>,
     #[serde(rename = "serviceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub service_id: Option<String>,
+    #[serde(default)]
+    pub service_id: String,
     pub status: QueryProblemsNavigableResponseItemStatus,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -415,6 +415,7 @@ impl QueryProblemsNavigableResponseItemBuilder {
     /// - [`id`](QueryProblemsNavigableResponseItemBuilder::id)
     /// - [`last_seen_at`](QueryProblemsNavigableResponseItemBuilder::last_seen_at)
     /// - [`organization_id`](QueryProblemsNavigableResponseItemBuilder::organization_id)
+    /// - [`service_id`](QueryProblemsNavigableResponseItemBuilder::service_id)
     /// - [`status`](QueryProblemsNavigableResponseItemBuilder::status)
     /// - [`created_at`](QueryProblemsNavigableResponseItemBuilder::created_at)
     /// - [`updated_at`](QueryProblemsNavigableResponseItemBuilder::updated_at)
@@ -454,7 +455,7 @@ impl QueryProblemsNavigableResponseItemBuilder {
             regression_probability: self.regression_probability,
             resolved_at: self.resolved_at,
             sequence: self.sequence,
-            service_id: self.service_id,
+            service_id: self.service_id.ok_or_else(|| BuildError::missing_field("service_id"))?,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             title: self.title,
             title_tainted_at: self.title_tainted_at,

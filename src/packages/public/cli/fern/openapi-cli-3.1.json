@@ -18161,22 +18161,8 @@
               "maximum": 9007199254740991
             },
             "serviceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string",
+              "format": "uuid"
             },
             "status": {
               "enum": [
@@ -39948,22 +39934,8 @@
                 ]
               },
               "serviceId": {
-                "anyOf": [
-                  {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
+                "type": "string",
+                "format": "uuid"
               },
               "status": {
                 "enum": [
@@ -40608,22 +40580,8 @@
               ]
             },
             "serviceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string",
+              "format": "uuid"
             },
             "status": {
               "enum": [
@@ -45632,22 +45590,8 @@
                 ]
               },
               "serviceId": {
-                "anyOf": [
-                  {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
+                "type": "string",
+                "format": "uuid"
               },
               "status": {
                 "enum": [
@@ -51363,22 +51307,8 @@
               ]
             },
             "serviceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string",
+              "format": "uuid"
             },
             "status": {
               "enum": [
@@ -52253,22 +52183,8 @@
               ]
             },
             "serviceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string",
+              "format": "uuid"
             },
             "status": {
               "enum": [
@@ -52903,22 +52819,8 @@
               ]
             },
             "serviceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string",
+              "format": "uuid"
             },
             "status": {
               "enum": [
@@ -53786,22 +53688,8 @@
               ]
             },
             "serviceId": {
-              "anyOf": [
-                {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string",
+              "format": "uuid"
             },
             "status": {
               "enum": [

@@ -35,8 +35,8 @@ pub struct QueryFindingsListByProblemResponseItem {
     #[serde(default)]
     pub retry_count: i64,
     #[serde(rename = "serviceId")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub service_id: Option<String>,
+    #[serde(default)]
+    pub service_id: String,
     pub status: QueryFindingsListByProblemResponseItemStatus,
     #[serde(rename = "topInAppFile")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -180,6 +180,7 @@ impl QueryFindingsListByProblemResponseItemBuilder {
     /// - [`last_seen_at`](QueryFindingsListByProblemResponseItemBuilder::last_seen_at)
     /// - [`organization_id`](QueryFindingsListByProblemResponseItemBuilder::organization_id)
     /// - [`retry_count`](QueryFindingsListByProblemResponseItemBuilder::retry_count)
+    /// - [`service_id`](QueryFindingsListByProblemResponseItemBuilder::service_id)
     /// - [`status`](QueryFindingsListByProblemResponseItemBuilder::status)
     /// - [`created_at`](QueryFindingsListByProblemResponseItemBuilder::created_at)
     /// - [`updated_at`](QueryFindingsListByProblemResponseItemBuilder::updated_at)
@@ -195,7 +196,7 @@ impl QueryFindingsListByProblemResponseItemBuilder {
             problem_id: self.problem_id,
             release_id: self.release_id,
             retry_count: self.retry_count.ok_or_else(|| BuildError::missing_field("retry_count"))?,
-            service_id: self.service_id,
+            service_id: self.service_id.ok_or_else(|| BuildError::missing_field("service_id"))?,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             top_in_app_file: self.top_in_app_file,
             top_in_app_function: self.top_in_app_function,
