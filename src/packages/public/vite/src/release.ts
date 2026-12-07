@@ -66,6 +66,10 @@ const releaseUploadConflictSchema = z.object({
   code: z.literal("RELEASE_UPLOAD_CONFLICT"),
 });
 
+const releaseServiceRequiredSchema = z.object({
+  code: z.literal("RELEASE_SERVICE_REQUIRED"),
+});
+
 const RELEASE_ATTEMPTS = 2;
 
 const PERMANENT_STATUS = (status: number) =>
@@ -75,6 +79,23 @@ async function readReceipt(projectDir: string, receipt: string) {
   return receiptSchema.parse(
     JSON.parse(await readFile(path.resolve(projectDir, receipt), "utf8")),
   );
+}
+
+async function readReleasesConfig(client: InterfereClient) {
+  try {
+    return await client.releases.getReleasesConfig({
+      abortSignal: AbortSignal.timeout(RELEASE_REQUEST_BUDGET_MS),
+    });
+  } catch (error) {
+    if (
+      error instanceof InterfereError &&
+      releaseServiceRequiredSchema.safeParse(error.body).success
+    ) {
+      return null;
+    }
+
+    throw error;
+  }
 }
 
 async function discover(distDir: string, projectDir: string) {
@@ -160,9 +181,7 @@ export async function releaseBuildOutput(options: ReleaseBuildOutputOptions) {
   let releaseToken: string | null = null;
 
   const release = async () => {
-    const releasesConfig = await client.releases.getReleasesConfig({
-      abortSignal: AbortSignal.timeout(RELEASE_REQUEST_BUDGET_MS),
-    });
+    const releasesConfig = await readReleasesConfig(client);
 
     const registeredRelease = createReleaseResponse.parse(
       await client.releases.createRelease(

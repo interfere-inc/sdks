@@ -9,7 +9,12 @@ import {
 } from "./internal/build-marker-guard.js";
 import { PRODUCER_VERSION } from "./internal/version.js";
 
-export { capture, continueTrace, span } from "@interfere/react/api";
+export {
+  capture,
+  continueTrace,
+  linkErrorToResponse,
+  span,
+} from "@interfere/react/api";
 
 export type { Kernel, KernelOptions } from "@interfere/react/internal/kernel";
 

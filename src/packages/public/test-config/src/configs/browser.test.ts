@@ -58,6 +58,7 @@ export default async function setup(project) {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   project.provide("setupEndpoint", "http://127.0.0.1:" + server.address().port);
+  project.provide("networkAllowOrigins", ["http://127.0.0.1:" + server.address().port]);
   return () => new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
 }
 `,
@@ -151,6 +152,57 @@ test("imports after global setup has provided its endpoint", async () => {
 `,
     );
 
+    await writeFile(
+      join(directory, "unmocked.browser.test.ts"),
+      `
+import { expect, test } from "vitest";
+test("swallows the error an unmocked outbound request raises", async () => {
+  const outcome = await fetch("https://api.unmocked.example.com/v1").then(() => "answered", () => "rejected");
+  expect(["answered", "rejected"]).toContain(outcome);
+});
+test("a later test is unaffected by the earlier unmocked request", () => {
+  expect(1 + 1).toBe(2);
+});
+`,
+    );
+
+    await writeFile(
+      join(directory, "media.browser.test.ts"),
+      `
+import { expect, test } from "vitest";
+import { stubMedia } from "@interfere/test-config/browser-image-stubs";
+stubMedia("https://media.fixture.example.com/*");
+function load(src) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve("loaded");
+    image.onerror = () => resolve("failed");
+    image.src = src;
+  });
+}
+test("answers a stubbed image in the first test", async () => {
+  await expect(load("https://media.fixture.example.com/first.png")).resolves.toBe("loaded");
+});
+test("answers a stubbed image in the second test, after the per-test reset", async () => {
+  await expect(load("https://media.fixture.example.com/second.png")).resolves.toBe("loaded");
+});
+test("answers a stubbed image in the third test", async () => {
+  await expect(load("https://media.fixture.example.com/third.png")).resolves.toBe("loaded");
+});
+`,
+    );
+
+    await writeFile(
+      join(directory, "reserved.browser.test.ts"),
+      `
+import { test } from "vitest";
+test("swallows the error an unmocked request to a reserved host raises", async () => {
+  await fetch("https://api.billing.test/v1").catch(() => "rejected");
+});
+test("a later test is unaffected", () => {});
+`,
+    );
+
     const runner = await phase(
       "createVitest",
       createVitest({
@@ -185,6 +237,18 @@ test("imports after global setup has provided its endpoint", async () => {
             state: module.state(),
             errors: module.errors().map(({ message }) => message),
             tests: [...module.children.allTests()].length,
+            failures: [...module.children.allTests()].flatMap((leaf) => {
+              const outcome = leaf.result();
+
+              return outcome.state === "failed"
+                ? [
+                    {
+                      test: leaf.name,
+                      messages: outcome.errors.map(({ message }) => message),
+                    },
+                  ]
+                : [];
+            }),
           }))
           .toSorted((left, right) => left.name.localeCompare(right.name)),
         exitCode: process.exitCode ?? 0,
@@ -214,22 +278,64 @@ test("collects the browser test after global setup and applies viewport override
       state: "passed",
       errors: [],
       tests: 1,
+      failures: [],
     },
     {
       name: "isolation.browser.test.ts",
       state: "passed",
       errors: [],
       tests: 7,
+      failures: [],
+    },
+    {
+      name: "media.browser.test.ts",
+      state: "passed",
+      errors: [],
+      tests: 3,
+      failures: [],
+    },
+    {
+      name: "reserved.browser.test.ts",
+      state: "failed",
+      errors: [],
+      tests: 2,
+      failures: [
+        {
+          test: "swallows the error an unmocked request to a reserved host raises",
+          messages: [
+            expect.stringContaining(
+              "Unexpected network requests: GET https://api.billing.test/v1",
+            ),
+          ],
+        },
+      ],
     },
     {
       name: "startup.browser.test.ts",
       state: "passed",
       errors: [],
       tests: 1,
+      failures: [],
+    },
+    {
+      name: "unmocked.browser.test.ts",
+      state: "failed",
+      errors: [],
+      tests: 2,
+      failures: [
+        {
+          test: "swallows the error an unmocked outbound request raises",
+          messages: [
+            expect.stringContaining(
+              "Unexpected network requests: GET https://api.unmocked.example.com/v1",
+            ),
+          ],
+        },
+      ],
     },
   ]);
 
-  expect(run.exitCode).toBe(0);
+  expect(run.exitCode).toBe(1);
 });
 
 test("does not prewarm the browser before global setup", () => {

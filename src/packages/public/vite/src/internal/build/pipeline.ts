@@ -24,7 +24,7 @@ export interface ReleasePipelineInput {
   producerVersion: string;
   releaseSlug: ReleaseSlug;
   service?: CreateReleaseRequest["service"];
-  releasesConfig: Interfere.ReleasesConfigResponse;
+  releasesConfig: Interfere.ReleasesConfigResponse | null;
   registeredRelease?: CreateReleaseResponse | undefined;
   capturePublication?: boolean;
   uploadSourceMaps: boolean;

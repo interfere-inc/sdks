@@ -7,6 +7,7 @@ import type { InMemorySpanExporter } from "@opentelemetry/sdk-trace";
 import { setupErrorsPlugin } from "../../test/fixtures/errors.test-utils.js";
 
 import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { server } from "vitest/browser";
 
 const ANY_VIEW_ID: unknown = expect.any(String);
 
@@ -142,23 +143,37 @@ test("redacts sensitive values in resource-load messages by default", async () =
   expect(JSON.stringify(attributes)).not.toContain("signed-secret");
 });
 
+const engine = server.browser === "webkit" ? "webkit" : "gecko-or-blink";
+
+const timing = {
+  "interfere.load.duration_ms": ANY_NUMBER,
+  "interfere.load.transfer_size": ANY_NUMBER,
+};
+
 test.each([
   {
     name: "an HTTP error status",
     respond: () => new HttpResponse("missing", { status: 404 }),
-    outcome: {
-      "interfere.load.failure": "http_status",
-      "http.response.status_code": 404,
+    outcomes: {
+      "gecko-or-blink": {
+        ...timing,
+        "interfere.load.failure": "http_status",
+        "http.response.status_code": 404,
+      },
+      webkit: { ...timing, "interfere.load.failure": "no_status" },
     },
   },
   {
     name: "a network error",
     respond: () => HttpResponse.error(),
-    outcome: { "interfere.load.failure": "no_status" },
+    outcomes: {
+      "gecko-or-blink": { ...timing, "interfere.load.failure": "no_status" },
+      webkit: { "interfere.load.failure": "no_timing_entry" },
+    },
   },
 ])(
   "records the browser's load outcome for $name",
-  async ({ name, respond, outcome }) => {
+  async ({ name, respond, outcomes }) => {
     const url = `${location.origin}/chunks/${name.replaceAll(" ", "-")}.js`;
     const element = document.createElement("script");
 
@@ -186,9 +201,7 @@ test.each([
     expect(JSON.parse(String(serialized))).toStrictEqual({
       url,
       "interfere.resource.tag": "script",
-      "interfere.load.duration_ms": ANY_NUMBER,
-      "interfere.load.transfer_size": ANY_NUMBER,
-      ...outcome,
+      ...outcomes[engine],
     });
   },
 );

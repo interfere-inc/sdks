@@ -39,6 +39,7 @@ export const browser = (
   launchOptions: NonNullable<
     Parameters<typeof playwright>[0]
   >["launchOptions"] = {},
+  { network = true }: { network?: boolean } = {},
 ) => {
   const options: NonNullable<Parameters<typeof playwright>[0]> = {
     launchOptions,
@@ -84,6 +85,13 @@ export const browser = (
           },
           include: ["**/!(*.visual).browser.test.{ts,tsx}"],
           setupFiles: [
+            ...(network
+              ? [
+                  fileURLToPath(
+                    new URL("../browser/browser-network.ts", import.meta.url),
+                  ),
+                ]
+              : []),
             fileURLToPath(
               new URL("../browser/browser-page-events.ts", import.meta.url),
             ),

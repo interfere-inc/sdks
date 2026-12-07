@@ -44,11 +44,12 @@ When the API definition or the Fern configuration changes, regenerate it (this
 builds the pinned generator image with Docker) and commit the result:
 
 ```sh
-bunx turbo run generate --filter=@interfere/javascript
+bunx turbo run generate --filter=@interfere/javascript -- --write
 ```
 
-CI regenerates the client on every run and fails when the committed `src/`
-differs from the generator's output. Do not edit files under `src/` by hand.
+Without `--write`, `generate` fails when the generator's output differs from the
+committed `src/`, so Turbo never caches an output that disagrees with the
+commit. CI runs it that way on every run. Do not edit files under `src/` by hand.
 
 ## Service identity
 

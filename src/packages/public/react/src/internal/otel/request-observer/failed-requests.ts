@@ -3,10 +3,26 @@ import type { SpanContext } from "@opentelemetry/api";
 
 const failedRequests = new WeakMap<object, SpanContext>();
 
+const responseRequests = new WeakMap<Response, SpanContext>();
+
 // oxlint-disable-next-line anti-slop/no-unknown-parameters -- Fetch rejects with any JavaScript value; only objects can key the registry.
 export function rememberFailedRequest(error: unknown, span: SpanContext) {
   if (error instanceof Object) {
     failedRequests.set(error, span);
+  }
+}
+
+export function rememberResponseRequest(response: Response, span: SpanContext) {
+  responseRequests.set(response, span);
+}
+
+/** Joins a later capture of `error` to the request span that returned `response`; a response no instrumented request returned links nothing. */
+// oxlint-disable-next-line anti-slop/no-unknown-parameters -- Applications throw arbitrary values decoded from a failed response.
+export function linkFailedResponse(error: unknown, response: Response) {
+  const span = responseRequests.get(response);
+
+  if (span) {
+    rememberFailedRequest(error, span);
   }
 }
 

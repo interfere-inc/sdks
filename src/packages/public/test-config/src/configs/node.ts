@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { configDefaults, defineProject, mergeConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
 
@@ -11,6 +12,7 @@ export const node = (overrides: ViteUserConfig = {}) =>
         test: {
           env: {
             WRANGLER_BUILD_CONDITIONS: "workerd,worker,browser",
+            CLOUDFLARE_CF_FETCH_ENABLED: "false",
           },
           fsModuleCache: true,
           exclude: [
@@ -20,6 +22,11 @@ export const node = (overrides: ViteUserConfig = {}) =>
             "**/*.contract.test.ts",
           ],
           include: ["**/*.test.{ts,tsx}"],
+          setupFiles: [
+            fileURLToPath(
+              new URL("../network/node-network-guard.ts", import.meta.url),
+            ),
+          ],
         },
       }),
     ),

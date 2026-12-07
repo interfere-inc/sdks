@@ -7,12 +7,15 @@ import { dirname, relative, resolve } from "node:path";
 import { z } from "zod";
 
 import { selection } from "./selection.ts";
+import { keepSharedTestcontainersSession } from "./testcontainers-session.ts";
 
 if (process.env["TESTCONTAINERS_RYUK_DISABLED"] === "true") {
   throw new Error(
     "Testcontainers cleanup is disabled. Unset TESTCONTAINERS_RYUK_DISABLED before running tests so Ryuk can remove containers and host-port forwarders after the test process exits.",
   );
 }
+
+keepSharedTestcontainersSession();
 
 const packageArgs = (variable: string) => {
   const { name } = z

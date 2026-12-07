@@ -1,7 +1,8 @@
 diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
+index fbd1de0a21..cdab0734ab 100644
 --- a/dist/pool/index.mjs
 +++ b/dist/pool/index.mjs
-@@ -53719,18 +53719,7 @@
+@@ -153,18 +153,7 @@ function get_escaped_char(char) {
  }
  /** @param {string} str */
  function stringify_string(str) {
@@ -20,8 +21,8 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
 +	return JSON.stringify(str).replace(/[<\u2028\u2029]/g, get_escaped_char);
  }
  /** @param {Record<string | symbol, any>} object */
- function enumerable_symbols(object$1) {
-@@ -78786,6 +78775,8 @@
+ function enumerable_symbols(object) {
+@@ -15765,6 +15754,8 @@ async function parseCustomPoolOptions(project, rootPath, value, mode, envDir, de
  	const options = WorkersPoolOptionsSchema.parse(value);
  	options.miniflare ??= {};
  	const miniflareModuleRules = options.miniflare.modulesRules;
@@ -30,7 +31,7 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
  	const errorRef = {};
  	const workers = options.miniflare?.workers;
  	const rootPathOption = getRootPath(options.miniflare);
-@@ -78795,6 +78786,8 @@
+@@ -15774,6 +15765,8 @@ async function parseCustomPoolOptions(project, rootPath, value, mode, envDir, de
  	} catch (e) {
  		coalesceZodErrors(errorRef, e);
  	}
@@ -39,12 +40,12 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
  	options.miniflare.rootPath = rootPath;
  	options.miniflare.workers = [];
  	if (workers !== void 0) options.miniflare.workers = workers.map((worker, i) => {
-@@ -78987,11 +78980,22 @@
+@@ -15965,11 +15958,22 @@ function inlineCachedModule(module, cacheContents) {
  		code
  	};
  }
-+function isCachedModule(module$1) {
-+	return module$1 !== null && typeof module$1 === "object" && module$1.cached === true && typeof module$1.tmp === "string";
++function isCachedModule(module) {
++	return module !== null && typeof module === "object" && module.cached === true && typeof module.tmp === "string";
 +}
 +/**
 +* Byte budget for module code inlined into one `fetchWarmModules()` reply.
@@ -63,18 +64,22 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
  */
  function inlineCachedModules(response) {
  	const cacheContents = /* @__PURE__ */ new Map();
-@@ -79002,19 +79006,48 @@
+@@ -15980,18 +15984,47 @@ function inlineCachedModules(response) {
  		return response;
  	}
  	if (inlined !== response || response === null || typeof response !== "object" || Array.isArray(response)) return inlined;
 -	let hasCachedModules = false;
+-	const entries = Object.entries(response).flatMap(([specifier, module]) => {
 +	const sizes = /* @__PURE__ */ new Map();
-+	for (const module$1 of Object.values(response)) {
-+		if (!isCachedModule(module$1) || sizes.has(module$1.tmp)) continue;
-+		try {
-+			sizes.set(module$1.tmp, fs.statSync(module$1.tmp).size);
++	for (const module of Object.values(response)) {
++		if (!isCachedModule(module) || sizes.has(module.tmp)) continue;
+ 		try {
+-			const inlinedModule = inlineCachedModule(module, cacheContents);
+-			hasCachedModules ||= inlinedModule !== module;
+-			return [[specifier, inlinedModule]];
++			sizes.set(module.tmp, fs.statSync(module.tmp).size);
 +		} catch {
-+			sizes.set(module$1.tmp, Infinity);
++			sizes.set(module.tmp, Infinity);
 +		}
 +	}
 +	if (sizes.size === 0) return response;
@@ -85,14 +90,11 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
 +		budget -= size;
 +		keep.add(tmp);
 +	}
- 	const entries = Object.entries(response).flatMap(([specifier, module$1]) => {
-+		if (!isCachedModule(module$1)) return [[specifier, module$1]];
-+		if (!keep.has(module$1.tmp)) return [];
- 		try {
--			const inlinedModule = inlineCachedModule(module$1, cacheContents);
--			hasCachedModules ||= inlinedModule !== module$1;
--			return [[specifier, inlinedModule]];
-+			return [[specifier, inlineCachedModule(module$1, cacheContents)]];
++	const entries = Object.entries(response).flatMap(([specifier, module]) => {
++		if (!isCachedModule(module)) return [[specifier, module]];
++		if (!keep.has(module.tmp)) return [];
++		try {
++			return [[specifier, inlineCachedModule(module, cacheContents)]];
  		} catch {
 -			hasCachedModules = true;
  			return [];
@@ -102,23 +104,22 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
 +	return Object.fromEntries(entries);
 +}
 +const INLINE_SOURCE_MAP = "//# sourceMappingURL=data:application/json";
-+function stripDependencySourceMap(module$1) {
-+	if (module$1 === null || typeof module$1 !== "object" || typeof module$1.code !== "string" || typeof module$1.file !== "string" || !module$1.file.includes("/node_modules/")) return module$1;
-+	const start = module$1.code.lastIndexOf(INLINE_SOURCE_MAP);
-+	return start === -1 ? module$1 : {
-+		...module$1,
-+		code: module$1.code.slice(0, start)
++function stripDependencySourceMap(module) {
++	if (module === null || typeof module !== "object" || typeof module.code !== "string" || typeof module.file !== "string" || !module.file.includes("/node_modules/")) return module;
++	const start = module.code.lastIndexOf(INLINE_SOURCE_MAP);
++	return start === -1 ? module : {
++		...module,
++		code: module.code.slice(0, start)
 +	};
- }
++}
 +function stripDependencySourceMaps(response) {
 +	if (response === null || typeof response !== "object" || Array.isArray(response) || "externalize" in response) return response;
 +	if ("code" in response) return stripDependencySourceMap(response);
-+	return Object.fromEntries(Object.entries(response).map(([specifier, module$1]) => [specifier, stripDependencySourceMap(module$1)]));
-+}
++	return Object.fromEntries(Object.entries(response).map(([specifier, module]) => [specifier, stripDependencySourceMap(module)]));
+ }
  var CloudflarePoolWorker = class {
- 	name = "cloudflare-pool";
- 	debug = util.debuglog("vitest-plugin");
-@@ -79048,6 +79081,8 @@
+ 	options;
+@@ -16030,6 +16063,8 @@ var CloudflarePoolWorker = class {
  		this.socket = await connectToMiniflareSocket(this.mf, getRunnerName(this.options.project));
  	}
  	async stop() {
@@ -127,7 +128,7 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
  		this.socket?.close();
  		this.socket = void 0;
  		this.moduleFetchRequestIds.clear();
-@@ -79091,14 +79126,17 @@
+@@ -16073,14 +16108,17 @@ var CloudflarePoolWorker = class {
  			}
  		};
  		const rpcResponse = message;
@@ -148,7 +149,7 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
  	}
  	on(event, callback) {
  		assert(this.socket, "Message received from Worker before initialisation");
-@@ -79563,9 +79601,10 @@
+@@ -16525,9 +16563,10 @@ async function buildProjectMiniflareOptions(ctx, project, customOptions, main) {
  	}
  	return {
  		...SHARED_MINIFLARE_OPTIONS,
@@ -161,9 +162,10 @@ diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
  		workers: [runnerWorker, ...auxiliaryWorkers]
  	};
 diff --git a/dist/worker/index.mjs b/dist/worker/index.mjs
+index 045f680f85..85f2b34209 100644
 --- a/dist/worker/index.mjs
 +++ b/dist/worker/index.mjs
-@@ -1144,6 +1144,15 @@
+@@ -1095,6 +1095,15 @@ var __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__ = class extends DurableObject
  							return runInRunnerObject(() => originalInvoke(...args));
  						};
  					} else __console.warn("[vitest-plugin] Could not patch module runner transport. Dynamic import() inside entrypoint/DO handlers may fail.");

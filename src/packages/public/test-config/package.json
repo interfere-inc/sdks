@@ -15,6 +15,7 @@
   "exports": {
     "./base": "./src/configs/base.ts",
     "./browser": "./src/configs/browser.ts",
+    "./browser-image-stubs": "./src/browser/browser-image-stubs.ts",
     "./browser-network": "./src/browser/browser-network.ts",
     "./browser-network-plugin": "./src/browser/browser-network-plugin.ts",
     "./browser-platform": "./src/browser/browser-platform.ts",
@@ -24,8 +25,11 @@
     "./fetch-network": "./src/fetch-network.ts",
     "./msw-server": "./src/msw-server.ts",
     "./native-browser": "./src/configs/native-browser.ts",
+    "./network-allowlist": "./src/network/network-allowlist.ts",
+    "./node-network-guard": "./src/network/node-network-guard.ts",
     "./node": "./src/configs/node.ts",
-    "./reporting": "./src/reporting/reporting.ts"
+    "./reporting": "./src/reporting/reporting.ts",
+    "./testcontainers-session": "./src/testcontainers-session.ts"
   },
   "scripts": {
     "lint": "cd ../../../.. && GOMAXPROCS=2 oxlint --max-warnings=0 --report-unused-disable-directives-severity=error --no-error-on-unmatched-pattern --threads=2 src/packages/public/test-config",

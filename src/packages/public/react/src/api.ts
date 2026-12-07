@@ -14,6 +14,7 @@ import type { Span, SpanOptions } from "@opentelemetry/api";
 
 import { apiScope, withApiScope } from "./internal/api-scope.js";
 import { activeKernel } from "./internal/kernel-registry.js";
+import { linkFailedResponse } from "./internal/otel/request-observer/failed-requests.js";
 import { readTraceContext } from "./internal/otel/trace-headers.js";
 
 const TRACER_NAME = "@interfere/react";
@@ -132,6 +133,19 @@ export function capture(error: unknown) {
   activeKernel()?.recordException(toException(error), {
     mechanism: { handled: true, type: MECHANISM_TYPE.manual.capture },
   });
+}
+
+/**
+ * Links an error decoded from a failed `fetch` response to the request that
+ * returned it, so a later `capture(error)`, or an uncaught throw of it or of an
+ * error whose `cause` chain holds it, is recorded as a child of that request's
+ * span and joins the trace the request sent to the server. Call it where an HTTP
+ * client turns the `Response` into an error. A response no instrumented
+ * request returned links nothing.
+ */
+// oxlint-disable-next-line anti-slop/no-unknown-parameters -- HTTP clients throw arbitrary values decoded from a failed response.
+export function linkErrorToResponse(error: unknown, response: Response) {
+  linkFailedResponse(error, response);
 }
 
 export {

@@ -290,3 +290,72 @@ test("waits for fresh server maps, looking through nested folders and past stale
 
   expect(finalized.map((file) => file.path)).toStrictEqual(["app.js.map"]);
 });
+
+test("treats a server map stamped just before the build's own second as fresh", async () => {
+  expect.hasAssertions();
+
+  const root = await project("vite-server-clock-");
+
+  stubReleaseEnv();
+
+  await mkdir(path.join(root, "dist"));
+
+  await writeFile(
+    path.join(root, "dist/app.js"),
+    "console.log('app');\n//# sourceMappingURL=app.js.map",
+  );
+
+  await writeFile(
+    path.join(root, "dist/app.js.map"),
+    JSON.stringify({
+      version: 3,
+      sources: ["app.ts"],
+      names: [],
+      mappings: "AAAA",
+    }),
+  );
+
+  const plugin = interfere({
+    commitSha: "deadbeef12345678",
+    serverSourcemapsDir: "server-output",
+  });
+
+  const buildSecond = Date.parse("2026-12-07T12:00:00.000Z");
+
+  vi.useFakeTimers({ toFake: ["Date"] });
+
+  vi.setSystemTime(buildSecond + 2);
+
+  try {
+    await resolveConfig(
+      {
+        configFile: false,
+        root,
+        envDir: root,
+        logLevel: "silent",
+        plugins: [plugin, { name: "tanstack-start" }],
+      },
+      "build",
+    );
+  } finally {
+    vi.useRealTimers();
+  }
+
+  const serverDir = path.join(root, "server-output");
+
+  await mkdir(serverDir, { recursive: true });
+
+  await writeFile(path.join(serverDir, "index.js"), "export {};");
+
+  await writeFile(path.join(serverDir, "fresh.js.map"), "{}");
+
+  const coarseStamp = new Date(buildSecond - 4);
+
+  await utimes(path.join(serverDir, "fresh.js.map"), coarseStamp, coarseStamp);
+
+  const closeBundle = plugin.closeBundle as () => Promise<void>;
+
+  await closeBundle();
+
+  expect(finalized.map((file) => file.path)).toStrictEqual(["app.js.map"]);
+});

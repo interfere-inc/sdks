@@ -4,7 +4,12 @@ import type { WrapperSingleton } from "@interfere/react/internal/wrapper-singlet
 import { applyBrowserGlobals } from "./internal/browser-globals";
 import { PRODUCER_VERSION } from "./version";
 
-export { capture, continueTrace, span } from "@interfere/react/api";
+export {
+  capture,
+  continueTrace,
+  linkErrorToResponse,
+  span,
+} from "@interfere/react/api";
 
 export type { Kernel, KernelOptions } from "@interfere/react/internal/kernel";
 

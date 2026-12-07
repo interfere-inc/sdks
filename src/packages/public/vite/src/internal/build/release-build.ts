@@ -66,6 +66,9 @@ type UploadReadyPluginState = PluginState & {
   releaseSlug: ReleaseSlug;
 };
 
+// WARNING: buildStartedAt is floored to the second and a file's mtime comes from the kernel's coarse clock, which trails Date.now() by up to one tick, so a map written in the build's first milliseconds can be stamped before the floored second; the slack keeps it fresh (interfere-tvw.17.354).
+const MTIME_CLOCK_SLACK_MS = 1000;
+
 function hasFreshServerSourceMaps(root: string, sinceMs: number) {
   if (!existsSync(root)) {
     return false;
@@ -88,7 +91,7 @@ function hasFreshServerSourceMaps(root: string, sinceMs: number) {
       continue;
     }
 
-    if (statSync(absolute).mtimeMs >= sinceMs) {
+    if (statSync(absolute).mtimeMs >= sinceMs - MTIME_CLOCK_SLACK_MS) {
       return true;
     }
   }

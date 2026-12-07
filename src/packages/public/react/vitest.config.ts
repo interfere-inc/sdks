@@ -38,6 +38,8 @@ const browserProject = (name: string, overrides: ViteUserConfig = {}) =>
       },
       overrides,
     ),
+    {},
+    { network: false },
   );
 
 const chromiumTests = "**/*.chromium.test.ts";

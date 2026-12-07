@@ -1,9 +1,12 @@
 import { SpanStatusCode } from "@opentelemetry/api";
-import type { TracerProvider } from "@opentelemetry/api";
+import type { Span, TracerProvider } from "@opentelemetry/api";
 import { FetchInstrumentation } from "@opentelemetry/browser-instrumentation/experimental/fetch";
 import { isPlainRecord, isString } from "@interfere/types/sdk/guards/json";
 
-import { rememberFailedRequest } from "../../request-observer/failed-requests.js";
+import {
+  rememberFailedRequest,
+  rememberResponseRequest,
+} from "../../request-observer/failed-requests.js";
 import { statusMatches } from "../failure-policy.js";
 import type { FetchSpanRequest } from "./network-failure-types.js";
 import { absoluteUrl, holdSpanEnd } from "./core.js";
@@ -71,13 +74,17 @@ export function createFetchInstrumentation(
 
   let requestUrl: string | null;
   let sending: RequestState | undefined;
+  let sendingSpan: Span | undefined;
 
   const takeSending = () => {
     const state = sending;
+    const span = sendingSpan;
 
     sending = undefined;
 
-    return state;
+    sendingSpan = undefined;
+
+    return { span, state };
   };
 
   const instrumentation = new FetchInstrumentation({
@@ -103,6 +110,8 @@ export function createFetchInstrumentation(
       }
 
       sending = core.begin(span, url, headers);
+
+      sendingSpan = span;
 
       const size = request instanceof Request ? 0 : bodySize(request.body);
 
@@ -194,6 +203,8 @@ export function createFetchInstrumentation(
 
           sending = undefined;
 
+          sendingSpan = undefined;
+
           let pending: Promise<Response>;
 
           try {
@@ -204,9 +215,13 @@ export function createFetchInstrumentation(
             requestUrl = null;
           }
 
-          const state = takeSending();
+          const { span, state } = takeSending();
 
           const response = await pending;
+
+          if (span) {
+            rememberResponseRequest(response, span.spanContext());
+          }
 
           if (state?.injected) {
             core.diagnostics.success(state.url);

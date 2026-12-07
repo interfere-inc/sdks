@@ -28,6 +28,12 @@ pub struct QueryIntegrationsGithubInstallationResponseProviderMetadataAuthentica
     #[serde(rename = "installationUrl")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub installation_url: Option<String>,
+    #[serde(rename = "refreshFailure")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refresh_failure: Option<QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationRefreshFailure>,
+    #[serde(rename = "reauthReason")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reauth_reason: Option<QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationReauthReason>,
 }
 
 impl QueryIntegrationsGithubInstallationResponseProviderMetadataAuthentication {
@@ -49,6 +55,8 @@ pub struct QueryIntegrationsGithubInstallationResponseProviderMetadataAuthentica
     connection_revision: Option<i64>,
     name: Option<String>,
     installation_url: Option<String>,
+    refresh_failure: Option<QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationRefreshFailure>,
+    reauth_reason: Option<QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationReauthReason>,
 }
 
 impl QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationBuilder {
@@ -102,6 +110,16 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationBu
         self
     }
 
+    pub fn refresh_failure(mut self, value: QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationRefreshFailure) -> Self {
+        self.refresh_failure = Some(value);
+        self
+    }
+
+    pub fn reauth_reason(mut self, value: QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationReauthReason) -> Self {
+        self.reauth_reason = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryIntegrationsGithubInstallationResponseProviderMetadataAuthentication`].
     /// This method will fail if any of the following fields are not set:
     /// - [`provider`](QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationBuilder::provider)
@@ -123,6 +141,8 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadataAuthenticationBu
             connection_revision: self.connection_revision.ok_or_else(|| BuildError::missing_field("connection_revision"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             installation_url: self.installation_url,
+            refresh_failure: self.refresh_failure,
+            reauth_reason: self.reauth_reason,
         })
     }
 }

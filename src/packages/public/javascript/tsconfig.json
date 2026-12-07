@@ -12,6 +12,7 @@
     "exactOptionalPropertyTypes": true
   },
   "include": [
+    "fern/**/*.ts",
     "src/**/*.ts",
     "runtime/**/*.ts",
     "scripts/**/*.ts",

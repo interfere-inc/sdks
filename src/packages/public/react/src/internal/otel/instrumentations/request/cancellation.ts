@@ -1,23 +1,10 @@
 import type { Attributes } from "@opentelemetry/api";
+import { isCancellationInitiator } from "@interfere/types/sdk/cancellation/initiators";
+import type { CancellationInitiator } from "@interfere/types/sdk/cancellation/initiators";
 import { isPlainRecord } from "@interfere/types/sdk/guards/json";
 
 export const ATTR_HTTP_CANCELLATION_INITIATOR =
   "interfere.http.cancellation_initiator" as const;
-
-const CANCELLATION_INITIATORS = [
-  "user",
-  "navigation",
-  "unload",
-  "timeout",
-] as const;
-
-type CancellationInitiator = (typeof CANCELLATION_INITIATORS)[number];
-
-function isCancellationInitiator(
-  value: unknown,
-): value is CancellationInitiator {
-  return CANCELLATION_INITIATORS.some((initiator) => initiator === value);
-}
 
 const recoveryReports = new WeakMap<
   DOMException,

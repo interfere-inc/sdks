@@ -59,6 +59,9 @@ pub struct QueryWorkspacesCurrentResponse {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub onboarding_completed_at: Option<f64>,
+    #[serde(rename = "planTier")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plan_tier: Option<QueryWorkspacesCurrentResponsePlanTier>,
     #[serde(rename = "residencyPolicy")]
     pub residency_policy: QueryWorkspacesCurrentResponseResidencyPolicy,
     #[serde(default)]
@@ -107,6 +110,7 @@ pub struct QueryWorkspacesCurrentResponseBuilder {
     impersonation_granted: Option<bool>,
     name: Option<String>,
     onboarding_completed_at: Option<f64>,
+    plan_tier: Option<QueryWorkspacesCurrentResponsePlanTier>,
     residency_policy: Option<QueryWorkspacesCurrentResponseResidencyPolicy>,
     slug: Option<String>,
     stripe_customer_id: Option<String>,
@@ -201,6 +205,11 @@ impl QueryWorkspacesCurrentResponseBuilder {
         self
     }
 
+    pub fn plan_tier(mut self, value: QueryWorkspacesCurrentResponsePlanTier) -> Self {
+        self.plan_tier = Some(value);
+        self
+    }
+
     pub fn residency_policy(mut self, value: QueryWorkspacesCurrentResponseResidencyPolicy) -> Self {
         self.residency_policy = Some(value);
         self
@@ -267,6 +276,7 @@ impl QueryWorkspacesCurrentResponseBuilder {
             impersonation_granted: self.impersonation_granted.ok_or_else(|| BuildError::missing_field("impersonation_granted"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             onboarding_completed_at: self.onboarding_completed_at,
+            plan_tier: self.plan_tier,
             residency_policy: self.residency_policy.ok_or_else(|| BuildError::missing_field("residency_policy"))?,
             slug: self.slug.ok_or_else(|| BuildError::missing_field("slug"))?,
             stripe_customer_id: self.stripe_customer_id,

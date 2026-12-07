@@ -13,6 +13,12 @@ if (
   throw new Error("React browser project is required for SDK qualification");
 }
 
+export const sdkBrowserInclude = [
+  "src/**/errors.*.browser.test.ts",
+  "src/react-error-handler-lifecycle.browser.test.ts",
+  "src/internal/page-lifecycle/*.browser.test.ts",
+];
+
 const provider = playwright();
 
 delete provider.prewarm;
@@ -26,11 +32,7 @@ export default defineConfig({
         test: {
           ...project.test,
           name: "sdk-browser",
-          include: [
-            "src/**/errors-*.browser.test.ts",
-            "src/react-error-handler-lifecycle.browser.test.ts",
-            "src/internal/page-lifecycle/*.browser.test.ts",
-          ],
+          include: sdkBrowserInclude,
           browser: {
             ...project.test.browser,
             enabled: true,

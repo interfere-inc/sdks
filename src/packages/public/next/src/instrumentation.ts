@@ -13,6 +13,7 @@ import type { Configuration } from "@vercel/otel";
 
 import { readInterfereEnv } from "./internal/env.js";
 import { resolveReleaseSlug } from "./internal/release-slug.js";
+import { deadlineSpanProcessor } from "./internal/server/tracing/deadline-span-processor.js";
 import { managedPropagators } from "./internal/server/tracing/managed-propagators.js";
 import { serverPropagationTargets } from "./internal/server/tracing/propagation-targets.js";
 import { installGlobalHandlers } from "./internal/server/capture/global-handlers.js";
@@ -77,6 +78,7 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
         ...opts,
         _internalAdditionalSpanProcessors: [
           nextSpanExceptionProcessor,
+          deadlineSpanProcessor(flush),
           // oxlint-disable-next-line eslint/no-underscore-dangle -- Published option that other @interfere packages pass across versions.
           ...(opts._internalAdditionalSpanProcessors ?? []),
         ],

@@ -41,6 +41,9 @@ pub struct QuerySupportMessagesForThreadResponseItemAuthorUser {
     #[serde(rename = "firstName")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first_name: Option<String>,
+    #[serde(rename = "githubLogin")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub github_login: Option<String>,
     #[serde(default)]
     pub id: String,
     #[serde(rename = "imageUrl")]
@@ -82,6 +85,7 @@ pub struct QuerySupportMessagesForThreadResponseItemAuthorUserBuilder {
     display_name: Option<String>,
     email_primary: Option<String>,
     first_name: Option<String>,
+    github_login: Option<String>,
     id: Option<String>,
     image_url: Option<String>,
     initials: Option<String>,
@@ -141,6 +145,11 @@ impl QuerySupportMessagesForThreadResponseItemAuthorUserBuilder {
 
     pub fn first_name(mut self, value: impl Into<String>) -> Self {
         self.first_name = Some(value.into());
+        self
+    }
+
+    pub fn github_login(mut self, value: impl Into<String>) -> Self {
+        self.github_login = Some(value.into());
         self
     }
 
@@ -212,6 +221,7 @@ impl QuerySupportMessagesForThreadResponseItemAuthorUserBuilder {
             display_name: self.display_name.ok_or_else(|| BuildError::missing_field("display_name"))?,
             email_primary: self.email_primary.ok_or_else(|| BuildError::missing_field("email_primary"))?,
             first_name: self.first_name,
+            github_login: self.github_login,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             image_url: self.image_url,
             initials: self.initials.ok_or_else(|| BuildError::missing_field("initials"))?,

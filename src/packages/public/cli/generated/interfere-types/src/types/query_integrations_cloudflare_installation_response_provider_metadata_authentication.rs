@@ -28,6 +28,12 @@ pub struct QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthen
     #[serde(rename = "installationUrl")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub installation_url: Option<String>,
+    #[serde(rename = "refreshFailure")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refresh_failure: Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationRefreshFailure>,
+    #[serde(rename = "reauthReason")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reauth_reason: Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationReauthReason>,
 }
 
 impl QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthentication {
@@ -49,6 +55,8 @@ pub struct QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthen
     connection_revision: Option<i64>,
     name: Option<String>,
     installation_url: Option<String>,
+    refresh_failure: Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationRefreshFailure>,
+    reauth_reason: Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationReauthReason>,
 }
 
 impl QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationBuilder {
@@ -102,6 +110,16 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticati
         self
     }
 
+    pub fn refresh_failure(mut self, value: QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationRefreshFailure) -> Self {
+        self.refresh_failure = Some(value);
+        self
+    }
+
+    pub fn reauth_reason(mut self, value: QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationReauthReason) -> Self {
+        self.reauth_reason = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthentication`].
     /// This method will fail if any of the following fields are not set:
     /// - [`provider`](QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticationBuilder::provider)
@@ -123,6 +141,8 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadataAuthenticati
             connection_revision: self.connection_revision.ok_or_else(|| BuildError::missing_field("connection_revision"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             installation_url: self.installation_url,
+            refresh_failure: self.refresh_failure,
+            reauth_reason: self.reauth_reason,
         })
     }
 }

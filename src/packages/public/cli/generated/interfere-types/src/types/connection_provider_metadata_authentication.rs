@@ -28,6 +28,12 @@ pub struct ConnectionProviderMetadataAuthentication {
     #[serde(rename = "installationUrl")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub installation_url: Option<String>,
+    #[serde(rename = "refreshFailure")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refresh_failure: Option<ConnectionProviderMetadataAuthenticationRefreshFailure>,
+    #[serde(rename = "reauthReason")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reauth_reason: Option<ConnectionProviderMetadataAuthenticationReauthReason>,
 }
 
 impl ConnectionProviderMetadataAuthentication {
@@ -49,6 +55,8 @@ pub struct ConnectionProviderMetadataAuthenticationBuilder {
     connection_revision: Option<i64>,
     name: Option<String>,
     installation_url: Option<String>,
+    refresh_failure: Option<ConnectionProviderMetadataAuthenticationRefreshFailure>,
+    reauth_reason: Option<ConnectionProviderMetadataAuthenticationReauthReason>,
 }
 
 impl ConnectionProviderMetadataAuthenticationBuilder {
@@ -102,6 +110,16 @@ impl ConnectionProviderMetadataAuthenticationBuilder {
         self
     }
 
+    pub fn refresh_failure(mut self, value: ConnectionProviderMetadataAuthenticationRefreshFailure) -> Self {
+        self.refresh_failure = Some(value);
+        self
+    }
+
+    pub fn reauth_reason(mut self, value: ConnectionProviderMetadataAuthenticationReauthReason) -> Self {
+        self.reauth_reason = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`ConnectionProviderMetadataAuthentication`].
     /// This method will fail if any of the following fields are not set:
     /// - [`provider`](ConnectionProviderMetadataAuthenticationBuilder::provider)
@@ -123,6 +141,8 @@ impl ConnectionProviderMetadataAuthenticationBuilder {
             connection_revision: self.connection_revision.ok_or_else(|| BuildError::missing_field("connection_revision"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             installation_url: self.installation_url,
+            refresh_failure: self.refresh_failure,
+            reauth_reason: self.reauth_reason,
         })
     }
 }
