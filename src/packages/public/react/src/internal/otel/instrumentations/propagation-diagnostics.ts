@@ -251,6 +251,21 @@ export function propagationDiagnostics(
     reset() {
       warned.clear();
     },
+    withheld(url: string) {
+      const origin = parse(url)?.origin;
+
+      if (!origin) {
+        return;
+      }
+
+      if (denied.has(origin)) {
+        return "cors_denied" as const;
+      }
+
+      return discovered.has(origin) && !proven.has(origin)
+        ? ("unproven" as const)
+        : undefined;
+    },
     success(url: string) {
       const origin = parse(url)?.origin;
       const carried = origin ? explicitHeaders.get(origin) : undefined;

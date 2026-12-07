@@ -23,6 +23,8 @@ import { createFailureGate } from "./outcome.js";
 
 const TRACE_CONTEXT_HEADERS = new Set(["traceparent", "tracestate"]);
 
+const ATTR_REQUEST_PROPAGATION = "interfere.request.propagation";
+
 export interface RequestInstrumentationsInput {
   /** Whether a 200 response whose JSON body reports an error is recorded as a failure. */
   applicationErrors: boolean;
@@ -130,6 +132,24 @@ export function createRequestCore(input: RequestInstrumentationsInput) {
         [...allowed].filter((name) => !TRACE_CONTEXT_HEADERS.has(name)),
       ) satisfies typeof allowed;
     },
+    withheld(url: string) {
+      const entry = originPolicy(targets, url);
+
+      if (!entry) {
+        return;
+      }
+
+      if (!traceHeaders || !entry.headers.has("traceparent")) {
+        return "disabled" as const;
+      }
+
+      return (
+        diagnostics.withheld(url) ??
+        (input.defersTraceContext?.(url) === true
+          ? ("deferred" as const)
+          : undefined)
+      );
+    },
     begin(span: Span, url: string, carrier: HeaderCarrier) {
       const ctx = input.captureContext?.(context.active()) ?? context.active();
 
@@ -173,6 +193,12 @@ export function createRequestCore(input: RequestInstrumentationsInput) {
 
       if (state.left) {
         span.setAttribute(ATTR_REQUEST_TRACE_ID, state.left.traceId);
+      } else {
+        const withheld = core.withheld(url);
+
+        if (withheld) {
+          span.setAttribute(ATTR_REQUEST_PROPAGATION, withheld);
+        }
       }
 
       return state;
