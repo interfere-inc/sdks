@@ -1,6 +1,9 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 
+import type { CspBlock } from "./csp-block-log.js";
+
 const LOAD_FAILURE = {
+  cspBlocked: "csp_blocked",
   httpStatus: "http_status",
   noStatus: "no_status",
   noTimingEntry: "no_timing_entry",
@@ -21,9 +24,23 @@ const OBSERVED_ENTRY_CAP = 100;
 
 export type LoadOutcome = ReturnType<typeof outcomeOf>;
 
+export type ResourceLoadOutcome = ReturnType<typeof resourceLoadOutcome>;
+
+type TimingEntry = Pick<
+  PerformanceResourceTiming,
+  "duration" | "nextHopProtocol" | "responseStatus" | "transferSize"
+>;
+
+type ResourceTimingEntry = TimingEntry &
+  Pick<
+    PerformanceResourceTiming,
+    "deliveryType" | "encodedBodySize" | "initiatorType"
+  >;
+
 export interface LoadOutcomeReader {
   dispose: () => void;
   read: (url: string) => LoadOutcome;
+  readResource: (url: string, csp: CspBlock | null) => ResourceLoadOutcome;
 }
 
 function latestResourceEntry(url: string) {
@@ -43,7 +60,7 @@ function isOffline() {
   return !(globalThis.navigator?.onLine ?? true);
 }
 
-function failureOf(entry: PerformanceResourceTiming | null, status: number) {
+function failureOf(entry: TimingEntry | null, status: number) {
   if (isOffline()) {
     return LOAD_FAILURE.offline;
   }
@@ -59,7 +76,7 @@ function failureOf(entry: PerformanceResourceTiming | null, status: number) {
   return status > 0 ? LOAD_FAILURE.rejectedResponse : LOAD_FAILURE.noStatus;
 }
 
-function outcomeOf(entry: PerformanceResourceTiming | null) {
+function outcomeOf(entry: TimingEntry | null) {
   const status = entry?.responseStatus ?? 0;
 
   const version = entry
@@ -75,6 +92,25 @@ function outcomeOf(entry: PerformanceResourceTiming | null) {
     "interfere.load.transfer_size": entry?.transferSize,
     "network.protocol.name": version ? ("http" as const) : undefined,
     "network.protocol.version": version,
+  });
+}
+
+export function resourceLoadOutcome(
+  entry: ResourceTimingEntry | null,
+  csp: CspBlock | null,
+) {
+  const outcome = outcomeOf(entry);
+
+  return omitUndefined({
+    ...outcome,
+    "interfere.csp.effective_directive": csp?.effectiveDirective,
+    "interfere.csp.violated_directive": csp?.violatedDirective,
+    "interfere.load.delivery_type": entry?.deliveryType || undefined,
+    "interfere.load.encoded_body_size": entry?.encodedBodySize,
+    "interfere.load.failure": csp
+      ? LOAD_FAILURE.cspBlocked
+      : outcome["interfere.load.failure"],
+    "interfere.load.initiator_type": entry?.initiatorType || undefined,
   });
 }
 
@@ -117,18 +153,22 @@ export function createLoadOutcomeReader() {
     observer = null;
   }
 
+  const entryFor = (url: string) => {
+    if (observer) {
+      remember(observer.takeRecords());
+    }
+
+    return entries.get(url) ?? latestResourceEntry(url);
+  };
+
   return {
     dispose: () => {
       observer?.disconnect();
 
       entries.clear();
     },
-    read: (url: string) => {
-      if (observer) {
-        remember(observer.takeRecords());
-      }
-
-      return outcomeOf(entries.get(url) ?? latestResourceEntry(url));
-    },
+    read: (url: string) => outcomeOf(entryFor(url)),
+    readResource: (url: string, csp: CspBlock | null) =>
+      resourceLoadOutcome(entryFor(url), csp),
   } satisfies LoadOutcomeReader;
 }

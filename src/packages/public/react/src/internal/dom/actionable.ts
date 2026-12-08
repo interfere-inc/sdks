@@ -1,5 +1,5 @@
 import { privacyLevel } from "./privacy.js";
-import { fieldLabel, publicText } from "./text.js";
+import { fieldLabel, publicText, redactEmails } from "./text.js";
 import type { PrivacyLevel, PrivacyPolicy } from "./privacy.js";
 
 const ACTIONABLE_TAGS = new Set([
@@ -112,7 +112,7 @@ export function describeActionable(el: Element, policy: PrivacyPolicy) {
   const ariaLabel = el.getAttribute("aria-label");
 
   if (ariaLabel) {
-    desc.ariaLabel = ariaLabel;
+    desc.ariaLabel = redactEmails(ariaLabel);
   }
 
   const text = publicText(el, policy);

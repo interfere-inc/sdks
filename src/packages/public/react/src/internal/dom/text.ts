@@ -7,6 +7,17 @@ const FORM_FIELD_SELECTOR = "input, select, textarea";
 
 const TEXT_LIMIT = 120;
 
+const MAX_EMAIL_LENGTH = 254;
+
+const REDACTED = "[REDACTED]";
+
+const EMAIL_PATTERN =
+  /[\p{L}\p{N}.!#$%&'*+/=?^_`{|}~-]{1,64}@[\p{L}\p{N}-]{1,63}(?:\.[\p{L}\p{N}-]{1,63})+/gu;
+
+export function redactEmails(value: string) {
+  return value.replaceAll(EMAIL_PATTERN, REDACTED);
+}
+
 export function publicText(element: Element, policy: PrivacyPolicy) {
   if (element.matches(FORM_FIELD_SELECTOR)) {
     return "";
@@ -41,7 +52,9 @@ export function publicText(element: Element, policy: PrivacyPolicy) {
     text += node.nodeValue ?? "";
   }
 
-  return text.trim().slice(0, TEXT_LIMIT);
+  return redactEmails(
+    text.trim().slice(0, TEXT_LIMIT + MAX_EMAIL_LENGTH),
+  ).slice(0, TEXT_LIMIT);
 }
 
 function labelElements(element: Element) {
@@ -74,7 +87,10 @@ export function fieldLabel(element: Element, policy: PrivacyPolicy) {
     ?.trim();
 
   if (explicit) {
-    return explicit.slice(0, TEXT_LIMIT);
+    return redactEmails(explicit.slice(0, TEXT_LIMIT + MAX_EMAIL_LENGTH)).slice(
+      0,
+      TEXT_LIMIT,
+    );
   }
 
   return labelElements(element)

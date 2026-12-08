@@ -1,3 +1,4 @@
+import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { HttpResponse, http } from "msw";
 import { worker } from "../../test/msw.js";
 
@@ -8,6 +9,7 @@ import { setupErrorsPlugin } from "../../test/fixtures/errors.test-utils.js";
 
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { server } from "vitest/browser";
+import { z } from "zod";
 
 const ANY_VIEW_ID: unknown = expect.any(String);
 
@@ -143,10 +145,14 @@ test("redacts sensitive values in resource-load messages by default", async () =
   expect(JSON.stringify(attributes)).not.toContain("signed-secret");
 });
 
+const RECORDED_LOAD = z.record(z.string(), z.union([z.string(), z.number()]));
+
 const engine = server.browser === "webkit" ? "webkit" : "gecko-or-blink";
 
 const timing = {
   "interfere.load.duration_ms": ANY_NUMBER,
+  "interfere.load.encoded_body_size": ANY_NUMBER,
+  "interfere.load.initiator_type": "script",
   "interfere.load.transfer_size": ANY_NUMBER,
 };
 
@@ -198,10 +204,128 @@ test.each([
       .flatMap((span) => span.events)
       .map((event) => event.attributes?.["interfere.exception.serialized"]);
 
-    expect(JSON.parse(String(serialized))).toStrictEqual({
+    const recorded = RECORDED_LOAD.parse(JSON.parse(String(serialized)));
+
+    delete recorded["interfere.load.delivery_type"];
+
+    expect(recorded).toStrictEqual({
       url,
       "interfere.resource.tag": "script",
       ...outcomes[engine],
     });
   },
 );
+
+function violate(blockedURI: string, disposition: "enforce" | "report") {
+  globalThis.dispatchEvent(
+    new SecurityPolicyViolationEvent("securitypolicyviolation", {
+      blockedURI,
+      disposition,
+      documentURI: location.href,
+      effectiveDirective: "img-src",
+      violatedDirective: "img-src 'self'",
+    }),
+  );
+}
+
+async function failImage(url: string) {
+  const element = document.createElement("img");
+
+  worker.use(http.get(url, () => HttpResponse.error()));
+
+  const failed = new Promise<void>((resolve) => {
+    element.addEventListener("error", () => resolve(), { once: true });
+  });
+
+  element.src = url;
+
+  document.body.append(element);
+
+  onTestFinished(() => {
+    element.remove();
+  });
+
+  await failed;
+}
+
+function resourceLoadEvents() {
+  return exporter
+    .getFinishedSpans()
+    .flatMap((span) => span.events)
+    .filter(
+      (event) => event.attributes?.["exception.type"] === "ResourceLoadError",
+    );
+}
+
+function serializedLoad() {
+  return String(
+    resourceLoadEvents()[0]?.attributes?.["interfere.exception.serialized"],
+  );
+}
+
+const cspInitiator = engine === "webkit" ? undefined : "img";
+
+test("an enforced CSP violation on the URL links to its failed load", async () => {
+  const url = "https://cdn.app.test/csp-blocked.png";
+
+  violate(url, "enforce");
+
+  await failImage(url);
+
+  expect(JSON.parse(serializedLoad())).toMatchObject(
+    omitUndefined({
+      url,
+      "interfere.csp.effective_directive": "img-src",
+      "interfere.csp.violated_directive": "img-src 'self'",
+      "interfere.load.failure": "csp_blocked",
+      "interfere.load.initiator_type": cspInitiator,
+    }),
+  );
+});
+
+test("a CSP violation reported for the origin links to a failed load on it", async () => {
+  const url = "https://cdn.app.test/nested/origin-blocked.png";
+
+  violate("https://cdn.app.test", "enforce");
+
+  await failImage(url);
+
+  expect(JSON.parse(serializedLoad())).toMatchObject({
+    "interfere.csp.violated_directive": "img-src 'self'",
+    "interfere.load.failure": "csp_blocked",
+  });
+});
+
+test("a report-only CSP violation does not explain a failed load", async () => {
+  const url = "https://cdn.app.test/report-only.png";
+
+  violate(url, "report");
+
+  await failImage(url);
+
+  const load: unknown = JSON.parse(serializedLoad());
+
+  expect(load).not.toHaveProperty("interfere.csp.violated_directive");
+
+  expect(load).not.toMatchObject({ "interfere.load.failure": "csp_blocked" });
+});
+
+test("a failed load without a CSP violation carries no CSP attributes", async () => {
+  await failImage("https://cdn.app.test/no-csp.png");
+
+  const load: unknown = JSON.parse(serializedLoad());
+
+  expect(load).not.toHaveProperty("interfere.csp.violated_directive");
+
+  expect(load).not.toHaveProperty("interfere.csp.effective_directive");
+});
+
+test("the CSP link never carries the blocked URL's query", async () => {
+  const url = "https://cdn.app.test/private.png";
+
+  violate(`${url}?sig=signed-secret`, "enforce");
+
+  await failImage(`${url}?sig=signed-secret`);
+
+  expect(JSON.stringify(resourceLoadEvents())).not.toContain("signed-secret");
+});

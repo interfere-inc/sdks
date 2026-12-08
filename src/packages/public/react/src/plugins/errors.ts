@@ -10,6 +10,7 @@ import type { ErrorMechanism } from "@interfere/types/sdk/plugins/payload/errors
 
 import { hasEventListenerPair } from "../internal/event-capabilities/event-capabilities.js";
 import { onConsoleCall } from "../internal/console-patch/console-patch.js";
+import { createCspBlockLog } from "../internal/capture/csp-block-log.js";
 import { createLoadOutcomeReader } from "../internal/capture/load-outcome.js";
 import { hasServerDigest } from "../internal/server-digest/server-digest.js";
 import { THIRD_PARTY_IGNORE } from "../internal/third-party-hosts.js";
@@ -255,7 +256,16 @@ const errorsPlugin: Plugin = {
       report: new Set<string>(),
     };
 
+    const cspBlocks = createCspBlockLog();
+
     const onSecurityPolicyViolation = (event: SecurityPolicyViolationEvent) => {
+      if (event.disposition === "enforce") {
+        cspBlocks.record(event.blockedURI, {
+          effectiveDirective: event.effectiveDirective,
+          violatedDirective: event.violatedDirective,
+        });
+      }
+
       const seenCspReports = cspReportsByDisposition[event.disposition];
       const key = `${event.violatedDirective}|${event.blockedURI}`;
 
@@ -333,7 +343,10 @@ const errorsPlugin: Plugin = {
           serialized: {
             url: resource.url,
             "interfere.resource.tag": resource.tag,
-            ...loads.read(resource.url),
+            ...loads.readResource(
+              resource.url,
+              cspBlocks.blockFor(resource.url),
+            ),
           },
           type: "ResourceLoadError",
           value: `Failed to load ${resource.tag}: ${resource.url}`,
