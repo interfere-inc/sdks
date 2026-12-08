@@ -26,7 +26,7 @@ const executablePath = process.env["CHROMIUM_EXECUTABLE_PATH"];
 
 const packageDirectory = fileURLToPath(new URL("../../", import.meta.url));
 
-// WARNING: Vite serves /@fs/ files only from the consumer's workspace root, so a project rooted outside this repository (vitest-config's own browser.test.ts) could not import the shared setup file below.
+// WARNING: Vite serves /@fs/ files only from the consumer's workspace root, so a project rooted outside this repository (test-config's own browser.chromium.test.ts) could not import the shared setup file below.
 const serveSharedSetupFiles = {
   name: "interfere-vitest-config-setup-files",
   configResolved(config) {

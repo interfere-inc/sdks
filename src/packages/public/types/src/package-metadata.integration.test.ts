@@ -74,9 +74,38 @@ describe("@interfere/types package metadata", () => {
   });
 
   test("exposes dual ESM and CommonJS package exports", async () => {
+    expect.hasAssertions();
+
     const pkg = await readPackageJson();
 
-    expectDualPackageMap(pkg.exports);
+    const map = pkg.exports;
+
+    expect(map).toStrictEqual(expect.any(Object));
+
+    const entries = Object.entries(map ?? {});
+
+    const blocked = entries.filter(([, entry]) => entry === null);
+
+    expect(blocked.map(([subpath]) => subpath)).toStrictEqual(
+      blocked
+        .map(([subpath]) => subpath)
+        .filter((subpath) => subpath.endsWith("*")),
+    );
+
+    for (const [subpath, entry] of entries.filter(
+      ([, value]) => value !== null,
+    )) {
+      expect(entry?.import?.types, subpath).toMatch(DTS_EXT);
+      expect(entry?.import?.default, subpath).toMatch(MJS_EXT);
+
+      expect(entry?.require?.types, subpath).toBe(
+        entry?.import?.types?.replace(DTS_EXT, ".d.cts"),
+      );
+
+      expect(entry?.require?.default, subpath).toBe(
+        entry?.import?.default?.replace(MJS_EXT, ".cjs"),
+      );
+    }
   });
 
   test("resolves internal modules relatively, with no package imports map", async () => {
@@ -149,34 +178,3 @@ describe("@interfere/types package metadata", () => {
     expect(cjs).toHaveProperty("stdout");
   });
 });
-
-function expectDualPackageMap(
-  map: Record<string, PackageExport | null | undefined> | undefined,
-) {
-  expect(map).toStrictEqual(expect.any(Object));
-
-  const entries = Object.entries(map ?? {});
-
-  const blocked = entries.filter(([, entry]) => entry === null);
-
-  expect(blocked.map(([subpath]) => subpath)).toStrictEqual(
-    blocked
-      .map(([subpath]) => subpath)
-      .filter((subpath) => subpath.endsWith("*")),
-  );
-
-  for (const [subpath, entry] of entries.filter(
-    ([, value]) => value !== null,
-  )) {
-    expect(entry?.import?.types, subpath).toMatch(DTS_EXT);
-    expect(entry?.import?.default, subpath).toMatch(MJS_EXT);
-
-    expect(entry?.require?.types, subpath).toBe(
-      entry?.import?.types?.replace(DTS_EXT, ".d.cts"),
-    );
-
-    expect(entry?.require?.default, subpath).toBe(
-      entry?.import?.default?.replace(MJS_EXT, ".cjs"),
-    );
-  }
-}

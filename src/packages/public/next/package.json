@@ -90,7 +90,7 @@
     "lint": "cd ../../../.. && GOMAXPROCS=2 oxlint --max-warnings=0 --report-unused-disable-directives-severity=error --no-error-on-unmatched-pattern --threads=2 src/packages/public/next",
     "test": "node ../test-config/src/cli.ts run --config ../../../../vitest.config.ts",
     "test:e2e": "playwright test",
-    "test:runtime": "vitest run --project=edge",
+    "test:runtime": "vitest run --project=edge --project=edge-bundle",
     "typecheck": "tsrs --noEmit"
   },
   "dependencies": {

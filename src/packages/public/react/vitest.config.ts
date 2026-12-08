@@ -1,5 +1,6 @@
 import { defineConfig, mergeConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
+import { chromium, integration } from "@interfere/test-config/integration";
 import { node } from "@interfere/test-config/node";
 import babel from "@rolldown/plugin-babel";
 import react from "@vitejs/plugin-react";
@@ -46,7 +47,10 @@ const chromiumTests = "**/*.chromium.test.ts";
 
 const nodeProject = node({ test: { name: "node", exclude: [chromiumTests] } });
 
-const chromiumProject: ViteUserConfig = node({ test: { name: "chromium" } });
+const chromiumProject: ViteUserConfig = chromium(
+  {},
+  { test: { name: "chromium" } },
+);
 
 export default defineConfig({
   root: import.meta.dirname,
@@ -59,11 +63,16 @@ export default defineConfig({
       browserProject("browser-react-18", {
         resolve: { alias: { react: "react-18", "react-dom": "react-dom-18" } },
         optimizeDeps: { include: ["react-dom-18/client"] },
+        test: { provide: { testVariantOf: "browser (chromium)" } },
       }),
       {
         ...chromiumProject,
         test: { ...chromiumProject.test, include: [chromiumTests] },
       },
+      integration(
+        {},
+        { root: import.meta.dirname, test: { name: "integration" } },
+      ),
     ],
   },
 });

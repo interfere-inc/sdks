@@ -1,16 +1,17 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig, mergeConfig } from "vitest/config";
+import { defineConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
 
 import { browser } from "@interfere/test-config/browser";
+import { chromium, integration } from "@interfere/test-config/integration";
 import { node } from "@interfere/test-config/node";
-import { base } from "@interfere/test-config/base";
 
 const edgeTests = [
   "src/instrumentation.edge*.test.ts",
   "src/internal/server/exporters/edge-exporter.test.ts",
-  "src/edge-bundle.qualification.ts",
 ];
+
+const edgeBundleTests = ["src/edge-bundle.qualification.ts"];
 
 const chromiumTests = "**/*.chromium.test.ts";
 
@@ -19,8 +20,25 @@ const nodeServer = {
   deps: { external: [/\/server-core\/dist\/(?:otel|vendor)\//u] },
 };
 
-const chromiumProject: ViteUserConfig = node({
-  test: { name: "chromium", server: nodeServer },
+const chromiumProject: ViteUserConfig = chromium(
+  {},
+  {
+    test: { name: "chromium", server: nodeServer },
+  },
+);
+
+const edgeBundleProject: ViteUserConfig = integration(
+  {},
+  {
+    root: import.meta.dirname,
+    test: { name: "edge-bundle" },
+  },
+);
+
+const edgeProject: ViteUserConfig = node({
+  resolve: { conditions: ["edge-light"] },
+  ssr: { resolve: { conditions: ["edge-light"] } },
+  test: { name: "edge", environment: "edge-runtime" },
 });
 
 export default defineConfig({
@@ -31,20 +49,30 @@ export default defineConfig({
       node({
         test: {
           name: "node",
-          exclude: [...edgeTests, chromiumTests],
+          exclude: [...edgeTests, ...edgeBundleTests, chromiumTests],
           sequence: { groupOrder: 1 },
           server: nodeServer,
         },
       }),
-      mergeConfig(base, {
-        resolve: { conditions: ["edge-light"] },
-        ssr: { resolve: { conditions: ["edge-light"] } },
-        test: {
-          name: "edge",
-          environment: "edge-runtime",
-          include: edgeTests,
+      integration(
+        {},
+        {
+          root: import.meta.dirname,
+          test: {
+            name: "integration",
+            sequence: { groupOrder: 1 },
+            server: nodeServer,
+          },
         },
-      }),
+      ),
+      {
+        ...edgeProject,
+        test: { ...edgeProject.test, include: edgeTests },
+      },
+      {
+        ...edgeBundleProject,
+        test: { ...edgeBundleProject.test, include: edgeBundleTests },
+      },
       browser({
         optimizeDeps: {
           exclude: [

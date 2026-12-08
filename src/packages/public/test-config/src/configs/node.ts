@@ -1,8 +1,14 @@
-import { fileURLToPath } from "node:url";
-import { configDefaults, defineProject, mergeConfig } from "vitest/config";
+import { defineProject, mergeConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
 
 import { base } from "./base.ts";
+import {
+  networkGuard,
+  nodeProcess,
+  unitExclude,
+  unitIsolation,
+} from "./node-process.ts";
+import type { ProjectClass } from "./test-class.ts";
 
 export const node = (overrides: ViteUserConfig = {}) =>
   mergeConfig(
@@ -10,23 +16,11 @@ export const node = (overrides: ViteUserConfig = {}) =>
       base,
       defineProject({
         test: {
-          env: {
-            WRANGLER_BUILD_CONDITIONS: "workerd,worker,browser",
-            CLOUDFLARE_CF_FETCH_ENABLED: "false",
-          },
-          fsModuleCache: true,
-          exclude: [
-            ...configDefaults.exclude,
-            "**/*.browser.test.{ts,tsx}",
-            "**/*.worker.test.ts",
-            "**/*.contract.test.ts",
-          ],
+          ...nodeProcess,
+          exclude: unitExclude,
           include: ["**/*.test.{ts,tsx}"],
-          setupFiles: [
-            fileURLToPath(
-              new URL("../network/node-network-guard.ts", import.meta.url),
-            ),
-          ],
+          setupFiles: [networkGuard, unitIsolation],
+          provide: { testClass: "unit" satisfies ProjectClass },
         },
       }),
     ),

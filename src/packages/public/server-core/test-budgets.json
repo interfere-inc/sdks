@@ -1,0 +1,11 @@
+{
+  "integration": {
+    "testP99Ms": 0,
+    "hookP99Ms": 627,
+    "tests": 0,
+    "files": 7,
+    "runs": 7,
+    "from": "2026-11-23",
+    "to": "2026-12-07"
+  }
+}

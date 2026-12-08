@@ -15,6 +15,7 @@
   "exports": {
     "./base": "./src/configs/base.ts",
     "./browser": "./src/configs/browser.ts",
+    "./browser-class-guard": "./src/isolation/browser-class-guard.ts",
     "./browser-image-stubs": "./src/browser/browser-image-stubs.ts",
     "./browser-network": "./src/browser/browser-network.ts",
     "./browser-network-plugin": "./src/browser/browser-network-plugin.ts",
@@ -22,6 +23,7 @@
     "./browser-storage": "./src/browser/browser-storage.ts",
     "./cli": "./src/cli.ts",
     "./injected-configuration": "./src/injected-configuration.ts",
+    "./integration": "./src/configs/integration.ts",
     "./fetch-network": "./src/fetch-network.ts",
     "./msw-server": "./src/msw-server.ts",
     "./native-browser": "./src/configs/native-browser.ts",
@@ -29,7 +31,10 @@
     "./node-network-guard": "./src/network/node-network-guard.ts",
     "./node": "./src/configs/node.ts",
     "./reporting": "./src/reporting/reporting.ts",
-    "./testcontainers-session": "./src/testcontainers-session.ts"
+    "./test-budgets": "./src/budgets/test-budgets.ts",
+    "./test-class": "./src/configs/test-class.ts",
+    "./testcontainers-session": "./src/testcontainers-session.ts",
+    "./unit-isolation": "./src/isolation/unit-isolation.ts"
   },
   "scripts": {
     "lint": "cd ../../../.. && GOMAXPROCS=2 oxlint --max-warnings=0 --report-unused-disable-directives-severity=error --no-error-on-unmatched-pattern --threads=2 src/packages/public/test-config",
