@@ -254,6 +254,19 @@ export function findSourceMapUrlComment(source: string) {
   return null;
 }
 
+const CSS_SOURCE_MAPPING_URL_RE =
+  /\/\*[#@]\s*sourceMappingURL=(?<url>[^\s*]*)\s*\*\/\s*$/u;
+
+export function findCssSourceMapUrlComment(source: string) {
+  const match = CSS_SOURCE_MAPPING_URL_RE.exec(source);
+
+  const url = match?.groups?.["url"];
+
+  return match === null || url === undefined
+    ? null
+    : { end: match.index + match[0].length, start: match.index, url };
+}
+
 /**
  * Reads an existing `//# debugId=…` comment from the bundle source.
  * Returns `null` when no debug ID comment is present — the caller is

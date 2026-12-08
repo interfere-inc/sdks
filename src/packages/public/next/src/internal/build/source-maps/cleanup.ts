@@ -1,6 +1,9 @@
 import { cleanupSourceMaps } from "@interfere/build/cleanup-source-maps";
 import { mapWithConcurrency } from "@interfere/helpers/map-with-concurrency";
-import { findSourceMapUrlComment } from "@interfere/types/data/source-maps";
+import {
+  findCssSourceMapUrlComment,
+  findSourceMapUrlComment,
+} from "@interfere/types/data/source-maps";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import type { SourceMapFile } from "./discover.js";
@@ -12,10 +15,13 @@ export async function cleanupBuildSourceMaps(
 ) {
   const distDir = resolveDistDir(context.projectDir, context.distDir);
 
-  const [maps, chunks] = await Promise.all([
+  const [maps, scripts, styles] = await Promise.all([
     walkDistTrees(distDir, ".map"),
     walkDistTrees(distDir, ".js"),
+    walkDistTrees(distDir, ".css"),
   ]);
+
+  const chunks = [...scripts, ...styles];
 
   const inventory = new Map(
     maps.map((absolute) => [absolute, new Set<string>()]),
@@ -28,7 +34,11 @@ export async function cleanupBuildSourceMaps(
   await mapWithConcurrency(chunks, 16, async (chunk) => {
     const content = await readFile(chunk, "utf8");
 
-    const reference = findSourceMapUrlComment(content)?.url;
+    const reference = (
+      chunk.endsWith(".css")
+        ? findCssSourceMapUrlComment(content)
+        : findSourceMapUrlComment(content)
+    )?.url;
 
     if (!reference || reference.startsWith("data:")) {
       return;

@@ -1,4 +1,7 @@
-import { findSourceMapUrlComment } from "@interfere/types/data/source-maps";
+import {
+  findCssSourceMapUrlComment,
+  findSourceMapUrlComment,
+} from "@interfere/types/data/source-maps";
 
 import { readFile, unlink, writeFile } from "node:fs/promises";
 
@@ -25,7 +28,9 @@ async function failuresOf(absolute: string, operation: Promise<void>) {
 async function stripSourceMappingUrl(chunk: string) {
   const content = await readFile(chunk, "utf8");
 
-  const reference = findSourceMapUrlComment(content);
+  const reference = chunk.endsWith(".css")
+    ? findCssSourceMapUrlComment(content)
+    : findSourceMapUrlComment(content);
 
   if (reference !== null) {
     const code = content.slice(0, reference.start).trimEnd();

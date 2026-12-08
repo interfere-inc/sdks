@@ -50,7 +50,7 @@ export function toPublicPath(rel: string, distDir: string) {
  */
 export async function walkDistTrees(
   absDistDir: string,
-  suffix: ".js" | ".js.map" | ".map",
+  suffix: ".css" | ".js" | ".js.map" | ".map",
 ) {
   const subtrees = ["static", "server"] as const;
 
