@@ -1,8 +1,18 @@
 diff --git a/dist/src/index.js b/dist/src/index.js
-index db76783534..ac9971e8e4 100644
+index db76783534..79d406f6c1 100644
 --- a/dist/src/index.js
 +++ b/dist/src/index.js
-@@ -36663,8 +36663,11 @@ Make sure you're using http(s):// URLs for WebSocket requests via fetch.`
+@@ -35623,7 +35623,8 @@ var init_schema = __esm({
+     OutboundServiceSchema = external_exports.discriminatedUnion("type", [
+       FetcherBindingSchema,
+       NodeHandlerBindingSchema,
+-      WorkerBindingSchema
++      WorkerBindingSchema,
++      NetworkServiceBindingSchema
+     ]);
+     DevConfigSchema = external_exports.strictObject({
+       /** Absolute base directory for path options. Defaults to cwd. */
+@@ -36663,8 +36664,11 @@ Make sure you're using http(s):// URLs for WebSocket requests via fetch.`
    const response = await undici.fetch(request3, {
      dispatcher: requestInit?.dispatcher
    });
@@ -15,7 +25,7 @@ index db76783534..ac9971e8e4 100644
  function isIterable(headers) {
    return Symbol.iterator in Object(headers);
  }
-@@ -45904,7 +45907,7 @@ function isNativeTarget(value) {
+@@ -45904,7 +45908,7 @@ function isNativeTarget(value) {
  function isClientError(status2) {
    return 400 <= status2 && status2 < 500;
  }
@@ -24,7 +34,7 @@ index db76783534..ac9971e8e4 100644
  var init_client = __esm({
    "src/plugins/core/proxy/client.ts"() {
      "use strict";
-@@ -45921,6 +45924,7 @@ var init_client = __esm({
+@@ -45921,6 +45925,7 @@ var init_client = __esm({
      init_types3();
      kAddress = /* @__PURE__ */ Symbol("kAddress");
      kName = /* @__PURE__ */ Symbol("kName");
@@ -32,7 +42,7 @@ index db76783534..ac9971e8e4 100644
      kIsFunction = /* @__PURE__ */ Symbol("kIsFunction");
      kStreamLength = /* @__PURE__ */ Symbol.for("miniflare.kStreamLength");
      TARGET_GLOBAL = {
-@@ -46111,6 +46115,7 @@ var init_client = __esm({
+@@ -46111,6 +46116,7 @@ var init_client = __esm({
        target;
        #version;
        #stringifiedTarget;
@@ -40,7 +50,7 @@ index db76783534..ac9971e8e4 100644
        #knownValues = /* @__PURE__ */ new Map();
        #knownDescriptors = /* @__PURE__ */ new Map();
        #knownOwnKeys;
-@@ -46222,7 +46227,7 @@ var init_client = __esm({
+@@ -46222,7 +46228,7 @@ var init_client = __esm({
            }
            return res.body;
          }
@@ -49,7 +59,7 @@ index db76783534..ac9971e8e4 100644
          let stringifiedResult;
          let unbufferedStream;
          const stringifiedSizeHeader = res.headers.get(
-@@ -46274,6 +46279,13 @@ var init_client = __esm({
+@@ -46274,6 +46280,13 @@ var init_client = __esm({
          }
          return result;
        }
@@ -63,7 +73,7 @@ index db76783534..ac9971e8e4 100644
        get(_target, key, _receiver) {
          this.#assertSafe();
          if (key === kAddress) {
-@@ -46401,7 +46413,7 @@ var init_client = __esm({
+@@ -46401,7 +46414,7 @@ var init_client = __esm({
          if (knownAsync || // Durable Object stub RPC calls should always be async to avoid blocking
          // the Node.js event loop with `Atomics.wait()`. This allows Promise.race()
          // and timeouts to work correctly when racing against DO method calls.
@@ -72,7 +82,16 @@ index db76783534..ac9971e8e4 100644
          isDevControlCall(targetName, key) || // We assume every call with `ReadableStream`/`Blob` arguments is async.
          // Note that you can't consume `ReadableStream`/`Blob` synchronously: if
          // you tried a similar trick to `SynchronousFetcher`, blocking the main
-@@ -122971,6 +122983,7 @@ See https://developers.cloudflare.com/cloudflare-one/access-controls/service-cre
+@@ -120195,7 +120208,7 @@ function convertOutboundService(binding, isRemote) {
+     return void 0;
+   }
+   const converted = convertServiceDesignator(binding, isRemote);
+-  if (converted.type === "fetcher" || converted.type === "node-handler") {
++  if (converted.type === "fetcher" || converted.type === "node-handler" || converted.type === "network") {
+     return converted;
+   }
+   if (converted.type === "worker" && typeof converted.worker === "string") {
+@@ -122971,6 +122984,7 @@ See https://developers.cloudflare.com/cloudflare-one/access-controls/service-cre
              proxy !== void 0,
              `Expected ${proxyBindingName} to be bound`
            );
@@ -80,7 +99,7 @@ index db76783534..ac9971e8e4 100644
            if (binding.proxyOverrideHandler) {
              proxy = new Proxy(proxy, binding.proxyOverrideHandler);
            }
-@@ -122995,6 +123008,7 @@ See https://developers.cloudflare.com/cloudflare-one/access-controls/service-cre
+@@ -122995,6 +123009,7 @@ See https://developers.cloudflare.com/cloudflare-one/access-controls/service-cre
          workerName
        )}`
      );

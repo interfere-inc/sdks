@@ -2,11 +2,19 @@ import { reportChromiumFailures } from "../test/chromium-diagnostics";
 import { chromium } from "@playwright/test";
 import type { Browser } from "@playwright/test";
 import { readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
-import { afterAll, assert, beforeAll, describe, expect, test } from "vitest";
-import { application } from "@interfere/test-utils/vitest/packed-application";
-import { receiver } from "@interfere/test-utils/vitest/telemetry-receiver";
-import { omitUndefined } from "@interfere/helpers/omit-undefined";
+import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
+import { z } from "zod";
+import {
+  afterAll,
+  assert,
+  beforeAll,
+  describe,
+  expect,
+  inject,
+  test,
+} from "vitest";
+
 import {
   attribute,
   exceptions,
@@ -20,80 +28,59 @@ function sessionAttribute(attributes: Parameters<typeof attribute>[0]) {
   );
 }
 
-function environment(url: string) {
-  return {
-    INTERFERE_API_KEY: "interfere_secret_us_acceptance",
-    INTERFERE_API_URL: url,
-    INTERFERE_SOURCE_ID: "0123456789abcdef0123456789abcdef01234567",
-    INTERFERE_ENVIRONMENT: "preview",
-    OTEL_TRACES_SAMPLER: "always_on",
-    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: `${url}/drain/v1/traces/platform`,
-    OTEL_EXPORTER_OTLP_TRACES_PROTOCOL: "http/json",
-  };
-}
+const fixtures = inject("nextConfigFixtures");
 
-describe.each([
-  { bundler: "webpack", serverTracing: "full", platform: "vercel" },
-  { bundler: "turbopack", serverTracing: "full", platform: null },
-  { bundler: "webpack", serverTracing: "drain", platform: null },
-  { bundler: "turbopack", serverTracing: "drain", platform: "vercel" },
-] as const)(
+test("shares one packed SDK installation across all four distinct production builds", () => {
+  expect.hasAssertions();
+
+  expect(fixtures).toHaveLength(4);
+  expect(new Set(fixtures.map(({ root }) => root)).size).toBe(4);
+  expect(new Set(fixtures.map(({ root }) => dirname(root))).size).toBe(1);
+
+  expect(
+    new Set(
+      fixtures.map(({ root }) =>
+        createRequire(join(root, "package.json")).resolve(
+          "@interfere/next/config",
+        ),
+      ),
+    ).size,
+  ).toBe(1);
+});
+
+describe.each(fixtures)(
   "packed Next SDK in a production $bundler app with $serverTracing tracing on platform $platform",
-  ({ bundler, serverTracing, platform }) => {
-    let collector: Awaited<ReturnType<typeof receiver>>;
-    let app: Awaited<ReturnType<typeof application>>;
-    let env: ReturnType<typeof environment>;
-    let host: Awaited<ReturnType<typeof app.start>>;
-    let browser: Browser;
-    const cleanups: (() => Promise<void>)[] = [];
+  ({ root, env, url, requestsUrl, serverTracing, platform }) => {
+    let browser: Browser | undefined;
+
+    const requests = async () => {
+      const response = await fetch(requestsUrl);
+
+      return z
+        .array(
+          z.object({
+            method: z.string(),
+            url: z.string(),
+            body: z.string(),
+            status: z.number(),
+            headers: z
+              .record(z.string(), z.string())
+              .transform((value) => new Headers(value)),
+          }),
+        )
+        .parse(await response.json());
+    };
 
     beforeAll(async () => {
-      collector = await receiver({
-        sdkConfig: omitUndefined({
-          platform: platform ?? undefined,
-          serverTracing: serverTracing === "drain" ? serverTracing : undefined,
-        }),
-      });
-
-      cleanups.push(async () => collector.close());
-
-      app = await application(`${import.meta.dirname}/..`, [
-        "@interfere/next",
-        "next",
-        "react",
-        "react-dom",
-        "typescript",
-        "@types/node",
-        "@types/react",
-        "@types/react-dom",
-      ]);
-
-      cleanups.push(async () => app.close());
-
-      await app.copyFixture("acceptance");
-
-      env = environment(collector.url);
-
-      await app.buildNext(env, bundler);
-
-      host = await app.start("serve.ts", env);
-
-      cleanups.push(async () => host.close());
-
       browser = await chromium.launch({ headless: true });
-
-      cleanups.push(async () => browser.close());
-    }, 180_000);
-
-    afterAll(async () => {
-      for (const cleanup of cleanups.toReversed()) {
-        // oxlint-disable-next-line eslint/no-await-in-loop -- Resources close in reverse order of creation.
-        await cleanup();
-      }
     });
+
+    afterAll(async () => browser?.close());
 
     test("correlates browser, route and action telemetry", async () => {
       expect.hasAssertions();
+
+      assert(browser);
 
       const page = await browser.newPage({
         userAgent:
@@ -106,7 +93,7 @@ describe.each([
         Object.assign(globalThis, { __INTERFERE_FORCE_ENABLE__: true });
       });
 
-      expect((await page.goto(host.url))?.status()).toBe(200);
+      expect((await page.goto(url))?.status()).toBe(200);
 
       await expect
         .poll(async () =>
@@ -142,25 +129,32 @@ describe.each([
 
       await expect
         .poll(
-          () =>
-            ["next-client-error", "next-action-error", "next-route-error"].map(
-              (message) => exceptions(collector.requests, message).length,
-            ),
+          async () => {
+            const received = await requests();
+
+            return [
+              "next-client-error",
+              "next-action-error",
+              "next-route-error",
+            ].map((message) => exceptions(received, message).length);
+          },
           { timeout: 15_000 },
         )
         .toEqual([1, 1, 1]);
+
+      let received = await requests();
 
       const captured = [
         "next-client-error",
         "next-action-error",
         "next-route-error",
-      ].map((message) => exceptions(collector.requests, message)[0]);
+      ].map((message) => exceptions(received, message)[0]);
 
-      const [routeError] = exceptions(collector.requests, "next-route-error");
+      const [routeError] = exceptions(received, "next-route-error");
 
       assert(routeError);
 
-      const routeRequests = collector.requests.filter((request) =>
+      const routeRequests = received.filter((request) =>
         exportedSpans([request]).some(
           (item) => item.spanId === routeError.spanId,
         ),
@@ -174,8 +168,8 @@ describe.each([
 
       await expect
         .poll(
-          () =>
-            exportedSpans(collector.requests)
+          async () =>
+            exportedSpans(await requests())
               .filter(
                 (item) =>
                   attribute(item.resource, "interfere.sdk.name") ===
@@ -197,7 +191,9 @@ describe.each([
         expect(sessionAttribute(item.attributes)).toBe(session);
       }
 
-      const successfulActions = exportedSpans(collector.requests).filter(
+      received = await requests();
+
+      const successfulActions = exportedSpans(received).filter(
         (item) => item.name === "serverAction acceptance-success",
       );
 
@@ -214,7 +210,7 @@ describe.each([
       expect(successfulAction.parentSpanId).toMatch(/\S/u);
 
       expect(
-        exportedSpans(collector.requests).some(
+        exportedSpans(received).some(
           (item) =>
             item.spanId === successfulAction.parentSpanId &&
             item.traceId === successfulAction.traceId &&
@@ -222,7 +218,7 @@ describe.each([
         ),
       ).toBe(true);
 
-      const assets = await readdir(join(app.root, ".next/static"), {
+      const assets = await readdir(join(root, ".next/static"), {
         recursive: true,
       });
 
@@ -230,14 +226,14 @@ describe.each([
         assets
           .filter((file) => file.endsWith(".js"))
           .map(async (file) =>
-            readFile(join(app.root, ".next/static", file), "utf8"),
+            readFile(join(root, ".next/static", file), "utf8"),
           ),
       );
 
       expect(scripts.length).toBeGreaterThan(0);
       expect(scripts.join("\n")).not.toContain(env.INTERFERE_API_KEY);
 
-      const serverFiles = await readdir(join(app.root, ".next/server"), {
+      const serverFiles = await readdir(join(root, ".next/server"), {
         recursive: true,
       });
 
@@ -245,7 +241,7 @@ describe.each([
         serverFiles
           .filter((file) => file.endsWith(".js"))
           .map(async (file) =>
-            readFile(join(app.root, ".next/server", file), "utf8"),
+            readFile(join(root, ".next/server", file), "utf8"),
           ),
       );
 
@@ -257,7 +253,7 @@ describe.each([
       );
 
       expect(
-        collector.requests
+        (await requests())
           .filter((request) => request.url.startsWith("/drain/"))
           .every((request) => !request.body.includes(env.INTERFERE_API_KEY)),
       ).toBe(true);

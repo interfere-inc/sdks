@@ -23,7 +23,11 @@ const nodeServer = {
 const chromiumProject: ViteUserConfig = chromium(
   {},
   {
-    test: { name: "chromium", server: nodeServer },
+    test: {
+      name: "chromium",
+      server: nodeServer,
+      globalSetup: ["./test/config-global-setup.ts"],
+    },
   },
 );
 
