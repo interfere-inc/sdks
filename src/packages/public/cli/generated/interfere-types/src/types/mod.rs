@@ -6,7 +6,7 @@
 //! ## Type Categories
 //!
 //! - **Request/Response Types**: 2327 types for API operations
-//! - **Model Types**: 664 types for data representation
+//! - **Model Types**: 665 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
 pub mod traces_trace_detail_request_occurred_at;
@@ -218,6 +218,7 @@ pub mod unsupported_media_type_error_body_code_code;
 pub mod unsupported_media_type_error_body_code_data;
 pub mod unsupported_media_type_error_body_code;
 pub mod unsupported_media_type_error_body;
+pub mod unprocessable_entity_error_body_code_data;
 pub mod sessions_list_request_cursor_surface_id_one;
 pub mod sessions_list_request_cursor_surface_id;
 pub mod not_found_error_body_two_code;
@@ -3210,6 +3211,7 @@ pub use unsupported_media_type_error_body_code_code::UnsupportedMediaTypeErrorBo
 pub use unsupported_media_type_error_body_code_data::UnsupportedMediaTypeErrorBodyCodeData;
 pub use unsupported_media_type_error_body_code::UnsupportedMediaTypeErrorBodyCode;
 pub use unsupported_media_type_error_body::UnsupportedMediaTypeErrorBody;
+pub use unprocessable_entity_error_body_code_data::UnprocessableEntityErrorBodyCodeData;
 pub use sessions_list_request_cursor_surface_id_one::SessionsListRequestCursorSurfaceIdOne;
 pub use sessions_list_request_cursor_surface_id::SessionsListRequestCursorSurfaceId;
 pub use not_found_error_body_two_code::NotFoundErrorBodyTwoCode;
