@@ -10,7 +10,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevision
     pub connection_revision: i64,
     pub operation: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionOperation,
     #[serde(default)]
-    pub provenance: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenanceOne,
+    pub provenance: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenance,
     #[serde(rename = "contentDigest")]
     #[serde(default)]
     pub content_digest: String,
@@ -28,7 +28,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevision
     kind: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionKind>,
     connection_revision: Option<i64>,
     operation: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionOperation>,
-    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenanceOne>,
+    provenance: Option<ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenance>,
     content_digest: Option<String>,
 }
 
@@ -48,7 +48,7 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionBuilde
         self
     }
 
-    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenanceOne) -> Self {
+    pub fn provenance(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemConnectionRevisionProvenance) -> Self {
         self.provenance = Some(value);
         self
     }

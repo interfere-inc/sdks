@@ -9,6 +9,7 @@ pub struct TimelineEventContentActionKindMcpSetupWithdrawalReceipt {
     #[serde(default)]
     pub connection_revision: i64,
     pub operation: TimelineEventContentActionKindMcpSetupWithdrawalReceiptOperation,
+    #[serde(default)]
     pub provenance: TimelineEventContentActionKindMcpSetupWithdrawalReceiptProvenance,
     #[serde(rename = "contentDigest")]
     #[serde(default)]

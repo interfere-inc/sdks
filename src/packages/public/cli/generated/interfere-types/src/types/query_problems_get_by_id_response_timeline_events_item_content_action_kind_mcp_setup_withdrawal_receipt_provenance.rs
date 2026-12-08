@@ -2,58 +2,61 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-#[serde(untagged)]
-pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance {
-        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId),
-
-        QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId),
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance {
+    #[serde(rename = "connectionId")]
+    #[serde(default)]
+    pub connection_id: String,
+    #[serde(rename = "observedAt")]
+    #[serde(default)]
+    #[serde(with = "crate::core::flexible_datetime::offset")]
+    pub observed_at: DateTime<FixedOffset>,
+    #[serde(rename = "retrievedAt")]
+    #[serde(default)]
+    #[serde(with = "crate::core::flexible_datetime::offset")]
+    pub retrieved_at: DateTime<FixedOffset>,
 }
 
 impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance {
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_provenance_connection_id(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId(_))
-    }
-
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_provenance_integration_id(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId(_))
-    }
-
-
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_provenance_connection_id(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId> {
-        match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_provenance_connection_id(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId> {
-        match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_provenance_integration_id(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId> {
-        match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_action_kind_mcp_setup_withdrawal_receipt_provenance_integration_id(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId> {
-        match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId(value) => Some(value),
-                    _ => None,
-                }
+    pub fn builder() -> QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder {
+        <QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder as Default>::default()
     }
 }
 
-impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceConnectionId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceIntegrationId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-        }
+#[derive(Clone, PartialEq, Default, Debug)]
+#[non_exhaustive]
+pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder {
+    connection_id: Option<String>,
+    observed_at: Option<DateTime<FixedOffset>>,
+    retrieved_at: Option<DateTime<FixedOffset>>,
+}
+
+impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder {
+    pub fn connection_id(mut self, value: impl Into<String>) -> Self {
+        self.connection_id = Some(value.into());
+        self
+    }
+
+    pub fn observed_at(mut self, value: DateTime<FixedOffset>) -> Self {
+        self.observed_at = Some(value);
+        self
+    }
+
+    pub fn retrieved_at(mut self, value: DateTime<FixedOffset>) -> Self {
+        self.retrieved_at = Some(value);
+        self
+    }
+
+    /// Consumes the builder and constructs a [`QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`connection_id`](QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder::connection_id)
+    /// - [`observed_at`](QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder::observed_at)
+    /// - [`retrieved_at`](QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenanceBuilder::retrieved_at)
+    pub fn build(self) -> Result<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance, BuildError> {
+        Ok(QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance {
+            connection_id: self.connection_id.ok_or_else(|| BuildError::missing_field("connection_id"))?,
+            observed_at: self.observed_at.ok_or_else(|| BuildError::missing_field("observed_at"))?,
+            retrieved_at: self.retrieved_at.ok_or_else(|| BuildError::missing_field("retrieved_at"))?,
+        })
     }
 }

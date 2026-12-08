@@ -2,58 +2,71 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-#[serde(untagged)]
-pub enum QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection {
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId),
-
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId),
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection {
+    #[serde(rename = "targetId")]
+    #[serde(default)]
+    pub target_id: String,
+    #[serde(rename = "connectionId")]
+    #[serde(default)]
+    pub connection_id: String,
+    #[serde(rename = "connectionRevision")]
+    #[serde(default)]
+    pub connection_revision: i64,
+    /// Milliseconds since the Unix epoch in UTC.
+    #[serde(rename = "verifiedAt")]
+    #[serde(default)]
+    pub verified_at: i64,
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection {
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_action_kind_mcp_connection_connection_id(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId(_))
-    }
-
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_action_kind_mcp_connection_integration_id(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId(_))
-    }
-
-
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_action_kind_mcp_connection_connection_id(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId> {
-        match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_action_kind_mcp_connection_connection_id(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId> {
-        match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_action_kind_mcp_connection_integration_id(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId> {
-        match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_action_kind_mcp_connection_integration_id(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId> {
-        match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId(value) => Some(value),
-                    _ => None,
-                }
+    pub fn builder() -> QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder {
+        <QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder as Default>::default()
     }
 }
 
-impl fmt::Display for QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionConnectionId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionIntegrationId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-        }
+#[derive(Clone, PartialEq, Default, Debug)]
+#[non_exhaustive]
+pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder {
+    target_id: Option<String>,
+    connection_id: Option<String>,
+    connection_revision: Option<i64>,
+    verified_at: Option<i64>,
+}
+
+impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder {
+    pub fn target_id(mut self, value: impl Into<String>) -> Self {
+        self.target_id = Some(value.into());
+        self
+    }
+
+    pub fn connection_id(mut self, value: impl Into<String>) -> Self {
+        self.connection_id = Some(value.into());
+        self
+    }
+
+    pub fn connection_revision(mut self, value: i64) -> Self {
+        self.connection_revision = Some(value);
+        self
+    }
+
+    pub fn verified_at(mut self, value: i64) -> Self {
+        self.verified_at = Some(value);
+        self
+    }
+
+    /// Consumes the builder and constructs a [`QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`target_id`](QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder::target_id)
+    /// - [`connection_id`](QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder::connection_id)
+    /// - [`connection_revision`](QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder::connection_revision)
+    /// - [`verified_at`](QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnectionBuilder::verified_at)
+    pub fn build(self) -> Result<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection, BuildError> {
+        Ok(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpConnection {
+            target_id: self.target_id.ok_or_else(|| BuildError::missing_field("target_id"))?,
+            connection_id: self.connection_id.ok_or_else(|| BuildError::missing_field("connection_id"))?,
+            connection_revision: self.connection_revision.ok_or_else(|| BuildError::missing_field("connection_revision"))?,
+            verified_at: self.verified_at.ok_or_else(|| BuildError::missing_field("verified_at"))?,
+        })
     }
 }

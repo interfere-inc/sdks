@@ -9,6 +9,7 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAct
     #[serde(default)]
     pub connection_revision: i64,
     pub operation: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptOperation,
+    #[serde(default)]
     pub provenance: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentActionKindMcpSetupWithdrawalReceiptProvenance,
     #[serde(rename = "contentDigest")]
     #[serde(default)]

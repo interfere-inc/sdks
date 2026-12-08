@@ -4101,7 +4101,7 @@
                   "sourceId": {
                     "type": "string",
                     "format": "uuid",
-                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an authorized MCP evidence Datasource id only after discovery; never invent one to request a connection."
+                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an MCP connection id from mcpSources only after discovery; never invent one to request a connection."
                   },
                   "recordId": {
                     "type": "string",
@@ -4209,7 +4209,7 @@
                   "sourceId": {
                     "type": "string",
                     "format": "uuid",
-                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an authorized MCP evidence Datasource id only after discovery; never invent one to request a connection."
+                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an MCP connection id from mcpSources only after discovery; never invent one to request a connection."
                   },
                   "recordId": {
                     "type": "string",
@@ -4316,7 +4316,7 @@
                   "sourceId": {
                     "type": "string",
                     "format": "uuid",
-                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an authorized MCP evidence Datasource id only after discovery; never invent one to request a connection."
+                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an MCP connection id from mcpSources only after discovery; never invent one to request a connection."
                   },
                   "recordId": {
                     "type": "string",
@@ -4430,7 +4430,7 @@
                   "sourceId": {
                     "type": "string",
                     "format": "uuid",
-                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an authorized MCP evidence Datasource id only after discovery; never invent one to request a connection."
+                    "description": "The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an MCP connection id from mcpSources only after discovery; never invent one to request a connection."
                   },
                   "recordId": {
                     "type": "string",
@@ -6620,159 +6620,65 @@
                     "format": "uuid"
                   },
                   "mcpConnection": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "targetId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "connectionId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "datasourceId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "connectionRevision": {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991,
-                            "exclusiveMinimum": 0
-                          },
-                          "verifiedAt": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991,
-                            "description": "Milliseconds since the Unix epoch in UTC."
-                          }
-                        },
-                        "required": [
-                          "targetId",
-                          "connectionId",
-                          "datasourceId",
-                          "connectionRevision",
-                          "verifiedAt"
-                        ],
-                        "additionalProperties": false
+                    "type": "object",
+                    "properties": {
+                      "targetId": {
+                        "type": "string",
+                        "format": "uuid"
                       },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "targetId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "datasourceId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "connectionRevision": {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991,
-                            "exclusiveMinimum": 0
-                          },
-                          "verifiedAt": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991,
-                            "description": "Milliseconds since the Unix epoch in UTC."
-                          },
-                          "integrationId": {
-                            "type": "string",
-                            "format": "uuid"
-                          }
-                        },
-                        "required": [
-                          "targetId",
-                          "datasourceId",
-                          "connectionRevision",
-                          "verifiedAt",
-                          "integrationId"
-                        ],
-                        "additionalProperties": false
+                      "connectionId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "connectionRevision": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "exclusiveMinimum": 0
+                      },
+                      "verifiedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "description": "Milliseconds since the Unix epoch in UTC."
                       }
+                    },
+                    "required": [
+                      "targetId",
+                      "connectionId",
+                      "connectionRevision",
+                      "verifiedAt"
                     ]
                   },
                   "mcpReadinessConsumed": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "targetId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "connectionId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "datasourceId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "connectionRevision": {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991,
-                            "exclusiveMinimum": 0
-                          },
-                          "verifiedAt": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991,
-                            "description": "Milliseconds since the Unix epoch in UTC."
-                          }
-                        },
-                        "required": [
-                          "targetId",
-                          "connectionId",
-                          "datasourceId",
-                          "connectionRevision",
-                          "verifiedAt"
-                        ],
-                        "additionalProperties": false
+                    "type": "object",
+                    "properties": {
+                      "targetId": {
+                        "type": "string",
+                        "format": "uuid"
                       },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "targetId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "datasourceId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "connectionRevision": {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991,
-                            "exclusiveMinimum": 0
-                          },
-                          "verifiedAt": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991,
-                            "description": "Milliseconds since the Unix epoch in UTC."
-                          },
-                          "integrationId": {
-                            "type": "string",
-                            "format": "uuid"
-                          }
-                        },
-                        "required": [
-                          "targetId",
-                          "datasourceId",
-                          "connectionRevision",
-                          "verifiedAt",
-                          "integrationId"
-                        ],
-                        "additionalProperties": false
+                      "connectionId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "connectionRevision": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "exclusiveMinimum": 0
+                      },
+                      "verifiedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "description": "Milliseconds since the Unix epoch in UTC."
                       }
+                    },
+                    "required": [
+                      "targetId",
+                      "connectionId",
+                      "connectionRevision",
+                      "verifiedAt"
                     ]
                   },
                   "mcpSetupWithdrawal": {
@@ -6925,71 +6831,25 @@
                             ]
                           },
                           "provenance": {
-                            "anyOf": [
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "externalId": {
-                                    "type": "string",
-                                    "minLength": 1
-                                  },
-                                  "observedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  },
-                                  "retrievedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  }
-                                },
-                                "required": [
-                                  "datasourceId",
-                                  "connectionId",
-                                  "externalId",
-                                  "observedAt",
-                                  "retrievedAt"
-                                ]
+                            "type": "object",
+                            "properties": {
+                              "connectionId": {
+                                "type": "string",
+                                "format": "uuid"
                               },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "externalId": {
-                                    "type": "string",
-                                    "minLength": 1
-                                  },
-                                  "observedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  },
-                                  "retrievedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  },
-                                  "integrationId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  }
-                                },
-                                "required": [
-                                  "datasourceId",
-                                  "externalId",
-                                  "observedAt",
-                                  "retrievedAt",
-                                  "integrationId"
-                                ]
+                              "observedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "retrievedAt": {
+                                "type": "string",
+                                "format": "date-time"
                               }
+                            },
+                            "required": [
+                              "connectionId",
+                              "observedAt",
+                              "retrievedAt"
                             ]
                           },
                           "contentDigest": {
@@ -11237,81 +11097,34 @@
                                     "const": "mcp"
                                   },
                                   "connection": {
-                                    "anyOf": [
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "targetId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "connectionId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "datasourceId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "connectionRevision": {
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991,
-                                            "exclusiveMinimum": 0
-                                          },
-                                          "verifiedAt": {
-                                            "type": "integer",
-                                            "minimum": 0,
-                                            "maximum": 9007199254740991,
-                                            "description": "Milliseconds since the Unix epoch in UTC."
-                                          }
-                                        },
-                                        "required": [
-                                          "targetId",
-                                          "connectionId",
-                                          "datasourceId",
-                                          "connectionRevision",
-                                          "verifiedAt"
-                                        ],
-                                        "additionalProperties": false
+                                    "type": "object",
+                                    "properties": {
+                                      "targetId": {
+                                        "type": "string",
+                                        "format": "uuid"
                                       },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "targetId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "datasourceId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "connectionRevision": {
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991,
-                                            "exclusiveMinimum": 0
-                                          },
-                                          "verifiedAt": {
-                                            "type": "integer",
-                                            "minimum": 0,
-                                            "maximum": 9007199254740991,
-                                            "description": "Milliseconds since the Unix epoch in UTC."
-                                          },
-                                          "integrationId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          }
-                                        },
-                                        "required": [
-                                          "targetId",
-                                          "datasourceId",
-                                          "connectionRevision",
-                                          "verifiedAt",
-                                          "integrationId"
-                                        ],
-                                        "additionalProperties": false
+                                      "connectionId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      "connectionRevision": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991,
+                                        "exclusiveMinimum": 0
+                                      },
+                                      "verifiedAt": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991,
+                                        "description": "Milliseconds since the Unix epoch in UTC."
                                       }
+                                    },
+                                    "required": [
+                                      "targetId",
+                                      "connectionId",
+                                      "connectionRevision",
+                                      "verifiedAt"
                                     ]
                                   },
                                   "evidence": {
@@ -40828,159 +40641,65 @@
                             "format": "uuid"
                           },
                           "mcpConnection": {
-                            "anyOf": [
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "targetId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionRevision": {
-                                    "type": "integer",
-                                    "minimum": -9007199254740991,
-                                    "maximum": 9007199254740991,
-                                    "exclusiveMinimum": 0
-                                  },
-                                  "verifiedAt": {
-                                    "type": "integer",
-                                    "minimum": 0,
-                                    "maximum": 9007199254740991,
-                                    "description": "Milliseconds since the Unix epoch in UTC."
-                                  }
-                                },
-                                "required": [
-                                  "targetId",
-                                  "connectionId",
-                                  "datasourceId",
-                                  "connectionRevision",
-                                  "verifiedAt"
-                                ],
-                                "additionalProperties": false
+                            "type": "object",
+                            "properties": {
+                              "targetId": {
+                                "type": "string",
+                                "format": "uuid"
                               },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "targetId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionRevision": {
-                                    "type": "integer",
-                                    "minimum": -9007199254740991,
-                                    "maximum": 9007199254740991,
-                                    "exclusiveMinimum": 0
-                                  },
-                                  "verifiedAt": {
-                                    "type": "integer",
-                                    "minimum": 0,
-                                    "maximum": 9007199254740991,
-                                    "description": "Milliseconds since the Unix epoch in UTC."
-                                  },
-                                  "integrationId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  }
-                                },
-                                "required": [
-                                  "targetId",
-                                  "datasourceId",
-                                  "connectionRevision",
-                                  "verifiedAt",
-                                  "integrationId"
-                                ],
-                                "additionalProperties": false
+                              "connectionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionRevision": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "verifiedAt": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
                               }
+                            },
+                            "required": [
+                              "targetId",
+                              "connectionId",
+                              "connectionRevision",
+                              "verifiedAt"
                             ]
                           },
                           "mcpReadinessConsumed": {
-                            "anyOf": [
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "targetId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionRevision": {
-                                    "type": "integer",
-                                    "minimum": -9007199254740991,
-                                    "maximum": 9007199254740991,
-                                    "exclusiveMinimum": 0
-                                  },
-                                  "verifiedAt": {
-                                    "type": "integer",
-                                    "minimum": 0,
-                                    "maximum": 9007199254740991,
-                                    "description": "Milliseconds since the Unix epoch in UTC."
-                                  }
-                                },
-                                "required": [
-                                  "targetId",
-                                  "connectionId",
-                                  "datasourceId",
-                                  "connectionRevision",
-                                  "verifiedAt"
-                                ],
-                                "additionalProperties": false
+                            "type": "object",
+                            "properties": {
+                              "targetId": {
+                                "type": "string",
+                                "format": "uuid"
                               },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "targetId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionRevision": {
-                                    "type": "integer",
-                                    "minimum": -9007199254740991,
-                                    "maximum": 9007199254740991,
-                                    "exclusiveMinimum": 0
-                                  },
-                                  "verifiedAt": {
-                                    "type": "integer",
-                                    "minimum": 0,
-                                    "maximum": 9007199254740991,
-                                    "description": "Milliseconds since the Unix epoch in UTC."
-                                  },
-                                  "integrationId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  }
-                                },
-                                "required": [
-                                  "targetId",
-                                  "datasourceId",
-                                  "connectionRevision",
-                                  "verifiedAt",
-                                  "integrationId"
-                                ],
-                                "additionalProperties": false
+                              "connectionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionRevision": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "verifiedAt": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
                               }
+                            },
+                            "required": [
+                              "targetId",
+                              "connectionId",
+                              "connectionRevision",
+                              "verifiedAt"
                             ]
                           },
                           "mcpSetupWithdrawal": {
@@ -41080,71 +40799,25 @@
                                     ]
                                   },
                                   "provenance": {
-                                    "anyOf": [
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "datasourceId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "connectionId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "externalId": {
-                                            "type": "string",
-                                            "minLength": 1
-                                          },
-                                          "observedAt": {
-                                            "type": "string",
-                                            "format": "date-time"
-                                          },
-                                          "retrievedAt": {
-                                            "type": "string",
-                                            "format": "date-time"
-                                          }
-                                        },
-                                        "required": [
-                                          "datasourceId",
-                                          "connectionId",
-                                          "externalId",
-                                          "observedAt",
-                                          "retrievedAt"
-                                        ]
+                                    "type": "object",
+                                    "properties": {
+                                      "connectionId": {
+                                        "type": "string",
+                                        "format": "uuid"
                                       },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "datasourceId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          },
-                                          "externalId": {
-                                            "type": "string",
-                                            "minLength": 1
-                                          },
-                                          "observedAt": {
-                                            "type": "string",
-                                            "format": "date-time"
-                                          },
-                                          "retrievedAt": {
-                                            "type": "string",
-                                            "format": "date-time"
-                                          },
-                                          "integrationId": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                          }
-                                        },
-                                        "required": [
-                                          "datasourceId",
-                                          "externalId",
-                                          "observedAt",
-                                          "retrievedAt",
-                                          "integrationId"
-                                        ]
+                                      "observedAt": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "retrievedAt": {
+                                        "type": "string",
+                                        "format": "date-time"
                                       }
+                                    },
+                                    "required": [
+                                      "connectionId",
+                                      "observedAt",
+                                      "retrievedAt"
                                     ]
                                   },
                                   "contentDigest": {
@@ -43652,29 +43325,34 @@
                                             "const": "mcp"
                                           },
                                           "connection": {
-                                            "anyOf": [
-                                              {
-                                                "type": "object",
-                                                "properties": {
-                                                  "targetId": {},
-                                                  "connectionId": {},
-                                                  "datasourceId": {},
-                                                  "connectionRevision": {},
-                                                  "verifiedAt": {}
-                                                },
-                                                "additionalProperties": false
+                                            "type": "object",
+                                            "properties": {
+                                              "targetId": {
+                                                "type": "string",
+                                                "format": "uuid"
                                               },
-                                              {
-                                                "type": "object",
-                                                "properties": {
-                                                  "targetId": {},
-                                                  "datasourceId": {},
-                                                  "connectionRevision": {},
-                                                  "verifiedAt": {},
-                                                  "integrationId": {}
-                                                },
-                                                "additionalProperties": false
+                                              "connectionId": {
+                                                "type": "string",
+                                                "format": "uuid"
+                                              },
+                                              "connectionRevision": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991,
+                                                "exclusiveMinimum": 0
+                                              },
+                                              "verifiedAt": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9007199254740991,
+                                                "description": "Milliseconds since the Unix epoch in UTC."
                                               }
+                                            },
+                                            "required": [
+                                              "targetId",
+                                              "connectionId",
+                                              "connectionRevision",
+                                              "verifiedAt"
                                             ]
                                           },
                                           "evidence": {
@@ -46071,159 +45749,65 @@
                               "format": "uuid"
                             },
                             "mcpConnection": {
-                              "anyOf": [
-                                {
-                                  "type": "object",
-                                  "properties": {
-                                    "targetId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "connectionId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "datasourceId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "connectionRevision": {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991,
-                                      "exclusiveMinimum": 0
-                                    },
-                                    "verifiedAt": {
-                                      "type": "integer",
-                                      "minimum": 0,
-                                      "maximum": 9007199254740991,
-                                      "description": "Milliseconds since the Unix epoch in UTC."
-                                    }
-                                  },
-                                  "required": [
-                                    "targetId",
-                                    "connectionId",
-                                    "datasourceId",
-                                    "connectionRevision",
-                                    "verifiedAt"
-                                  ],
-                                  "additionalProperties": false
+                              "type": "object",
+                              "properties": {
+                                "targetId": {
+                                  "type": "string",
+                                  "format": "uuid"
                                 },
-                                {
-                                  "type": "object",
-                                  "properties": {
-                                    "targetId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "datasourceId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "connectionRevision": {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991,
-                                      "exclusiveMinimum": 0
-                                    },
-                                    "verifiedAt": {
-                                      "type": "integer",
-                                      "minimum": 0,
-                                      "maximum": 9007199254740991,
-                                      "description": "Milliseconds since the Unix epoch in UTC."
-                                    },
-                                    "integrationId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    }
-                                  },
-                                  "required": [
-                                    "targetId",
-                                    "datasourceId",
-                                    "connectionRevision",
-                                    "verifiedAt",
-                                    "integrationId"
-                                  ],
-                                  "additionalProperties": false
+                                "connectionId": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "connectionRevision": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "exclusiveMinimum": 0
+                                },
+                                "verifiedAt": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991,
+                                  "description": "Milliseconds since the Unix epoch in UTC."
                                 }
+                              },
+                              "required": [
+                                "targetId",
+                                "connectionId",
+                                "connectionRevision",
+                                "verifiedAt"
                               ]
                             },
                             "mcpReadinessConsumed": {
-                              "anyOf": [
-                                {
-                                  "type": "object",
-                                  "properties": {
-                                    "targetId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "connectionId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "datasourceId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "connectionRevision": {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991,
-                                      "exclusiveMinimum": 0
-                                    },
-                                    "verifiedAt": {
-                                      "type": "integer",
-                                      "minimum": 0,
-                                      "maximum": 9007199254740991,
-                                      "description": "Milliseconds since the Unix epoch in UTC."
-                                    }
-                                  },
-                                  "required": [
-                                    "targetId",
-                                    "connectionId",
-                                    "datasourceId",
-                                    "connectionRevision",
-                                    "verifiedAt"
-                                  ],
-                                  "additionalProperties": false
+                              "type": "object",
+                              "properties": {
+                                "targetId": {
+                                  "type": "string",
+                                  "format": "uuid"
                                 },
-                                {
-                                  "type": "object",
-                                  "properties": {
-                                    "targetId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "datasourceId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    },
-                                    "connectionRevision": {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991,
-                                      "exclusiveMinimum": 0
-                                    },
-                                    "verifiedAt": {
-                                      "type": "integer",
-                                      "minimum": 0,
-                                      "maximum": 9007199254740991,
-                                      "description": "Milliseconds since the Unix epoch in UTC."
-                                    },
-                                    "integrationId": {
-                                      "type": "string",
-                                      "format": "uuid"
-                                    }
-                                  },
-                                  "required": [
-                                    "targetId",
-                                    "datasourceId",
-                                    "connectionRevision",
-                                    "verifiedAt",
-                                    "integrationId"
-                                  ],
-                                  "additionalProperties": false
+                                "connectionId": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "connectionRevision": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "exclusiveMinimum": 0
+                                },
+                                "verifiedAt": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991,
+                                  "description": "Milliseconds since the Unix epoch in UTC."
                                 }
+                              },
+                              "required": [
+                                "targetId",
+                                "connectionId",
+                                "connectionRevision",
+                                "verifiedAt"
                               ]
                             },
                             "mcpSetupWithdrawal": {
@@ -46334,71 +45918,25 @@
                                       ]
                                     },
                                     "provenance": {
-                                      "anyOf": [
-                                        {
-                                          "type": "object",
-                                          "properties": {
-                                            "datasourceId": {
-                                              "type": "string",
-                                              "format": "uuid"
-                                            },
-                                            "connectionId": {
-                                              "type": "string",
-                                              "format": "uuid"
-                                            },
-                                            "externalId": {
-                                              "type": "string",
-                                              "minLength": 1
-                                            },
-                                            "observedAt": {
-                                              "type": "string",
-                                              "format": "date-time"
-                                            },
-                                            "retrievedAt": {
-                                              "type": "string",
-                                              "format": "date-time"
-                                            }
-                                          },
-                                          "required": [
-                                            "datasourceId",
-                                            "connectionId",
-                                            "externalId",
-                                            "observedAt",
-                                            "retrievedAt"
-                                          ]
+                                      "type": "object",
+                                      "properties": {
+                                        "connectionId": {
+                                          "type": "string",
+                                          "format": "uuid"
                                         },
-                                        {
-                                          "type": "object",
-                                          "properties": {
-                                            "datasourceId": {
-                                              "type": "string",
-                                              "format": "uuid"
-                                            },
-                                            "externalId": {
-                                              "type": "string",
-                                              "minLength": 1
-                                            },
-                                            "observedAt": {
-                                              "type": "string",
-                                              "format": "date-time"
-                                            },
-                                            "retrievedAt": {
-                                              "type": "string",
-                                              "format": "date-time"
-                                            },
-                                            "integrationId": {
-                                              "type": "string",
-                                              "format": "uuid"
-                                            }
-                                          },
-                                          "required": [
-                                            "datasourceId",
-                                            "externalId",
-                                            "observedAt",
-                                            "retrievedAt",
-                                            "integrationId"
-                                          ]
+                                        "observedAt": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        "retrievedAt": {
+                                          "type": "string",
+                                          "format": "date-time"
                                         }
+                                      },
+                                      "required": [
+                                        "connectionId",
+                                        "observedAt",
+                                        "retrievedAt"
                                       ]
                                     },
                                     "contentDigest": {
@@ -49276,81 +48814,34 @@
                                               "const": "mcp"
                                             },
                                             "connection": {
-                                              "anyOf": [
-                                                {
-                                                  "type": "object",
-                                                  "properties": {
-                                                    "targetId": {
-                                                      "type": "string",
-                                                      "format": "uuid"
-                                                    },
-                                                    "connectionId": {
-                                                      "type": "string",
-                                                      "format": "uuid"
-                                                    },
-                                                    "datasourceId": {
-                                                      "type": "string",
-                                                      "format": "uuid"
-                                                    },
-                                                    "connectionRevision": {
-                                                      "type": "integer",
-                                                      "minimum": -9007199254740991,
-                                                      "maximum": 9007199254740991,
-                                                      "exclusiveMinimum": 0
-                                                    },
-                                                    "verifiedAt": {
-                                                      "type": "integer",
-                                                      "minimum": 0,
-                                                      "maximum": 9007199254740991,
-                                                      "description": "Milliseconds since the Unix epoch in UTC."
-                                                    }
-                                                  },
-                                                  "required": [
-                                                    "targetId",
-                                                    "connectionId",
-                                                    "datasourceId",
-                                                    "connectionRevision",
-                                                    "verifiedAt"
-                                                  ],
-                                                  "additionalProperties": false
+                                              "type": "object",
+                                              "properties": {
+                                                "targetId": {
+                                                  "type": "string",
+                                                  "format": "uuid"
                                                 },
-                                                {
-                                                  "type": "object",
-                                                  "properties": {
-                                                    "targetId": {
-                                                      "type": "string",
-                                                      "format": "uuid"
-                                                    },
-                                                    "datasourceId": {
-                                                      "type": "string",
-                                                      "format": "uuid"
-                                                    },
-                                                    "connectionRevision": {
-                                                      "type": "integer",
-                                                      "minimum": -9007199254740991,
-                                                      "maximum": 9007199254740991,
-                                                      "exclusiveMinimum": 0
-                                                    },
-                                                    "verifiedAt": {
-                                                      "type": "integer",
-                                                      "minimum": 0,
-                                                      "maximum": 9007199254740991,
-                                                      "description": "Milliseconds since the Unix epoch in UTC."
-                                                    },
-                                                    "integrationId": {
-                                                      "type": "string",
-                                                      "format": "uuid"
-                                                    }
-                                                  },
-                                                  "required": [
-                                                    "targetId",
-                                                    "datasourceId",
-                                                    "connectionRevision",
-                                                    "verifiedAt",
-                                                    "integrationId"
-                                                  ],
-                                                  "additionalProperties": false
+                                                "connectionId": {
+                                                  "type": "string",
+                                                  "format": "uuid"
+                                                },
+                                                "connectionRevision": {
+                                                  "type": "integer",
+                                                  "minimum": -9007199254740991,
+                                                  "maximum": 9007199254740991,
+                                                  "exclusiveMinimum": 0
+                                                },
+                                                "verifiedAt": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9007199254740991,
+                                                  "description": "Milliseconds since the Unix epoch in UTC."
                                                 }
+                                              },
+                                              "required": [
+                                                "targetId",
+                                                "connectionId",
+                                                "connectionRevision",
+                                                "verifiedAt"
                                               ]
                                             },
                                             "evidence": {
@@ -64213,71 +63704,25 @@
                             ]
                           },
                           "provenance": {
-                            "anyOf": [
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "externalId": {
-                                    "type": "string",
-                                    "minLength": 1
-                                  },
-                                  "observedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  },
-                                  "retrievedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  }
-                                },
-                                "required": [
-                                  "datasourceId",
-                                  "connectionId",
-                                  "externalId",
-                                  "observedAt",
-                                  "retrievedAt"
-                                ]
+                            "type": "object",
+                            "properties": {
+                              "connectionId": {
+                                "type": "string",
+                                "format": "uuid"
                               },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "datasourceId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "connectionId": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                  },
-                                  "externalId": {
-                                    "type": "string",
-                                    "minLength": 1
-                                  },
-                                  "observedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  },
-                                  "retrievedAt": {
-                                    "type": "string",
-                                    "format": "date-time"
-                                  }
-                                },
-                                "required": [
-                                  "datasourceId",
-                                  "connectionId",
-                                  "externalId",
-                                  "observedAt",
-                                  "retrievedAt"
-                                ]
+                              "observedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "retrievedAt": {
+                                "type": "string",
+                                "format": "date-time"
                               }
+                            },
+                            "required": [
+                              "connectionId",
+                              "observedAt",
+                              "retrievedAt"
                             ]
                           },
                           "contentDigest": {

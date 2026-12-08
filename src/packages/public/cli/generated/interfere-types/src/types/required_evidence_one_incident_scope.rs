@@ -7,7 +7,7 @@ pub struct RequiredEvidenceOneIncidentScope {
     #[serde(rename = "problemId")]
     #[serde(default)]
     pub problem_id: String,
-    /// The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an authorized MCP evidence Datasource id only after discovery; never invent one to request a connection.
+    /// The incident service id (the Problem's serviceId) or a repository Datasource id. Before MCP connection, keep this existing incident anchor. Use an MCP connection id from mcpSources only after discovery; never invent one to request a connection.
     #[serde(rename = "sourceId")]
     #[serde(default)]
     pub source_id: String,
