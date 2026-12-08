@@ -154,11 +154,18 @@ test("a missing replay chunk leaves other lazy plugins and application interacti
     .getByRole("button", { name: "Rage target" })
     .click({ clickCount: 3 });
 
+  const rageClickedAt = await page.evaluate(() => performance.now());
+
   await page.getByRole("button", { name: "Successful action" }).click();
 
   await expect
     .poll(async () => page.getByLabel("Result").textContent())
     .toBe("action-result");
+
+  await page.waitForFunction(
+    (since) => performance.now() - since > 600,
+    rageClickedAt,
+  );
 
   await page.getByRole("button", { name: "Capture client error" }).click();
 

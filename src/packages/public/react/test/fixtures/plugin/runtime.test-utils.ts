@@ -111,3 +111,9 @@ export async function startRecordingPluginRuntime(options: {
 
   return { kernel, runtime, exporter, target };
 }
+
+export async function rageClickWindow() {
+  await new Promise((resolve) => {
+    setTimeout(resolve, 600);
+  });
+}

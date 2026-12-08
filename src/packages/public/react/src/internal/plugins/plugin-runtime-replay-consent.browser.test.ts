@@ -1,7 +1,10 @@
 import { EventType } from "@rrweb/types";
 import { record } from "rrweb";
 
-import { startRecordingPluginRuntime } from "../../../test/fixtures/plugin/runtime.test-utils.js";
+import {
+  rageClickWindow,
+  startRecordingPluginRuntime,
+} from "../../../test/fixtures/plugin/runtime.test-utils.js";
 import { pluginTransport } from "../../../test/fixtures/plugin/runtime-transport.js";
 import { expect, test, vi } from "vitest";
 
@@ -22,6 +25,8 @@ test.each([
     target.click();
 
     target.click();
+
+    await rageClickWindow();
 
     expect(exporter.getFinishedSpans()).toHaveLength(1);
 
@@ -55,6 +60,8 @@ test.each([
     target.click();
 
     target.click();
+
+    await rageClickWindow();
 
     expect(exporter.getFinishedSpans()).toHaveLength(expectedSpans);
 

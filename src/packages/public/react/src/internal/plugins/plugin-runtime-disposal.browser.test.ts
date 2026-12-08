@@ -84,7 +84,7 @@ function createRuntime(consent?: "required", remote?: RemotePluginConfig) {
 
   tracker.start();
 
-  const rageClickSpans = () => {
+  const rageClickSpans = async () => {
     const before = exporter.getFinishedSpans().length;
 
     target.click();
@@ -92,6 +92,10 @@ function createRuntime(consent?: "required", remote?: RemotePluginConfig) {
     target.click();
 
     target.click();
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, 600);
+    });
 
     return exporter.getFinishedSpans().length - before;
   };
@@ -120,7 +124,9 @@ describe("D-PL-01 analytics and replay wait for provider config", () => {
     await vi.dynamicImportSettled();
 
     expect(isRecording()).toBe(false);
-    expect(rageClickSpans()).toBe(0);
+
+    await expect(rageClickSpans()).resolves.toBe(0);
+
     expect(runtime.getPluginConfigState("logs")).toBe("enabled");
 
     runtime.applyProviderConfig(LOCAL);
@@ -128,7 +134,8 @@ describe("D-PL-01 analytics and replay wait for provider config", () => {
     await vi.dynamicImportSettled();
 
     expect(isRecording()).toBe(true);
-    expect(rageClickSpans()).toBe(1);
+
+    await expect(rageClickSpans()).resolves.toBe(1);
   });
 });
 
@@ -148,7 +155,9 @@ describe("D-PL-02 remote false disables a plugin regardless of local options", (
     await vi.dynamicImportSettled();
 
     expect(isRecording()).toBe(false);
-    expect(rageClickSpans()).toBe(0);
+
+    await expect(rageClickSpans()).resolves.toBe(0);
+
     expect(runtime.getPluginConfigState("replay")).toBe("disabled");
   });
 });
@@ -254,7 +263,8 @@ describe("D-CS-01 consent categories gate plugins independently", () => {
     await vi.dynamicImportSettled();
 
     expect(isRecording()).toBe(false);
-    expect(rageClickSpans()).toBe(1);
+
+    await expect(rageClickSpans()).resolves.toBe(1);
 
     runtime.setConsent(false);
 
@@ -265,6 +275,7 @@ describe("D-CS-01 consent categories gate plugins independently", () => {
     await vi.dynamicImportSettled();
 
     expect(isRecording()).toBe(true);
-    expect(rageClickSpans()).toBe(1);
+
+    await expect(rageClickSpans()).resolves.toBe(1);
   });
 });

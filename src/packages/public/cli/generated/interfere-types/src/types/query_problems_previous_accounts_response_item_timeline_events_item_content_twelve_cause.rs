@@ -11,6 +11,9 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwe
     #[serde(skip_serializing_if = "Option::is_none")]
     pub correction: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseCorrection>,
     pub doc: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseDoc,
+    #[serde(rename = "openFailures")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub open_failures: Option<Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseOpenFailuresItem>>,
     #[serde(rename = "publicContractReceipts")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub public_contract_receipts: Option<Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCausePublicContractReceiptsItem>>,
@@ -38,6 +41,7 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwe
     confidence: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseConfidence>,
     correction: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseCorrection>,
     doc: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseDoc>,
+    open_failures: Option<Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseOpenFailuresItem>>,
     public_contract_receipts: Option<Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCausePublicContractReceiptsItem>>,
     summary: Option<String>,
     title: Option<String>,
@@ -63,6 +67,11 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCau
 
     pub fn doc(mut self, value: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseDoc) -> Self {
         self.doc = Some(value);
+        self
+    }
+
+    pub fn open_failures(mut self, value: Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCauseOpenFailuresItem>) -> Self {
+        self.open_failures = Some(value);
         self
     }
 
@@ -102,6 +111,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCau
             confidence: self.confidence,
             correction: self.correction,
             doc: self.doc.ok_or_else(|| BuildError::missing_field("doc"))?,
+            open_failures: self.open_failures,
             public_contract_receipts: self.public_contract_receipts,
             summary: self.summary.ok_or_else(|| BuildError::missing_field("summary"))?,
             title: self.title,

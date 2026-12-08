@@ -2,7 +2,10 @@ import { browserStorage } from "@interfere/test-config/browser-storage";
 import { EventType } from "@rrweb/types";
 import { record } from "rrweb";
 
-import { startRecordingPluginRuntime } from "../../test/fixtures/plugin/runtime.test-utils.js";
+import {
+  rageClickWindow,
+  startRecordingPluginRuntime,
+} from "../../test/fixtures/plugin/runtime.test-utils.js";
 import { pluginTransport } from "../../test/fixtures/plugin/runtime-transport.js";
 import { expect, test, vi } from "vitest";
 
@@ -24,6 +27,8 @@ test("analytics remote teardown leaves replay recording", async () => {
   target.click();
 
   target.click();
+
+  await rageClickWindow();
 
   expect(exporter.getFinishedSpans()).toHaveLength(1);
 
@@ -54,6 +59,8 @@ test("analytics remote teardown leaves replay recording", async () => {
   target.click();
 
   target.click();
+
+  await rageClickWindow();
 
   expect(exporter.getFinishedSpans()).toHaveLength(1);
 

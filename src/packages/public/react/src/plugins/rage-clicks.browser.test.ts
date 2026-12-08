@@ -8,12 +8,15 @@ import { createPluginContext } from "../../test/fixtures/plugin/context.js";
 import rageClicksPlugin from "./rage-clicks.js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-function simulateClick(el: Element, x: number, y: number) {
+const EFFECT_WINDOW_MS = 600;
+
+function simulateClick(el: Element, x: number, y: number, detail = 0) {
   el.dispatchEvent(
     new MouseEvent("click", {
       bubbles: true,
       clientX: x,
       clientY: y,
+      detail,
     }),
   );
 }
@@ -73,6 +76,8 @@ describe("rage-clicks plugin", () => {
 
     simulateClick(target, 110, 110);
 
+    vi.advanceTimersByTime(EFFECT_WINDOW_MS);
+
     const spans = rageClickSpans();
 
     expect(spans).toHaveLength(1);
@@ -129,9 +134,13 @@ describe("rage-clicks plugin", () => {
 
     simulateClick(target, 100, 100);
 
+    vi.advanceTimersByTime(EFFECT_WINDOW_MS);
+
     expect(rageClickSpans()).toHaveLength(1);
 
     simulateClick(target, 100, 100);
+
+    vi.advanceTimersByTime(EFFECT_WINDOW_MS);
 
     expect(rageClickSpans()).toHaveLength(1);
   });
@@ -148,6 +157,8 @@ describe("rage-clicks plugin", () => {
     vi.advanceTimersByTime(50);
 
     simulateClick(target, 100, 100);
+
+    vi.advanceTimersByTime(EFFECT_WINDOW_MS);
 
     expect(rageClickSpans()[0]?.attributes).toMatchObject({
       "ui.rage_click.selector": "#rage-target",
@@ -170,6 +181,8 @@ describe("rage-clicks plugin", () => {
     vi.advanceTimersByTime(50);
 
     simulateClick(plain, 100, 100);
+
+    vi.advanceTimersByTime(EFFECT_WINDOW_MS);
 
     expect(rageClickSpans()[0]?.attributes).toMatchObject({
       "ui.rage_click.selector": "span",
@@ -210,6 +223,8 @@ describe("rage-clicks plugin", () => {
         new MouseEvent("click", { clientX: 100, clientY: 100 }),
       );
     }
+
+    vi.advanceTimersByTime(EFFECT_WINDOW_MS);
 
     const spans = rageClickSpans();
 

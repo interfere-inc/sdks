@@ -14,6 +14,8 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNew
     pub confidence: f64,
     #[serde(default)]
     pub signals: Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionSignalsItem>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fallback: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionFallback>,
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestion {
@@ -29,6 +31,7 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNew
     suggestion_id: Option<String>,
     confidence: Option<f64>,
     signals: Option<Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionSignalsItem>>,
+    fallback: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionFallback>,
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionBuilder {
@@ -52,6 +55,11 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssign
         self
     }
 
+    pub fn fallback(mut self, value: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionFallback) -> Self {
+        self.fallback = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestion`].
     /// This method will fail if any of the following fields are not set:
     /// - [`version`](QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssigneeGroupIdSuggestionBuilder::version)
@@ -64,6 +72,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentNewAssign
             suggestion_id: self.suggestion_id.ok_or_else(|| BuildError::missing_field("suggestion_id"))?,
             confidence: self.confidence.ok_or_else(|| BuildError::missing_field("confidence"))?,
             signals: self.signals.ok_or_else(|| BuildError::missing_field("signals"))?,
+            fallback: self.fallback,
         })
     }
 }

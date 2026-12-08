@@ -14,6 +14,8 @@ pub struct TimelineEventContentNewAssigneeGroupIdSuggestion {
     pub confidence: f64,
     #[serde(default)]
     pub signals: Vec<TimelineEventContentNewAssigneeGroupIdSuggestionSignalsItem>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fallback: Option<TimelineEventContentNewAssigneeGroupIdSuggestionFallback>,
 }
 
 impl TimelineEventContentNewAssigneeGroupIdSuggestion {
@@ -29,6 +31,7 @@ pub struct TimelineEventContentNewAssigneeGroupIdSuggestionBuilder {
     suggestion_id: Option<String>,
     confidence: Option<f64>,
     signals: Option<Vec<TimelineEventContentNewAssigneeGroupIdSuggestionSignalsItem>>,
+    fallback: Option<TimelineEventContentNewAssigneeGroupIdSuggestionFallback>,
 }
 
 impl TimelineEventContentNewAssigneeGroupIdSuggestionBuilder {
@@ -52,6 +55,11 @@ impl TimelineEventContentNewAssigneeGroupIdSuggestionBuilder {
         self
     }
 
+    pub fn fallback(mut self, value: TimelineEventContentNewAssigneeGroupIdSuggestionFallback) -> Self {
+        self.fallback = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`TimelineEventContentNewAssigneeGroupIdSuggestion`].
     /// This method will fail if any of the following fields are not set:
     /// - [`version`](TimelineEventContentNewAssigneeGroupIdSuggestionBuilder::version)
@@ -64,6 +72,7 @@ impl TimelineEventContentNewAssigneeGroupIdSuggestionBuilder {
             suggestion_id: self.suggestion_id.ok_or_else(|| BuildError::missing_field("suggestion_id"))?,
             confidence: self.confidence.ok_or_else(|| BuildError::missing_field("confidence"))?,
             signals: self.signals.ok_or_else(|| BuildError::missing_field("signals"))?,
+            fallback: self.fallback,
         })
     }
 }
