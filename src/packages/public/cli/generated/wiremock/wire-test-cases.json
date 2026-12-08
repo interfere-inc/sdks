@@ -3968,6 +3968,22 @@
       }
     },
     {
+      "id": "assignable_1",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/scimDirectories.assignable",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"clerkEnterpriseConnectionId\": \"clerkEnterpriseConnectionId\",\n    \"clerkScimDirectoryId\": \"clerkScimDirectoryId\",\n    \"clerkUpdatedAt\": 1.1,\n    \"enabled\": true,\n    \"groupRoleMappingEnabled\": true,\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"provider\": \"provider\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+      }
+    },
+    {
       "id": "set_enabled",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/workspaces.setScimDirectoryEnabled",
@@ -3992,6 +4008,22 @@
       "id": "list_12",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/scimGroups.forOrg",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"clerkScimDirectoryId\": \"clerkScimDirectoryId\",\n    \"id\": \"id\",\n    \"memberCount\": 1,\n    \"organizationId\": \"organizationId\",\n    \"precedence\": 1,\n    \"roleKey\": \"roleKey\",\n    \"scimGroupDisplayName\": \"scimGroupDisplayName\",\n    \"scimGroupId\": \"scimGroupId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+      }
+    },
+    {
+      "id": "assignable_2",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/scimGroups.assignable",
       "params": {
         "workspace": "workspaceSlug"
       },
@@ -8469,6 +8501,23 @@
       "expectError": true
     },
     {
+      "id": "assignable_1_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/scimDirectories.assignable",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "set_enabled_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/workspaces.setScimDirectoryEnabled",
@@ -8494,6 +8543,23 @@
       "id": "list_12_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/scimGroups.forOrg",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "assignable_2_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/scimGroups.assignable",
       "params": {
         "workspace": "workspaceSlug"
       },

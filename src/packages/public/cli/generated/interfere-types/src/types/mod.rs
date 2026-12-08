@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2467 types for API operations
+//! - **Request/Response Types**: 2473 types for API operations
 //! - **Model Types**: 670 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2579,8 +2579,12 @@ pub mod query_replay_sessions_list_removed_by_keys_response_item;
 pub mod query_replay_sessions_list_removed_by_keys_response;
 pub mod query_scim_directories_for_org_response_item;
 pub mod query_scim_directories_for_org_response;
+pub mod query_scim_directories_assignable_response_item;
+pub mod query_scim_directories_assignable_response;
 pub mod query_scim_groups_for_org_response_item;
 pub mod query_scim_groups_for_org_response;
+pub mod query_scim_groups_assignable_response_item;
+pub mod query_scim_groups_assignable_response;
 pub mod query_services_by_id_response_website_settings_anonymous_replay_policy;
 pub mod query_services_by_id_response_website_settings_plugins;
 pub mod query_services_by_id_response_website_settings;
@@ -3107,8 +3111,10 @@ pub mod list_by_keys_sessions_request;
 pub mod list_removed_by_keys_sessions_request;
 pub mod delete_sessions_request;
 pub mod list_directories_request;
+pub mod assignable_directories_request;
 pub mod set_enabled_directories_request;
 pub mod list_groups_request;
+pub mod assignable_groups_request;
 pub mod list_connections_request;
 pub mod for_thread_messages_request;
 pub mod create_messages_request;
@@ -5717,8 +5723,12 @@ pub use query_replay_sessions_list_removed_by_keys_response_item::QueryReplaySes
 pub use query_replay_sessions_list_removed_by_keys_response::QueryReplaySessionsListRemovedByKeysResponse;
 pub use query_scim_directories_for_org_response_item::QueryScimDirectoriesForOrgResponseItem;
 pub use query_scim_directories_for_org_response::QueryScimDirectoriesForOrgResponse;
+pub use query_scim_directories_assignable_response_item::QueryScimDirectoriesAssignableResponseItem;
+pub use query_scim_directories_assignable_response::QueryScimDirectoriesAssignableResponse;
 pub use query_scim_groups_for_org_response_item::QueryScimGroupsForOrgResponseItem;
 pub use query_scim_groups_for_org_response::QueryScimGroupsForOrgResponse;
+pub use query_scim_groups_assignable_response_item::QueryScimGroupsAssignableResponseItem;
+pub use query_scim_groups_assignable_response::QueryScimGroupsAssignableResponse;
 pub use query_services_by_id_response_website_settings_anonymous_replay_policy::QueryServicesByIdResponseWebsiteSettingsAnonymousReplayPolicy;
 pub use query_services_by_id_response_website_settings_plugins::QueryServicesByIdResponseWebsiteSettingsPlugins;
 pub use query_services_by_id_response_website_settings::QueryServicesByIdResponseWebsiteSettings;
@@ -6245,8 +6255,10 @@ pub use list_by_keys_sessions_request::ListByKeysSessionsRequest;
 pub use list_removed_by_keys_sessions_request::ListRemovedByKeysSessionsRequest;
 pub use delete_sessions_request::DeleteSessionsRequest;
 pub use list_directories_request::ListDirectoriesRequest;
+pub use assignable_directories_request::AssignableDirectoriesRequest;
 pub use set_enabled_directories_request::SetEnabledDirectoriesRequest;
 pub use list_groups_request::ListGroupsRequest;
+pub use assignable_groups_request::AssignableGroupsRequest;
 pub use list_connections_request::ListConnectionsRequest;
 pub use for_thread_messages_request::ForThreadMessagesRequest;
 pub use create_messages_request::CreateMessagesRequest;

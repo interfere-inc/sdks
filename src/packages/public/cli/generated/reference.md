@@ -1503,6 +1503,17 @@ Read tombstones for explicit replay keys whose replay was deleted or expired by 
 
 ### `interfere scim directories`
 
+#### `interfere scim directories assignable`
+
+List enabled SCIM directories whose groups can be assigned Problems. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/scimDirectories.assignable`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere scim directories list`
 
 List workspace SCIM provisioning directories and their enabled state. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
@@ -1528,6 +1539,17 @@ Enable or disable a SCIM provisioning directory. Inspect scim.directories.list f
 ---
 
 ### `interfere scim groups`
+
+#### `interfere scim groups assignable`
+
+List provisioned SCIM groups that Problems can be assigned to. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/scimGroups.assignable`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
 #### `interfere scim groups list`
 

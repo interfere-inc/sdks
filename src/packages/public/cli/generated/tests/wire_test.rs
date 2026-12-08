@@ -2071,6 +2071,11 @@ async fn wire_list_11() {
 }
 
 #[tokio::test]
+async fn wire_assignable_1() {
+    run_case("assignable_1").await;
+}
+
+#[tokio::test]
 async fn wire_set_enabled() {
     run_case("set_enabled").await;
 }
@@ -2078,6 +2083,11 @@ async fn wire_set_enabled() {
 #[tokio::test]
 async fn wire_list_12() {
     run_case("list_12").await;
+}
+
+#[tokio::test]
+async fn wire_assignable_2() {
+    run_case("assignable_2").await;
 }
 
 #[tokio::test]
@@ -3176,6 +3186,11 @@ async fn wire_list_11_error() {
 }
 
 #[tokio::test]
+async fn wire_assignable_1_error() {
+    run_case("assignable_1_error").await;
+}
+
+#[tokio::test]
 async fn wire_set_enabled_error() {
     run_case("set_enabled_error").await;
 }
@@ -3183,6 +3198,11 @@ async fn wire_set_enabled_error() {
 #[tokio::test]
 async fn wire_list_12_error() {
     run_case("list_12_error").await;
+}
+
+#[tokio::test]
+async fn wire_assignable_2_error() {
+    run_case("assignable_2_error").await;
 }
 
 #[tokio::test]
