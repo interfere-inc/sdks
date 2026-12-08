@@ -15,6 +15,8 @@ pub struct QueryIntegrationsGheServerInstallationResponseProviderMetadataAccount
     #[serde(skip_serializing_if = "Option::is_none")]
     pub scanned_at: Option<String>,
     pub status: QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepositoryScansValueStatus,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<i64>,
 }
 
 impl QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepositoryScansValue {
@@ -31,6 +33,7 @@ pub struct QueryIntegrationsGheServerInstallationResponseProviderMetadataAccount
     error_message: Option<String>,
     scanned_at: Option<String>,
     status: Option<QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepositoryScansValueStatus>,
+    version: Option<i64>,
 }
 
 impl QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepositoryScansValueBuilder {
@@ -59,6 +62,11 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepo
         self
     }
 
+    pub fn version(mut self, value: i64) -> Self {
+        self.version = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepositoryScansValue`].
     /// This method will fail if any of the following fields are not set:
     /// - [`status`](QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepositoryScansValueBuilder::status)
@@ -69,6 +77,7 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadataAccountIdRepo
             error_message: self.error_message,
             scanned_at: self.scanned_at,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            version: self.version,
         })
     }
 }

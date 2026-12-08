@@ -5151,6 +5151,12 @@
                             "failed"
                           ],
                           "type": "string"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
                         }
                       },
                       "required": [
@@ -5463,6 +5469,12 @@
                             "failed"
                           ],
                           "type": "string"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
                         }
                       },
                       "required": [
@@ -5775,6 +5787,12 @@
                             "failed"
                           ],
                           "type": "string"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
                         }
                       },
                       "required": [
@@ -18668,6 +18686,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -18980,6 +19004,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -19292,6 +19322,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -20565,6 +20601,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -20877,6 +20919,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -21189,6 +21237,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -22468,6 +22522,12 @@
                               "failed"
                             ],
                             "type": "string"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
                           }
                         },
                         "required": [
@@ -22780,6 +22840,12 @@
                               "failed"
                             ],
                             "type": "string"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
                           }
                         },
                         "required": [
@@ -23092,6 +23158,12 @@
                               "failed"
                             ],
                             "type": "string"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
                           }
                         },
                         "required": [
@@ -24594,6 +24666,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -24906,6 +24984,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -25218,6 +25302,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -26491,6 +26581,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -26803,6 +26899,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -27115,6 +27217,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -28388,6 +28496,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -28700,6 +28814,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -29012,6 +29132,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -30297,6 +30423,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -30609,6 +30741,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -30921,6 +31059,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -32194,6 +32338,12 @@
                               "failed"
                             ],
                             "type": "string"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
                           }
                         },
                         "required": [
@@ -32506,6 +32656,12 @@
                               "failed"
                             ],
                             "type": "string"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
                           }
                         },
                         "required": [
@@ -32818,6 +32974,12 @@
                               "failed"
                             ],
                             "type": "string"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
                           }
                         },
                         "required": [
@@ -34326,6 +34488,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -34638,6 +34806,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -34950,6 +35124,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -36223,6 +36403,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -36535,6 +36721,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -36847,6 +37039,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -38120,6 +38318,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -38432,6 +38636,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [
@@ -38744,6 +38954,12 @@
                                 "failed"
                               ],
                               "type": "string"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
                             }
                           },
                           "required": [

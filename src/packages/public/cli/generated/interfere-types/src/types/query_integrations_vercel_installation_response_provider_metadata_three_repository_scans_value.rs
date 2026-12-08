@@ -15,6 +15,8 @@ pub struct QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepos
     #[serde(skip_serializing_if = "Option::is_none")]
     pub scanned_at: Option<String>,
     pub status: QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryScansValueStatus,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<i64>,
 }
 
 impl QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryScansValue {
@@ -31,6 +33,7 @@ pub struct QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepos
     error_message: Option<String>,
     scanned_at: Option<String>,
     status: Option<QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryScansValueStatus>,
+    version: Option<i64>,
 }
 
 impl QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryScansValueBuilder {
@@ -59,6 +62,11 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryS
         self
     }
 
+    pub fn version(mut self, value: i64) -> Self {
+        self.version = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryScansValue`].
     /// This method will fail if any of the following fields are not set:
     /// - [`status`](QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryScansValueBuilder::status)
@@ -69,6 +77,7 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadataThreeRepositoryS
             error_message: self.error_message,
             scanned_at: self.scanned_at,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            version: self.version,
         })
     }
 }
