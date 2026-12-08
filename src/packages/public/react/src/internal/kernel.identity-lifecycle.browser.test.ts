@@ -7,14 +7,13 @@ import { HttpResponse, http } from "msw";
 
 import { DISABLE_ALL_PLUGINS } from "../../test/fixtures/disable-all-plugins.js";
 import { EXPIRE_AFTER_MS } from "./activity/timing.js";
-import { worker } from "../../test/msw.js";
+import { fetchesSettled, worker } from "../../test/msw.js";
 import {
   identifies,
   identifiesArrived,
   recordIngest,
   sessions,
   sessionsArrived,
-  settle,
   withinASecond,
 } from "../tracking/lifecycle.fixture.js";
 import { createKernel } from "./kernel.js";
@@ -85,7 +84,7 @@ afterEach(async () => {
 
   kernels.clear();
 
-  await settle();
+  await fetchesSettled();
 
   setInjectedConfiguration("__INTERFERE_RELEASE_TOKEN__", undefined);
 
@@ -139,7 +138,7 @@ describe("A51 consent required and not granted", () => {
     expect(kernel.session.getId()).toMatch(PAGE_ID);
     expect(kernel.session.getId()).toBe(kernel.session.getId());
 
-    await settle();
+    await fetchesSettled();
 
     expect(kernel.device.getDeviceId()).toBeNull();
     expect(sessions()).toStrictEqual([]);
@@ -173,7 +172,7 @@ describe("A52 analytics consent revoked", () => {
 
     kernel.session.getId();
 
-    await settle();
+    await fetchesSettled();
 
     expect(sessions()).toHaveLength(before);
   });
@@ -208,7 +207,7 @@ describe("A54 identify before analytics consent is granted", () => {
 
     await kernel.identity.set({ identifier: "user-a54", source: SOURCE });
 
-    await settle();
+    await fetchesSettled();
 
     expect(identifies()).toStrictEqual([]);
 
@@ -238,7 +237,7 @@ describe("A07 account switch before analytics consent is granted", () => {
 
     await withinASecond(identifiesArrived(1));
 
-    await settle();
+    await fetchesSettled();
 
     expect(identifies()).toHaveLength(1);
 

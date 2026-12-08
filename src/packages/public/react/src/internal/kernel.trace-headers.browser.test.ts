@@ -11,7 +11,6 @@ import {
   ownershipHarness,
   sendXhr,
   sessionBaggage,
-  settle,
   tagged,
   traceIdsLeft,
   vendorDiagnostics,
@@ -22,7 +21,7 @@ const harness = ownershipHarness();
 test("a request that already carries traceparent keeps it, gets Interfere baggage appended and records the trace id it left with", async () => {
   expect.hasAssertions();
 
-  const { options, requestSpans } = exporters();
+  const { options, requestSpans, requestSpansArrived } = exporters();
 
   const kernel = await harness.boot(options);
 
@@ -37,7 +36,7 @@ test("a request that already carries traceparent keeps it, gets Interfere baggag
 
   await fetch(PAGE_URL);
 
-  await settle();
+  await requestSpansArrived(3);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     {
@@ -73,7 +72,8 @@ test("the default writes no global, writes traceparent where absent, keeps a for
 
   const warn = vi.spyOn(console, "warn");
 
-  const { observations, options, requestSpans } = exporters();
+  const { observations, options, requestSpans, requestSpansArrived } =
+    exporters();
 
   const kernel = await harness.boot(options);
 
@@ -89,7 +89,7 @@ test("the default writes no global, writes traceparent where absent, keeps a for
 
   await fetch(PAGE_URL, { headers: { traceparent: FOREIGN_TRACEPARENT } });
 
-  await settle();
+  await requestSpansArrived(3);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: "own" },

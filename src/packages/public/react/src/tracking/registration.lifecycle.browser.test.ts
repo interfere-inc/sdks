@@ -7,7 +7,8 @@ import { registration, sessionEndpoint } from "./registration.fixture.js";
 test.each(["dispose", "discardDeviceIdentity"] as const)(
   "cancels pending retry on %s",
   async (action) => {
-    const { registrations, requests, settle, tracker } = await registration();
+    const { registrations, requests, registrationsSettled, tracker } =
+      await registration();
 
     worker.use(
       http.post(
@@ -21,7 +22,7 @@ test.each(["dispose", "discardDeviceIdentity"] as const)(
 
     tracker.start();
 
-    await settle();
+    await registrationsSettled();
 
     expect(requests).toHaveLength(1);
 
@@ -38,7 +39,8 @@ test.each(["dispose", "discardDeviceIdentity"] as const)(
 );
 
 test("reset registers current identity and cancels the old scheduled retry", async () => {
-  const { registrations, requests, settle, tracker } = await registration();
+  const { registrations, requests, registrationsSettled, tracker } =
+    await registration();
 
   worker.use(
     http.post(sessionEndpoint, () => new HttpResponse(null, { status: 503 }), {
@@ -50,13 +52,13 @@ test("reset registers current identity and cancels the old scheduled retry", asy
 
   tracker.start();
 
-  await settle();
+  await registrationsSettled();
 
   const previous = tracker.getDeviceId();
 
   tracker.reset();
 
-  await settle();
+  await registrationsSettled();
 
   expect(tracker.getDeviceId()).not.toBe(previous);
   expect(requests).toHaveLength(2);
@@ -74,7 +76,7 @@ test("reset registers current identity and cancels the old scheduled retry", asy
 test.each(["dispose", "discardDeviceIdentity"] as const)(
   "late failure cannot restore a retry after %s",
   async (action) => {
-    const { arrived, registrations, requests, settle, tracker } =
+    const { arrived, registrations, requests, registrationsSettled, tracker } =
       await registration();
 
     const response = Promise.withResolvers<Response>();
@@ -95,7 +97,7 @@ test.each(["dispose", "discardDeviceIdentity"] as const)(
 
     response.resolve(new HttpResponse(null, { status: 503 }));
 
-    await settle();
+    await registrationsSettled();
 
     await vi.advanceTimersByTimeAsync(60_000);
 
@@ -106,7 +108,7 @@ test.each(["dispose", "discardDeviceIdentity"] as const)(
 );
 
 test("late success from before reset cannot clear the current registration retry", async () => {
-  const { arrived, registrations, requests, settle, tracker } =
+  const { arrived, registrations, requests, registrationsSettled, tracker } =
     await registration();
 
   const response = Promise.withResolvers<Response>();
@@ -132,11 +134,11 @@ test("late success from before reset cannot clear the current registration retry
 
   response.resolve(Response.json({ ok: true }));
 
-  await settle();
+  await registrationsSettled();
 
   await vi.advanceTimersByTimeAsync(5000);
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(3);
 

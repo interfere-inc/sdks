@@ -1,10 +1,10 @@
+import { fetchesSettled } from "../../test/msw.js";
 import {
   FP_HASH,
   pendingDevice,
   readyDevice,
   sessions,
   sessionsArrived,
-  settle,
   setupLifecycle,
   started,
   teardownLifecycle,
@@ -72,7 +72,7 @@ describe("A45 starting device identity twice", () => {
 
     await sessionsArrived(2);
 
-    await settle();
+    await fetchesSettled();
 
     expect(sessions()).toHaveLength(2);
 

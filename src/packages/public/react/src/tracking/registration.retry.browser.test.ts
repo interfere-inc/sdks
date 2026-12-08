@@ -5,7 +5,8 @@ import { expect, test, vi } from "vitest";
 import { registration, sessionEndpoint } from "./registration.fixture.js";
 
 test("retries a transient device registration without another session getter", async () => {
-  const { registrations, requests, settle, tracker } = await registration();
+  const { registrations, requests, registrationsSettled, tracker } =
+    await registration();
 
   worker.use(
     http.post(sessionEndpoint, () => new HttpResponse(null, { status: 503 }), {
@@ -17,9 +18,9 @@ test("retries a transient device registration without another session getter", a
 
   tracker.start();
 
-  await settle();
+  await registrationsSettled();
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(1);
 
@@ -28,7 +29,7 @@ test("retries a transient device registration without another session getter", a
 
   await vi.advanceTimersByTimeAsync(5000);
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(2);
 
@@ -44,7 +45,8 @@ test("retries a transient device registration without another session getter", a
 });
 
 test("bounds autonomous retries and preserves later on-demand registration", async () => {
-  const { registrations, requests, settle, tracker } = await registration();
+  const { registrations, requests, registrationsSettled, tracker } =
+    await registration();
 
   worker.use(
     http.post(sessionEndpoint, () => new HttpResponse(null, { status: 503 })),
@@ -52,11 +54,11 @@ test("bounds autonomous retries and preserves later on-demand registration", asy
 
   tracker.start();
 
-  await settle();
+  await registrationsSettled();
 
   await vi.advanceTimersByTimeAsync(5000);
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(2);
 
@@ -64,7 +66,7 @@ test("bounds autonomous retries and preserves later on-demand registration", asy
 
   await vi.advanceTimersByTimeAsync(15_000);
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(3);
 
@@ -78,7 +80,7 @@ test("bounds autonomous retries and preserves later on-demand registration", asy
 
   tracker.sessionId();
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(4);
 
@@ -86,13 +88,13 @@ test("bounds autonomous retries and preserves later on-demand registration", asy
 });
 
 test("does not autonomously retry a network failure and backs off on-demand registration", async () => {
-  const { requests, settle, tracker } = await registration();
+  const { requests, registrationsSettled, tracker } = await registration();
 
   worker.use(http.post(sessionEndpoint, () => HttpResponse.error()));
 
   tracker.start();
 
-  await settle();
+  await registrationsSettled();
 
   await vi.advanceTimersByTimeAsync(60_000);
 
@@ -100,7 +102,7 @@ test("does not autonomously retry a network failure and backs off on-demand regi
 
   tracker.sessionId();
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(2);
 
@@ -108,7 +110,7 @@ test("does not autonomously retry a network failure and backs off on-demand regi
 
   tracker.sessionId();
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(2);
 
@@ -116,7 +118,7 @@ test("does not autonomously retry a network failure and backs off on-demand regi
 
   tracker.sessionId();
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(3);
 });
@@ -124,7 +126,8 @@ test("does not autonomously retry a network failure and backs off on-demand regi
 test.each([400, 401, 403, 422])(
   "does not autonomously retry status %i",
   async (status) => {
-    const { registrations, requests, settle, tracker } = await registration();
+    const { registrations, requests, registrationsSettled, tracker } =
+      await registration();
 
     worker.use(
       http.post(sessionEndpoint, () => new HttpResponse(null, { status })),
@@ -132,7 +135,7 @@ test.each([400, 401, 403, 422])(
 
     tracker.start();
 
-    await settle();
+    await registrationsSettled();
 
     await vi.advanceTimersByTimeAsync(60_000);
 
@@ -143,7 +146,7 @@ test.each([400, 401, 403, 422])(
 );
 
 test("coalesces a timer with a simultaneous getter request", async () => {
-  const { arrived, registrations, requests, settle, tracker } =
+  const { arrived, registrations, requests, registrationsSettled, tracker } =
     await registration();
 
   const response = Promise.withResolvers<Response>();
@@ -157,7 +160,7 @@ test("coalesces a timer with a simultaneous getter request", async () => {
 
   tracker.start();
 
-  await settle();
+  await registrationsSettled();
 
   await vi.advanceTimersByTimeAsync(5000);
 
@@ -173,7 +176,7 @@ test("coalesces a timer with a simultaneous getter request", async () => {
 
   response.resolve(Response.json({ ok: true }));
 
-  await settle();
+  await registrationsSettled();
 
   await vi.advanceTimersByTimeAsync(60_000);
 

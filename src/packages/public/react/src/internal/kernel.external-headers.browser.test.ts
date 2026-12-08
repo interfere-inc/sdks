@@ -8,7 +8,6 @@ import {
   ownershipHarness,
   sendXhr,
   sessionBaggage,
-  settle,
   tagged,
 } from "./kernel.ownership.test-utils.js";
 
@@ -17,7 +16,8 @@ const harness = ownershipHarness();
 test("external propagation keeps caller context and sends only baggage", async () => {
   expect.hasAssertions();
 
-  const { observations, options, requestSpans } = exporters();
+  const { observations, options, requestSpans, requestSpansArrived } =
+    exporters();
 
   const kernel = await harness.boot({
     ...options,
@@ -43,7 +43,7 @@ test("external propagation keeps caller context and sends only baggage", async (
 
   await sendXhr(PAGE_URL, { traceparent: FOREIGN_TRACEPARENT });
 
-  await settle();
+  await requestSpansArrived(2);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: null },

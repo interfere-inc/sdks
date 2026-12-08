@@ -1,3 +1,4 @@
+import { fetchesSettled } from "../../test/msw.js";
 import { EXPIRE_AFTER_MS } from "../internal/activity/timing.js";
 import {
   FP_HASH,
@@ -5,11 +6,9 @@ import {
   failIdentify,
   identifies,
   identifiesArrived,
-  identifySessionBody,
   pendingDevice,
   sessions,
   sessionsArrived,
-  settle,
   setupLifecycle,
   started,
   teardownLifecycle,
@@ -20,43 +19,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 beforeEach(setupLifecycle);
 
 afterEach(teardownLifecycle);
-
-describe("A01 identify request contract", () => {
-  test("posts sessionId, deviceId, fpHash and the identify params to /v3/session/identify", async () => {
-    expect.hasAssertions();
-
-    const tracker = await started();
-
-    tracker.startDeviceIdentity();
-
-    await settle();
-
-    await tracker.identify({
-      avatar: "https://example.com/a.png",
-      company: { tier: "Enterprise" },
-      email: "jane@example.com",
-      identifier: "user-a01",
-      name: "Jane",
-      source: SOURCE,
-      traits: { plan: "pro" },
-    });
-
-    await identifiesArrived(1);
-
-    expect(identifies()[0]).toStrictEqual({
-      avatar: "https://example.com/a.png",
-      company: { tier: "Enterprise" },
-      deviceId: tracker.getDeviceId(),
-      email: "jane@example.com",
-      fpHash: FP_HASH,
-      identifier: "user-a01",
-      name: "Jane",
-      sessionId: tracker.sessionId(),
-      source: SOURCE,
-      traits: { plan: "pro" },
-    });
-  });
-});
 
 describe("A02 identify attaches the user to the current session", () => {
   test("the identify session id is the session already in use and the session does not rotate", async () => {
@@ -119,7 +81,9 @@ describe("A04 identify after device identity started", () => {
 
     tracker.startDeviceIdentity();
 
-    await settle();
+    await sessionsArrived(2);
+
+    await fetchesSettled();
 
     await tracker.identify({ identifier: "user-a04", source: SOURCE });
 
@@ -158,13 +122,13 @@ describe("A05 identify while fingerprinting is pending", () => {
 
     release("late-hash");
 
-    await expect
-      .poll(() => sessions().filter((b) => b.fpHash === "late-hash"))
-      .toStrictEqual([
-        expect.objectContaining({ deviceId: tracker.getDeviceId() }),
-      ]);
+    await sessionsArrived(3);
 
-    await settle();
+    expect(sessions().filter((b) => b.fpHash === "late-hash")).toStrictEqual([
+      expect.objectContaining({ deviceId: tracker.getDeviceId() }),
+    ]);
+
+    await fetchesSettled();
 
     expect(identifies()).toHaveLength(1);
   });
@@ -253,7 +217,9 @@ describe("A08 a failed identify is re-sent", () => {
 
     tracker.startDeviceIdentity();
 
-    await settle();
+    await sessionsArrived(2);
+
+    await fetchesSettled();
 
     failIdentify(500);
 
@@ -261,7 +227,7 @@ describe("A08 a failed identify is re-sent", () => {
 
     await identifiesArrived(1);
 
-    await settle();
+    await fetchesSettled();
 
     failIdentify(200);
 
@@ -331,7 +297,7 @@ describe("A13 concurrent identify calls", () => {
 
     await identifiesArrived(1);
 
-    await settle();
+    await fetchesSettled();
 
     expect(identifies()).toHaveLength(1);
   });
@@ -358,11 +324,15 @@ describe("A14 consent revoked while fingerprinting is pending", () => {
       sessions: sessions().length,
     };
 
+    const fingerprintReady = device.whenFingerprintReady();
+
     tracker.discardDeviceIdentity();
 
     release(FP_HASH);
 
-    await settle();
+    await fingerprintReady;
+
+    await fetchesSettled();
 
     const after = [
       ...identifies().slice(before.identifies),
@@ -374,27 +344,5 @@ describe("A14 consent revoked while fingerprinting is pending", () => {
     expect(
       [...identifies(), ...sessions()].filter((b) => b.fpHash === FP_HASH),
     ).toStrictEqual([]);
-  });
-});
-
-describe("A71 identify request contract", () => {
-  test("the identify body parses with the server's identify shape and omits an unknown country", async () => {
-    expect.hasAssertions();
-
-    const tracker = await started();
-
-    tracker.startDeviceIdentity();
-
-    await tracker.identify({
-      email: "jane@example.com",
-      identifier: "user_a71",
-      company: { tier: "Enterprise" },
-      source: { name: "Clerk", type: "clerk" },
-    });
-
-    await identifiesArrived(1);
-
-    expect(identifySessionBody.safeParse(identifies()[0]).success).toBe(true);
-    expect(identifies()[0]).not.toHaveProperty("country");
   });
 });

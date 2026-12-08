@@ -13,7 +13,7 @@ interface RegistrationFixture {
   arrived: (count: number) => Promise<void>;
   registrations: MockInstance<InterfereClient["sessions"]["createSession"]>;
   requests: Request[];
-  settle: () => Promise<void>;
+  registrationsSettled: () => Promise<void>;
   tracker: SessionTracker;
 }
 
@@ -27,6 +27,7 @@ export async function registration() {
   vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
 
   const requests: Request[] = [];
+  const arrivals = new Set<() => void>();
 
   const client = new InterfereClient({
     baseUrl: "https://registration.invalid",
@@ -45,6 +46,10 @@ export async function registration() {
   function recordRequest({ request }: { request: Request }) {
     if (request.url === sessionEndpoint) {
       requests.push(request.clone());
+
+      for (const notify of arrivals) {
+        notify();
+      }
     }
   }
 
@@ -58,7 +63,7 @@ export async function registration() {
     },
   });
 
-  async function settle() {
+  async function registrationsSettled() {
     await vi.advanceTimersByTimeAsync(0);
 
     await Promise.allSettled(
@@ -69,31 +74,21 @@ export async function registration() {
   }
 
   async function arrived(count: number) {
-    const deadline = performance.now() + 10_000;
+    const { promise, resolve } = Promise.withResolvers<undefined>();
 
-    await new Promise<void>((resolve, reject) => {
-      function inspect() {
-        if (requests.length >= count) {
-          resolve();
+    function notify() {
+      if (requests.length >= count) {
+        arrivals.delete(notify);
 
-          return;
-        }
-
-        if (performance.now() > deadline) {
-          reject(
-            new Error(
-              `Expected ${count} registration requests, received ${requests.length}`,
-            ),
-          );
-
-          return;
-        }
-
-        requestAnimationFrame(inspect);
+        resolve(undefined);
       }
+    }
 
-      inspect();
-    });
+    arrivals.add(notify);
+
+    notify();
+
+    await promise;
   }
 
   onTestFinished(() => {
@@ -118,7 +113,7 @@ export async function registration() {
     arrived,
     registrations,
     requests,
-    settle,
+    registrationsSettled,
     tracker,
   };
 

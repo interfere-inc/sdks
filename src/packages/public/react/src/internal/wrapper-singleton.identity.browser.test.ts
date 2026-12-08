@@ -3,7 +3,7 @@ import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { z } from "zod";
 
-import { worker } from "../../test/msw.js";
+import { fetchesSettled, worker } from "../../test/msw.js";
 import { createWrapperSingleton } from "./wrapper-singleton.js";
 import { decodedBodyJson } from "../../test/fixtures/request-body.js";
 
@@ -16,16 +16,6 @@ const recordedBody = z.looseObject({ identifier: z.string().optional() });
 const identifies: z.infer<typeof recordedBody>[] = [];
 
 const signal = { identify: Promise.withResolvers<undefined>() };
-
-async function settle() {
-  const { promise, resolve } = Promise.withResolvers<undefined>();
-
-  setTimeout(() => {
-    resolve(undefined);
-  }, 100);
-
-  await promise;
-}
 
 function createWrapper() {
   return createWrapperSingleton({
@@ -123,7 +113,7 @@ describe("A09 identity.set before init() resolves", () => {
 
       await expect(initializing).resolves.not.toBeNull();
 
-      await settle();
+      await fetchesSettled();
 
       expect(identifies).toStrictEqual([]);
       expect(wrapper.identity.get()).toBeNull();

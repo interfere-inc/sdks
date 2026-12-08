@@ -13,7 +13,6 @@ import {
   ownershipHarness,
   sendXhr,
   sessionBaggage,
-  settle,
   tagged,
   vendorDiagnostics,
 } from "./kernel.ownership.test-utils.js";
@@ -88,7 +87,8 @@ test("a page (inert global propagator, consent false, Datadog RUM present, traci
   const info = vi.spyOn(console, "info");
   const warn = vi.spyOn(console, "warn");
 
-  const { observations, options, requestSpans } = exporters();
+  const { observations, options, requestSpans, requestSpansArrived } =
+    exporters();
 
   await harness.boot({
     ...options,
@@ -106,7 +106,7 @@ test("a page (inert global propagator, consent false, Datadog RUM present, traci
 
   await sendXhr(`${BACKEND}/orders`);
 
-  await settle();
+  await requestSpansArrived(2);
 
   expect(harness.seen()).toStrictEqual([
     { baggage: null, foreign: null, traceparent: null },
@@ -140,7 +140,7 @@ test("a propagateTo entry with its own header list receives exactly those header
 
   const api = record(EXAMPLE_API);
 
-  const { options, requestSpans } = exporters();
+  const { options, requestSpans, requestSpansArrived } = exporters();
 
   const kernel = await harness.boot({
     ...options,
@@ -157,7 +157,7 @@ test("a propagateTo entry with its own header list receives exactly those header
 
   await sendXhr(`${EXAMPLE_API}/v1/orders`);
 
-  await settle();
+  await requestSpansArrived(1);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: "own" },
@@ -182,7 +182,7 @@ test("a propagateTo entry with its own header list receives exactly those header
 test("a tracing.headers list restricts the page origin to those headers and request spans still record", async () => {
   expect.hasAssertions();
 
-  const { options, requestSpans } = exporters();
+  const { options, requestSpans, requestSpansArrived } = exporters();
 
   const kernel = await harness.boot({
     ...options,
@@ -193,7 +193,7 @@ test("a tracing.headers list restricts the page origin to those headers and requ
 
   await sendXhr(PAGE_URL);
 
-  await settle();
+  await requestSpansArrived(2);
 
   expect(harness.seen()).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: null },

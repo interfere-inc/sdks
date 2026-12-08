@@ -14,6 +14,7 @@ import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@opentelemetry/sdk-trace";
+import type { ReadableSpan } from "@opentelemetry/sdk-trace";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, vi } from "vitest";
 
@@ -81,20 +82,49 @@ export async function sendXhr(
   });
 }
 
-const REQUEST_SPAN_END_MS = 400;
-
-/** Waits past the upstream instrumentations' 300 ms resource-timing wait, after which request spans end. */
-export async function settle() {
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, REQUEST_SPAN_END_MS);
-  });
-}
-
 export function exporters() {
   const logs = new InMemoryLogRecordExporter();
-  const spans = new InMemorySpanExporter();
+  const waiters = new Set<() => void>();
+
+  class SignaledSpanExporter extends InMemorySpanExporter {
+    override export(...args: Parameters<InMemorySpanExporter["export"]>) {
+      super.export(...args);
+
+      for (const notify of waiters) {
+        notify();
+      }
+    }
+  }
+
+  const spans = new SignaledSpanExporter();
+
+  async function spansArrived(
+    matches: (span: ReadableSpan) => boolean,
+    count: number,
+  ) {
+    const { promise, resolve } = Promise.withResolvers<undefined>();
+
+    function notify() {
+      if (
+        spans.getFinishedSpans().filter((span) => matches(span)).length >= count
+      ) {
+        waiters.delete(notify);
+
+        resolve(undefined);
+      }
+    }
+
+    waiters.add(notify);
+
+    notify();
+
+    await promise;
+  }
 
   return {
+    spansArrived,
+    requestSpansArrived: async (count: number) =>
+      spansArrived((span) => span.attributes["url.full"] === PAGE_URL, count),
     allSpans: () => spans.getFinishedSpans(),
     clientSpans: () =>
       spans.getFinishedSpans().filter((span) => span.kind === SpanKind.CLIENT),

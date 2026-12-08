@@ -1,6 +1,8 @@
+/// <reference types="@vitest/browser-playwright" />
+
 import { ROOT_CONTEXT, context, trace } from "@opentelemetry/api";
-import { beforeEach, expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
+import { cdp, userEvent } from "vitest/browser";
 
 import {
   OFFLINE_URL,
@@ -8,7 +10,6 @@ import {
   parentOf,
   rejectUnhandled,
   saveThenRaise,
-  settle,
   setupInteractionTraces,
   spanIdOf,
   traceOf,
@@ -44,13 +45,37 @@ test("an Error after the window closed, 100 ms past its request, is a root outsi
     })();
   });
 
-  await userEvent.click(save);
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+
+  const { x, y, width, height } = save.getBoundingClientRect();
+
+  await cdp().send("Input.dispatchMouseEvent", {
+    type: "mousePressed",
+    button: "left",
+    clickCount: 1,
+    x: x + width / 2,
+    y: y + height / 2,
+  });
+
+  await cdp().send("Input.dispatchMouseEvent", {
+    type: "mouseReleased",
+    button: "left",
+    clickCount: 1,
+    x: x + width / 2,
+    y: y + height / 2,
+  });
 
   await done;
 
+  await vi.advanceTimersByTimeAsync(300);
+
   const request = await page.requestSpan(SAVE_URL);
 
-  await settle(500);
+  await vi.advanceTimersByTimeAsync(100);
 
   console.error(new Error("Later, unrelated failure"));
 

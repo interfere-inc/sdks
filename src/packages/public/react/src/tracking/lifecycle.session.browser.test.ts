@@ -1,3 +1,4 @@
+import { fetchesSettled } from "../../test/msw.js";
 import { ActivityMonitor } from "../internal/activity/activity.js";
 import { EXPIRE_AFTER_MS } from "../internal/activity/timing.js";
 import {
@@ -8,7 +9,6 @@ import {
   makeTracker,
   sessions,
   sessionsArrived,
-  settle,
   setupLifecycle,
   started,
   teardownLifecycle,
@@ -203,7 +203,7 @@ describe("A28 SPA navigation keeps the session", () => {
 
     expect(tracker.sessionId()).toBe(first);
 
-    await settle();
+    await fetchesSettled();
 
     expect(sessions()).toHaveLength(1);
   });
@@ -222,7 +222,7 @@ describe("A29 storage cleared mid-session", () => {
     expect(tracker.sessionId()).toBe(first);
     expect(tracker.sessionId()).toBe(first);
 
-    await settle();
+    await fetchesSettled();
 
     expect(sessions()).toHaveLength(1);
   });
@@ -268,7 +268,7 @@ describe("A35 repeated session reads", () => {
       tracker.sessionId();
     }
 
-    await settle();
+    await fetchesSettled();
 
     expect(sessions()).toHaveLength(1);
   });
@@ -296,11 +296,11 @@ describe("A72 tracking-disabled surfaces", () => {
 
     const tracker = await started();
 
-    await settle();
+    await fetchesSettled();
 
     tracker.sessionId();
 
-    await settle();
+    await fetchesSettled();
 
     expect(sessions()).toHaveLength(1);
   });

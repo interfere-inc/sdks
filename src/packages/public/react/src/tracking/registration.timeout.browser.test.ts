@@ -5,7 +5,7 @@ import { worker } from "../../test/msw.js";
 import { registration, sessionEndpoint } from "./registration.fixture.js";
 
 test("retries after the generated client's ten-second timeout aborts the transport", async () => {
-  const { arrived, registrations, requests, settle, tracker } =
+  const { arrived, registrations, requests, registrationsSettled, tracker } =
     await registration();
 
   const fetches = vi.spyOn(globalThis, "fetch");
@@ -33,13 +33,13 @@ test("retries after the generated client's ten-second timeout aborts the transpo
 
   await vi.advanceTimersByTimeAsync(1);
 
-  await settle();
+  await registrationsSettled();
 
   expect(signal?.aborted).toBe(true);
 
   await vi.advanceTimersByTimeAsync(5000);
 
-  await settle();
+  await registrationsSettled();
 
   expect(requests).toHaveLength(2);
 
@@ -55,7 +55,8 @@ test("retries after the generated client's ten-second timeout aborts the transpo
 test.each([408, 429])(
   "retries transient status %i without another getter",
   async (status) => {
-    const { registrations, requests, settle, tracker } = await registration();
+    const { registrations, requests, registrationsSettled, tracker } =
+      await registration();
 
     worker.use(
       http.post(sessionEndpoint, () => new HttpResponse(null, { status }), {
@@ -65,11 +66,11 @@ test.each([408, 429])(
 
     tracker.start();
 
-    await settle();
+    await registrationsSettled();
 
     await vi.advanceTimersByTimeAsync(5000);
 
-    await settle();
+    await registrationsSettled();
 
     expect(requests).toHaveLength(2);
 

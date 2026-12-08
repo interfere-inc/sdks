@@ -15,7 +15,6 @@ import {
   ownershipHarness,
   sendXhr,
   sessionBaggage,
-  settle,
   tagged,
 } from "./kernel.ownership.test-utils.js";
 
@@ -58,12 +57,6 @@ const TRACEPARENT_PROPAGATOR = {
   },
 } satisfies TextMapPropagator<Record<string, string>>;
 
-async function wait(ms: number) {
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
-
 test("a Profound-like page (Datadog RUM, external propagation, baggage, consent) records request spans, failed-request evidence and joins the bare rejection to the request's trace", async () => {
   expect.hasAssertions();
 
@@ -71,7 +64,14 @@ test("a Profound-like page (Datadog RUM, external propagation, baggage, consent)
 
   worker.use(http.get(BROKEN_URL, () => HttpResponse.error()));
 
-  const { allSpans, observations, options, requestSpans } = exporters();
+  const {
+    allSpans,
+    observations,
+    options,
+    spansArrived,
+    requestSpans,
+    requestSpansArrived,
+  } = exporters();
 
   const kernel = await harness.boot({
     ...options,
@@ -103,9 +103,14 @@ test("a Profound-like page (Datadog RUM, external propagation, baggage, consent)
     },
   });
 
-  await wait(1100);
+  await spansArrived(
+    (span) => span.attributes["interfere.capture.kind"] === "exception",
+    1,
+  );
 
-  await settle();
+  await spansArrived((span) => span.attributes["url.full"] === BROKEN_URL, 1);
+
+  await requestSpansArrived(2);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: null },
@@ -217,13 +222,13 @@ test("unset propagation defers traceparent to another OpenTelemetry propagator t
 
   expect(propagation.setGlobalPropagator(TRACEPARENT_PROPAGATOR)).toBe(true);
 
-  const { options, requestSpans } = exporters();
+  const { options, requestSpans, requestSpansArrived } = exporters();
 
   const kernel = await harness.boot(options);
 
   await fetch(PAGE_URL);
 
-  await settle();
+  await requestSpansArrived(1);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: null },

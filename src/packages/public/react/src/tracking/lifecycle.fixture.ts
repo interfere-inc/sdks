@@ -4,7 +4,7 @@ import { HttpResponse, http } from "msw";
 import { vi } from "vitest";
 import { z } from "zod";
 
-import { worker } from "../../test/msw.js";
+import { fetchesSettled, worker } from "../../test/msw.js";
 import { resetPageLifecycleForTests } from "../internal/page-lifecycle/page-lifecycle.js";
 import { SessionTracker } from "./api.js";
 import { DeviceManager } from "./device.js";
@@ -158,16 +158,6 @@ export async function withinASecond(arrival: Promise<void>) {
   clearTimeout(timer);
 }
 
-export async function settle() {
-  const { promise, resolve } = Promise.withResolvers<undefined>();
-
-  setTimeout(() => {
-    resolve(undefined);
-  }, 50);
-
-  await promise;
-}
-
 export function setupLifecycle() {
   recordIngest(BASE_URL);
 }
@@ -202,7 +192,7 @@ export async function teardownLifecycle() {
     tracker.dispose();
   }
 
-  await settle();
+  await fetchesSettled();
 
   resetPageLifecycleForTests();
 

@@ -10,7 +10,6 @@ import {
   ownershipHarness,
   sendXhr,
   sessionBaggage,
-  settle,
   tagged,
   traceIdsLeft,
   vendorDiagnostics,
@@ -45,7 +44,8 @@ test("a propagator another SDK registered stays the global one; Interfere writes
 
   expect(propagation.setGlobalPropagator(new ForeignPropagator())).toBe(true);
 
-  const { observations, options, requestSpans } = exporters();
+  const { observations, options, requestSpans, requestSpansArrived } =
+    exporters();
 
   const kernel = await harness.boot(options);
 
@@ -55,7 +55,7 @@ test("a propagator another SDK registered stays the global one; Interfere writes
 
   await sendXhr(PAGE_URL);
 
-  await settle();
+  await requestSpansArrived(2);
 
   expect(harness.seen().map((entry) => tagged(entry))).toStrictEqual([
     { baggage: sessionBaggage(kernel), foreign: null, traceparent: "own" },

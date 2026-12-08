@@ -140,12 +140,6 @@ export function traceOf(span: ReadableSpan | undefined) {
   return span?.spanContext().traceId;
 }
 
-export async function settle(ms: number) {
-  await new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
-
 export function rejectUnhandled(reason: Error) {
   const event = new PromiseRejectionEvent("unhandledrejection", {
     promise: Promise.resolve(),

@@ -11,7 +11,6 @@ import {
   exporters,
   ownershipHarness,
   sendXhr,
-  settle,
 } from "./kernel.ownership.test-utils.js";
 
 const harness = ownershipHarness();
@@ -158,8 +157,6 @@ test("a discovered backend host carries no trace header on any request until Int
 
   await sendXhr(`${BACKEND}/orders`, {}, "POST");
 
-  await settle();
-
   expect(requests(backend)).toStrictEqual([
     ["GET", false, false],
     ["POST", false, false],
@@ -216,8 +213,6 @@ test("the Profound shape: a discovered host that allows traceparent and tracesta
 
   await sendXhr(`${BACKEND}/slides`, {}, "PUT");
 
-  await settle();
-
   expect(requests(backend)).toStrictEqual([
     ["POST", false, false],
     ["PUT", false, false],
@@ -262,8 +257,6 @@ test("a discovered host that rejects every trace header never sees one on an app
 
   await sendXhr(`${BACKEND}/orders`, {}, "POST");
 
-  await settle();
-
   expect(requests(backend)).toStrictEqual([
     ["GET", false, false],
     ["POST", false, false],
@@ -299,8 +292,6 @@ test("an explicit origin that rejects a header-bearing request at the network la
   await sendXhr(`${STRICT}/orders`);
 
   await fetch(`${STRICT}/orders`);
-
-  await settle();
 
   expect(requests(strict)).toStrictEqual([
     ["GET", true, true],
@@ -343,8 +334,6 @@ test("the proof memo survives a reload: a backend host proven in this browser se
   await post(`${BACKEND}/orders`);
 
   await fetch(PAGE_URL);
-
-  await settle();
 
   expect(requests(backend)).toStrictEqual([["POST", true, false]]);
 
