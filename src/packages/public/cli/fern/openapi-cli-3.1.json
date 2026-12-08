@@ -72836,6 +72836,31 @@
                       ]
                     },
                     {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "WORKSPACE_LIMIT_REACHED"
+                        },
+                        "status": {
+                          "const": 403
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "You've reached the limit of 5 workspaces. Contact support@interfere.com to enable more."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
                       "$ref": "#/components/schemas/RpcUnexpectedError"
                     }
                   ]
