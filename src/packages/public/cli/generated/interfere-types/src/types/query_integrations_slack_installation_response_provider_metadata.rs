@@ -26,6 +26,8 @@ pub enum QueryIntegrationsSlackInstallationResponseProviderMetadata {
         QueryIntegrationsSlackInstallationResponseProviderMetadataNine(QueryIntegrationsSlackInstallationResponseProviderMetadataNine),
 
         QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsSlackInstallationResponseProviderMetadataId(QueryIntegrationsSlackInstallationResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
 
     pub fn is_query_integrations_slack_installation_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_slack_installation_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_slack_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsSlackInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_slack_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsSlackInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsSlackInstallationResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsSlackInstallationResponseProviderMetadata
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

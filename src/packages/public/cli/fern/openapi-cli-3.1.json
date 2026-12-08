@@ -4683,7 +4683,8 @@
               "cli",
               "mcp",
               "opentelemetry",
-              "linear"
+              "linear",
+              "attio"
             ],
             "type": "string"
           },
@@ -6361,6 +6362,100 @@
                   "name",
                   "urlKey",
                   "appUserId",
+                  "scopes",
+                  "installationUrl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "const": "attio"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "workspaceName": {
+                    "type": "string"
+                  },
+                  "workspaceSlug": {
+                    "type": "string"
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "oauthScopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "installedAt": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "default": 0
+                  },
+                  "installationUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tierField": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "object": {
+                            "enum": [
+                              "companies",
+                              "workspaces"
+                            ],
+                            "type": "string"
+                          },
+                          "attributeId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "attributeSlug": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "attributeType": {
+                            "enum": [
+                              "select",
+                              "status"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "object",
+                          "attributeId",
+                          "attributeSlug",
+                          "attributeType"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id",
+                  "workspaceName",
+                  "workspaceSlug",
                   "scopes",
                   "installationUrl"
                 ]
@@ -18105,7 +18200,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -19786,6 +19882,100 @@
                       "scopes",
                       "installationUrl"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
                   }
                 ]
               },
@@ -19907,7 +20097,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -21585,6 +21776,100 @@
                       "name",
                       "urlKey",
                       "appUserId",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -21715,7 +22000,8 @@
                 "cli",
                 "mcp",
                 "opentelemetry",
-                "linear"
+                "linear",
+                "attio"
               ],
               "type": "string"
             },
@@ -23393,6 +23679,100 @@
                     "name",
                     "urlKey",
                     "appUserId",
+                    "scopes",
+                    "installationUrl"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "attio"
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "workspaceName": {
+                      "type": "string"
+                    },
+                    "workspaceSlug": {
+                      "type": "string"
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "oauthScopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installedAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "default": 0
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "tierField": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "object": {
+                              "enum": [
+                                "companies",
+                                "workspaces"
+                              ],
+                              "type": "string"
+                            },
+                            "attributeId": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "attributeSlug": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "attributeType": {
+                              "enum": [
+                                "select",
+                                "status"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "object",
+                            "attributeId",
+                            "attributeSlug",
+                            "attributeType"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id",
+                    "workspaceName",
+                    "workspaceSlug",
                     "scopes",
                     "installationUrl"
                   ]
@@ -23746,7 +24126,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -25424,6 +25805,100 @@
                       "name",
                       "urlKey",
                       "appUserId",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -25548,7 +26023,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -27229,6 +27705,100 @@
                       "scopes",
                       "installationUrl"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
                   }
                 ]
               },
@@ -27350,7 +27920,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -29028,6 +29599,100 @@
                       "name",
                       "urlKey",
                       "appUserId",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -29164,7 +29829,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -30845,6 +31511,100 @@
                       "scopes",
                       "installationUrl"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
                   }
                 ]
               },
@@ -30966,7 +31726,8 @@
                 "cli",
                 "mcp",
                 "opentelemetry",
-                "linear"
+                "linear",
+                "attio"
               ],
               "type": "string"
             },
@@ -32647,6 +33408,100 @@
                     "scopes",
                     "installationUrl"
                   ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "attio"
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "workspaceName": {
+                      "type": "string"
+                    },
+                    "workspaceSlug": {
+                      "type": "string"
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "oauthScopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installedAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "default": 0
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "tierField": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "object": {
+                              "enum": [
+                                "companies",
+                                "workspaces"
+                              ],
+                              "type": "string"
+                            },
+                            "attributeId": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "attributeSlug": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "attributeType": {
+                              "enum": [
+                                "select",
+                                "status"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "object",
+                            "attributeId",
+                            "attributeSlug",
+                            "attributeType"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id",
+                    "workspaceName",
+                    "workspaceSlug",
+                    "scopes",
+                    "installationUrl"
+                  ]
                 }
               ]
             },
@@ -32958,7 +33813,7 @@
           "$ref": "#/components/schemas/Connection"
         }
       },
-      "Query_integrations_slackInstallationResponse": {
+      "Query_integrations_attioInstallationResponse": {
         "anyOf": [
           {
             "type": "object",
@@ -33003,7 +33858,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -34684,6 +35540,100 @@
                       "scopes",
                       "installationUrl"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
                   }
                 ]
               },
@@ -34760,7 +35710,7 @@
           }
         ]
       },
-      "Query_integrations_vercelInstallationResponse": {
+      "Query_integrations_slackInstallationResponse": {
         "anyOf": [
           {
             "type": "object",
@@ -34805,7 +35755,8 @@
                   "cli",
                   "mcp",
                   "opentelemetry",
-                  "linear"
+                  "linear",
+                  "attio"
                 ],
                 "type": "string"
               },
@@ -36483,6 +37434,1997 @@
                       "name",
                       "urlKey",
                       "appUserId",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  }
+                ]
+              },
+              "status": {
+                "enum": [
+                  "connected",
+                  "disconnected",
+                  "requires_reauth",
+                  "pending",
+                  "action_required",
+                  "error"
+                ],
+                "type": "string"
+              },
+              "statusReason": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "provider_suspended",
+                          "auth_expired",
+                          "missing_permissions",
+                          "setup_incomplete",
+                          "already_connected_elsewhere",
+                          "unknown_error"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "createdAt": {
+                "type": "number"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedAt": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "enabledByUserId",
+              "externalAccountId",
+              "id",
+              "organizationId",
+              "provider",
+              "providerMetadata",
+              "status",
+              "statusReason",
+              "createdAt",
+              "deletedAt",
+              "updatedAt"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Query_integrations_vercelInstallationResponse": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "enabledByUserId": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "externalAccountId": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "organizationId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "provider": {
+                "enum": [
+                  "github",
+                  "ghe_cloud",
+                  "ghe_server",
+                  "vercel",
+                  "cloudflare",
+                  "slack",
+                  "cli",
+                  "mcp",
+                  "opentelemetry",
+                  "linear",
+                  "attio"
+                ],
+                "type": "string"
+              },
+              "providerMetadata": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "opentelemetry"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "name",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "mcp"
+                      },
+                      "endpoint": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "format": "uri"
+                      },
+                      "authentication": {
+                        "enum": [
+                          "bearer",
+                          "none",
+                          "oauth"
+                        ],
+                        "type": "string"
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "requiredOAuthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "readToolNames": {
+                        "type": "array",
+                        "maxItems": 500,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      },
+                      "resourceUris": {
+                        "type": "array",
+                        "maxItems": 500,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        }
+                      },
+                      "connectionRevision": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "exclusiveMinimum": 0
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "refreshFailure": {
+                        "type": "object",
+                        "properties": {
+                          "count": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
+                          },
+                          "firstFailedAt": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "lastFailedAt": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "errorClass": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "causeClass": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "errorCode": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "tokenEndpointStatus": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 599
+                          },
+                          "oauthError": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          }
+                        },
+                        "required": [
+                          "count",
+                          "firstFailedAt",
+                          "lastFailedAt",
+                          "errorClass"
+                        ]
+                      },
+                      "reauthReason": {
+                        "enum": [
+                          "refresh_failing"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "endpoint",
+                      "authentication",
+                      "readToolNames",
+                      "resourceUris",
+                      "connectionRevision",
+                      "name",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "accountType": {
+                        "type": "string"
+                      },
+                      "avatarUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flavor": {
+                        "enum": [
+                          "github_com",
+                          "ghe_cloud",
+                          "ghe_server"
+                        ],
+                        "type": "string",
+                        "default": "github_com"
+                      },
+                      "host": {
+                        "type": "string",
+                        "default": "github.com"
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "repositories": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "appRegistration": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "permissions": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "settingsUrl": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "permissions",
+                              "settingsUrl"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "accountId": {
+                        "type": "string"
+                      },
+                      "permissions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "requiredPermissions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "groups": {
+                        "type": "object",
+                        "properties": {
+                          "account": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "failure": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 100,
+                                        "maximum": 599
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "type": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 64
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  },
+                                  "request": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "type",
+                                  "message",
+                                  "request"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "status": {
+                            "enum": [
+                              "synced",
+                              "missing_permission",
+                              "unsupported_account",
+                              "failed"
+                            ],
+                            "type": "string"
+                          },
+                          "syncedAt": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "Milliseconds since the Unix epoch in UTC."
+                          }
+                        }
+                      },
+                      "provider": {
+                        "const": "github"
+                      },
+                      "repositoryDiscoveryRequestedAt": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "repositoryScans": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "apps": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "framework": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "name"
+                                        ]
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "path": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "framework",
+                                      "name",
+                                      "path"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "directories": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "errorMessage": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "scannedAt": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "pending",
+                                "scanning",
+                                "ready",
+                                "failed"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "apps",
+                            "directories",
+                            "errorMessage",
+                            "scannedAt",
+                            "status"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "accountType",
+                      "installationUrl",
+                      "repositories",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "accountType": {
+                        "type": "string"
+                      },
+                      "avatarUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flavor": {
+                        "enum": [
+                          "github_com",
+                          "ghe_cloud",
+                          "ghe_server"
+                        ],
+                        "type": "string",
+                        "default": "github_com"
+                      },
+                      "host": {
+                        "type": "string",
+                        "default": "github.com"
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "repositories": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "appRegistration": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "permissions": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "settingsUrl": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "permissions",
+                              "settingsUrl"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "accountId": {
+                        "type": "string"
+                      },
+                      "permissions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "requiredPermissions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "groups": {
+                        "type": "object",
+                        "properties": {
+                          "account": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "failure": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 100,
+                                        "maximum": 599
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "type": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 64
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  },
+                                  "request": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "type",
+                                  "message",
+                                  "request"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "status": {
+                            "enum": [
+                              "synced",
+                              "missing_permission",
+                              "unsupported_account",
+                              "failed"
+                            ],
+                            "type": "string"
+                          },
+                          "syncedAt": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "Milliseconds since the Unix epoch in UTC."
+                          }
+                        }
+                      },
+                      "provider": {
+                        "const": "ghe_cloud"
+                      },
+                      "repositoryDiscoveryRequestedAt": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "repositoryScans": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "apps": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "framework": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "name"
+                                        ]
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "path": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "framework",
+                                      "name",
+                                      "path"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "directories": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "errorMessage": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "scannedAt": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "pending",
+                                "scanning",
+                                "ready",
+                                "failed"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "apps",
+                            "directories",
+                            "errorMessage",
+                            "scannedAt",
+                            "status"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "accountType",
+                      "installationUrl",
+                      "repositories",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "accountType": {
+                        "type": "string"
+                      },
+                      "avatarUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flavor": {
+                        "enum": [
+                          "github_com",
+                          "ghe_cloud",
+                          "ghe_server"
+                        ],
+                        "type": "string",
+                        "default": "github_com"
+                      },
+                      "host": {
+                        "type": "string",
+                        "default": "github.com"
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "repositories": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "appRegistration": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "permissions": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "settingsUrl": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "permissions",
+                              "settingsUrl"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "accountId": {
+                        "type": "string"
+                      },
+                      "permissions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "requiredPermissions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "groups": {
+                        "type": "object",
+                        "properties": {
+                          "account": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "failure": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 100,
+                                        "maximum": 599
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "type": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 64
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  },
+                                  "request": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "type",
+                                  "message",
+                                  "request"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "status": {
+                            "enum": [
+                              "synced",
+                              "missing_permission",
+                              "unsupported_account",
+                              "failed"
+                            ],
+                            "type": "string"
+                          },
+                          "syncedAt": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "Milliseconds since the Unix epoch in UTC."
+                          }
+                        }
+                      },
+                      "provider": {
+                        "const": "ghe_server"
+                      },
+                      "repositoryDiscoveryRequestedAt": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "repositoryScans": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "apps": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "framework": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "name"
+                                        ]
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "path": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "framework",
+                                      "name",
+                                      "path"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "directories": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "errorMessage": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "scannedAt": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "pending",
+                                "scanning",
+                                "ready",
+                                "failed"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "apps",
+                            "directories",
+                            "errorMessage",
+                            "scannedAt",
+                            "status"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "accountType",
+                      "installationUrl",
+                      "repositories",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "avatar": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "name": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "projects": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "default": {}
+                      },
+                      "accountType": {
+                        "const": "team"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "slug": {
+                        "type": "string"
+                      },
+                      "provider": {
+                        "const": "vercel"
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "consentCheckedAt": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "installationUrl",
+                      "accountType",
+                      "id",
+                      "slug",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "avatar": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "name": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "projects": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "default": {}
+                      },
+                      "accountType": {
+                        "const": "user"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": "string"
+                      },
+                      "provider": {
+                        "const": "vercel"
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "consentCheckedAt": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "installationUrl",
+                      "accountType",
+                      "email",
+                      "id",
+                      "username",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "accountType": {
+                        "const": "account"
+                      },
+                      "avatar": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "name": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "deploymentCutoffs": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "versionCutoffs": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "default": {}
+                      },
+                      "workers": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "default": {}
+                      },
+                      "assetsOnlyWorkers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "workerGroups": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "service": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "environment": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 255
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "service",
+                            "environment"
+                          ]
+                        }
+                      },
+                      "workersDiscoveredAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "provider": {
+                        "const": "cloudflare"
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "refreshToken": {
+                        "not": {}
+                      }
+                    },
+                    "required": [
+                      "accountType",
+                      "id",
+                      "installationUrl",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "teamId": {
+                        "type": "string"
+                      },
+                      "teamName": {
+                        "type": "string"
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "chatRouting": {
+                        "type": "object",
+                        "properties": {
+                          "problems": {
+                            "type": "object",
+                            "properties": {
+                              "channelId": {
+                                "type": "string"
+                              },
+                              "channelName": {
+                                "type": "string"
+                              },
+                              "threshold": {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "ALL"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "channelId",
+                              "channelName"
+                            ]
+                          }
+                        },
+                        "default": {}
+                      },
+                      "provider": {
+                        "const": "slack"
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "teamId",
+                      "teamName",
+                      "installationUrl",
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "provider": {
+                        "const": "cli"
+                      }
+                    },
+                    "required": [
+                      "provider"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "linear"
+                      },
+                      "module1": {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "const": 1
+                          },
+                          "mode": {
+                            "const": "individual-approval"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "authorizationGeneration": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "consentRef": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "createIssues": {
+                            "type": "boolean"
+                          },
+                          "commentIssues": {
+                            "type": "boolean"
+                          },
+                          "destinationTeamId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "allowedTeamIds": {
+                            "type": "array",
+                            "maxItems": 50,
+                            "items": {
+                              "type": "string",
+                              "format": "uuid"
+                            }
+                          },
+                          "delivery": {
+                            "type": "object",
+                            "properties": {
+                              "providerWorkspaceId": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "consentRef": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "consentedAt": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "verifiedTeams": {
+                                "type": "array",
+                                "maxItems": 50,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "teamId": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "verifiedAt": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "teamId",
+                                    "verifiedAt"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "providerWorkspaceId",
+                              "consentRef",
+                              "consentedAt",
+                              "verifiedTeams"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "mode",
+                          "revision",
+                          "authorizationGeneration",
+                          "consentRef",
+                          "createIssues",
+                          "commentIssues",
+                          "destinationTeamId",
+                          "allowedTeamIds"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "urlKey": {
+                        "type": "string"
+                      },
+                      "appUserId": {
+                        "type": "string"
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "permissionsChangedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "avatar": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "name",
+                      "urlKey",
+                      "appUserId",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -59721,6 +62663,18 @@
           "success"
         ]
       },
+      "Mutation_integrations_updateAttioTierFieldResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
       "Mutation_integrations_updateGroupsEnabledResponse": {
         "type": "object",
         "properties": {
@@ -62662,6 +65616,113 @@
           "sessions"
         ]
       },
+      "ListAttioTierFieldOptionsResponse": {
+        "type": "object",
+        "properties": {
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "object": {
+                  "enum": [
+                    "companies",
+                    "workspaces"
+                  ],
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "slug": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "select",
+                          "status"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slug",
+                      "title",
+                      "type"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "object",
+                "attributes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "objects"
+        ]
+      },
+      "UpdateAttioTierFieldResponse": {
+        "type": "object",
+        "properties": {
+          "tierField": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "object": {
+                    "enum": [
+                      "companies",
+                      "workspaces"
+                    ],
+                    "type": "string"
+                  },
+                  "attributeId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "attributeSlug": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attributeType": {
+                    "enum": [
+                      "select",
+                      "status"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "object",
+                  "attributeId",
+                  "attributeSlug",
+                  "attributeType"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "tierField"
+        ]
+      },
       "LinkCliDestinationResponse": {
         "type": "object",
         "properties": {
@@ -62706,7 +65767,8 @@
                         "vercel",
                         "cloudflare",
                         "slack",
-                        "linear"
+                        "linear",
+                        "attio"
                       ],
                       "type": "string"
                     },
@@ -62743,7 +65805,8 @@
                     "vercel",
                     "cloudflare",
                     "slack",
-                    "linear"
+                    "linear",
+                    "attio"
                   ],
                   "type": "string"
                 },
@@ -62786,7 +65849,8 @@
                             "vercel",
                             "cloudflare",
                             "slack",
-                            "linear"
+                            "linear",
+                            "attio"
                           ],
                           "type": "string"
                         }
@@ -66830,7 +69894,46 @@
           }
         }
       },
-      "ErrorResponse_5781de88": {
+      "ErrorResponse_1b5a3bcf": {
+        "description": "Request conflicts with current state",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "defined": {
+                      "const": true
+                    },
+                    "code": {
+                      "const": "TIERS_MANAGED_BY_ATTIO"
+                    },
+                    "status": {
+                      "const": 409
+                    },
+                    "message": {
+                      "type": "string",
+                      "default": "Tiers are managed in Attio."
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "defined",
+                    "code",
+                    "status",
+                    "message"
+                  ]
+                },
+                {
+                  "$ref": "#/components/schemas/RpcUnexpectedError"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ErrorResponse_9099cac6": {
         "description": "Request conflicts with current state",
         "content": {
           "application/json": {
@@ -66851,6 +69954,31 @@
                     "message": {
                       "type": "string",
                       "default": "A tier with this name already exists in the workspace."
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "defined",
+                    "code",
+                    "status",
+                    "message"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "defined": {
+                      "const": true
+                    },
+                    "code": {
+                      "const": "TIERS_MANAGED_BY_ATTIO"
+                    },
+                    "status": {
+                      "const": 409
+                    },
+                    "message": {
+                      "type": "string",
+                      "default": "Tiers are managed in Attio."
                     },
                     "data": {}
                   },
@@ -67043,6 +70171,109 @@
                     "message": {
                       "type": "string",
                       "default": "Workspace not found."
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "defined",
+                    "code",
+                    "status",
+                    "message"
+                  ]
+                },
+                {
+                  "$ref": "#/components/schemas/RpcUnexpectedError"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ErrorResponse_51940836": {
+        "description": "Request conflicts with current state",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "defined": {
+                      "const": true
+                    },
+                    "code": {
+                      "const": "ATTIO_NOT_CONNECTED"
+                    },
+                    "status": {
+                      "const": 409
+                    },
+                    "message": {
+                      "type": "string",
+                      "default": "Attio is not connected for this workspace."
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "defined",
+                    "code",
+                    "status",
+                    "message"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "defined": {
+                      "const": true
+                    },
+                    "code": {
+                      "const": "ATTIO_RECONNECT_REQUIRED"
+                    },
+                    "status": {
+                      "const": 409
+                    },
+                    "message": {
+                      "type": "string",
+                      "default": "Attio needs to be reconnected"
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "defined",
+                    "code",
+                    "status",
+                    "message"
+                  ]
+                },
+                {
+                  "$ref": "#/components/schemas/RpcUnexpectedError"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ErrorResponse_3d093ecb": {
+        "description": "Upstream provider unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "defined": {
+                      "const": true
+                    },
+                    "code": {
+                      "const": "ATTIO_OPTIONS_UNAVAILABLE"
+                    },
+                    "status": {
+                      "const": 502
+                    },
+                    "message": {
+                      "type": "string",
+                      "default": "Attio fields are temporarily unavailable"
                     },
                     "data": {}
                   },
@@ -73009,6 +76240,82 @@
         ]
       }
     },
+    "/v3/workspaces/{workspaceSlug}/queries/integrations.attioInstallation": {
+      "post": {
+        "operationId": "integrations_attioInstallation",
+        "summary": "integrations attioInstallation",
+        "description": "Legacy alias for connections.attioInstallation. Read the Attio installation and its configured tier field for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "tags": [
+          "integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Query_integrations_attioInstallationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "attio-installation",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ]
+      }
+    },
     "/v3/workspaces/{workspaceSlug}/queries/integrations.slackInstallation": {
       "post": {
         "operationId": "integrations_slackInstallation",
@@ -76608,6 +79915,101 @@
         "x-internal": false,
         "x-fern-sdk-group-name": [
           "environments"
+        ],
+        "x-fern-retries": {
+          "disabled": true
+        }
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/actions/integrations.updateAttioTierField": {
+      "post": {
+        "operationId": "integrations_updateAttioTierField",
+        "summary": "integrations updateAttioTierField",
+        "description": "Choose which Attio single-select or status field holds the tier, or clear it. Read the options first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "tags": [
+          "integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object",
+                    "properties": {
+                      "connectionId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "tierField": {
+                        "type": "null"
+                      }
+                    },
+                    "required": [
+                      "connectionId",
+                      "tierField"
+                    ]
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation_integrations_updateAttioTierFieldResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "update-attio-tier-field",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "integrations"
         ],
         "x-fern-retries": {
           "disabled": true
@@ -83244,7 +86646,7 @@
       "patch": {
         "operationId": "tenants_updateContext",
         "summary": "companies updateContext",
-        "description": "Sets or clears the company's tier. null clears it. Tier names are trimmed, case-sensitive and created within the workspace (with the gray shade) when first assigned.",
+        "description": "Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created with the gray shade when first assigned.",
         "tags": [
           "tenants"
         ],
@@ -83319,6 +86721,9 @@
           },
           "404": {
             "$ref": "#/components/responses/ErrorResponse_158b2372"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse_1b5a3bcf"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -83474,7 +86879,7 @@
       "patch": {
         "operationId": "tenants_updateContexts",
         "summary": "companies updateContexts",
-        "description": "Atomically sets or clears the tier of up to 100 distinct companies. Unknown, deleted, or foreign companies reject the entire batch. null clears a tier.",
+        "description": "Atomically sets or clears (null) the tier of up to 100 distinct companies; an unknown, deleted or foreign company rejects the batch.",
         "tags": [
           "tenants"
         ],
@@ -83559,6 +86964,9 @@
           "404": {
             "$ref": "#/components/responses/ErrorResponse_158b2372"
           },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse_1b5a3bcf"
+          },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
           }
@@ -83585,7 +86993,7 @@
       "post": {
         "operationId": "tiers_create",
         "summary": "tiers create",
-        "description": "Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray. Requires tier write permission.",
+        "description": "Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray.",
         "tags": [
           "tiers"
         ],
@@ -83656,7 +87064,7 @@
             "$ref": "#/components/responses/ErrorResponse_aacd3110"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_5781de88"
+            "$ref": "#/components/responses/ErrorResponse_9099cac6"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -83744,7 +87152,7 @@
       "delete": {
         "operationId": "tiers_delete",
         "summary": "tiers delete",
-        "description": "Deletes a company tier and clears it from every company that carried it, returning how many companies were cleared. Requires tier write permission.",
+        "description": "Deletes a company tier, clears it from every company that carried it and returns how many.",
         "tags": [
           "tiers"
         ],
@@ -83793,6 +87201,9 @@
           "404": {
             "$ref": "#/components/responses/ErrorResponse_d1adf7e2"
           },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse_1b5a3bcf"
+          },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
           }
@@ -83817,7 +87228,7 @@
       "patch": {
         "operationId": "tiers_update",
         "summary": "tiers update",
-        "description": "Renames a company tier or changes its shade. Renaming moves every company on the tier to the new name. Requires tier write permission.",
+        "description": "Renames a company tier or changes its shade; companies on a renamed tier move with it.",
         "tags": [
           "tiers"
         ],
@@ -83903,7 +87314,7 @@
             "$ref": "#/components/responses/ErrorResponse_d1adf7e2"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_5781de88"
+            "$ref": "#/components/responses/ErrorResponse_9099cac6"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -85296,6 +88707,233 @@
         "x-interfere-read-only": true
       }
     },
+    "/v3/workspaces/{workspaceSlug}/integrations/attio/tier-field/options": {
+      "get": {
+        "operationId": "listAttioTierFieldOptions",
+        "summary": "List Attio tier field options",
+        "description": "Lists the single-select and status fields on Attio Companies (and Workspaces when enabled) that can hold the tier.",
+        "tags": [
+          "Integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAttioTierFieldOptionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_d7174de4"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse_aacd3110"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse_51940836"
+          },
+          "502": {
+            "$ref": "#/components/responses/ErrorResponse_3d093ecb"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
+          }
+        },
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/integrations/attio/tier-field": {
+      "put": {
+        "operationId": "updateAttioTierField",
+        "summary": "Set the Attio tier field",
+        "description": "Chooses which Attio field holds the tier after checking it against Attio, or clears it with null.",
+        "tags": [
+          "Integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tierField": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "object": {
+                            "enum": [
+                              "companies",
+                              "workspaces"
+                            ],
+                            "type": "string"
+                          },
+                          "attributeId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "attributeSlug": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "attributeType": {
+                            "enum": [
+                              "select",
+                              "status"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "object",
+                          "attributeId",
+                          "attributeSlug",
+                          "attributeType"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "tierField"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateAttioTierFieldResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_d7174de4"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse_aacd3110"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse_51940836"
+          },
+          "422": {
+            "description": "Request cannot be processed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "ATTIO_TIER_FIELD_INVALID"
+                        },
+                        "status": {
+                          "const": 422
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "That Attio field is not a single-select or status field on Companies or Workspaces."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/ErrorResponse_3d093ecb"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
+          }
+        },
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-fern-retries": {
+          "disabled": true
+        }
+      }
+    },
     "/v3/workspaces/{workspaceSlug}/integrations/cli/destination": {
       "post": {
         "operationId": "linkCliDestination",
@@ -86493,7 +90131,8 @@
                 "vercel",
                 "cloudflare",
                 "slack",
-                "linear"
+                "linear",
+                "attio"
               ],
               "type": "string"
             }
@@ -86680,6 +90319,7 @@
                 "cloudflare",
                 "slack",
                 "linear",
+                "attio",
                 "cli",
                 "mcp"
               ],

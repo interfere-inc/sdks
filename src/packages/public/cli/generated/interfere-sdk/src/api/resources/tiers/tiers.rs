@@ -65,7 +65,7 @@ impl TiersClient {
             .await
     }
 
-    /// Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray. Requires tier write permission.
+    /// Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray.
     ///
     /// # Arguments
     ///
@@ -129,7 +129,7 @@ impl TiersClient {
             .await
     }
 
-    /// Deletes a company tier and clears it from every company that carried it, returning how many companies were cleared. Requires tier write permission.
+    /// Deletes a company tier, clears it from every company that carried it and returns how many.
     ///
     /// # Arguments
     ///
@@ -186,7 +186,7 @@ impl TiersClient {
             .await
     }
 
-    /// Renames a company tier or changes its shade. Renaming moves every company on the tier to the new name. Requires tier write permission.
+    /// Renames a company tier or changes its shade; companies on a renamed tier move with it.
     ///
     /// # Arguments
     ///

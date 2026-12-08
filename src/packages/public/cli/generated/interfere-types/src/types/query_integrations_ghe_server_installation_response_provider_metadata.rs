@@ -26,6 +26,8 @@ pub enum QueryIntegrationsGheServerInstallationResponseProviderMetadata {
         QueryIntegrationsGheServerInstallationResponseProviderMetadataNine(QueryIntegrationsGheServerInstallationResponseProviderMetadataNine),
 
         QueryIntegrationsGheServerInstallationResponseProviderMetadataAppUserId(QueryIntegrationsGheServerInstallationResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsGheServerInstallationResponseProviderMetadataId(QueryIntegrationsGheServerInstallationResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsGheServerInstallationResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadata {
 
     pub fn is_query_integrations_ghe_server_installation_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_ghe_server_installation_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsGheServerInstallationResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_ghe_server_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsGheServerInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_ghe_server_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsGheServerInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsGheServerInstallationResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsGheServerInstallationResponseProviderMeta
             Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsGheServerInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

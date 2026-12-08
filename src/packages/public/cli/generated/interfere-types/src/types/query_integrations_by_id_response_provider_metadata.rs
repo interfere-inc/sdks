@@ -26,6 +26,8 @@ pub enum QueryIntegrationsByIdResponseProviderMetadata {
         QueryIntegrationsByIdResponseProviderMetadataNine(QueryIntegrationsByIdResponseProviderMetadataNine),
 
         QueryIntegrationsByIdResponseProviderMetadataAppUserId(QueryIntegrationsByIdResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsByIdResponseProviderMetadataId(QueryIntegrationsByIdResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsByIdResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
 
     pub fn is_query_integrations_by_id_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_by_id_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_by_id_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_by_id_response_provider_metadata_id(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsByIdResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsByIdResponseProviderMetadata {
             Self::QueryIntegrationsByIdResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsByIdResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

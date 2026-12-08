@@ -455,6 +455,17 @@ List findings grouped under a problem, newest last-seen first. Resolve problemId
 
 ### `interfere integrations`
 
+#### `interfere integrations attio-installation`
+
+Legacy alias for connections.attioInstallation. Read the Attio installation and its configured tier field for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/integrations.attioInstallation`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere integrations cloudflare-installation`
 
 Legacy alias for connections.cloudflareInstallation. Read the workspace’s Cloudflare installation. No installation ID is required. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
@@ -497,7 +508,7 @@ Returns an installation URL for the requested integration and workspace.
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
-| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear` | Yes |  |
+| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio` | Yes |  |
 | `--return-path` | `string` | No |  |
 | `--host` | `string` | No |  |
 | `--account-id` | `string` | No |  |
@@ -633,6 +644,16 @@ Links a service to the workspace's Custom integration.
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere integrations list-attio-tier-field-options`
+
+Lists the single-select and status fields on Attio Companies (and Workspaces when enabled) that can hold the tier.
+
+`GET /v3/workspaces/{workspaceSlug}/integrations/attio/tier-field/options`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+
 #### `interfere integrations list-slack-channels`
 
 Lists channels accessible through the workspace Slack integration.
@@ -707,8 +728,19 @@ Disconnects the specified integration from the workspace.
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
-| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | cli | mcp` | Yes |  |
+| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio | cli | mcp` | Yes |  |
 | `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere integrations update-attio-tier-field`
+
+Chooses which Attio field holds the tier after checking it against Attio, or clears it with null.
+
+`PUT /v3/workspaces/{workspaceSlug}/integrations/attio/tier-field`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
 #### `interfere integrations update-groups-enabled`
 
@@ -1954,7 +1986,7 @@ Read the first- or last-seen live user for a company. Supply its endUserOrgId an
 
 #### `interfere tenants update-context`
 
-Sets or clears the company's tier. null clears it. Tier names are trimmed, case-sensitive and created within the workspace (with the gray shade) when first assigned.
+Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created with the gray shade when first assigned.
 
 `PATCH /v3/workspaces/{workspaceSlug}/tenants/{endUserOrgId}/context`
 
@@ -1966,7 +1998,7 @@ Sets or clears the company's tier. null clears it. Tier names are trimmed, case-
 
 #### `interfere tenants update-contexts`
 
-Atomically sets or clears the tier of up to 100 distinct companies. Unknown, deleted, or foreign companies reject the entire batch. null clears a tier.
+Atomically sets or clears (null) the tier of up to 100 distinct companies; an unknown, deleted or foreign company rejects the batch.
 
 `PATCH /v3/workspaces/{workspaceSlug}/tenants/context`
 
@@ -1996,7 +2028,7 @@ List the workspace-managed company tiers with their badge shade, ordered by valu
 
 #### `interfere tiers create`
 
-Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray. Requires tier write permission.
+Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray.
 
 `POST /v3/workspaces/{workspaceSlug}/tiers`
 
@@ -2007,7 +2039,7 @@ Creates a workspace company tier. Names are trimmed, case-sensitive and unique w
 
 #### `interfere tiers delete`
 
-Deletes a company tier and clears it from every company that carried it, returning how many companies were cleared. Requires tier write permission.
+Deletes a company tier, clears it from every company that carried it and returns how many.
 
 `DELETE /v3/workspaces/{workspaceSlug}/tiers/{value}`
 
@@ -2028,7 +2060,7 @@ Lists the workspace's company tiers in name order with their badge shade. Compan
 
 #### `interfere tiers update`
 
-Renames a company tier or changes its shade. Renaming moves every company on the tier to the new name. Requires tier write permission.
+Renames a company tier or changes its shade; companies on a renamed tier move with it.
 
 `PATCH /v3/workspaces/{workspaceSlug}/tiers/{value}`
 

@@ -26,6 +26,8 @@ pub enum ConnectionProviderMetadata {
         ConnectionProviderMetadataNine(ConnectionProviderMetadataNine),
 
         ConnectionProviderMetadataAppUserId(ConnectionProviderMetadataAppUserId),
+
+        ConnectionProviderMetadataId(ConnectionProviderMetadataId),
 }
 
 impl ConnectionProviderMetadata {
@@ -71,6 +73,10 @@ impl ConnectionProviderMetadata {
 
     pub fn is_connection_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::ConnectionProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_connection_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl ConnectionProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_connection_provider_metadata_id(&self) -> Option<&ConnectionProviderMetadataId> {
+        match self {
+                    Self::ConnectionProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_id(self) -> Option<ConnectionProviderMetadataId> {
+        match self {
+                    Self::ConnectionProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for ConnectionProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for ConnectionProviderMetadata {
             Self::ConnectionProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

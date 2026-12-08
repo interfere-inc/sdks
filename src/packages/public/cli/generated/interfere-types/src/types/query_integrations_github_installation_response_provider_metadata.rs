@@ -26,6 +26,8 @@ pub enum QueryIntegrationsGithubInstallationResponseProviderMetadata {
         QueryIntegrationsGithubInstallationResponseProviderMetadataNine(QueryIntegrationsGithubInstallationResponseProviderMetadataNine),
 
         QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsGithubInstallationResponseProviderMetadataId(QueryIntegrationsGithubInstallationResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
 
     pub fn is_query_integrations_github_installation_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_github_installation_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_github_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsGithubInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_github_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsGithubInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsGithubInstallationResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsGithubInstallationResponseProviderMetadat
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

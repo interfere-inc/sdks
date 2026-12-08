@@ -26,6 +26,8 @@ pub enum QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
         QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine(QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine),
 
         QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(QueryIntegrationsCloudflareInstallationResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
 
     pub fn is_query_integrations_cloudflare_installation_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_cloudflare_installation_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_cloudflare_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsCloudflareInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_cloudflare_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsCloudflareInstallationResponseProviderMet
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

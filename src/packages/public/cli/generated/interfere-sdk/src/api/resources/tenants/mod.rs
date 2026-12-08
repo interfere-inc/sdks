@@ -407,7 +407,7 @@ impl TenantsClient {
             .await
     }
 
-    /// Sets or clears the company's tier. null clears it. Tier names are trimmed, case-sensitive and created within the workspace (with the gray shade) when first assigned.
+    /// Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created with the gray shade when first assigned.
     ///
     /// # Arguments
     ///
@@ -539,7 +539,7 @@ impl TenantsClient {
             .await
     }
 
-    /// Atomically sets or clears the tier of up to 100 distinct companies. Unknown, deleted, or foreign companies reject the entire batch. null clears a tier.
+    /// Atomically sets or clears (null) the tier of up to 100 distinct companies; an unknown, deleted or foreign company rejects the batch.
     ///
     /// # Arguments
     ///

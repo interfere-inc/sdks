@@ -26,6 +26,8 @@ pub enum QueryIntegrationsInstallationResponseProviderMetadata {
         QueryIntegrationsInstallationResponseProviderMetadataNine(QueryIntegrationsInstallationResponseProviderMetadataNine),
 
         QueryIntegrationsInstallationResponseProviderMetadataAppUserId(QueryIntegrationsInstallationResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsInstallationResponseProviderMetadataId(QueryIntegrationsInstallationResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsInstallationResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsInstallationResponseProviderMetadata {
 
     pub fn is_query_integrations_installation_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_installation_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsInstallationResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsInstallationResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsInstallationResponseProviderMetadata {
             Self::QueryIntegrationsInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

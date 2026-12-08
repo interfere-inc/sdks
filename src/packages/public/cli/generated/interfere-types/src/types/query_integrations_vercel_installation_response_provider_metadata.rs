@@ -26,6 +26,8 @@ pub enum QueryIntegrationsVercelInstallationResponseProviderMetadata {
         QueryIntegrationsVercelInstallationResponseProviderMetadataNine(QueryIntegrationsVercelInstallationResponseProviderMetadataNine),
 
         QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId),
+
+        QueryIntegrationsVercelInstallationResponseProviderMetadataId(QueryIntegrationsVercelInstallationResponseProviderMetadataId),
 }
 
 impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
 
     pub fn is_query_integrations_vercel_installation_response_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_vercel_installation_response_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_vercel_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_vercel_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsVercelInstallationResponseProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsVercelInstallationResponseProviderMetadat
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

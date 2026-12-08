@@ -1873,6 +1873,22 @@
       }
     },
     {
+      "id": "attio_installation",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/integrations.attioInstallation",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"enabledByUserId\": \"enabledByUserId\",\n  \"externalAccountId\": \"externalAccountId\",\n  \"id\": \"id\",\n  \"organizationId\": \"organizationId\",\n  \"provider\": \"github\",\n  \"providerMetadata\": {\n    \"provider\": \"opentelemetry\",\n    \"name\": \"name\",\n    \"installationUrl\": \"installationUrl\"\n  },\n  \"status\": \"connected\",\n  \"statusReason\": \"provider_suspended\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1\n}"
+      }
+    },
+    {
       "id": "slack_installation",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/integrations.slackInstallation",
@@ -1921,6 +1937,27 @@
       }
     },
     {
+      "id": "update_attio_tier_field",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.updateAttioTierField",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "tierField": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
       "id": "update_groups_enabled",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateGroupsEnabled",
@@ -1961,6 +1998,40 @@
       "response": {
         "status": 200,
         "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
+      "id": "listattiotierfieldoptions",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/attio/tier-field/options",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"objects\": [\n    {\n      \"object\": \"companies\",\n      \"attributes\": [\n        {\n          \"id\": \"id\",\n          \"slug\": \"slug\",\n          \"title\": \"title\",\n          \"type\": \"select\"\n        }\n      ]\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "updateattiotierfield",
+      "method": "PUT",
+      "path": "/v3/workspaces/{workspace}/integrations/attio/tier-field",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "tierField": null
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"tierField\": {\n    \"object\": \"companies\",\n    \"attributeId\": \"attributeId\",\n    \"attributeSlug\": \"attributeSlug\",\n    \"attributeType\": \"select\"\n  }\n}"
       }
     },
     {
@@ -6194,6 +6265,23 @@
       "expectError": true
     },
     {
+      "id": "attio_installation_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/integrations.attioInstallation",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "slack_installation_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/integrations.slackInstallation",
@@ -6245,6 +6333,28 @@
       "expectError": true
     },
     {
+      "id": "update_attio_tier_field_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.updateAttioTierField",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "tierField": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "update_groups_enabled_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateGroupsEnabled",
@@ -6279,6 +6389,42 @@
           "category": "problems",
           "entry": null
         }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "listattiotierfieldoptions_error",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/attio/tier-field/options",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "updateattiotierfield_error",
+      "method": "PUT",
+      "path": "/v3/workspaces/{workspace}/integrations/attio/tier-field",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "tierField": null
       },
       "queryMatchers": [],
       "headerMatchers": [],

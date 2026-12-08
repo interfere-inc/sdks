@@ -26,6 +26,8 @@ pub enum QueryIntegrationsInstallationsResponseItemProviderMetadata {
         QueryIntegrationsInstallationsResponseItemProviderMetadataNine(QueryIntegrationsInstallationsResponseItemProviderMetadataNine),
 
         QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId(QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId),
+
+        QueryIntegrationsInstallationsResponseItemProviderMetadataId(QueryIntegrationsInstallationsResponseItemProviderMetadataId),
 }
 
 impl QueryIntegrationsInstallationsResponseItemProviderMetadata {
@@ -71,6 +73,10 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadata {
 
     pub fn is_query_integrations_installations_response_item_provider_metadata_app_user_id(&self) -> bool {
         matches!(self, Self::QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId(_))
+    }
+
+    pub fn is_query_integrations_installations_response_item_provider_metadata_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsInstallationsResponseItemProviderMetadataId(_))
     }
 
 
@@ -227,6 +233,20 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadata {
                     _ => None,
                 }
     }
+
+    pub fn as_query_integrations_installations_response_item_provider_metadata_id(&self) -> Option<&QueryIntegrationsInstallationsResponseItemProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsInstallationsResponseItemProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_installations_response_item_provider_metadata_id(self) -> Option<QueryIntegrationsInstallationsResponseItemProviderMetadataId> {
+        match self {
+                    Self::QueryIntegrationsInstallationsResponseItemProviderMetadataId(value) => Some(value),
+                    _ => None,
+                }
+    }
 }
 
 impl fmt::Display for QueryIntegrationsInstallationsResponseItemProviderMetadata {
@@ -243,6 +263,7 @@ impl fmt::Display for QueryIntegrationsInstallationsResponseItemProviderMetadata
             Self::QueryIntegrationsInstallationsResponseItemProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationsResponseItemProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsInstallationsResponseItemProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

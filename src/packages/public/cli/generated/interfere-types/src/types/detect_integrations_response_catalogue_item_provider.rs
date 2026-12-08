@@ -12,6 +12,7 @@ pub enum DetectIntegrationsResponseCatalogueItemProvider {
     Cloudflare,
     Slack,
     Linear,
+    Attio,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -27,6 +28,7 @@ impl Serialize for DetectIntegrationsResponseCatalogueItemProvider {
             Self::Cloudflare => serializer.serialize_str("cloudflare"),
             Self::Slack => serializer.serialize_str("slack"),
             Self::Linear => serializer.serialize_str("linear"),
+            Self::Attio => serializer.serialize_str("attio"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -43,6 +45,7 @@ impl<'de> Deserialize<'de> for DetectIntegrationsResponseCatalogueItemProvider {
             "cloudflare" => Ok(Self::Cloudflare),
             "slack" => Ok(Self::Slack),
             "linear" => Ok(Self::Linear),
+            "attio" => Ok(Self::Attio),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -58,6 +61,7 @@ impl fmt::Display for DetectIntegrationsResponseCatalogueItemProvider {
             Self::Cloudflare => write!(f, "cloudflare"),
             Self::Slack => write!(f, "slack"),
             Self::Linear => write!(f, "linear"),
+            Self::Attio => write!(f, "attio"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

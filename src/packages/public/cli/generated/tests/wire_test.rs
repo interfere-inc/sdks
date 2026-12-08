@@ -1526,6 +1526,11 @@ async fn wire_repositories() {
 }
 
 #[tokio::test]
+async fn wire_attio_installation() {
+    run_case("attio_installation").await;
+}
+
+#[tokio::test]
 async fn wire_slack_installation() {
     run_case("slack_installation").await;
 }
@@ -1541,6 +1546,11 @@ async fn wire_vercel_installations() {
 }
 
 #[tokio::test]
+async fn wire_update_attio_tier_field() {
+    run_case("update_attio_tier_field").await;
+}
+
+#[tokio::test]
 async fn wire_update_groups_enabled() {
     run_case("update_groups_enabled").await;
 }
@@ -1548,6 +1558,16 @@ async fn wire_update_groups_enabled() {
 #[tokio::test]
 async fn wire_update_slack_chat_routing() {
     run_case("update_slack_chat_routing").await;
+}
+
+#[tokio::test]
+async fn wire_listattiotierfieldoptions() {
+    run_case("listattiotierfieldoptions").await;
+}
+
+#[tokio::test]
+async fn wire_updateattiotierfield() {
+    run_case("updateattiotierfield").await;
 }
 
 #[tokio::test]
@@ -2611,6 +2631,11 @@ async fn wire_repositories_error() {
 }
 
 #[tokio::test]
+async fn wire_attio_installation_error() {
+    run_case("attio_installation_error").await;
+}
+
+#[tokio::test]
 async fn wire_slack_installation_error() {
     run_case("slack_installation_error").await;
 }
@@ -2626,6 +2651,11 @@ async fn wire_vercel_installations_error() {
 }
 
 #[tokio::test]
+async fn wire_update_attio_tier_field_error() {
+    run_case("update_attio_tier_field_error").await;
+}
+
+#[tokio::test]
 async fn wire_update_groups_enabled_error() {
     run_case("update_groups_enabled_error").await;
 }
@@ -2633,6 +2663,16 @@ async fn wire_update_groups_enabled_error() {
 #[tokio::test]
 async fn wire_update_slack_chat_routing_error() {
     run_case("update_slack_chat_routing_error").await;
+}
+
+#[tokio::test]
+async fn wire_listattiotierfieldoptions_error() {
+    run_case("listattiotierfieldoptions_error").await;
+}
+
+#[tokio::test]
+async fn wire_updateattiotierfield_error() {
+    run_case("updateattiotierfield_error").await;
 }
 
 #[tokio::test]
