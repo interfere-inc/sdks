@@ -5,6 +5,7 @@ import { buildKernel } from "../../../test/fixtures/kernel.js";
 import { resolveTargets } from "../config/config.js";
 import { wireOtel } from "./wire.js";
 
+// oxlint-disable-next-line anti-slop/no-module-mocking -- Retains the registered CLS callback to verify it stops consulting disposed kernels.
 vi.mock(import("web-vitals"), { spy: true });
 
 test("page observers survive reinitialization without retaining a disposed kernel", async () => {

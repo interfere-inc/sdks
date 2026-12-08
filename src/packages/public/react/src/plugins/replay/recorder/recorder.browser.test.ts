@@ -3,6 +3,7 @@ import { toRecordOptions } from "../config.js";
 import { startReplayRecorder } from "./recorder.js";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
+// oxlint-disable-next-line anti-slop/no-module-mocking -- Captures rrweb error callbacks to exercise arbitrary recorder faults without replacing the recorder.
 vi.mock(import("rrweb"), { spy: true });
 
 async function startAndGetErrorHandler(

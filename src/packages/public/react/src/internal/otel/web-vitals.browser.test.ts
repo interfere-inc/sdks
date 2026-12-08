@@ -9,6 +9,7 @@ import { expect, onTestFinished, test, vi } from "vitest";
 
 import { captureWebVitals } from "./web-vitals.js";
 
+// oxlint-disable-next-line anti-slop/no-module-mocking -- Captures the CLS callback to verify metric attributes without relying on browser-generated layout shifts.
 vi.mock(import("web-vitals"), { spy: true });
 
 test("records vitals without device identity when no getter is supplied", async () => {

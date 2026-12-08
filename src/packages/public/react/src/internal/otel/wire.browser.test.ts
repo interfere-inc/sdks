@@ -12,6 +12,7 @@ import { buildKernel } from "../../../test/fixtures/kernel.js";
 import { resolveTargets } from "../config/config.js";
 import { wireOtel } from "./wire.js";
 
+// oxlint-disable-next-line anti-slop/no-module-mocking -- Captures the CLS callback to verify consent and identity rotation on deterministically buffered points.
 vi.mock(import("web-vitals"), { spy: true });
 
 test("stamps device consent and rotation on buffered vital points at record time", async () => {

@@ -5,6 +5,7 @@ import { replayUploads } from "../../../../test/fixtures/replay-uploads.js";
 import { expect, test, vi } from "vitest";
 import { z } from "zod";
 
+// oxlint-disable-next-line anti-slop/no-module-mocking -- Observes rrweb checkout configuration; emitted snapshots alone cannot distinguish its timer from our buffer timer.
 vi.mock(import("rrweb"), { spy: true });
 
 const { uploads } = replayUploads;
