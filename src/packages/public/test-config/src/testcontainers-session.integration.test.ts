@@ -12,17 +12,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { text } from "node:stream/consumers";
 import { fileURLToPath } from "node:url";
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  describe,
-  expect,
-  test,
-  vi,
-} from "vitest";
-
-import { keepSharedTestcontainersSession } from "./testcontainers-session.ts";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 const directory = mkdtempSync(join(tmpdir(), "vitest-testcontainers-"));
 const cli = fileURLToPath(new URL("cli.ts", import.meta.url));
@@ -105,9 +95,9 @@ describe("a test run that does not set the Ryuk reconnection timeout", () => {
     result = await reconnectionTimeout(undefined);
   });
 
-  test("keeps the shared Testcontainers session alive between test tasks (interfere-tvw.17.482)", () => {
+  test("does not widen the Ryuk reconnection timeout", () => {
     expect(result.status, result.stderr).toBe(0);
-    expect(result.value).toBe("5m");
+    expect(result.value).toBe("unset");
   });
 });
 
@@ -121,27 +111,5 @@ describe("a test run that sets the Ryuk reconnection timeout", () => {
   test("keeps the caller's value", () => {
     expect(result.status, result.stderr).toBe(0);
     expect(result.value).toBe("45s");
-  });
-});
-
-describe("a process that can start Testcontainers", () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
-  test("defaults the Ryuk reconnection timeout past the gap between test processes", () => {
-    vi.stubEnv("TESTCONTAINERS_RYUK_RECONNECTION_TIMEOUT", undefined);
-
-    keepSharedTestcontainersSession();
-
-    expect(process.env["TESTCONTAINERS_RYUK_RECONNECTION_TIMEOUT"]).toBe("5m");
-  });
-
-  test("keeps a reconnection timeout the caller set", () => {
-    vi.stubEnv("TESTCONTAINERS_RYUK_RECONNECTION_TIMEOUT", "45s");
-
-    keepSharedTestcontainersSession();
-
-    expect(process.env["TESTCONTAINERS_RYUK_RECONNECTION_TIMEOUT"]).toBe("45s");
   });
 });
