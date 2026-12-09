@@ -7006,6 +7006,11 @@
                     ],
                     "type": "string"
                   },
+                  "release": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
                   "connectionKey": {
                     "type": "string",
                     "minLength": 1,
@@ -44060,6 +44065,11 @@
                             ],
                             "type": "string"
                           },
+                          "release": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
                           "connectionKey": {
                             "type": "string",
                             "minLength": 1,
@@ -49219,6 +49229,11 @@
                                 "upstream-service"
                               ],
                               "type": "string"
+                            },
+                            "release": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
                             },
                             "connectionKey": {
                               "type": "string",

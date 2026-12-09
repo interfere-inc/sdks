@@ -31,7 +31,7 @@ pub enum QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContent {
 
         QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve),
 
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease),
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen),
 
         QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentDismissal(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentDismissal),
 
@@ -91,8 +91,8 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContent {
         matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve(_))
     }
 
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_release(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease(_))
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen(_))
     }
 
     pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_dismissal(&self) -> bool {
@@ -286,16 +286,16 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContent {
                 }
     }
 
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_release(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease> {
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_release(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease> {
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen(value) => Some(value),
                     _ => None,
                 }
     }
@@ -345,7 +345,7 @@ impl fmt::Display for QueryProblemsPreviousAccountsResponseItemTimelineEventsIte
             Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEleven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentRelease(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentDismissal(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTitle(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }

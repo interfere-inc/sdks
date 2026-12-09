@@ -32,6 +32,8 @@ pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentActionKind {
     #[serde(rename = "gapKind")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gap_kind: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindGapKind>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub release: Option<String>,
     #[serde(rename = "connectionKey")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub connection_key: Option<String>,
@@ -85,6 +87,7 @@ pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindBuilde
     mcp_readiness_consumed: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpReadinessConsumed>,
     mcp_setup_withdrawal: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindMcpSetupWithdrawal>,
     gap_kind: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindGapKind>,
+    release: Option<String>,
     connection_key: Option<String>,
     integration_name: Option<String>,
     docs_url: Option<String>,
@@ -147,6 +150,11 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindBuilder {
 
     pub fn gap_kind(mut self, value: QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindGapKind) -> Self {
         self.gap_kind = Some(value);
+        self
+    }
+
+    pub fn release(mut self, value: impl Into<String>) -> Self {
+        self.release = Some(value.into());
         self
     }
 
@@ -226,6 +234,7 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentActionKindBuilder {
             mcp_readiness_consumed: self.mcp_readiness_consumed,
             mcp_setup_withdrawal: self.mcp_setup_withdrawal,
             gap_kind: self.gap_kind,
+            release: self.release,
             connection_key: self.connection_key,
             integration_name: self.integration_name,
             docs_url: self.docs_url,

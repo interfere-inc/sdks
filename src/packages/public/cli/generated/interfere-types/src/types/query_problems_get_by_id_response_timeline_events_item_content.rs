@@ -31,7 +31,7 @@ pub enum QueryProblemsGetByIdResponseTimelineEventsItemContent {
 
         QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve(QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve),
 
-        QueryProblemsGetByIdResponseTimelineEventsItemContentRelease(QueryProblemsGetByIdResponseTimelineEventsItemContentRelease),
+        QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen(QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen),
 
         QueryProblemsGetByIdResponseTimelineEventsItemContentDismissal(QueryProblemsGetByIdResponseTimelineEventsItemContentDismissal),
 
@@ -91,8 +91,8 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContent {
         matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve(_))
     }
 
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_release(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentRelease(_))
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_thirteen(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen(_))
     }
 
     pub fn is_query_problems_get_by_id_response_timeline_events_item_content_dismissal(&self) -> bool {
@@ -286,16 +286,16 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContent {
                 }
     }
 
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_release(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentRelease> {
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_thirteen(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentRelease(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_release(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentRelease> {
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_thirteen(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentRelease(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen(value) => Some(value),
                     _ => None,
                 }
     }
@@ -345,7 +345,7 @@ impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContent {
             Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsGetByIdResponseTimelineEventsItemContentEleven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentRelease(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsGetByIdResponseTimelineEventsItemContentDismissal(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTitle(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }

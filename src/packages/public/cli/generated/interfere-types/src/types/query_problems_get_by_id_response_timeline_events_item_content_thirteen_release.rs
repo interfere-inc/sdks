@@ -4,7 +4,7 @@ use super::*;
 
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentReleaseRelease {
+pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease {
     Onset,
     Resolution,
     /// This variant is used for forward compatibility.
@@ -12,7 +12,7 @@ pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentReleaseRelease {
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for QueryProblemsGetByIdResponseTimelineEventsItemContentReleaseRelease {
+impl Serialize for QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::Onset => serializer.serialize_str("onset"),
@@ -22,7 +22,7 @@ impl Serialize for QueryProblemsGetByIdResponseTimelineEventsItemContentReleaseR
     }
 }
 
-impl<'de> Deserialize<'de> for QueryProblemsGetByIdResponseTimelineEventsItemContentReleaseRelease {
+impl<'de> Deserialize<'de> for QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -33,7 +33,7 @@ impl<'de> Deserialize<'de> for QueryProblemsGetByIdResponseTimelineEventsItemCon
     }
 }
 
-impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentReleaseRelease {
+impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Onset => write!(f, "onset"),

@@ -31,7 +31,7 @@ pub enum TimelineEventContent {
 
         TimelineEventContentTwelve(TimelineEventContentTwelve),
 
-        TimelineEventContentRelease(TimelineEventContentRelease),
+        TimelineEventContentThirteen(TimelineEventContentThirteen),
 
         TimelineEventContentDismissal(TimelineEventContentDismissal),
 
@@ -91,8 +91,8 @@ impl TimelineEventContent {
         matches!(self, Self::TimelineEventContentTwelve(_))
     }
 
-    pub fn is_timeline_event_content_release(&self) -> bool {
-        matches!(self, Self::TimelineEventContentRelease(_))
+    pub fn is_timeline_event_content_thirteen(&self) -> bool {
+        matches!(self, Self::TimelineEventContentThirteen(_))
     }
 
     pub fn is_timeline_event_content_dismissal(&self) -> bool {
@@ -286,16 +286,16 @@ impl TimelineEventContent {
                 }
     }
 
-    pub fn as_timeline_event_content_release(&self) -> Option<&TimelineEventContentRelease> {
+    pub fn as_timeline_event_content_thirteen(&self) -> Option<&TimelineEventContentThirteen> {
         match self {
-                    Self::TimelineEventContentRelease(value) => Some(value),
+                    Self::TimelineEventContentThirteen(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_timeline_event_content_release(self) -> Option<TimelineEventContentRelease> {
+    pub fn into_timeline_event_content_thirteen(self) -> Option<TimelineEventContentThirteen> {
         match self {
-                    Self::TimelineEventContentRelease(value) => Some(value),
+                    Self::TimelineEventContentThirteen(value) => Some(value),
                     _ => None,
                 }
     }
@@ -345,7 +345,7 @@ impl fmt::Display for TimelineEventContent {
             Self::TimelineEventContentTen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::TimelineEventContentEleven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::TimelineEventContentTwelve(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::TimelineEventContentRelease(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TimelineEventContentThirteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::TimelineEventContentDismissal(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::TimelineEventContentTitle(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }

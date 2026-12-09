@@ -21,6 +21,8 @@ test("next 15 preserves customer hooks and publishes from the client compiler wi
 
   vi.stubEnv("INTERFERE_API_KEY", undefined);
 
+  vi.stubEnv("INTERFERE_SOURCE_ID", "a".repeat(40));
+
   await withTempProject("next15-compile-", async (projectDir) => {
     process.chdir(projectDir);
 
@@ -87,6 +89,8 @@ test("next 15.4 and later publish from the production compile hook so Turbopack 
   expect.hasAssertions();
 
   vi.stubEnv("INTERFERE_API_KEY", undefined);
+
+  vi.stubEnv("INTERFERE_SOURCE_ID", "a".repeat(40));
 
   await withTempProject("next15-turbopack-compile-", async (projectDir) => {
     process.chdir(projectDir);
