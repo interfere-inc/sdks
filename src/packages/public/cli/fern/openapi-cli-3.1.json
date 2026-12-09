@@ -67428,6 +67428,11 @@
                                     "maxLength": 200,
                                     "pattern": "^(?:sha512|sha1)-[A-Za-z0-9+/]+={0,2}$"
                                   },
+                                  "patch": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4096
+                                  },
                                   "lockfile": {
                                     "type": "object",
                                     "properties": {
@@ -67460,8 +67465,7 @@
                                   "version",
                                   "integrity",
                                   "lockfile"
-                                ],
-                                "additionalProperties": false
+                                ]
                               },
                               {
                                 "anyOf": [

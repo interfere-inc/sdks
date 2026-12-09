@@ -13,6 +13,8 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceA
     pub version: String,
     #[serde(default)]
     pub integrity: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub patch: Option<String>,
     #[serde(default)]
     pub lockfile: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasLockfile,
 }
@@ -31,6 +33,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceA
     alias: Option<String>,
     version: Option<String>,
     integrity: Option<String>,
+    patch: Option<String>,
     lockfile: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasLockfile>,
 }
 
@@ -60,6 +63,11 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasBu
         self
     }
 
+    pub fn patch(mut self, value: impl Into<String>) -> Self {
+        self.patch = Some(value.into());
+        self
+    }
+
     pub fn lockfile(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasLockfile) -> Self {
         self.lockfile = Some(value);
         self
@@ -79,6 +87,7 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasBu
             alias: self.alias,
             version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
             integrity: self.integrity.ok_or_else(|| BuildError::missing_field("integrity"))?,
+            patch: self.patch,
             lockfile: self.lockfile.ok_or_else(|| BuildError::missing_field("lockfile"))?,
         })
     }
