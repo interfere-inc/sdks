@@ -1,17 +1,18 @@
 import type { Attributes, Span } from "@opentelemetry/api";
 import {
   RESPONSE_EVIDENCE_MAX_BYTES,
-  responseDiscriminators,
+  responseFailureEvidence,
   responseSkipReason,
   skippedResponseEvidence,
 } from "@interfere/types/sdk/response/evidence";
 import type { ResponseEvidence } from "@interfere/types/sdk/response/evidence";
 
 /** Extracts bounded protocol error identifiers and the capture disposition. */
-export function xhrResponseEvidence(xhr: XMLHttpRequest) {
+export async function xhrResponseEvidence(xhr: XMLHttpRequest, bodies = true) {
   try {
     const reason = responseSkipReason((name) => xhr.getResponseHeader(name), {
-      lengthRequired: true,
+      lengthRequired: !bodies,
+      bodies: bodies && xhr.status !== 200,
     });
 
     if (reason) {
@@ -19,7 +20,14 @@ export function xhrResponseEvidence(xhr: XMLHttpRequest) {
     }
 
     if (xhr.responseType === "json") {
-      return responseDiscriminators(xhr.response, xhr.status);
+      if (
+        bodies &&
+        JSON.stringify(xhr.response).length > RESPONSE_EVIDENCE_MAX_BYTES
+      ) {
+        return skippedResponseEvidence("over-64KiB");
+      }
+
+      return await responseFailureEvidence(xhr.response, xhr.status, bodies);
     }
 
     if (xhr.responseType !== "" && xhr.responseType !== "text") {
@@ -34,7 +42,13 @@ export function xhrResponseEvidence(xhr: XMLHttpRequest) {
       return skippedResponseEvidence("over-64KiB");
     }
 
-    return responseDiscriminators(JSON.parse(xhr.responseText), xhr.status);
+    const json = /json/iu.test(xhr.getResponseHeader("content-type") ?? "");
+
+    return await responseFailureEvidence(
+      json ? JSON.parse(xhr.responseText) : xhr.responseText,
+      xhr.status,
+      bodies,
+    );
   } catch {
     return skippedResponseEvidence("invalid-json");
   }
@@ -51,6 +65,10 @@ export function responseEvidenceAttributes(evidence: ResponseEvidence) {
 
   if (evidence.codes.length > 0) {
     attributes["http.response.error_codes"] = evidence.codes;
+  }
+
+  if (evidence.bodyExcerpt) {
+    attributes["http.response.body_excerpt"] = evidence.bodyExcerpt;
   }
 
   if (evidence.applicationError) {

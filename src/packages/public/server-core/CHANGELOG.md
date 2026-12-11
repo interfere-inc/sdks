@@ -1,5 +1,12 @@
 # @interfere/server-core
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [2cce504]
+  - @interfere/types@11.6.0
+
 ## 0.3.2
 
 ### Patch Changes

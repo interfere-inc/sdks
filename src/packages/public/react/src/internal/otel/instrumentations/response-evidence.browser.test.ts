@@ -44,7 +44,7 @@ test("captures callsite, status and header presence while preserving the applica
     errorCode: "LIMIT",
     error: { code: "NESTED", message: "secret@example.com" },
     errors: [{ extensions: { code: "GRAPHQL" } }],
-    message: "secret",
+    password: "secret",
     type: "PrivateType",
   });
 
@@ -97,9 +97,7 @@ test("captures callsite, status and header presence while preserving the applica
     event?.attributes?.["http.response.error_codes"],
   );
 
-  expect(JSON.stringify(span.events)).not.toMatch(
-    /secret|private request|PrivateType/u,
-  );
+  expect(JSON.stringify(span.events)).not.toMatch(/secret|private request/u);
 
   expect(requests).toBe(1);
 });
@@ -137,9 +135,9 @@ test.each([
   [
     "freeform",
     JSON.stringify({
-      error: "SECRET",
-      type: "SECRET",
-      message: "SECRET",
+      password: "SECRET",
+      token: "SECRET",
+      message: "benign message",
       code: "contains personal details",
       error_code: "secret@example.com",
     }),
@@ -161,6 +159,8 @@ test.each([
     const span = await failedSpan(exporter);
 
     expect(span.attributes["http.response.error_codes"]).toBeUndefined();
+
+    expect(JSON.stringify(span.events)).not.toMatch(/SECRET|secret@example/u);
 
     expect(span.attributes["interfere.http.capture_status"]).toBe(status);
     expect(span.attributes["interfere.http.capture_skip_reason"]).toBe(reason);
@@ -208,7 +208,9 @@ test("captures XHR protocol codes without changing its response", async () => {
     "XHR_CODE",
   ]);
 
-  expect(JSON.stringify(span.events)).not.toContain("private");
+  expect(span.attributes["http.response.body_excerpt"]).toBe(
+    JSON.stringify({ code: "XHR_CODE", message: "private" }),
+  );
 });
 
 test("captureFailedRequests false leaves failure details unrecorded", async () => {

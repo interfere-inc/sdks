@@ -1,4 +1,5 @@
 /* oxlint-disable typescript/no-unsafe-assignment, typescript/no-unsafe-return */
+import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { releaseSourceIdEnvKeys } from "@interfere/types/integrations";
 import { SERVICE_NAME_GLOBAL } from "@interfere/types/sdk/service-name";
 
@@ -176,6 +177,49 @@ describe(withInterfere, () => {
         )(PHASE_PRODUCTION_BUILD, { defaultConfig: {} });
 
         expect(output.experimental?.serverSourceMaps).toBe(expected);
+      });
+    },
+  );
+
+  test.each([
+    {
+      purge: undefined,
+      distDir: undefined,
+      existing: undefined,
+      expected: { "*": [".next/server/**/*.map"] },
+    },
+    {
+      purge: true,
+      distDir: "build",
+      existing: {
+        "*": ["./scratch/**/*"],
+        "/api/hello": ["./fixtures/**/*"],
+      },
+      expected: {
+        "*": ["./scratch/**/*", "build/server/**/*.map"],
+        "/api/hello": ["./fixtures/**/*"],
+      },
+    },
+    {
+      purge: false,
+      distDir: undefined,
+      existing: { "/api/hello": ["./fixtures/**/*"] },
+      expected: { "/api/hello": ["./fixtures/**/*"] },
+    },
+  ])(
+    "keeps purged server maps out of output traces: purge=$purge distDir=$distDir",
+    async ({ purge, distDir, existing, expected }) => {
+      expect.hasAssertions();
+
+      await withTempProject("next-trace-excludes-", async (projectDir) => {
+        stubProductionPreflightEnv(projectDir);
+
+        const output = await withInterfere(
+          { sourceMaps: omitUndefined({ purge }) },
+          omitUndefined({ distDir, outputFileTracingExcludes: existing }),
+        )(PHASE_PRODUCTION_BUILD, { defaultConfig: {} });
+
+        expect(output.outputFileTracingExcludes).toStrictEqual(expected);
       });
     },
   );

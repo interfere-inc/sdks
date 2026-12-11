@@ -1,5 +1,27 @@
 # @interfere/next
 
+## 13.7.0
+
+### Minor Changes
+
+- 33d3344: Adds `linkErrorToResponse(error, response)`, which an HTTP client calls when it turns a failed `fetch` response into an error so that a later `capture(error)`, an uncaught throw of it or an error whose `cause` holds it is recorded as a child of the request's span and joins the trace the request sent to the server.
+
+### Patch Changes
+
+- 33f2ada: Fixes Webpack builds failing to deploy on Vercel after source-map cleanup.
+- ad9b557: Spans still open when a Vercel function nears its `maxDuration` are now ended, marked `interfere.span.truncated`, and exported before the platform terminates the invocation, so a timed-out request's own spans no longer go missing and orphan the services it called.
+- 2e847fd: Strips the `sourceMappingURL` comment from emitted CSS chunks when source-map upload deletes their maps, so browsers no longer request `.css.map` files that no longer exist.
+- Updated dependencies [2cce504]
+- Updated dependencies [f4732e6]
+- Updated dependencies [33d3344]
+- Updated dependencies [3b0f643]
+- Updated dependencies [b75fe5c]
+- Updated dependencies [aa2ddb6]
+  - @interfere/types@11.6.0
+  - @interfere/react@13.7.0
+  - @interfere/build@0.9.1
+  - @interfere/server-core@0.3.3
+
 ## 13.6.0
 
 ### Minor Changes

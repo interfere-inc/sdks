@@ -109,7 +109,7 @@ test.each([
   },
 );
 
-test("opted-in HTTP-200 failures retain only error-specific codes", async () => {
+test("opted-in HTTP-200 failures retain error-specific codes and a bounded body excerpt", async () => {
   const body = {
     code: "OAUTH_SECRET_123",
     error: { code: "DENIED", message: "private" },
@@ -143,13 +143,8 @@ test("opted-in HTTP-200 failures retain only error-specific codes", async () => 
   ).toStrictEqual([["DENIED"], ["DENIED"]]);
 
   expect(
-    JSON.stringify(
-      spans.map((span) => ({
-        attributes: span.attributes,
-        events: span.events,
-      })),
-    ),
-  ).not.toMatch(/OAUTH_SECRET_123|private/u);
+    errors.map((event) => event.attributes?.["http.response.body_excerpt"]),
+  ).toStrictEqual([JSON.stringify(body), JSON.stringify(body)]);
 });
 
 test.each([

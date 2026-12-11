@@ -7,7 +7,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { afterAll, afterEach, beforeAll, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, onTestFinished, vi } from "vitest";
 import { http } from "msw";
 import { setupServer } from "msw/node";
 
@@ -84,13 +84,26 @@ export async function withTempProject(
 ) {
   const originalDirectory = process.cwd();
   const projectDir = realpathSync(mkdtempSync(path.join(tmpdir(), prefix)));
+  let cleaned = false;
+
+  const cleanup = () => {
+    if (cleaned) {
+      return;
+    }
+
+    cleaned = true;
+
+    process.chdir(originalDirectory);
+
+    rmSync(projectDir, { force: true, recursive: true });
+  };
+
+  onTestFinished(cleanup);
 
   try {
     await run(projectDir);
   } finally {
-    process.chdir(originalDirectory);
-
-    rmSync(projectDir, { force: true, recursive: true });
+    cleanup();
   }
 }
 

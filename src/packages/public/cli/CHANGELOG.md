@@ -1,5 +1,11 @@
 # @interfere/cli
 
+## 1.29.0
+
+### Minor Changes
+
+- Regenerate CLI commands and API types from the current API schema.
+
 ## 1.28.0
 
 ### Minor Changes

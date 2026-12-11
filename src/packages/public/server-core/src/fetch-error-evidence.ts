@@ -51,7 +51,8 @@ async function errorResponseAttributes(
   }
 
   const { codes } = responseDiscriminators(read.body, response.status);
-  const detail = responseErrorDetail(read.body);
+
+  const detail = await responseErrorDetail(read.body);
 
   if (codes.length === 0 && detail === null) {
     return null;

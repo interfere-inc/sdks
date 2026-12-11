@@ -35,6 +35,7 @@ import {
 } from "./internal/build/experimental-config.js";
 import { runGitCommand } from "./internal/build/release/git.js";
 import { interfereInjectedValues } from "./internal/build/injected-values.js";
+import { excludePurgedServerMapsFromTraces } from "./internal/build/source-maps/trace-excludes.js";
 import { readInterfereEnv } from "./internal/env.js";
 import { log } from "./internal/logger.js";
 import { resolveReleaseSlug } from "./internal/release-slug.js";
@@ -371,6 +372,12 @@ function buildResolvedInterfereConfig(
             runAfterProductionCompile,
           )
         : build.webpack,
+
+    outputFileTracingExcludes: excludePurgedServerMapsFromTraces(
+      config.purgeSourceMaps,
+      rest.outputFileTracingExcludes,
+      nextConfig.distDir ?? ".next",
+    ),
 
     experimental,
   });

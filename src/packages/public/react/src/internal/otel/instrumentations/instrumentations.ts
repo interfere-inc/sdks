@@ -27,6 +27,7 @@ import {
   resolveFailureRanges,
 } from "./failure-policy.js";
 import type { CaptureFailedRequestsOption } from "./failure-policy.js";
+import { capturesResponseBodies } from "./failure-bodies.js";
 import { propagationTargets } from "./propagation-targets.js";
 import { createRequestInstrumentations } from "./request/instrumentations.js";
 import type { RequestInstrumentationsInput } from "./request/instrumentations.js";
@@ -173,6 +174,7 @@ export function registerBundledInstrumentations(input: InstrumentationsInput) {
     omitUndefined({
       applicationErrors: capturesApplicationErrors(input.captureFailedRequests),
       failureRanges: resolveFailureRanges(input.captureFailedRequests),
+      responseBodies: capturesResponseBodies(input.captureFailedRequests),
       ignoreUrls: [...ignoreUrls, ...THIRD_PARTY_IGNORE],
       onObservation: loggerProvider
         ? requestObservationLogger(loggerProvider, redactUrl)

@@ -137,36 +137,42 @@ test("rejects unsupported protocols", () => {
   ).toThrow("Unexpected network protocol: custom");
 });
 
-test("passes through a late relay of a request an earlier test aborted, and still records the same request otherwise", async () => {
-  const unexpected: string[] = [];
-  const relayed = new URL("/replay/chunks/session/w0/0", page);
-  const abandoned = new Set<string>();
+test.for([
+  "/replay/chunks/session/w0/0",
+  "/v3/workspaces/org-previous/problems/previous/timeseries",
+])(
+  "passes through a late relay of an aborted %s request, and still records a new request",
+  async (path) => {
+    const unexpected: string[] = [];
+    const relayed = new URL(path, page);
+    const abandoned = new Set<string>();
 
-  const network = fetchNetwork();
+    const network = fetchNetwork();
 
-  network.configure({
-    onUnhandledFrame: ({ frame }) =>
-      checkUnhandledBrowserFrame(frame, page, unexpected, abandoned),
-  });
+    network.configure({
+      onUnhandledFrame: ({ frame }) =>
+        checkUnhandledBrowserFrame(frame, page, unexpected, abandoned),
+    });
 
-  network.enable();
+    network.enable();
 
-  try {
-    abandoned.add(`GET ${relayed.href}`);
+    try {
+      abandoned.add(`GET ${relayed.href}`);
 
-    await expect((await fetch(relayed)).text()).resolves.toBe("local");
+      await expect((await fetch(relayed)).text()).resolves.toBe("local");
 
-    expect(unexpected).toStrictEqual([]);
+      expect(unexpected).toStrictEqual([]);
 
-    abandoned.clear();
+      abandoned.clear();
 
-    expect((await fetch(relayed)).status).toBe(500);
+      expect((await fetch(relayed)).status).toBe(500);
 
-    expect(unexpected).toStrictEqual([`GET ${relayed.href}`]);
-  } finally {
-    network.disable();
-  }
-});
+      expect(unexpected).toStrictEqual([`GET ${relayed.href}`]);
+    } finally {
+      network.disable();
+    }
+  },
+);
 
 test("allows the page origin its own static media and image-resizing paths but not its other paths", async () => {
   expect.hasAssertions();

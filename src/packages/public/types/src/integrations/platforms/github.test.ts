@@ -2,18 +2,71 @@ import {
   detectGithubHostFlavor,
   normalizeGithubHost,
   providerFromHost,
+  registrableGithubHost,
   resolveGithubHostUrls,
 } from "./github.ts";
 import { describe, expect, test } from "vitest";
 
 describe(normalizeGithubHost, () => {
-  test("trims, lowercases, and strips protocol and path", () => {
+  test("trims, lowercases, and strips protocol and path without validating", () => {
     expect(normalizeGithubHost("  HTTPS://GitHub.Acme.com/foo/bar  ")).toBe(
       "github.acme.com",
     );
 
     expect(normalizeGithubHost("http://github.com")).toBe("github.com");
-    expect(normalizeGithubHost("github.acme.com")).toBe("github.acme.com");
+    expect(normalizeGithubHost("git.acme.test")).toBe("git.acme.test");
+    expect(normalizeGithubHost("git.internal")).toBe("git.internal");
+  });
+});
+
+describe(registrableGithubHost, () => {
+  test.each([
+    "127.0.0.1",
+    "[::1]",
+    "2130706433",
+    "0x7f000001",
+    "127.1",
+    "git.acme.com:443",
+    "user@git.acme.com",
+    "git.acme.com.",
+    "git.acme.com?x=1",
+    "git.acme.com#x",
+    String.raw`git.acme.com\evil`,
+    "git.internal",
+    "git.local",
+    "localhost",
+    "api.github.com",
+    "ghe.com",
+    "api.interfere.com",
+    "git.workers.dev",
+    "git.googleapis.com",
+    "git.cloudflare.com",
+  ])("refuses unsafe server host %s", (host) => {
+    expect(() => registrableGithubHost(host)).toThrow(
+      "Enter a public GitHub Enterprise Server hostname",
+    );
+  });
+
+  test.each([
+    "ghes.eastus.cloudapp.azure.com",
+    "ec2-203-0-113-7.compute-1.amazonaws.com",
+    "git.azure.com",
+    "git.amazonaws.com",
+  ])("accepts the cloud provider DNS name %s", (host) => {
+    expect(registrableGithubHost(host)).toBe(host);
+  });
+
+  test("preserves cloud URL normalization and lowercases server hosts", () => {
+    expect(registrableGithubHost("  HTTPS://Acme.ghe.com/foo/bar  ")).toBe(
+      "acme.ghe.com",
+    );
+
+    expect(registrableGithubHost("http://github.com")).toBe("github.com");
+    expect(registrableGithubHost("GitHub.Acme.com")).toBe("github.acme.com");
+
+    expect(registrableGithubHost(" https://git.acme.com/path ")).toBe(
+      "git.acme.com",
+    );
   });
 });
 
@@ -65,9 +118,7 @@ describe(resolveGithubHostUrls, () => {
   });
 
   test("resolves ghe_server urls and normalizes the host", () => {
-    expect(
-      resolveGithubHostUrls({ host: "https://github.acme.com/" }),
-    ).toStrictEqual({
+    expect(resolveGithubHostUrls({ host: "GitHub.Acme.com" })).toStrictEqual({
       apiBaseUrl: "https://github.acme.com/api/v3",
       flavor: "ghe_server",
       host: "github.acme.com",

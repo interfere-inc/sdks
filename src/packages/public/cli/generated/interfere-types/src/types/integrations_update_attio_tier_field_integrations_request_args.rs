@@ -2,14 +2,14 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UpdateAttioTierFieldIntegrationsRequestArgs {
     #[serde(rename = "connectionId")]
     #[serde(default)]
     pub connection_id: String,
     #[serde(rename = "tierField")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tier_field: Option<serde_json::Value>,
+    pub tier_field: Option<UpdateAttioTierFieldIntegrationsRequestArgsTierField>,
 }
 
 impl UpdateAttioTierFieldIntegrationsRequestArgs {
@@ -22,7 +22,7 @@ impl UpdateAttioTierFieldIntegrationsRequestArgs {
 #[non_exhaustive]
 pub struct UpdateAttioTierFieldIntegrationsRequestArgsBuilder {
     connection_id: Option<String>,
-    tier_field: Option<serde_json::Value>,
+    tier_field: Option<UpdateAttioTierFieldIntegrationsRequestArgsTierField>,
 }
 
 impl UpdateAttioTierFieldIntegrationsRequestArgsBuilder {
@@ -31,7 +31,7 @@ impl UpdateAttioTierFieldIntegrationsRequestArgsBuilder {
         self
     }
 
-    pub fn tier_field(mut self, value: serde_json::Value) -> Self {
+    pub fn tier_field(mut self, value: UpdateAttioTierFieldIntegrationsRequestArgsTierField) -> Self {
         self.tier_field = Some(value);
         self
     }

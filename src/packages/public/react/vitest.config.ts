@@ -22,6 +22,13 @@ const browserProject = (name: string, overrides: ViteUserConfig = {}) =>
             "@opentelemetry/sdk-trace > @opentelemetry/semantic-conventions",
             "workbox-background-sync/lib/QueueStore.js",
             "workbox-background-sync/lib/StorableRequest.js",
+            "@interfere/types > @secretlint/core > @textlint/regexp-string-matcher",
+            "@interfere/types > jose",
+            "@interfere/types > validator/lib/isCreditCard.js",
+            "@interfere/types > validator/lib/isEmail.js",
+            "@interfere/types > validator/lib/isIBAN.js",
+            "@interfere/types > validator/lib/isJWT.js",
+            "@interfere/types > validator/lib/isMobilePhone.js",
           ],
         },
         plugins: [

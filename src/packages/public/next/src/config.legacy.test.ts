@@ -4,7 +4,7 @@ import webpack from "webpack";
 import type { Configuration } from "webpack";
 
 import { withTempProject } from "../test/fixtures/build.js";
-import { webpackContext } from "../test/fixtures/webpack.js";
+import { webpackCompiler, webpackContext } from "../test/fixtures/webpack.js";
 import { withInterfere } from "./config.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -68,7 +68,7 @@ test("next 15 preserves customer hooks and publishes from the client compiler wi
 
     expect(webpackCalls).toBe(1);
 
-    const compiler = webpack(clientConfig);
+    const compiler = webpackCompiler(clientConfig);
 
     await compiler.hooks.done.promise(
       new webpack.Stats(

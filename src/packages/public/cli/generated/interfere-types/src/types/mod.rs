@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2479 types for API operations
+//! - **Request/Response Types**: 2487 types for API operations
 //! - **Model Types**: 673 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -36,6 +36,7 @@ pub mod domains_get_domains_request_args;
 pub mod tenants_seen_user_tenants_request_args_edge;
 pub mod tenants_seen_user_tenants_request_args;
 pub mod tenants_country_users_tenants_request_args;
+pub mod tenants_external_links_tenants_request_args;
 pub mod tenants_get_tenants_request_args;
 pub mod tenants_page_tenants_request_args_sort;
 pub mod tenants_page_tenants_request_args_direction;
@@ -56,6 +57,9 @@ pub mod integrations_connected_installations_integrations_request_args;
 pub mod integrations_installation_integrations_request_args;
 pub mod integrations_installations_integrations_request_args;
 pub mod integrations_repositories_integrations_request_args;
+pub mod integrations_update_attio_tier_field_integrations_request_args_tier_field_object;
+pub mod integrations_update_attio_tier_field_integrations_request_args_tier_field_attribute_type;
+pub mod integrations_update_attio_tier_field_integrations_request_args_tier_field;
 pub mod integrations_update_attio_tier_field_integrations_request_args;
 pub mod integrations_update_groups_enabled_integrations_request_args;
 pub mod integrations_update_slack_chat_routing_integrations_request_args_category;
@@ -994,6 +998,9 @@ pub mod query_tenants_country_users_response_item_traits_four_value;
 pub mod query_tenants_country_users_response_item_traits;
 pub mod query_tenants_country_users_response_item;
 pub mod query_tenants_country_users_response;
+pub mod query_tenants_external_links_response_item_provider;
+pub mod query_tenants_external_links_response_item;
+pub mod query_tenants_external_links_response;
 pub mod query_tenants_get_by_id_response_domains_item;
 pub mod query_tenants_get_by_id_response;
 pub mod query_tenants_get_page_query_response_item_domains_item;
@@ -3005,6 +3012,7 @@ pub mod list_domains_request;
 pub mod proxy_in_use_domains_request;
 pub mod seen_user_tenants_request;
 pub mod country_users_tenants_request;
+pub mod external_links_tenants_request;
 pub mod get_tenants_request;
 pub mod page_tenants_request;
 pub mod list_tenants_request;
@@ -3189,6 +3197,7 @@ pub use domains_get_domains_request_args::GetDomainsRequestArgs;
 pub use tenants_seen_user_tenants_request_args_edge::SeenUserTenantsRequestArgsEdge;
 pub use tenants_seen_user_tenants_request_args::SeenUserTenantsRequestArgs;
 pub use tenants_country_users_tenants_request_args::CountryUsersTenantsRequestArgs;
+pub use tenants_external_links_tenants_request_args::ExternalLinksTenantsRequestArgs;
 pub use tenants_get_tenants_request_args::GetTenantsRequestArgs;
 pub use tenants_page_tenants_request_args_sort::PageTenantsRequestArgsSort;
 pub use tenants_page_tenants_request_args_direction::PageTenantsRequestArgsDirection;
@@ -3209,6 +3218,9 @@ pub use integrations_connected_installations_integrations_request_args::Connecte
 pub use integrations_installation_integrations_request_args::InstallationIntegrationsRequestArgs;
 pub use integrations_installations_integrations_request_args::InstallationsIntegrationsRequestArgs;
 pub use integrations_repositories_integrations_request_args::RepositoriesIntegrationsRequestArgs;
+pub use integrations_update_attio_tier_field_integrations_request_args_tier_field_object::UpdateAttioTierFieldIntegrationsRequestArgsTierFieldObject;
+pub use integrations_update_attio_tier_field_integrations_request_args_tier_field_attribute_type::UpdateAttioTierFieldIntegrationsRequestArgsTierFieldAttributeType;
+pub use integrations_update_attio_tier_field_integrations_request_args_tier_field::UpdateAttioTierFieldIntegrationsRequestArgsTierField;
 pub use integrations_update_attio_tier_field_integrations_request_args::UpdateAttioTierFieldIntegrationsRequestArgs;
 pub use integrations_update_groups_enabled_integrations_request_args::UpdateGroupsEnabledIntegrationsRequestArgs;
 pub use integrations_update_slack_chat_routing_integrations_request_args_category::UpdateSlackChatRoutingIntegrationsRequestArgsCategory;
@@ -4147,6 +4159,9 @@ pub use query_tenants_country_users_response_item_traits_four_value::QueryTenant
 pub use query_tenants_country_users_response_item_traits::QueryTenantsCountryUsersResponseItemTraits;
 pub use query_tenants_country_users_response_item::QueryTenantsCountryUsersResponseItem;
 pub use query_tenants_country_users_response::QueryTenantsCountryUsersResponse;
+pub use query_tenants_external_links_response_item_provider::QueryTenantsExternalLinksResponseItemProvider;
+pub use query_tenants_external_links_response_item::QueryTenantsExternalLinksResponseItem;
+pub use query_tenants_external_links_response::QueryTenantsExternalLinksResponse;
 pub use query_tenants_get_by_id_response_domains_item::QueryTenantsGetByIdResponseDomainsItem;
 pub use query_tenants_get_by_id_response::QueryTenantsGetByIdResponse;
 pub use query_tenants_get_page_query_response_item_domains_item::QueryTenantsGetPageQueryResponseItemDomainsItem;
@@ -6158,6 +6173,7 @@ pub use list_domains_request::ListDomainsRequest;
 pub use proxy_in_use_domains_request::ProxyInUseDomainsRequest;
 pub use seen_user_tenants_request::SeenUserTenantsRequest;
 pub use country_users_tenants_request::CountryUsersTenantsRequest;
+pub use external_links_tenants_request::ExternalLinksTenantsRequest;
 pub use get_tenants_request::GetTenantsRequest;
 pub use page_tenants_request::PageTenantsRequest;
 pub use list_tenants_request::ListTenantsRequest;

@@ -1,5 +1,27 @@
 # @interfere/react
 
+## 13.7.0
+
+### Minor Changes
+
+- 33d3344: Adds `linkErrorToResponse(error, response)`, which an HTTP client calls when it turns a failed `fetch` response into an error so that a later `capture(error)`, an uncaught throw of it or an error whose `cause` holds it is recorded as a child of the request's span and joins the trace the request sent to the server.
+- 3b0f643: Rage clicks skip text-selection gestures and each `rage_click` span now records `ui.rage_click.effect` (navigation, request, dom, focus or none), `ui.rage_click.interactive` and `ui.rage_click.route`.
+- b75fe5c: A request to your own origin, a `tracing.propagateTo` origin or a workspace backend host that leaves without a `traceparent` now records why on its span (`interfere.request.propagation`: `disabled`, `cors_denied`, `unproven` or `deferred`), so a trace that lacks the server's span shows the browser withheld its context instead of looking like the server recorded nothing.
+
+- aa2ddb6: A failed image, script, stylesheet or media load now records the browser's initiator type, encoded body size and delivery type beside its status and transfer size, and names the Content-Security-Policy directive when an enforced policy blocked it, so a 404, a zero-byte response, an aborted load and a CSP block can be told apart.
+
+### Patch Changes
+
+- f4732e6: Click and submit records now record any email address in an element's visible text, `aria-label` or `data-interfere-label` as `[REDACTED]`.
+- Updated dependencies [2cce504]
+  - @interfere/types@11.6.0
+
+### Network
+
+- Data sent and consent:
+  - b75fe5c: request spans to those origins carry the new `interfere.request.propagation` attribute when no `traceparent` was sent.
+  - aa2ddb6: resource-load errors carry the new `interfere.load.initiator_type`, `interfere.load.encoded_body_size`, `interfere.load.delivery_type`, `interfere.csp.violated_directive` and `interfere.csp.effective_directive` attributes and a `csp_blocked` value of `interfere.load.failure`; none contains a URL.
+
 ## 13.6.0
 
 ### Patch Changes

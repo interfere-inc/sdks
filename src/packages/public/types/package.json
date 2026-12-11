@@ -1,6 +1,6 @@
 {
   "name": "@interfere/types",
-  "version": "11.5.0",
+  "version": "11.6.0",
   "description": "TypeScript & Zod types for Interfere",
   "keywords": [
     "logging",
@@ -161,6 +161,9 @@
   },
   "dependencies": {
     "@interfere/helpers": "workspace:^",
+    "@secretlint/core": "catalog:",
+    "jose": "catalog:",
+    "validator": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -171,6 +174,7 @@
     "@opentelemetry/baggage-span-processor": "catalog:",
     "@opentelemetry/sdk-trace": "catalog:",
     "@types/node": "catalog:",
+    "@types/validator": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

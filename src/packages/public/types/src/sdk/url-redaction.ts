@@ -292,6 +292,10 @@ function redactAttributes(
     redactMessage(detail, policy),
   );
 
+  rewrite(attributes, "http.response.body_excerpt", (excerpt) =>
+    redactMessage(excerpt, policy),
+  );
+
   for (const key of FRAME_ATTRIBUTE_KEYS) {
     rewrite(attributes, key, (frames) => redactFrames(frames, policy));
   }

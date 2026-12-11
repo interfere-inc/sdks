@@ -13,7 +13,7 @@ impl TiersClient {
         })
     }
 
-    /// Lists the workspace's company tiers in name order with their badge shade. Companies reference a tier by its name.
+    /// Lists the workspace's company tiers in name order with their shade. Companies reference a tier by name.
     ///
     /// # Arguments
     ///
@@ -65,7 +65,7 @@ impl TiersClient {
             .await
     }
 
-    /// Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray.
+    /// Creates a workspace company tier. Names are trimmed, case-sensitive and unique per workspace; the shade defaults from the name.
     ///
     /// # Arguments
     ///

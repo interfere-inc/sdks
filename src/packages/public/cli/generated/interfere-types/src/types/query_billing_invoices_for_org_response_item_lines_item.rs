@@ -6,6 +6,9 @@ use super::*;
 pub struct QueryBillingInvoicesForOrgResponseItemLinesItem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub amount: Option<f64>,
+    #[serde(rename = "amountExcludingTax")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount_excluding_tax: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -24,6 +27,7 @@ impl QueryBillingInvoicesForOrgResponseItemLinesItem {
 #[non_exhaustive]
 pub struct QueryBillingInvoicesForOrgResponseItemLinesItemBuilder {
     amount: Option<f64>,
+    amount_excluding_tax: Option<f64>,
     description: Option<String>,
     period: Option<QueryBillingInvoicesForOrgResponseItemLinesItemPeriod>,
     quantity: Option<f64>,
@@ -32,6 +36,11 @@ pub struct QueryBillingInvoicesForOrgResponseItemLinesItemBuilder {
 impl QueryBillingInvoicesForOrgResponseItemLinesItemBuilder {
     pub fn amount(mut self, value: f64) -> Self {
         self.amount = Some(value);
+        self
+    }
+
+    pub fn amount_excluding_tax(mut self, value: f64) -> Self {
+        self.amount_excluding_tax = Some(value);
         self
     }
 
@@ -54,6 +63,7 @@ impl QueryBillingInvoicesForOrgResponseItemLinesItemBuilder {
     pub fn build(self) -> Result<QueryBillingInvoicesForOrgResponseItemLinesItem, BuildError> {
         Ok(QueryBillingInvoicesForOrgResponseItemLinesItem {
             amount: self.amount,
+            amount_excluding_tax: self.amount_excluding_tax,
             description: self.description,
             period: self.period,
             quantity: self.quantity,

@@ -2,7 +2,10 @@ import webpack from "webpack";
 import type { Configuration } from "webpack";
 import { afterEach, expect, test, vi } from "vitest";
 
-import { webpackContext } from "../../../test/fixtures/webpack.js";
+import {
+  webpackCompiler,
+  webpackContext,
+} from "../../../test/fixtures/webpack.js";
 import { withLegacyWebpackPublication } from "./legacy-webpack-publication.js";
 
 const context = { projectDir: process.cwd(), distDir: "custom-output" };
@@ -50,7 +53,7 @@ test("awaits publication once after customer completion hooks", async () => {
     hook({}, { ...(await webpackContext(context.projectDir)), dev: false }),
   ).toBe(customerConfig);
 
-  const compiler = webpack(customerConfig);
+  const compiler = webpackCompiler(customerConfig);
 
   const stats = new webpack.Stats(
     compiler.newCompilation(compiler.newCompilationParams()),
@@ -121,7 +124,7 @@ test("does not publish failed client output", async () => {
 
   hook(config, { ...(await webpackContext(context.projectDir)), dev: false });
 
-  const compiler = webpack(config);
+  const compiler = webpackCompiler(config);
   const compilation = compiler.newCompilation(compiler.newCompilationParams());
 
   compilation.errors.push(new webpack.WebpackError("Compilation failed"));

@@ -97,6 +97,33 @@ describe(createUrlRedactionSpanProcessor, () => {
   const failure = "failed at https://shop.test/a?token=t";
   const redactedFailure = "failed at https://shop.test/a?token=REDACTED";
 
+  test("rewrites URLs inside the response body excerpt like the error detail", () => {
+    const processor = createUrlRedactionSpanProcessor(resolveUrlRedaction({}));
+
+    const attributes = {
+      "http.response.error_detail": "see https://api.test/a?token=t",
+      "http.response.body_excerpt": JSON.stringify({
+        json: { message: "see https://api.test/a?token=t", code: "E" },
+      }),
+    };
+
+    processor.onEnding({
+      attributes,
+      events: [],
+      name: "GET /x",
+      setStatus: vi.fn<(status: { code: number; message: string }) => void>(),
+      status: { code: 2 },
+      updateName: vi.fn<(name: string) => void>(),
+    });
+
+    expect(attributes).toStrictEqual({
+      "http.response.error_detail": "see https://api.test/a?token=REDACTED",
+      "http.response.body_excerpt": JSON.stringify({
+        json: { message: "see https://api.test/a?token=REDACTED", code: "E" },
+      }),
+    });
+  });
+
   test("redacts the span name, status, URL attributes and exception events before export", () => {
     const processor = createUrlRedactionSpanProcessor(
       resolveUrlRedaction({ fragment: true }),

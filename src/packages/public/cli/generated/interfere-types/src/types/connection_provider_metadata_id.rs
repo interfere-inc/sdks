@@ -24,6 +24,9 @@ pub struct ConnectionProviderMetadataId {
     #[serde(rename = "installationUrl")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub installation_url: Option<String>,
+    #[serde(rename = "workspaceLogoUrl")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub workspace_logo_url: Option<String>,
     #[serde(rename = "tierField")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tier_field: Option<ConnectionProviderMetadataIdTierField>,
@@ -46,6 +49,7 @@ pub struct ConnectionProviderMetadataIdBuilder {
     oauth_scopes: Option<Vec<String>>,
     installed_at: Option<i64>,
     installation_url: Option<String>,
+    workspace_logo_url: Option<String>,
     tier_field: Option<ConnectionProviderMetadataIdTierField>,
 }
 
@@ -90,6 +94,11 @@ impl ConnectionProviderMetadataIdBuilder {
         self
     }
 
+    pub fn workspace_logo_url(mut self, value: impl Into<String>) -> Self {
+        self.workspace_logo_url = Some(value.into());
+        self
+    }
+
     pub fn tier_field(mut self, value: ConnectionProviderMetadataIdTierField) -> Self {
         self.tier_field = Some(value);
         self
@@ -112,6 +121,7 @@ impl ConnectionProviderMetadataIdBuilder {
             oauth_scopes: self.oauth_scopes,
             installed_at: self.installed_at,
             installation_url: self.installation_url,
+            workspace_logo_url: self.workspace_logo_url,
             tier_field: self.tier_field,
         })
     }

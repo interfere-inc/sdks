@@ -102,7 +102,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"browser\": \"browser\",\n  \"danglingParentCount\": 1,\n  \"endedAtUnixNano\": \"endedAtUnixNano\",\n  \"platform\": \"platform\",\n  \"sessionId\": \"sessionId\",\n  \"deviceId\": \"deviceId\",\n  \"rootCount\": 1,\n  \"spans\": [\n    {\n      \"durationMs\": 1.1,\n      \"endTimeUnixNano\": \"endTimeUnixNano\",\n      \"httpMethod\": \"httpMethod\",\n      \"httpUrl\": \"httpUrl\",\n      \"kind\": \"kind\",\n      \"name\": \"name\",\n      \"parentSpanId\": \"parentSpanId\",\n      \"serviceName\": \"serviceName\",\n      \"serviceVersion\": \"serviceVersion\",\n      \"deploymentEnvironment\": \"deploymentEnvironment\",\n      \"hostName\": \"hostName\",\n      \"sessionId\": \"sessionId\",\n      \"spanId\": \"spanId\",\n      \"startTimeUnixNano\": \"startTimeUnixNano\",\n      \"statusCode\": \"statusCode\",\n      \"statusMessage\": \"statusMessage\",\n      \"timestamp\": \"timestamp\",\n      \"danglingParentSpanId\": \"danglingParentSpanId\",\n      \"httpRoute\": \"httpRoute\",\n      \"httpStatusCode\": 1,\n      \"httpResponseErrorCodes\": [\n        \"httpResponseErrorCodes\"\n      ],\n      \"httpResponseErrorDetail\": \"httpResponseErrorDetail\",\n      \"errorType\": \"errorType\",\n      \"serverAddress\": \"serverAddress\",\n      \"dependencySystem\": \"dependencySystem\",\n      \"occurrenceCount\": 1,\n      \"captureConflict\": true\n    }\n  ],\n  \"startedAtUnixNano\": \"startedAtUnixNano\",\n  \"traceId\": \"traceId\",\n  \"truncated\": true,\n  \"wallDurationMs\": 1.1,\n  \"windowEnd\": \"windowEnd\",\n  \"windowStart\": \"windowStart\"\n}"
+        "body": "{\n  \"browser\": \"browser\",\n  \"danglingParentCount\": 1,\n  \"endedAtUnixNano\": \"endedAtUnixNano\",\n  \"platform\": \"platform\",\n  \"sessionId\": \"sessionId\",\n  \"deviceId\": \"deviceId\",\n  \"rootCount\": 1,\n  \"spans\": [\n    {\n      \"durationMs\": 1.1,\n      \"endTimeUnixNano\": \"endTimeUnixNano\",\n      \"httpMethod\": \"httpMethod\",\n      \"httpUrl\": \"httpUrl\",\n      \"kind\": \"kind\",\n      \"name\": \"name\",\n      \"parentSpanId\": \"parentSpanId\",\n      \"serviceName\": \"serviceName\",\n      \"serviceVersion\": \"serviceVersion\",\n      \"deploymentEnvironment\": \"deploymentEnvironment\",\n      \"hostName\": \"hostName\",\n      \"sessionId\": \"sessionId\",\n      \"spanId\": \"spanId\",\n      \"startTimeUnixNano\": \"startTimeUnixNano\",\n      \"statusCode\": \"statusCode\",\n      \"statusMessage\": \"statusMessage\",\n      \"timestamp\": \"timestamp\",\n      \"danglingParentSpanId\": \"danglingParentSpanId\",\n      \"httpRoute\": \"httpRoute\",\n      \"httpStatusCode\": 1,\n      \"httpResponseErrorCodes\": [\n        \"httpResponseErrorCodes\"\n      ],\n      \"httpResponseErrorDetail\": \"httpResponseErrorDetail\",\n      \"httpResponseBodyExcerpt\": \"httpResponseBodyExcerpt\",\n      \"errorType\": \"errorType\",\n      \"serverAddress\": \"serverAddress\",\n      \"dependencySystem\": \"dependencySystem\",\n      \"occurrenceCount\": 1,\n      \"captureConflict\": true\n    }\n  ],\n  \"startedAtUnixNano\": \"startedAtUnixNano\",\n  \"traceId\": \"traceId\",\n  \"truncated\": true,\n  \"wallDurationMs\": 1.1,\n  \"windowEnd\": \"windowEnd\",\n  \"windowStart\": \"windowStart\"\n}"
       }
     },
     {
@@ -1276,6 +1276,26 @@
       }
     },
     {
+      "id": "external_links",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/tenants.externalLinks",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "endUserOrgId": "endUserOrgId"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"provider\": \"github\",\n    \"url\": \"url\",\n    \"organizationId\": \"organizationId\",\n    \"tenantId\": \"tenantId\",\n    \"connectionId\": \"connectionId\"\n  }\n]"
+      }
+    },
+    {
       "id": "get_2",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/tenants.getById",
@@ -2013,7 +2033,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"objects\": [\n    {\n      \"object\": \"companies\",\n      \"attributes\": [\n        {\n          \"id\": \"id\",\n          \"slug\": \"slug\",\n          \"title\": \"title\",\n          \"type\": \"select\"\n        }\n      ]\n    }\n  ]\n}"
+        "body": "{\n  \"objects\": [\n    {\n      \"object\": \"companies\",\n      \"pluralNoun\": \"pluralNoun\",\n      \"attributes\": [\n        {\n          \"id\": \"id\",\n          \"slug\": \"slug\",\n          \"title\": \"title\",\n          \"type\": \"select\"\n        }\n      ]\n    }\n  ]\n}"
       }
     },
     {
@@ -2031,7 +2051,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"tierField\": {\n    \"object\": \"companies\",\n    \"attributeId\": \"attributeId\",\n    \"attributeSlug\": \"attributeSlug\",\n    \"attributeType\": \"select\"\n  }\n}"
+        "body": "{\n  \"tierField\": {\n    \"object\": \"companies\",\n    \"attributeId\": \"attributeId\",\n    \"attributeSlug\": \"attributeSlug\",\n    \"attributeType\": \"select\",\n    \"attributeTitle\": \"attributeTitle\",\n    \"objectPluralName\": \"objectPluralName\"\n  }\n}"
       }
     },
     {
@@ -5650,6 +5670,27 @@
       "id": "country_users_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/tenants.countryUsers",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "endUserOrgId": "endUserOrgId"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "external_links_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/tenants.externalLinks",
       "params": {
         "workspace": "workspaceSlug"
       },

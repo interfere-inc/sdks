@@ -86,6 +86,7 @@ export function createXhrInstrumentation(
           core.failureGate,
           input.resolveRoute,
           input.applicationErrors,
+          input.responseBodies !== false,
         ),
       );
     },

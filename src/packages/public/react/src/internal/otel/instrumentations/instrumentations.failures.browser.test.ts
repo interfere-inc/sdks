@@ -76,7 +76,7 @@ function captureNetwork(
   return finishSpan(span);
 }
 
-function applyXhr(
+async function applyXhr(
   response: { responseURL?: string; status?: number | undefined },
   {
     failureRanges = [[400, 599]],
@@ -99,7 +99,7 @@ function applyXhr(
     status: { value: response.status },
   });
 
-  void applyXhrSpanAttrs(
+  const settled = applyXhrSpanAttrs(
     span,
     xhr,
     failureRanges,
@@ -107,6 +107,10 @@ function applyXhr(
     () => tracked,
     gate,
   );
+
+  if (response.status !== 0) {
+    await settled;
+  }
 
   return finishSpan(span).events;
 }
@@ -214,8 +218,8 @@ describe("network transport-failure capture", () => {
 describe("xHR failure capture", () => {
   const TRACKED_URL = "https://app.test/api/items";
 
-  test("records an http_error event for a matched status", () => {
-    const events = applyXhr({ responseURL: TRACKED_URL, status: 503 });
+  test("records an http_error event for a matched status", async () => {
+    const events = await applyXhr({ responseURL: TRACKED_URL, status: 503 });
 
     expect(events).toHaveLength(1);
 
@@ -226,8 +230,8 @@ describe("xHR failure capture", () => {
     });
   });
 
-  test("records a network_error event when status is 0", () => {
-    const events = applyXhr({ responseURL: TRACKED_URL, status: 0 });
+  test("records a network_error event when status is 0", async () => {
+    const events = await applyXhr({ responseURL: TRACKED_URL, status: 0 });
 
     expect(events).toHaveLength(1);
 
@@ -238,58 +242,62 @@ describe("xHR failure capture", () => {
     });
   });
 
-  test("skips when capture is disabled (null ranges)", () => {
-    expect(
+  test("skips when capture is disabled (null ranges)", async () => {
+    await expect(
       applyXhr(
         { responseURL: TRACKED_URL, status: 503 },
         {
           failureRanges: null,
         },
       ),
-    ).toHaveLength(0);
+    ).resolves.toHaveLength(0);
   });
 
-  test("skips an untracked url", () => {
-    expect(
+  test("skips an untracked url", async () => {
+    await expect(
       applyXhr({ responseURL: TRACKED_URL, status: 503 }, { tracked: false }),
-    ).toHaveLength(0);
+    ).resolves.toHaveLength(0);
   });
 
-  test("skips when responseURL is empty", () => {
-    expect(applyXhr({ responseURL: "", status: 503 })).toHaveLength(0);
+  test("skips when responseURL is empty", async () => {
+    await expect(
+      applyXhr({ responseURL: "", status: 503 }),
+    ).resolves.toHaveLength(0);
   });
 
-  test("skips when status is not a number", () => {
-    expect(
+  test("skips when status is not a number", async () => {
+    await expect(
       applyXhr({ responseURL: TRACKED_URL, status: undefined }),
-    ).toHaveLength(0);
+    ).resolves.toHaveLength(0);
   });
 
-  test("skips a status outside the configured ranges", () => {
-    expect(applyXhr({ responseURL: TRACKED_URL, status: 204 })).toHaveLength(0);
+  test("skips a status outside the configured ranges", async () => {
+    await expect(
+      applyXhr({ responseURL: TRACKED_URL, status: 204 }),
+    ).resolves.toHaveLength(0);
   });
 
-  test("is gated: a deduped matched status is captured once", () => {
+  test("is gated: a deduped matched status is captured once", async () => {
     const gate = createFailureGate();
 
-    expect(
+    await expect(
       applyXhr({ responseURL: TRACKED_URL, status: 500 }, { gate }),
-    ).toHaveLength(1);
+    ).resolves.toHaveLength(1);
 
-    expect(
+    await expect(
       applyXhr({ responseURL: TRACKED_URL, status: 500 }, { gate }),
-    ).toHaveLength(0);
+    ).resolves.toHaveLength(0);
   });
 
-  test("is gated: a deduped network failure is captured once", () => {
+  test("is gated: a deduped network failure is captured once", async () => {
     const gate = createFailureGate();
 
-    expect(
+    await expect(
       applyXhr({ responseURL: TRACKED_URL, status: 0 }, { gate }),
-    ).toHaveLength(1);
+    ).resolves.toHaveLength(1);
 
-    expect(
+    await expect(
       applyXhr({ responseURL: TRACKED_URL, status: 0 }, { gate }),
-    ).toHaveLength(0);
+    ).resolves.toHaveLength(0);
   });
 });

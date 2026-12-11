@@ -7,6 +7,8 @@ export type HttpStatusCodeRange = number | readonly [number, number];
 export interface CaptureFailedRequestsOptions {
   /** Inspect bounded HTTP-200 JSON for error-specific codes. Off by default. */
   applicationErrors?: boolean;
+  /** Record a bounded, redacted excerpt of failed response bodies. On by default; `false` keeps only status, error codes and the error message. */
+  responseBodies?: boolean;
   /** Defaults to `[[400, 599]]` (4xx + 5xx) when not specified. */
   statusCodes?: readonly HttpStatusCodeRange[];
 }

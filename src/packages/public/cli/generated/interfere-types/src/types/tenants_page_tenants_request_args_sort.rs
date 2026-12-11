@@ -7,6 +7,8 @@ use super::*;
 pub enum PageTenantsRequestArgsSort {
     Domain,
     LastSeen,
+    Name,
+    Tier,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -17,6 +19,8 @@ impl Serialize for PageTenantsRequestArgsSort {
         match self {
             Self::Domain => serializer.serialize_str("domain"),
             Self::LastSeen => serializer.serialize_str("lastSeen"),
+            Self::Name => serializer.serialize_str("name"),
+            Self::Tier => serializer.serialize_str("tier"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -28,6 +32,8 @@ impl<'de> Deserialize<'de> for PageTenantsRequestArgsSort {
         match value.as_str() {
             "domain" => Ok(Self::Domain),
             "lastSeen" => Ok(Self::LastSeen),
+            "name" => Ok(Self::Name),
+            "tier" => Ok(Self::Tier),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -38,6 +44,8 @@ impl fmt::Display for PageTenantsRequestArgsSort {
         match self {
             Self::Domain => write!(f, "domain"),
             Self::LastSeen => write!(f, "lastSeen"),
+            Self::Name => write!(f, "name"),
+            Self::Tier => write!(f, "tier"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -875,6 +875,10 @@
             "type": "string",
             "maxLength": 1024
           },
+          "httpResponseBodyExcerpt": {
+            "type": "string",
+            "maxLength": 2048
+          },
           "errorType": {
             "type": "string",
             "maxLength": 64
@@ -6428,6 +6432,16 @@
                       }
                     ]
                   },
+                  "workspaceLogoUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "tierField": {
                     "anyOf": [
                       {
@@ -6454,6 +6468,14 @@
                               "status"
                             ],
                             "type": "string"
+                          },
+                          "attributeTitle": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "objectPluralName": {
+                            "type": "string",
+                            "minLength": 1
                           }
                         },
                         "required": [
@@ -13236,6 +13258,16 @@
                       }
                     ]
                   },
+                  "amountExcludingTax": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "description": {
                     "anyOf": [
                       {
@@ -15147,6 +15179,61 @@
           "additionalProperties": false
         }
       },
+      "Query_tenants_externalLinksResponse": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "createdAt": {
+              "type": "number"
+            },
+            "updatedAt": {
+              "type": "number"
+            },
+            "provider": {
+              "enum": [
+                "github",
+                "ghe_cloud",
+                "ghe_server",
+                "vercel",
+                "cloudflare",
+                "slack",
+                "cli",
+                "mcp",
+                "opentelemetry",
+                "linear",
+                "attio"
+              ],
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "tenantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "connectionId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "createdAt",
+            "updatedAt",
+            "provider",
+            "url",
+            "organizationId",
+            "tenantId",
+            "connectionId"
+          ],
+          "additionalProperties": false
+        }
+      },
       "Query_tenants_getByIdResponse": {
         "anyOf": [
           {
@@ -16173,7 +16260,19 @@
                 "gray",
                 "grass",
                 "purple",
-                "red"
+                "red",
+                "amber",
+                "orange",
+                "cyan",
+                "tomato",
+                "pink",
+                "crimson",
+                "plum",
+                "violet",
+                "indigo",
+                "iris",
+                "green",
+                "gold"
               ],
               "type": "string"
             },
@@ -20009,6 +20108,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -20035,6 +20144,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -21924,6 +22041,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -21950,6 +22077,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -23845,6 +23980,16 @@
                         }
                       ]
                     },
+                    "workspaceLogoUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "tierField": {
                       "anyOf": [
                         {
@@ -23871,6 +24016,14 @@
                                 "status"
                               ],
                               "type": "string"
+                            },
+                            "attributeTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "objectPluralName": {
+                              "type": "string",
+                              "minLength": 1
                             }
                           },
                           "required": [
@@ -25989,6 +26142,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -26015,6 +26178,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -27904,6 +28075,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -27930,6 +28111,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -29819,6 +30008,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -29845,6 +30044,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -31746,6 +31953,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -31772,6 +31989,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -33661,6 +33886,16 @@
                         }
                       ]
                     },
+                    "workspaceLogoUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "tierField": {
                       "anyOf": [
                         {
@@ -33687,6 +33922,14 @@
                                 "status"
                               ],
                               "type": "string"
+                            },
+                            "attributeTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "objectPluralName": {
+                              "type": "string",
+                              "minLength": 1
                             }
                           },
                           "required": [
@@ -35811,6 +36054,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -35837,6 +36090,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -37726,6 +37987,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -37752,6 +38023,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -39641,6 +39920,16 @@
                           }
                         ]
                       },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "tierField": {
                         "anyOf": [
                           {
@@ -39667,6 +39956,14 @@
                                   "status"
                                 ],
                                 "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -41898,6 +42195,7 @@
                 "propertyNames": {
                   "enum": [
                     "collaboration",
+                    "lifecycle",
                     "problems",
                     "team",
                     "release-notes",
@@ -42024,6 +42322,12 @@
                     "collab-problem-assigned",
                     "collab-mention",
                     "collab-reaction",
+                    "lifecycle-first-problem",
+                    "lifecycle-first-resolved",
+                    "lifecycle-no-github",
+                    "lifecycle-no-sdk-events",
+                    "lifecycle-trial-converted",
+                    "lifecycle-welcome",
                     "problem-needs-attention",
                     "problem-reopened",
                     "problem-routing",
@@ -64156,7 +64460,19 @@
                       "gray",
                       "grass",
                       "purple",
-                      "red"
+                      "red",
+                      "amber",
+                      "orange",
+                      "cyan",
+                      "tomato",
+                      "pink",
+                      "crimson",
+                      "plum",
+                      "violet",
+                      "indigo",
+                      "iris",
+                      "green",
+                      "gold"
                     ],
                     "type": "string"
                   }
@@ -64263,7 +64579,19 @@
               "gray",
               "grass",
               "purple",
-              "red"
+              "red",
+              "amber",
+              "orange",
+              "cyan",
+              "tomato",
+              "pink",
+              "crimson",
+              "plum",
+              "violet",
+              "indigo",
+              "iris",
+              "green",
+              "gold"
             ],
             "type": "string"
           },
@@ -66170,6 +66498,10 @@
                   ],
                   "type": "string"
                 },
+                "pluralNoun": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "attributes": {
                   "type": "array",
                   "items": {
@@ -66205,6 +66537,7 @@
               },
               "required": [
                 "object",
+                "pluralNoun",
                 "attributes"
               ]
             }
@@ -66243,6 +66576,14 @@
                       "status"
                     ],
                     "type": "string"
+                  },
+                  "attributeTitle": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectPluralName": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "required": [
@@ -70796,7 +71137,7 @@
           }
         }
       },
-      "ErrorResponse_3d093ecb": {
+      "ErrorResponse_9cee87b3": {
         "description": "Upstream provider unavailable",
         "content": {
           "application/json": {
@@ -70816,7 +71157,7 @@
                     },
                     "message": {
                       "type": "string",
-                      "default": "Attio fields are temporarily unavailable"
+                      "default": "Attio attributes are temporarily unavailable"
                     },
                     "data": {}
                   },
@@ -74803,6 +75144,94 @@
         ]
       }
     },
+    "/v3/workspaces/{workspaceSlug}/queries/tenants.externalLinks": {
+      "post": {
+        "operationId": "tenants_externalLinks",
+        "summary": "tenants externalLinks",
+        "description": "List the records in connected integrations, such as an Attio company record, that a sync matched to a company, with a link to each record in its own app. Supply its endUserOrgId. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "tags": [
+          "tenants"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object",
+                    "properties": {
+                      "endUserOrgId": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    },
+                    "required": [
+                      "endUserOrgId"
+                    ]
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Query_tenants_externalLinksResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "external-links",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "tenants"
+        ]
+      }
+    },
     "/v3/workspaces/{workspaceSlug}/queries/tenants.getById": {
       "post": {
         "operationId": "tenants_get",
@@ -74946,7 +75375,9 @@
                       "sort": {
                         "enum": [
                           "domain",
-                          "lastSeen"
+                          "lastSeen",
+                          "name",
+                          "tier"
                         ],
                         "type": "string"
                       },
@@ -80679,7 +81110,52 @@
                         "format": "uuid"
                       },
                       "tierField": {
-                        "type": "null"
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -81718,6 +82194,12 @@
                             "collab-problem-assigned",
                             "collab-mention",
                             "collab-reaction",
+                            "lifecycle-first-problem",
+                            "lifecycle-first-resolved",
+                            "lifecycle-no-github",
+                            "lifecycle-no-sdk-events",
+                            "lifecycle-trial-converted",
+                            "lifecycle-welcome",
                             "problem-needs-attention",
                             "problem-reopened",
                             "problem-routing",
@@ -83317,7 +83799,7 @@
       "post": {
         "operationId": "problems_updatePriority",
         "summary": "problems updatePriority",
-        "description": "Change a confirmed problem's priority to LOW, MEDIUM or HIGH. A priority cannot be cleared: null is rejected with PROBLEM_PRIORITY_REQUIRED. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "description": "Staff only: changing a priority reprices the charge, so only Interfere staff can change it, and everyone else is refused with PROBLEM_PRIORITY_STAFF_ONLY. Change a confirmed problem's priority to LOW, MEDIUM or HIGH. A priority cannot be cleared: null is rejected with PROBLEM_PRIORITY_REQUIRED. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
         "tags": [
           "problems"
         ],
@@ -87180,6 +87662,7 @@
                     "enum": [
                       "payment_method_update",
                       "subscription_cancel",
+                      "subscription_resume",
                       "subscription_update"
                     ],
                     "type": "string"
@@ -87307,7 +87790,7 @@
       "get": {
         "operationId": "tenants_getContext",
         "summary": "companies getContext",
-        "description": "Returns the company's workspace tier with its badge shade, or null when the company has no tier.",
+        "description": "Returns the company's tier with its shade, or null when it has none.",
         "tags": [
           "tenants"
         ],
@@ -87376,7 +87859,7 @@
       "patch": {
         "operationId": "tenants_updateContext",
         "summary": "companies updateContext",
-        "description": "Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created with the gray shade when first assigned.",
+        "description": "Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created on first assignment.",
         "tags": [
           "tenants"
         ],
@@ -87723,7 +88206,7 @@
       "post": {
         "operationId": "tiers_create",
         "summary": "tiers create",
-        "description": "Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray.",
+        "description": "Creates a workspace company tier. Names are trimmed, case-sensitive and unique per workspace; the shade defaults from the name.",
         "tags": [
           "tiers"
         ],
@@ -87757,10 +88240,21 @@
                       "gray",
                       "grass",
                       "purple",
-                      "red"
+                      "red",
+                      "amber",
+                      "orange",
+                      "cyan",
+                      "tomato",
+                      "pink",
+                      "crimson",
+                      "plum",
+                      "violet",
+                      "indigo",
+                      "iris",
+                      "green",
+                      "gold"
                     ],
-                    "type": "string",
-                    "default": "gray"
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -87820,7 +88314,7 @@
       "get": {
         "operationId": "tiers_list",
         "summary": "tiers list",
-        "description": "Lists the workspace's company tiers in name order with their badge shade. Companies reference a tier by its name.",
+        "description": "Lists the workspace's company tiers in name order with their shade. Companies reference a tier by name.",
         "tags": [
           "tiers"
         ],
@@ -88005,7 +88499,19 @@
                           "gray",
                           "grass",
                           "purple",
-                          "red"
+                          "red",
+                          "amber",
+                          "orange",
+                          "cyan",
+                          "tomato",
+                          "pink",
+                          "crimson",
+                          "plum",
+                          "violet",
+                          "indigo",
+                          "iris",
+                          "green",
+                          "gold"
                         ],
                         "type": "string"
                       }
@@ -89485,7 +89991,7 @@
             "$ref": "#/components/responses/ErrorResponse_51940836"
           },
           "502": {
-            "$ref": "#/components/responses/ErrorResponse_3d093ecb"
+            "$ref": "#/components/responses/ErrorResponse_9cee87b3"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -89556,6 +90062,14 @@
                               "status"
                             ],
                             "type": "string"
+                          },
+                          "attributeTitle": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "objectPluralName": {
+                            "type": "string",
+                            "minLength": 1
                           }
                         },
                         "required": [
@@ -89624,7 +90138,7 @@
                         },
                         "message": {
                           "type": "string",
-                          "default": "That Attio field is not a single-select or status field on Companies or Workspaces."
+                          "default": "That Attio attribute is not a single-select or status attribute on Companies or Workspaces."
                         },
                         "data": {}
                       },
@@ -89644,7 +90158,7 @@
             }
           },
           "502": {
-            "$ref": "#/components/responses/ErrorResponse_3d093ecb"
+            "$ref": "#/components/responses/ErrorResponse_9cee87b3"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"

@@ -313,6 +313,12 @@ test("hTTP failure evidence preserves the response and excludes private payload 
     /private-customer|private-order-value/u,
   );
 
+  expect(
+    spans.find((span) =>
+      span.events.some((event) => event.name === "exception"),
+    )?.attributes["http.response.body_excerpt"],
+  ).toContain("[REDACTED:email]");
+
   expect(seen.filter((item) => item.method === "POST")).toHaveLength(1);
 });
 

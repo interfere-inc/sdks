@@ -1,8 +1,11 @@
 import { z } from "zod";
+import { githubEnterpriseServerHostSchema } from "./github-host";
 
 const HOST_REGEX = /^https?:\/\//u;
 
 const PATH_REGEX = /\/.*$/u;
+
+const GHE_CLOUD_HOST = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.ghe\.com$/u;
 
 const githubSourceIdEnvKeySchema = z.enum([
   "VERCEL_GIT_COMMIT_SHA",
@@ -76,6 +79,14 @@ export function normalizeGithubHost(host: string) {
     .toLowerCase()
     .replace(HOST_REGEX, "")
     .replace(PATH_REGEX, "");
+}
+
+export function registrableGithubHost(host: string) {
+  const normalized = normalizeGithubHost(host);
+
+  return normalized === GITHUB_COM_HOST || GHE_CLOUD_HOST.test(normalized)
+    ? normalized
+    : githubEnterpriseServerHostSchema.parse(normalized);
 }
 
 export function detectGithubHostFlavor(host: string) {

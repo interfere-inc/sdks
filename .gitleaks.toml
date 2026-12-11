@@ -9,5 +9,11 @@ targetRules = ["generic-api-key"]
 regexes = ['''_placeholder\b''']
 
 [[allowlists]]
+description = "Fake secrets that the secret scrubber tests must detect"
+paths = [
+  '''(?:^|/)src/packages/public/types/src/sdk/scrub/secret-rules\.test\.ts$''',
+]
+
+[[allowlists]]
 description = "Generated files"
 paths = ['''(?:^|/)bun\.lock$''', '''(?:^|/)(?:node_modules|dist)/''']

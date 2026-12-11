@@ -242,6 +242,7 @@ export async function applyXhrSpanAttrs(
   gate?: (key: string) => boolean,
   resolveRoute?: (pathname: string) => string | undefined,
   applicationErrors = false,
+  responseBodies = true,
 ) {
   const url = xhr.responseURL || spanUrlFull(span);
 
@@ -293,7 +294,8 @@ export async function applyXhrSpanAttrs(
     return;
   }
 
-  const evidence = xhrResponseEvidence(xhr);
+  const evidence = await xhrResponseEvidence(xhr, responseBodies);
+
   const attributes = responseEvidenceAttributes(evidence);
 
   if (status === 200 && !evidence.applicationError) {

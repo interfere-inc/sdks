@@ -114,7 +114,7 @@ test("a JSON 4xx records its codes and redacted message on the caller's span, an
         "url.full": ORDERS,
         "http.response.status_code": 422,
         "http.response.error_codes": ["VALIDATION_FAILED"],
-        "http.response.error_detail": "[email] is not allowed",
+        "http.response.error_detail": "[REDACTED:email] is not allowed",
       },
     },
   ]);

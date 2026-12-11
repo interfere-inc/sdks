@@ -1239,7 +1239,7 @@ Update a problem's editable details. Read problems.get first and preserve fields
 
 #### `interfere problems update-priority`
 
-Change a confirmed problem's priority to LOW, MEDIUM or HIGH. A priority cannot be cleared: null is rejected with PROBLEM_PRIORITY_REQUIRED. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Staff only: changing a priority reprices the charge, so only Interfere staff can change it, and everyone else is refused with PROBLEM_PRIORITY_STAFF_ONLY. Change a confirmed problem's priority to LOW, MEDIUM or HIGH. A priority cannot be cleared: null is rejected with PROBLEM_PRIORITY_REQUIRED. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/problems.updatePriority`
 
@@ -1940,6 +1940,17 @@ List up to 100 live users of a company that carry a country, most recently seen 
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere tenants external-links`
+
+List the records in connected integrations, such as an Attio company record, that a sync matched to a company, with a link to each record in its own app. Supply its endUserOrgId. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/tenants.externalLinks`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere tenants get`
 
 Read a company inferred from user email domains within the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
@@ -1953,7 +1964,7 @@ Read a company inferred from user email domains within the workspace. Pass the w
 
 #### `interfere tenants get-context`
 
-Returns the company's workspace tier with its badge shade, or null when the company has no tier.
+Returns the company's tier with its shade, or null when it has none.
 
 `GET /v3/workspaces/{workspaceSlug}/tenants/{endUserOrgId}/context`
 
@@ -2008,7 +2019,7 @@ Read the first- or last-seen live user for a company. Supply its endUserOrgId an
 
 #### `interfere tenants update-context`
 
-Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created with the gray shade when first assigned.
+Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created on first assignment.
 
 `PATCH /v3/workspaces/{workspaceSlug}/tenants/{endUserOrgId}/context`
 
@@ -2050,7 +2061,7 @@ List the workspace-managed company tiers with their badge shade, ordered by valu
 
 #### `interfere tiers create`
 
-Creates a workspace company tier. Names are trimmed, case-sensitive and unique within the workspace; the shade defaults to gray.
+Creates a workspace company tier. Names are trimmed, case-sensitive and unique per workspace; the shade defaults from the name.
 
 `POST /v3/workspaces/{workspaceSlug}/tiers`
 
@@ -2072,7 +2083,7 @@ Deletes a company tier, clears it from every company that carried it and returns
 
 #### `interfere tiers list`
 
-Lists the workspace's company tiers in name order with their badge shade. Companies reference a tier by its name.
+Lists the workspace's company tiers in name order with their shade. Companies reference a tier by name.
 
 `GET /v3/workspaces/{workspaceSlug}/tiers`
 

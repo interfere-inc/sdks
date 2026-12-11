@@ -72,6 +72,9 @@ pub struct TraceSpan {
     #[serde(rename = "httpResponseErrorDetail")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub http_response_error_detail: Option<String>,
+    #[serde(rename = "httpResponseBodyExcerpt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub http_response_body_excerpt: Option<String>,
     #[serde(rename = "errorType")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error_type: Option<String>,
@@ -120,6 +123,7 @@ pub struct TraceSpanBuilder {
     http_status_code: Option<i64>,
     http_response_error_codes: Option<Vec<String>>,
     http_response_error_detail: Option<String>,
+    http_response_body_excerpt: Option<String>,
     error_type: Option<String>,
     server_address: Option<String>,
     dependency_system: Option<String>,
@@ -238,6 +242,11 @@ impl TraceSpanBuilder {
         self
     }
 
+    pub fn http_response_body_excerpt(mut self, value: impl Into<String>) -> Self {
+        self.http_response_body_excerpt = Some(value.into());
+        self
+    }
+
     pub fn error_type(mut self, value: impl Into<String>) -> Self {
         self.error_type = Some(value.into());
         self
@@ -299,6 +308,7 @@ impl TraceSpanBuilder {
             http_status_code: self.http_status_code,
             http_response_error_codes: self.http_response_error_codes,
             http_response_error_detail: self.http_response_error_detail,
+            http_response_body_excerpt: self.http_response_body_excerpt,
             error_type: self.error_type,
             server_address: self.server_address,
             dependency_system: self.dependency_system,

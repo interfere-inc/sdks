@@ -36,6 +36,8 @@ export interface RequestInstrumentationsInput {
   defersTraceContext?: (url: string) => boolean;
   /** Records failed-request evidence that settles after the request span ended. */
   evidenceTracer: Tracer;
+  /** Whether failed responses record a bounded, redacted body excerpt; on unless `false`. */
+  responseBodies?: boolean;
   /** Status ranges recorded as failed requests, or `null` when failed-request capture is off. */
   failureRanges: readonly HttpStatusCodeRange[] | null;
   /** URLs excluded from request spans: Interfere's own endpoints, known third parties and the customer's ignore list. */

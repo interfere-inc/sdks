@@ -149,6 +149,72 @@ impl TenantsClient {
             .await
     }
 
+    /// List the records in connected integrations, such as an Attio company record, that a sync matched to a company, with a link to each record in its own app. Supply its endUserOrgId. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .tenants
+    ///         .external_links(
+    ///             &"workspaceSlug".to_string(),
+    ///             &ExternalLinksTenantsRequest {
+    ///                 args: ExternalLinksTenantsRequestArgs {
+    ///                     end_user_org_id: "endUserOrgId".to_string(),
+    ///                     ..Default::default()
+    ///                 },
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn external_links(
+        &self,
+        workspace: &str,
+        request: &ExternalLinksTenantsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<QueryTenantsExternalLinksResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v3/workspaces/{}/queries/tenants.externalLinks", workspace),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Read a company inferred from user email domains within the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
     ///
     /// # Arguments
@@ -344,7 +410,7 @@ impl TenantsClient {
             .await
     }
 
-    /// Returns the company's workspace tier with its badge shade, or null when the company has no tier.
+    /// Returns the company's tier with its shade, or null when it has none.
     ///
     /// # Arguments
     ///
@@ -407,7 +473,7 @@ impl TenantsClient {
             .await
     }
 
-    /// Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created with the gray shade when first assigned.
+    /// Sets or clears (null) the company's tier. Names are trimmed, case-sensitive and created on first assignment.
     ///
     /// # Arguments
     ///

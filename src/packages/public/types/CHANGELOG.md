@@ -1,5 +1,11 @@
 # @interfere/types
 
+## 11.6.0
+
+### Minor Changes
+
+- 2cce504: Adds the list of request cancellation initiators (user, navigation, unload, timeout) as a shared export.
+
 ## 11.5.0
 
 ### Minor Changes

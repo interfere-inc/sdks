@@ -352,7 +352,7 @@ Identity is automatically cleared when the SDK is closed. Call `identity.clear()
 
 ## Filtering errors
 
-Browser `init()` takes four options that decide which exceptions leave the page. They apply to every capture source: uncaught errors, unhandled rejections, render errors, console errors and `capture()`. They do not apply to failed-request exceptions, which `tracing.captureFailedRequests` controls.
+Browser `init()` takes four options that decide which exceptions leave the page. They apply to every capture source: uncaught errors, unhandled rejections, render errors, console errors and `capture()`. They do not apply to failed-request exceptions, which `tracing.captureFailedRequests` controls. A failed request records a size-limited excerpt of its response body, which the SDK scrubs of secrets and personal data before it leaves the browser and Interfere scrubs again on arrival; `tracing.captureFailedRequests: { responseBodies: false }` records the status and error codes only.
 
 ```ts
 // src/main.tsx

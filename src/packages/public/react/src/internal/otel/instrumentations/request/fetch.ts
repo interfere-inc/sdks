@@ -70,6 +70,7 @@ export function createFetchInstrumentation(
   tracerProvider: TracerProvider,
 ) {
   const { applicationErrors, evidenceTracer, failureRanges } = input;
+  const bodies = input.responseBodies !== false;
   const evidence = new WeakMap<Response, Promise<ResponseEvidence>>();
 
   let requestUrl: string | null;
@@ -237,7 +238,10 @@ export function createFetchInstrumentation(
             core.isTracked(url) &&
             !isPrefetchRequest(init ?? resource)
           ) {
-            evidence.set(response, fetchResponseEvidence(response, log.debug));
+            evidence.set(
+              response,
+              fetchResponseEvidence(response, log.debug, { bodies }),
+            );
           }
 
           return response;
