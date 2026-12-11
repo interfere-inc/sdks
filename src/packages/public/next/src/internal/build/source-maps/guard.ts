@@ -9,7 +9,7 @@ import { relative, resolve } from "node:path";
 
 import { log } from "../../logger.js";
 import type { SourceMapFile } from "./discover.js";
-import { resolveDistDir, walkDistTrees } from "./paths.js";
+import { resolveDistDir, walkDistChunks } from "./paths.js";
 
 export async function reportUnmappedChunks(opts: {
   projectDir: string;
@@ -24,7 +24,7 @@ export async function reportUnmappedChunks(opts: {
 
   const absDistDir = resolveDistDir(opts.projectDir, opts.distDir);
 
-  const chunks = await walkDistTrees(absDistDir, ".js");
+  const chunks = await walkDistChunks(absDistDir);
 
   const missing = await mapWithConcurrency(
     chunks.toSorted(),

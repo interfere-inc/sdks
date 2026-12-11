@@ -260,7 +260,7 @@ describe("discoverSourceMaps (turbopack)", () => {
     }
   });
 
-  test("counts chunks that reference a map that is absent, but not chunks without a map reference", async () => {
+  test("counts chunks that reference an absent map, but not chunks without a reference or copied media files", async () => {
     const DEBUG_ID_A = "aaaaaaaa-0000-4000-8000-000000000001";
     const DEBUG_ID_B = "bbbbbbbb-0000-4000-8000-000000000002";
     const DEBUG_ID_C = "cccccccc-0000-4000-8000-000000000003";
@@ -295,6 +295,15 @@ describe("discoverSourceMaps (turbopack)", () => {
       await writeFile(
         join(server, "no-maps.js"),
         `console.log(3);\n//# debugId=${DEBUG_ID_C}\n`,
+      );
+
+      await mkdir(join(project, ".next/static/immutable/media"), {
+        recursive: true,
+      });
+
+      await writeFile(
+        join(project, ".next/static/immutable/media/docx-worker.0884q.js"),
+        "self.onmessage=()=>{};\n//# sourceMappingURL=docx-worker.js.map\n",
       );
 
       const result = await discoverSourceMaps({

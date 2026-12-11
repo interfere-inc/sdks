@@ -1,9 +1,13 @@
 import { readdir } from "node:fs/promises";
-import { isAbsolute, join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 
 const NEXT_PUBLIC_PREFIX = "_next/";
 
 const NEXT_DIST_PREFIX = ".next/";
+
+const CHUNK_ROOTS = ["static/chunks/", "static/immutable/chunks/", "server/"];
+
+const SERVER_ASSET_ROOT = "server/assets/";
 
 /**
  * Strips Windows path separators and leading `./` segments so the rest of
@@ -76,4 +80,18 @@ export async function walkDistTrees(
   );
 
   return results.flat();
+}
+
+/** Collects the JavaScript chunks the bundler emitted, leaving out the files Next copies verbatim into its media and asset folders. */
+export async function walkDistChunks(absDistDir: string) {
+  const files = await walkDistTrees(absDistDir, ".js");
+
+  return files.filter((absolute) => {
+    const path = relative(absDistDir, absolute).replaceAll("\\", "/");
+
+    return (
+      CHUNK_ROOTS.some((root) => path.startsWith(root)) &&
+      !path.startsWith(SERVER_ASSET_ROOT)
+    );
+  });
 }

@@ -107,6 +107,34 @@ describe(reportUnmappedChunks, () => {
     expect(error).not.toHaveBeenCalled();
   });
 
+  test("ignores prebuilt files that Next copies into its media folders", async () => {
+    const error = vi.spyOn(log, "error");
+
+    const media = [
+      join(projectDir, ".next", "static", "media"),
+      join(projectDir, ".next", "static", "immutable", "media"),
+    ];
+
+    await Promise.all(
+      media.map(async (folder) => {
+        await mkdir(folder, { recursive: true });
+
+        await writeFile(
+          join(folder, "xlsx-worker.0afx6tog3bv7-.js"),
+          "self.onmessage=()=>{};\n//# sourceMappingURL=xlsx-worker.js.map\n",
+        );
+      }),
+    );
+
+    await reportUnmappedChunks({
+      discovered: [],
+      distDir: ".next",
+      projectDir,
+    });
+
+    expect(error).not.toHaveBeenCalled();
+  });
+
   test("logs an error without failing when stamped client chunks have no discovered maps", async () => {
     const error = vi.spyOn(log, "error");
 

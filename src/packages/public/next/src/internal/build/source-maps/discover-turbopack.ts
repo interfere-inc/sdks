@@ -8,7 +8,12 @@ import { relative } from "node:path";
 
 import type { DiscoveryResult, SourceMapFile } from "./discover.js";
 import { discoverWebpack } from "./discover-webpack.js";
-import { resolveDistDir, toPublicPath, walkDistTrees } from "./paths.js";
+import {
+  resolveDistDir,
+  toPublicPath,
+  walkDistChunks,
+  walkDistTrees,
+} from "./paths.js";
 import { normalizeTurbopackServerSources } from "./turbopack-server-sources.js";
 
 const DEBUG_ID_RE = /\/\/[#@]\s*debugId=(?<debugId>[0-9a-f-]+)\s*$/mu;
@@ -76,7 +81,7 @@ export async function discoverTurbopack(opts: {
 
   const [mapPaths, jsPaths] = await Promise.all([
     walkDistTrees(absDistDir, ".js.map"),
-    walkDistTrees(absDistDir, ".js"),
+    walkDistChunks(absDistDir),
   ]);
 
   const chunksByDebugId = new Map<

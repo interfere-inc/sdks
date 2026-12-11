@@ -13,7 +13,12 @@ import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { z } from "zod";
 
 import type { DiscoveryResult, SourceMapFile } from "./discover.js";
-import { resolveDistDir, toPublicPath, walkDistTrees } from "./paths.js";
+import {
+  resolveDistDir,
+  toPublicPath,
+  walkDistChunks,
+  walkDistTrees,
+} from "./paths.js";
 
 const DISCOVERY_CONCURRENCY = 16;
 
@@ -100,7 +105,7 @@ export async function discoverWebpack(opts: {
 
   const realDistDir = await realpath(absDistDir).catch(() => absDistDir);
 
-  const jsPaths = opts.chunkPaths ?? (await walkDistTrees(absDistDir, ".js"));
+  const jsPaths = opts.chunkPaths ?? (await walkDistChunks(absDistDir));
 
   const discovered = await mapWithConcurrency(
     jsPaths.toSorted(),
