@@ -67733,6 +67733,11 @@
                                     "minLength": 1,
                                     "maxLength": 4096
                                   },
+                                  "patchHash": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  },
                                   "lockfile": {
                                     "type": "object",
                                     "properties": {

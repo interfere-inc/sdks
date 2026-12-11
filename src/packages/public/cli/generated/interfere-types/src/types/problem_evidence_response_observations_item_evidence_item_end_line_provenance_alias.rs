@@ -15,6 +15,9 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceA
     pub integrity: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub patch: Option<String>,
+    #[serde(rename = "patchHash")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub patch_hash: Option<String>,
     #[serde(default)]
     pub lockfile: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasLockfile,
 }
@@ -34,6 +37,7 @@ pub struct ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceA
     version: Option<String>,
     integrity: Option<String>,
     patch: Option<String>,
+    patch_hash: Option<String>,
     lockfile: Option<ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasLockfile>,
 }
 
@@ -68,6 +72,11 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasBu
         self
     }
 
+    pub fn patch_hash(mut self, value: impl Into<String>) -> Self {
+        self.patch_hash = Some(value.into());
+        self
+    }
+
     pub fn lockfile(mut self, value: ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasLockfile) -> Self {
         self.lockfile = Some(value);
         self
@@ -88,6 +97,7 @@ impl ProblemEvidenceResponseObservationsItemEvidenceItemEndLineProvenanceAliasBu
             version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
             integrity: self.integrity.ok_or_else(|| BuildError::missing_field("integrity"))?,
             patch: self.patch,
+            patch_hash: self.patch_hash,
             lockfile: self.lockfile.ok_or_else(|| BuildError::missing_field("lockfile"))?,
         })
     }
