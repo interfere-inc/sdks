@@ -733,9 +733,9 @@ Disconnects the specified integration from the workspace.
 
 #### `interfere integrations update-attio-tier-field`
 
-Chooses which Attio field holds the tier after checking it against Attio, or clears it with null.
+Choose which Attio single-select or status field holds the tier, or clear it. Read the options first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
-`PUT /v3/workspaces/{workspaceSlug}/integrations/attio/tier-field`
+`POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateAttioTierField`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|

@@ -2037,24 +2037,6 @@
       }
     },
     {
-      "id": "updateattiotierfield",
-      "method": "PUT",
-      "path": "/v3/workspaces/{workspace}/integrations/attio/tier-field",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "tierField": null
-      },
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"tierField\": {\n    \"object\": \"companies\",\n    \"attributeId\": \"attributeId\",\n    \"attributeSlug\": \"attributeSlug\",\n    \"attributeType\": \"select\",\n    \"attributeTitle\": \"attributeTitle\",\n    \"objectPluralName\": \"objectPluralName\"\n  }\n}"
-      }
-    },
-    {
       "id": "linkclidestination",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/integrations/cli/destination",
@@ -6480,25 +6462,6 @@
         "workspace": "workspaceSlug"
       },
       "body": null,
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "updateattiotierfield_error",
-      "method": "PUT",
-      "path": "/v3/workspaces/{workspace}/integrations/attio/tier-field",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": {
-        "tierField": null
-      },
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,

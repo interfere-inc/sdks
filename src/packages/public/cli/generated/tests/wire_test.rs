@@ -1571,11 +1571,6 @@ async fn wire_listattiotierfieldoptions() {
 }
 
 #[tokio::test]
-async fn wire_updateattiotierfield() {
-    run_case("updateattiotierfield").await;
-}
-
-#[tokio::test]
 async fn wire_linkclidestination() {
     run_case("linkclidestination").await;
 }
@@ -2688,11 +2683,6 @@ async fn wire_update_slack_chat_routing_error() {
 #[tokio::test]
 async fn wire_listattiotierfieldoptions_error() {
     run_case("listattiotierfieldoptions_error").await;
-}
-
-#[tokio::test]
-async fn wire_updateattiotierfield_error() {
-    run_case("updateattiotierfield_error").await;
 }
 
 #[tokio::test]

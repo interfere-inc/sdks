@@ -66547,62 +66547,6 @@
           "objects"
         ]
       },
-      "UpdateAttioTierFieldResponse": {
-        "type": "object",
-        "properties": {
-          "tierField": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "object": {
-                    "enum": [
-                      "companies",
-                      "workspaces"
-                    ],
-                    "type": "string"
-                  },
-                  "attributeId": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "attributeSlug": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "attributeType": {
-                    "enum": [
-                      "select",
-                      "status"
-                    ],
-                    "type": "string"
-                  },
-                  "attributeTitle": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "objectPluralName": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "required": [
-                  "object",
-                  "attributeId",
-                  "attributeSlug",
-                  "attributeType"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "tierField"
-        ]
-      },
       "LinkCliDestinationResponse": {
         "type": "object",
         "properties": {
@@ -71055,109 +70999,6 @@
                     "message": {
                       "type": "string",
                       "default": "Workspace not found."
-                    },
-                    "data": {}
-                  },
-                  "required": [
-                    "defined",
-                    "code",
-                    "status",
-                    "message"
-                  ]
-                },
-                {
-                  "$ref": "#/components/schemas/RpcUnexpectedError"
-                }
-              ]
-            }
-          }
-        }
-      },
-      "ErrorResponse_51940836": {
-        "description": "Request conflicts with current state",
-        "content": {
-          "application/json": {
-            "schema": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "defined": {
-                      "const": true
-                    },
-                    "code": {
-                      "const": "ATTIO_NOT_CONNECTED"
-                    },
-                    "status": {
-                      "const": 409
-                    },
-                    "message": {
-                      "type": "string",
-                      "default": "Attio is not connected for this workspace."
-                    },
-                    "data": {}
-                  },
-                  "required": [
-                    "defined",
-                    "code",
-                    "status",
-                    "message"
-                  ]
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "defined": {
-                      "const": true
-                    },
-                    "code": {
-                      "const": "ATTIO_RECONNECT_REQUIRED"
-                    },
-                    "status": {
-                      "const": 409
-                    },
-                    "message": {
-                      "type": "string",
-                      "default": "Attio needs to be reconnected"
-                    },
-                    "data": {}
-                  },
-                  "required": [
-                    "defined",
-                    "code",
-                    "status",
-                    "message"
-                  ]
-                },
-                {
-                  "$ref": "#/components/schemas/RpcUnexpectedError"
-                }
-              ]
-            }
-          }
-        }
-      },
-      "ErrorResponse_9cee87b3": {
-        "description": "Upstream provider unavailable",
-        "content": {
-          "application/json": {
-            "schema": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "defined": {
-                      "const": true
-                    },
-                    "code": {
-                      "const": "ATTIO_OPTIONS_UNAVAILABLE"
-                    },
-                    "status": {
-                      "const": 502
-                    },
-                    "message": {
-                      "type": "string",
-                      "default": "Attio attributes are temporarily unavailable"
                     },
                     "data": {}
                   },
@@ -89988,138 +89829,7 @@
             "$ref": "#/components/responses/ErrorResponse_aacd3110"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_51940836"
-          },
-          "502": {
-            "$ref": "#/components/responses/ErrorResponse_9cee87b3"
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
-          }
-        },
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": true
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/integrations/attio/tier-field": {
-      "put": {
-        "operationId": "updateAttioTierField",
-        "summary": "Set the Attio tier field",
-        "description": "Chooses which Attio field holds the tier after checking it against Attio, or clears it with null.",
-        "tags": [
-          "Integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "tierField": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "object": {
-                            "enum": [
-                              "companies",
-                              "workspaces"
-                            ],
-                            "type": "string"
-                          },
-                          "attributeId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "attributeSlug": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "attributeType": {
-                            "enum": [
-                              "select",
-                              "status"
-                            ],
-                            "type": "string"
-                          },
-                          "attributeTitle": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "objectPluralName": {
-                            "type": "string",
-                            "minLength": 1
-                          }
-                        },
-                        "required": [
-                          "object",
-                          "attributeId",
-                          "attributeSlug",
-                          "attributeType"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "tierField"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UpdateAttioTierFieldResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_d7174de4"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "404": {
-            "$ref": "#/components/responses/ErrorResponse_aacd3110"
-          },
-          "409": {
-            "$ref": "#/components/responses/ErrorResponse_51940836"
-          },
-          "422": {
-            "description": "Request cannot be processed",
+            "description": "Request conflicts with current state",
             "content": {
               "application/json": {
                 "schema": {
@@ -90131,14 +89841,39 @@
                           "const": true
                         },
                         "code": {
-                          "const": "ATTIO_TIER_FIELD_INVALID"
+                          "const": "ATTIO_NOT_CONNECTED"
                         },
                         "status": {
-                          "const": 422
+                          "const": 409
                         },
                         "message": {
                           "type": "string",
-                          "default": "That Attio attribute is not a single-select or status attribute on Companies or Workspaces."
+                          "default": "Attio is not connected for this workspace."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "ATTIO_RECONNECT_REQUIRED"
+                        },
+                        "status": {
+                          "const": 409
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "Attio needs to be reconnected"
                         },
                         "data": {}
                       },
@@ -90158,7 +89893,43 @@
             }
           },
           "502": {
-            "$ref": "#/components/responses/ErrorResponse_9cee87b3"
+            "description": "Upstream provider unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "ATTIO_OPTIONS_UNAVAILABLE"
+                        },
+                        "status": {
+                          "const": 502
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "Attio attributes are temporarily unavailable"
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -90172,10 +89943,7 @@
             "clerkSession": []
           }
         ],
-        "x-interfere-read-only": false,
-        "x-fern-retries": {
-          "disabled": true
-        }
+        "x-interfere-read-only": true
       }
     },
     "/v3/workspaces/{workspaceSlug}/integrations/cli/destination": {
