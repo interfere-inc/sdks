@@ -328,7 +328,6 @@
         "@interfere/helpers": "workspace:^",
         "@secretlint/core": "catalog:",
         "jose": "catalog:",
-        "validator": "catalog:",
         "zod": "catalog:",
       },
       "devDependencies": {
@@ -343,6 +342,7 @@
         "@vitest/coverage-v8": "catalog:",
         "tsdown": "catalog:",
         "typescript": "catalog:",
+        "validator": "catalog:",
         "vitest": "catalog:",
       },
       "peerDependencies": {
@@ -417,6 +417,7 @@
   },
   "patchedDependencies": {
     "msw@3.0.7": "patches/msw@3.0.7.patch",
+    "validator@13.15.35": "patches/validator@13.15.35.patch",
     "@vitest/browser@5.1.1": "patches/@vitest%2Fbrowser@5.1.1.patch",
     "@changesets/cli@3.0.3": "patches/@changesets%2Fcli@3.0.3.patch",
     "@cloudflare/vite-plugin@1.70.2": "patches/@cloudflare%2Fvite-plugin@1.70.2.patch",

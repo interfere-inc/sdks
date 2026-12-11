@@ -12,7 +12,7 @@ const isWatch = process.argv.includes("--watch") || process.argv.includes("-w");
 const config: UserConfig = vendorOpenTelemetry({
   clean: !isWatch,
   deps: {
-    alwaysBundle: [otelVendored],
+    alwaysBundle: [otelVendored, "validator"],
     neverBundle: otelNeverBundle,
   },
   dts: { generator: "tsrs", sourcemap: false },

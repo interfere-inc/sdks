@@ -163,7 +163,6 @@
     "@interfere/helpers": "workspace:^",
     "@secretlint/core": "catalog:",
     "jose": "catalog:",
-    "validator": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -178,6 +177,7 @@
     "@vitest/coverage-v8": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
+    "validator": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {

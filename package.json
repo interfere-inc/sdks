@@ -126,6 +126,7 @@
     "rrweb@2.2.2": "patches/rrweb@2.2.2.patch",
     "undici@7.30.1": "patches/undici@7.30.1.patch",
     "undici@8.12.4": "patches/undici@8.12.4.patch",
-    "vitest@5.1.1": "patches/vitest@5.1.1.patch"
+    "vitest@5.1.1": "patches/vitest@5.1.1.patch",
+    "validator@13.15.35": "patches/validator@13.15.35.patch"
   }
 }

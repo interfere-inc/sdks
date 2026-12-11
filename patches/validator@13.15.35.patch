@@ -1,0 +1,24 @@
+diff --git a/lib/isIBAN.js b/lib/isIBAN.js
+index dbacd8779bfd318bc99242d9260e4741a677fb3d..b16cde8cdfccba6246d9d25e00d17fe1d0559a4d 100644
+--- a/lib/isIBAN.js
++++ b/lib/isIBAN.js
+@@ -176,3 +176,6 @@ function isIBAN(str) {
+   return hasValidIbanFormat(str, options) && hasValidIbanChecksum(str);
+ }
+ var locales = exports.locales = Object.keys(ibanRegexThroughCountryCode);
++module.exports = exports.default;
++module.exports.default = exports.default;
++module.exports.locales = locales;
+\ No newline at end of file
+diff --git a/lib/isMobilePhone.js b/lib/isMobilePhone.js
+index 81c213e481f6a9501d8d2311ed63d13933f75613..f5699ec8b6721c0e407b35074dda6ec97efb6021 100644
+--- a/lib/isMobilePhone.js
++++ b/lib/isMobilePhone.js
+@@ -217,3 +217,6 @@ function isMobilePhone(str, locale, options) {
+   throw new Error("Invalid locale '".concat(locale, "'"));
+ }
+ var locales = exports.locales = Object.keys(phones);
++module.exports = exports.default;
++module.exports.default = exports.default;
++module.exports.locales = locales;
+\ No newline at end of file
