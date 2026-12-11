@@ -25,9 +25,9 @@ pub enum QueryIntegrationsByIdResponseProviderMetadata {
 
         QueryIntegrationsByIdResponseProviderMetadataNine(QueryIntegrationsByIdResponseProviderMetadataNine),
 
-        QueryIntegrationsByIdResponseProviderMetadataAppUserId(QueryIntegrationsByIdResponseProviderMetadataAppUserId),
+        QueryIntegrationsByIdResponseProviderMetadataTierField(QueryIntegrationsByIdResponseProviderMetadataTierField),
 
-        QueryIntegrationsByIdResponseProviderMetadataId(QueryIntegrationsByIdResponseProviderMetadataId),
+        QueryIntegrationsByIdResponseProviderMetadataAppUserId(QueryIntegrationsByIdResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsByIdResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_by_id_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_by_id_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_by_id_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataId(_))
+    pub fn is_query_integrations_by_id_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_by_id_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_by_id_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_by_id_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
     pub fn into_query_integrations_by_id_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_by_id_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsByIdResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_by_id_response_provider_metadata_id(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsByIdResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsByIdResponseProviderMetadata {
             Self::QueryIntegrationsByIdResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsByIdResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsByIdResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

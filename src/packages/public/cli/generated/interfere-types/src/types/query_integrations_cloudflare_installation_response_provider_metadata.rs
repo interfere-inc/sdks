@@ -25,9 +25,9 @@ pub enum QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
 
         QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine(QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId),
+        QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField(QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField),
 
-        QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(QueryIntegrationsCloudflareInstallationResponseProviderMetadataId),
+        QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_cloudflare_installation_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_cloudflare_installation_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_cloudflare_installation_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(_))
+    pub fn is_query_integrations_cloudflare_installation_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_cloudflare_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_cloudflare_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_cloudflare_installation_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsCloudflareInstallationResponseProviderMetadata {
     pub fn into_query_integrations_cloudflare_installation_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_cloudflare_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsCloudflareInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_cloudflare_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsCloudflareInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsCloudflareInstallationResponseProviderMet
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsCloudflareInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

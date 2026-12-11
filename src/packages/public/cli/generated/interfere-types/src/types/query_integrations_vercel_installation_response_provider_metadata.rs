@@ -25,9 +25,9 @@ pub enum QueryIntegrationsVercelInstallationResponseProviderMetadata {
 
         QueryIntegrationsVercelInstallationResponseProviderMetadataNine(QueryIntegrationsVercelInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId),
+        QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(QueryIntegrationsVercelInstallationResponseProviderMetadataTierField),
 
-        QueryIntegrationsVercelInstallationResponseProviderMetadataId(QueryIntegrationsVercelInstallationResponseProviderMetadataId),
+        QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_vercel_installation_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_vercel_installation_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_vercel_installation_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(_))
+    pub fn is_query_integrations_vercel_installation_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_vercel_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_vercel_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_vercel_installation_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
     pub fn into_query_integrations_vercel_installation_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_vercel_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_vercel_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsVercelInstallationResponseProviderMetadat
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

@@ -25,9 +25,9 @@ pub enum QueryIntegrationsSlackInstallationResponseProviderMetadata {
 
         QueryIntegrationsSlackInstallationResponseProviderMetadataNine(QueryIntegrationsSlackInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId),
+        QueryIntegrationsSlackInstallationResponseProviderMetadataTierField(QueryIntegrationsSlackInstallationResponseProviderMetadataTierField),
 
-        QueryIntegrationsSlackInstallationResponseProviderMetadataId(QueryIntegrationsSlackInstallationResponseProviderMetadataId),
+        QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_slack_installation_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_slack_installation_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_slack_installation_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(_))
+    pub fn is_query_integrations_slack_installation_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_slack_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsSlackInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsSlackInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_slack_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsSlackInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsSlackInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_slack_installation_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsSlackInstallationResponseProviderMetadata {
     pub fn into_query_integrations_slack_installation_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_slack_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsSlackInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_slack_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsSlackInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsSlackInstallationResponseProviderMetadata
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsSlackInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsSlackInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsSlackInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

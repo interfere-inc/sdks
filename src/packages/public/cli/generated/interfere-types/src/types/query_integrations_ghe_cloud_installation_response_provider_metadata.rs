@@ -25,9 +25,9 @@ pub enum QueryIntegrationsGheCloudInstallationResponseProviderMetadata {
 
         QueryIntegrationsGheCloudInstallationResponseProviderMetadataNine(QueryIntegrationsGheCloudInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId),
+        QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField(QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField),
 
-        QueryIntegrationsGheCloudInstallationResponseProviderMetadataId(QueryIntegrationsGheCloudInstallationResponseProviderMetadataId),
+        QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsGheCloudInstallationResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsGheCloudInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_ghe_cloud_installation_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_ghe_cloud_installation_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_ghe_cloud_installation_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataId(_))
+    pub fn is_query_integrations_ghe_cloud_installation_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsGheCloudInstallationResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_ghe_cloud_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_ghe_cloud_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_ghe_cloud_installation_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsGheCloudInstallationResponseProviderMetadata {
     pub fn into_query_integrations_ghe_cloud_installation_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_ghe_cloud_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsGheCloudInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_ghe_cloud_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsGheCloudInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsGheCloudInstallationResponseProviderMetad
             Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsGheCloudInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

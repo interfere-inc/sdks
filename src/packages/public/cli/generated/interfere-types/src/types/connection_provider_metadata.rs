@@ -25,9 +25,9 @@ pub enum ConnectionProviderMetadata {
 
         ConnectionProviderMetadataNine(ConnectionProviderMetadataNine),
 
-        ConnectionProviderMetadataAppUserId(ConnectionProviderMetadataAppUserId),
+        ConnectionProviderMetadataTierField(ConnectionProviderMetadataTierField),
 
-        ConnectionProviderMetadataId(ConnectionProviderMetadataId),
+        ConnectionProviderMetadataAppUserId(ConnectionProviderMetadataAppUserId),
 }
 
 impl ConnectionProviderMetadata {
@@ -71,12 +71,12 @@ impl ConnectionProviderMetadata {
         matches!(self, Self::ConnectionProviderMetadataNine(_))
     }
 
-    pub fn is_connection_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::ConnectionProviderMetadataAppUserId(_))
+    pub fn is_connection_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataTierField(_))
     }
 
-    pub fn is_connection_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::ConnectionProviderMetadataId(_))
+    pub fn is_connection_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl ConnectionProviderMetadata {
                 }
     }
 
+    pub fn as_connection_provider_metadata_tier_field(&self) -> Option<&ConnectionProviderMetadataTierField> {
+        match self {
+                    Self::ConnectionProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_tier_field(self) -> Option<ConnectionProviderMetadataTierField> {
+        match self {
+                    Self::ConnectionProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_connection_provider_metadata_app_user_id(&self) -> Option<&ConnectionProviderMetadataAppUserId> {
         match self {
                     Self::ConnectionProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl ConnectionProviderMetadata {
     pub fn into_connection_provider_metadata_app_user_id(self) -> Option<ConnectionProviderMetadataAppUserId> {
         match self {
                     Self::ConnectionProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_connection_provider_metadata_id(&self) -> Option<&ConnectionProviderMetadataId> {
-        match self {
-                    Self::ConnectionProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_connection_provider_metadata_id(self) -> Option<ConnectionProviderMetadataId> {
-        match self {
-                    Self::ConnectionProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for ConnectionProviderMetadata {
             Self::ConnectionProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::ConnectionProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

@@ -25,9 +25,9 @@ pub enum QueryIntegrationsGithubInstallationResponseProviderMetadata {
 
         QueryIntegrationsGithubInstallationResponseProviderMetadataNine(QueryIntegrationsGithubInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId),
+        QueryIntegrationsGithubInstallationResponseProviderMetadataTierField(QueryIntegrationsGithubInstallationResponseProviderMetadataTierField),
 
-        QueryIntegrationsGithubInstallationResponseProviderMetadataId(QueryIntegrationsGithubInstallationResponseProviderMetadataId),
+        QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_github_installation_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_github_installation_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_github_installation_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(_))
+    pub fn is_query_integrations_github_installation_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_github_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsGithubInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsGithubInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_github_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsGithubInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsGithubInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_github_installation_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsGithubInstallationResponseProviderMetadata {
     pub fn into_query_integrations_github_installation_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_github_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsGithubInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_github_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsGithubInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsGithubInstallationResponseProviderMetadat
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsGithubInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsGithubInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsGithubInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

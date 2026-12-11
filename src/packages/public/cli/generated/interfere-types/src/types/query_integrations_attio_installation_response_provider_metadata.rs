@@ -25,9 +25,9 @@ pub enum QueryIntegrationsAttioInstallationResponseProviderMetadata {
 
         QueryIntegrationsAttioInstallationResponseProviderMetadataNine(QueryIntegrationsAttioInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId),
+        QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(QueryIntegrationsAttioInstallationResponseProviderMetadataTierField),
 
-        QueryIntegrationsAttioInstallationResponseProviderMetadataId(QueryIntegrationsAttioInstallationResponseProviderMetadataId),
+        QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId),
 }
 
 impl QueryIntegrationsAttioInstallationResponseProviderMetadata {
@@ -71,12 +71,12 @@ impl QueryIntegrationsAttioInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_attio_installation_response_provider_metadata_app_user_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(_))
+    pub fn is_query_integrations_attio_installation_response_provider_metadata_tier_field(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(_))
     }
 
-    pub fn is_query_integrations_attio_installation_response_provider_metadata_id(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataId(_))
+    pub fn is_query_integrations_attio_installation_response_provider_metadata_app_user_id(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(_))
     }
 
 
@@ -220,6 +220,20 @@ impl QueryIntegrationsAttioInstallationResponseProviderMetadata {
                 }
     }
 
+    pub fn as_query_integrations_attio_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_attio_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataTierField> {
+        match self {
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_query_integrations_attio_installation_response_provider_metadata_app_user_id(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(value) => Some(value),
@@ -230,20 +244,6 @@ impl QueryIntegrationsAttioInstallationResponseProviderMetadata {
     pub fn into_query_integrations_attio_installation_response_provider_metadata_app_user_id(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId> {
         match self {
                     Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn as_query_integrations_attio_installation_response_provider_metadata_id(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataId(value) => Some(value),
-                    _ => None,
-                }
-    }
-
-    pub fn into_query_integrations_attio_installation_response_provider_metadata_id(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataId> {
-        match self {
-                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataId(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,8 +262,8 @@ impl fmt::Display for QueryIntegrationsAttioInstallationResponseProviderMetadata
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsAttioInstallationResponseProviderMetadataId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

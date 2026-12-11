@@ -6208,6 +6208,118 @@
                 "type": "object",
                 "properties": {
                   "provider": {
+                    "const": "attio"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "workspaceName": {
+                    "type": "string"
+                  },
+                  "workspaceSlug": {
+                    "type": "string"
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "oauthScopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "installedAt": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "default": 0
+                  },
+                  "installationUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "workspaceLogoUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tierField": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "object": {
+                            "enum": [
+                              "companies",
+                              "workspaces"
+                            ],
+                            "type": "string"
+                          },
+                          "attributeId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "attributeSlug": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "attributeType": {
+                            "enum": [
+                              "select",
+                              "status"
+                            ],
+                            "type": "string"
+                          },
+                          "attributeTitle": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "objectPluralName": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "object",
+                          "attributeId",
+                          "attributeSlug",
+                          "attributeType"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id",
+                  "workspaceName",
+                  "workspaceSlug",
+                  "scopes",
+                  "installationUrl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
                     "const": "linear"
                   },
                   "module1": {
@@ -6384,118 +6496,6 @@
                   "name",
                   "urlKey",
                   "appUserId",
-                  "scopes",
-                  "installationUrl"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "provider": {
-                    "const": "attio"
-                  },
-                  "id": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "workspaceName": {
-                    "type": "string"
-                  },
-                  "workspaceSlug": {
-                    "type": "string"
-                  },
-                  "scopes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "oauthScopes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "installedAt": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991,
-                    "default": 0
-                  },
-                  "installationUrl": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "workspaceLogoUrl": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "tierField": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "object": {
-                            "enum": [
-                              "companies",
-                              "workspaces"
-                            ],
-                            "type": "string"
-                          },
-                          "attributeId": {
-                            "type": "string",
-                            "format": "uuid"
-                          },
-                          "attributeSlug": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "attributeType": {
-                            "enum": [
-                              "select",
-                              "status"
-                            ],
-                            "type": "string"
-                          },
-                          "attributeTitle": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "objectPluralName": {
-                            "type": "string",
-                            "minLength": 1
-                          }
-                        },
-                        "required": [
-                          "object",
-                          "attributeId",
-                          "attributeSlug",
-                          "attributeType"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "provider",
-                  "id",
-                  "workspaceName",
-                  "workspaceSlug",
                   "scopes",
                   "installationUrl"
                 ]
@@ -19884,6 +19884,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -20060,118 +20172,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -21817,6 +21817,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -21993,118 +22105,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -23756,6 +23756,118 @@
                   "type": "object",
                   "properties": {
                     "provider": {
+                      "const": "attio"
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "workspaceName": {
+                      "type": "string"
+                    },
+                    "workspaceSlug": {
+                      "type": "string"
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "oauthScopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installedAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "default": 0
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "workspaceLogoUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "tierField": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "object": {
+                              "enum": [
+                                "companies",
+                                "workspaces"
+                              ],
+                              "type": "string"
+                            },
+                            "attributeId": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "attributeSlug": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "attributeType": {
+                              "enum": [
+                                "select",
+                                "status"
+                              ],
+                              "type": "string"
+                            },
+                            "attributeTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "objectPluralName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "object",
+                            "attributeId",
+                            "attributeSlug",
+                            "attributeType"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id",
+                    "workspaceName",
+                    "workspaceSlug",
+                    "scopes",
+                    "installationUrl"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
                       "const": "linear"
                     },
                     "module1": {
@@ -23932,118 +24044,6 @@
                     "name",
                     "urlKey",
                     "appUserId",
-                    "scopes",
-                    "installationUrl"
-                  ]
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "const": "attio"
-                    },
-                    "id": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "workspaceName": {
-                      "type": "string"
-                    },
-                    "workspaceSlug": {
-                      "type": "string"
-                    },
-                    "scopes": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "oauthScopes": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "installedAt": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 9007199254740991,
-                      "default": 0
-                    },
-                    "installationUrl": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "workspaceLogoUrl": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "tierField": {
-                      "anyOf": [
-                        {
-                          "type": "object",
-                          "properties": {
-                            "object": {
-                              "enum": [
-                                "companies",
-                                "workspaces"
-                              ],
-                              "type": "string"
-                            },
-                            "attributeId": {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            "attributeSlug": {
-                              "type": "string",
-                              "minLength": 1
-                            },
-                            "attributeType": {
-                              "enum": [
-                                "select",
-                                "status"
-                              ],
-                              "type": "string"
-                            },
-                            "attributeTitle": {
-                              "type": "string",
-                              "minLength": 1
-                            },
-                            "objectPluralName": {
-                              "type": "string",
-                              "minLength": 1
-                            }
-                          },
-                          "required": [
-                            "object",
-                            "attributeId",
-                            "attributeSlug",
-                            "attributeType"
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "provider",
-                    "id",
-                    "workspaceName",
-                    "workspaceSlug",
                     "scopes",
                     "installationUrl"
                   ]
@@ -25918,6 +25918,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -26094,118 +26206,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -27851,6 +27851,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -28027,118 +28139,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -29784,6 +29784,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -29960,118 +30072,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -31729,6 +31729,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -31905,118 +32017,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -33662,6 +33662,118 @@
                   "type": "object",
                   "properties": {
                     "provider": {
+                      "const": "attio"
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "workspaceName": {
+                      "type": "string"
+                    },
+                    "workspaceSlug": {
+                      "type": "string"
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "oauthScopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installedAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "default": 0
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "workspaceLogoUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "tierField": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "object": {
+                              "enum": [
+                                "companies",
+                                "workspaces"
+                              ],
+                              "type": "string"
+                            },
+                            "attributeId": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "attributeSlug": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "attributeType": {
+                              "enum": [
+                                "select",
+                                "status"
+                              ],
+                              "type": "string"
+                            },
+                            "attributeTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "objectPluralName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "object",
+                            "attributeId",
+                            "attributeSlug",
+                            "attributeType"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id",
+                    "workspaceName",
+                    "workspaceSlug",
+                    "scopes",
+                    "installationUrl"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
                       "const": "linear"
                     },
                     "module1": {
@@ -33838,118 +33950,6 @@
                     "name",
                     "urlKey",
                     "appUserId",
-                    "scopes",
-                    "installationUrl"
-                  ]
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "const": "attio"
-                    },
-                    "id": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "workspaceName": {
-                      "type": "string"
-                    },
-                    "workspaceSlug": {
-                      "type": "string"
-                    },
-                    "scopes": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "oauthScopes": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "installedAt": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 9007199254740991,
-                      "default": 0
-                    },
-                    "installationUrl": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "workspaceLogoUrl": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "tierField": {
-                      "anyOf": [
-                        {
-                          "type": "object",
-                          "properties": {
-                            "object": {
-                              "enum": [
-                                "companies",
-                                "workspaces"
-                              ],
-                              "type": "string"
-                            },
-                            "attributeId": {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            "attributeSlug": {
-                              "type": "string",
-                              "minLength": 1
-                            },
-                            "attributeType": {
-                              "enum": [
-                                "select",
-                                "status"
-                              ],
-                              "type": "string"
-                            },
-                            "attributeTitle": {
-                              "type": "string",
-                              "minLength": 1
-                            },
-                            "objectPluralName": {
-                              "type": "string",
-                              "minLength": 1
-                            }
-                          },
-                          "required": [
-                            "object",
-                            "attributeId",
-                            "attributeSlug",
-                            "attributeType"
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "provider",
-                    "id",
-                    "workspaceName",
-                    "workspaceSlug",
                     "scopes",
                     "installationUrl"
                   ]
@@ -35830,6 +35830,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -36006,118 +36118,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -37763,6 +37763,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -37939,118 +38051,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
@@ -39696,6 +39696,118 @@
                     "type": "object",
                     "properties": {
                       "provider": {
+                        "const": "attio"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "workspaceName": {
+                        "type": "string"
+                      },
+                      "workspaceSlug": {
+                        "type": "string"
+                      },
+                      "scopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "oauthScopes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "default": 0
+                      },
+                      "installationUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "workspaceLogoUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tierField": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "object": {
+                                "enum": [
+                                  "companies",
+                                  "workspaces"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "attributeSlug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "attributeType": {
+                                "enum": [
+                                  "select",
+                                  "status"
+                                ],
+                                "type": "string"
+                              },
+                              "attributeTitle": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "objectPluralName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "object",
+                              "attributeId",
+                              "attributeSlug",
+                              "attributeType"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "id",
+                      "workspaceName",
+                      "workspaceSlug",
+                      "scopes",
+                      "installationUrl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
                         "const": "linear"
                       },
                       "module1": {
@@ -39872,118 +39984,6 @@
                       "name",
                       "urlKey",
                       "appUserId",
-                      "scopes",
-                      "installationUrl"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "provider": {
-                        "const": "attio"
-                      },
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "workspaceName": {
-                        "type": "string"
-                      },
-                      "workspaceSlug": {
-                        "type": "string"
-                      },
-                      "scopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "oauthScopes": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "installedAt": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991,
-                        "default": 0
-                      },
-                      "installationUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "workspaceLogoUrl": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "tierField": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "object": {
-                                "enum": [
-                                  "companies",
-                                  "workspaces"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeId": {
-                                "type": "string",
-                                "format": "uuid"
-                              },
-                              "attributeSlug": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "attributeType": {
-                                "enum": [
-                                  "select",
-                                  "status"
-                                ],
-                                "type": "string"
-                              },
-                              "attributeTitle": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "objectPluralName": {
-                                "type": "string",
-                                "minLength": 1
-                              }
-                            },
-                            "required": [
-                              "object",
-                              "attributeId",
-                              "attributeSlug",
-                              "attributeType"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "provider",
-                      "id",
-                      "workspaceName",
-                      "workspaceSlug",
                       "scopes",
                       "installationUrl"
                     ]
