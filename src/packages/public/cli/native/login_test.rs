@@ -72,6 +72,7 @@ fn flow_lock() -> &'static Mutex<()> {
 }
 
 fn flow(server: &MockServer) -> InterfereLoginFlow {
+    crate::tls::install().unwrap();
     let issuer = server.uri();
     let resource = "https://mcp.preview.interfere.com/mcp";
     let browser = PkceLoginFlow::new("oauth-preview")
