@@ -1,5 +1,26 @@
 # @interfere/vite
 
+## 13.8.0
+
+### Minor Changes
+
+- 4b756fd: Failed HTTP responses now record a size-limited, scrubbed excerpt of their body as `http.response.body_excerpt`, which `tracing.captureFailedRequests: { responseBodies: false }` turns off.
+
+### Patch Changes
+
+- Updated dependencies [4b756fd]
+- Updated dependencies [e6d4e3c]
+- Updated dependencies [777a9be]
+  - @interfere/react@13.8.0
+  - @interfere/types@11.7.0
+  - @interfere/server-core@0.4.0
+  - @interfere/build@0.9.2
+
+### Network
+
+- Data sent and consent:
+  - 4b756fd: failed responses carry a body excerpt bounded in depth, width and length, with secrets, signed tokens, card numbers, emails and phone numbers masked before it leaves the browser; successful responses are never recorded.
+
 ## 13.7.0
 
 ### Minor Changes

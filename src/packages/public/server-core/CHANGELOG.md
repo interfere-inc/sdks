@@ -1,5 +1,21 @@
 # @interfere/server-core
 
+## 0.4.0
+
+### Minor Changes
+
+- 777a9be: On Vercel, `register()` keeps Vercel's own trace exporters and Trace Drains running alongside Interfere, captures `after()` errors without `withInterfereAfter`, accepts `resourceAttributes`, and `interfereSpanProcessors()` sends spans from a provider you keep yourself to Interfere; the build now warns about unreported `next-safe-action` errors and a leftover `INTERFERE_PUBLIC_KEY`.
+
+### Patch Changes
+
+- Updated dependencies [4b756fd]
+  - @interfere/types@11.7.0
+
+### Network
+
+- Origins:
+  - 777a9be: with `"full"` server tracing on Vercel, server spans also go to Vercel's configured exporters, such as Trace Drains or `OTEL_EXPORTER_OTLP_*`, as well as to Interfere.
+
 ## 0.3.3
 
 ### Patch Changes

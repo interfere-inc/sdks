@@ -1,5 +1,16 @@
 # @interfere/types
 
+## 11.7.0
+
+### Minor Changes
+
+- 4b756fd: Failed HTTP responses now record a size-limited, scrubbed excerpt of their body as `http.response.body_excerpt`, which `tracing.captureFailedRequests: { responseBodies: false }` turns off.
+
+### Network
+
+- Data sent and consent:
+  - 4b756fd: failed responses carry a body excerpt bounded in depth, width and length, with secrets, signed tokens, card numbers, emails and phone numbers masked before it leaves the browser; successful responses are never recorded.
+
 ## 11.6.0
 
 ### Minor Changes

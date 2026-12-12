@@ -1,5 +1,31 @@
 # @interfere/next
 
+## 13.8.0
+
+### Minor Changes
+
+- 4b756fd: Failed HTTP responses now record a size-limited, scrubbed excerpt of their body as `http.response.body_excerpt`, which `tracing.captureFailedRequests: { responseBodies: false }` turns off.
+
+- 777a9be: On Vercel, `register()` keeps Vercel's own trace exporters and Trace Drains running alongside Interfere, captures `after()` errors without `withInterfereAfter`, accepts `resourceAttributes`, and `interfereSpanProcessors()` sends spans from a provider you keep yourself to Interfere; the build now warns about unreported `next-safe-action` errors and a leftover `INTERFERE_PUBLIC_KEY`.
+
+### Patch Changes
+
+- 449472a: Stops reporting incomplete source-map coverage for prebuilt files that Next.js copies into its media folders.
+- Updated dependencies [4b756fd]
+- Updated dependencies [e6d4e3c]
+- Updated dependencies [777a9be]
+  - @interfere/react@13.8.0
+  - @interfere/types@11.7.0
+  - @interfere/server-core@0.4.0
+  - @interfere/build@0.9.2
+
+### Network
+
+- Origins:
+  - 777a9be: with `"full"` server tracing on Vercel, server spans also go to Vercel's configured exporters, such as Trace Drains or `OTEL_EXPORTER_OTLP_*`, as well as to Interfere.
+- Data sent and consent:
+  - 4b756fd: failed responses carry a body excerpt bounded in depth, width and length, with secrets, signed tokens, card numbers, emails and phone numbers masked before it leaves the browser; successful responses are never recorded.
+
 ## 13.7.0
 
 ### Minor Changes
