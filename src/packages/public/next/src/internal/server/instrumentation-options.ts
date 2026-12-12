@@ -1,3 +1,4 @@
+import type { Attributes } from "@opentelemetry/api";
 import type { ServerOptions } from "@interfere/server-core/node";
 
 /** Next-specific hooks on the shared server telemetry contract. */
@@ -16,7 +17,7 @@ export interface ServerInstrumentationOptions extends ServerOptions {
    * `true`. Disable to run your own handler.
    */
   captureUnhandledRejection?: boolean;
-  /** Additional exact HTTPS origins for server fetch propagation beyond configured backend hosts in managed Vercel drain mode. Direct export and application-owned instrumentation are unchanged. */
+  /** Additional exact HTTPS origins for server fetch propagation beyond configured backend hosts when Interfere manages tracing on Vercel or in drain mode. Application-owned instrumentation is unchanged. */
   propagateTo?: string[];
   /**
    * Application service name. Defaults to `OTEL_SERVICE_NAME`, then the
@@ -25,4 +26,6 @@ export interface ServerInstrumentationOptions extends ServerOptions {
   serviceName?: string;
   /** Optional application namespace for grouping related services. */
   serviceNamespace?: string;
+  /** Extra OpenTelemetry resource attributes for every server span, such as `deployment.environment`. Interfere's own keys, including `service.name`, take precedence. */
+  resourceAttributes?: Attributes;
 }

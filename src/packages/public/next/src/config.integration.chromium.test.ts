@@ -53,7 +53,7 @@ describe.each(fixtures)(
   ({ root, env, url, requestsUrl, serverTracing, platform }) => {
     let browser: Browser | undefined;
 
-    const requests = async () => {
+    const allRequests = async () => {
       const response = await fetch(requestsUrl);
 
       return z
@@ -70,6 +70,16 @@ describe.each(fixtures)(
         )
         .parse(await response.json());
     };
+
+    const requests = async () =>
+      (await allRequests()).filter(
+        (request) => !request.url.startsWith("/vendor/"),
+      );
+
+    const vendorRequests = async () =>
+      (await allRequests()).filter((request) =>
+        request.url.startsWith("/vendor/"),
+      );
 
     beforeAll(async () => {
       browser = await chromium.launch({ headless: true });
@@ -165,6 +175,16 @@ describe.each(fixtures)(
       expect(
         routeRequests[0]?.url.startsWith("/drain/v1/traces/platform"),
       ).toBe(serverTracing === "drain");
+
+      await expect
+        .poll(
+          async () =>
+            (await vendorRequests()).some((request) =>
+              request.body.includes(routeError.spanId),
+            ),
+          { timeout: 15_000 },
+        )
+        .toBe(serverTracing === "full" && platform === "vercel");
 
       await expect
         .poll(

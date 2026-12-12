@@ -1,5 +1,5 @@
 /* oxlint-disable unicorn/prefer-number-coercion */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -38,6 +38,125 @@ export function warnIfServerInstrumentationMissing(projectDir: string) {
     "Server-side traces will be skipped. To enable, create instrumentation.ts at the project root with:",
     "  export { register } from '@interfere/next/instrumentation';",
   ]);
+}
+
+/** Warns once when the retired `INTERFERE_PUBLIC_KEY` is still set; builds bake a release token instead. */
+export function warnIfPublicKeySet(
+  env: Readonly<Record<string, string | undefined>>,
+) {
+  if (!env["INTERFERE_PUBLIC_KEY"]) {
+    return;
+  }
+
+  log.warn("INTERFERE_PUBLIC_KEY is no longer used", [
+    "The build bakes a release token into the browser bundle, so this variable is ignored.",
+    "Remove INTERFERE_PUBLIC_KEY; INTERFERE_API_KEY is the only credential Interfere needs.",
+  ]);
+}
+
+const SOURCE_EXTENSIONS = /\.(?:[cm]?[jt]sx?)$/u;
+
+const SKIPPED_DIRECTORIES = new Set([
+  "node_modules",
+  "dist",
+  "build",
+  "out",
+  "coverage",
+]);
+
+const MAX_SCANNED_FILES = 5000;
+
+const MAX_SCANNED_BYTES = 512 * 1024;
+
+function declaresDependency(projectDir: string, name: string) {
+  try {
+    const manifest: unknown = JSON.parse(
+      readFileSync(path.join(projectDir, "package.json"), "utf8"),
+    );
+
+    if (!(manifest instanceof Object)) {
+      return false;
+    }
+
+    const dependencies =
+      "dependencies" in manifest ? manifest.dependencies : undefined;
+
+    const devDependencies =
+      "devDependencies" in manifest ? manifest.devDependencies : undefined;
+
+    return [dependencies, devDependencies].some(
+      (declared) => declared instanceof Object && Object.hasOwn(declared, name),
+    );
+  } catch {
+    return false;
+  }
+}
+
+function* sourceFiles(projectDir: string) {
+  const pending = [projectDir];
+  let scanned = 0;
+
+  while (pending.length > 0 && scanned < MAX_SCANNED_FILES) {
+    const directory = pending.pop() ?? projectDir;
+
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name.startsWith(".") || SKIPPED_DIRECTORIES.has(entry.name)) {
+        continue;
+      }
+
+      const entryPath = path.join(directory, entry.name);
+
+      if (entry.isDirectory()) {
+        pending.push(entryPath);
+      } else if (entry.isFile() && SOURCE_EXTENSIONS.test(entry.name)) {
+        scanned += 1;
+
+        yield entryPath;
+      }
+    }
+  }
+}
+
+/**
+ * Warns when a `next-safe-action` client never calls `captureError`: the
+ * library catches every error an action throws, so Next.js and Interfere
+ * never see it. Best effort and bounded; never fails the build.
+ */
+export function warnIfActionErrorsSwallowed(projectDir: string) {
+  try {
+    if (!declaresDependency(projectDir, "next-safe-action")) {
+      return;
+    }
+
+    const unreported: string[] = [];
+
+    for (const file of sourceFiles(projectDir)) {
+      if (statSync(file).size > MAX_SCANNED_BYTES) {
+        continue;
+      }
+
+      const source = readFileSync(file, "utf8");
+
+      if (
+        source.includes("createSafeActionClient(") &&
+        !source.includes("captureError")
+      ) {
+        unreported.push(path.relative(projectDir, file));
+      }
+    }
+
+    if (unreported.length === 0) {
+      return;
+    }
+
+    log.warn("Server action errors are not reported", [
+      "next-safe-action catches every error an action throws, so Interfere never sees it.",
+      'Call captureError(error) from "@interfere/next/server" in handleServerError in:',
+      ...unreported.toSorted().map((file) => `  ${file}`),
+    ]);
+  } catch {
+    return;
+  }
 }
 
 /**

@@ -49,6 +49,7 @@ impl BillingClient {
     ///                 intent_id: "intentId".to_string(),
     ///                 success_url: "successUrl".to_string(),
     ///                 cancel_url: None,
+    ///                 ga_client_id: None,
     ///                 plan: None,
     ///                 promotion_code: None,
     ///             },

@@ -12,14 +12,17 @@ export const configCases = [
   { bundler: "turbopack", serverTracing: "drain", platform: "vercel" },
 ] as const;
 
-function environment(url: string) {
+function environment(url: string, serverTracing: "full" | "drain") {
   return {
     INTERFERE_API_KEY: "interfere_secret_us_acceptance",
     INTERFERE_API_URL: url,
     INTERFERE_SOURCE_ID: "0123456789abcdef0123456789abcdef01234567",
     INTERFERE_ENVIRONMENT: "preview",
     OTEL_TRACES_SAMPLER: "always_on",
-    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: `${url}/drain/v1/traces/platform`,
+    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:
+      serverTracing === "drain"
+        ? `${url}/drain/v1/traces/platform`
+        : `${url}/vendor/v1/traces`,
     OTEL_EXPORTER_OTLP_TRACES_PROTOCOL: "http/json",
   };
 }
@@ -76,7 +79,7 @@ export async function prepareConfigFixtures() {
         recursive: true,
       });
 
-      const env = environment(collector.url);
+      const env = environment(collector.url, entry.serverTracing);
 
       // oxlint-disable-next-line eslint/no-await-in-loop -- Prepare builds serially to bound CPU and memory use.
       await app.buildNext(env, entry.bundler, root);

@@ -42,6 +42,8 @@ import { resolveReleaseSlug } from "./internal/release-slug.js";
 import {
   readNextMajorVersion,
   supportsProductionCompileHook,
+  warnIfActionErrorsSwallowed,
+  warnIfPublicKeySet,
   warnIfServerInstrumentationMissing,
 } from "./internal/setup-warnings.js";
 
@@ -341,6 +343,11 @@ function buildResolvedInterfereConfig(
 
   if (browserCredential) {
     warnIfServerInstrumentationMissing(projectDir);
+
+    warnIfActionErrorsSwallowed(projectDir);
+
+    // oxlint-disable-next-line node/no-process-env -- The build reads the environment the customer configured for it.
+    warnIfPublicKeySet(process.env);
   }
 
   const experimental = interfereExperimentalConfig({

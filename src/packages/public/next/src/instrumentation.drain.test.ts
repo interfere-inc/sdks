@@ -27,6 +27,8 @@ await import("@vercel/otel");
 
 const requests: string[] = [];
 
+const paths: string[] = [];
+
 const hold = { ms: 0 };
 
 let delivered: PromiseWithResolvers<undefined>;
@@ -38,7 +40,13 @@ const collector = http.post("*", async ({ request }) => {
 
   requests.push(body);
 
-  delivered.resolve(undefined);
+  const { pathname } = new URL(request.url);
+
+  paths.push(pathname);
+
+  if (pathname.startsWith("/drain/")) {
+    delivered.resolve(undefined);
+  }
 
   return HttpResponse.json({});
 });
@@ -66,6 +74,8 @@ beforeEach(() => {
   vi.resetModules();
 
   requests.length = 0;
+
+  paths.length = 0;
 
   delivered = Promise.withResolvers<undefined>();
 
@@ -224,7 +234,9 @@ test.each([
 
     await exportSpan("held-direct", async () => flush().catch(() => undefined));
 
-    expect(requests).toHaveLength(landed);
+    expect(paths.filter((path) => path.startsWith("/drain/"))).toHaveLength(
+      landed,
+    );
 
     await delivered.promise;
   },

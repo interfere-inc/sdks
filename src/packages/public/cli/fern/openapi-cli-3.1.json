@@ -70894,6 +70894,11 @@
                     "type": "string",
                     "format": "uri"
                   },
+                  "gaClientId": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "pattern": "^\\d+\\.\\d+$"
+                  },
                   "intentId": {
                     "type": "string",
                     "format": "uuid"

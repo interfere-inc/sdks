@@ -2,9 +2,12 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { log } from "./logger.js";
 import {
   readNextMajorVersion,
   supportsProductionCompileHook,
+  warnIfActionErrorsSwallowed,
+  warnIfPublicKeySet,
 } from "./setup-warnings.js";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -93,4 +96,84 @@ test("assumes the production compile hook outside a Next installation", async ()
   } finally {
     await rm(project, { recursive: true, force: true });
   }
+});
+
+async function writeProject(files: Record<string, string>) {
+  const root = await mkdtemp(join(tmpdir(), "next-actions-test-"));
+
+  for (const [path, contents] of Object.entries(files)) {
+    // oxlint-disable-next-line eslint/no-await-in-loop -- Fixture files are written in order before the check runs.
+    await mkdir(join(root, path, ".."), { recursive: true });
+
+    // oxlint-disable-next-line eslint/no-await-in-loop -- Fixture files are written in order before the check runs.
+    await writeFile(join(root, path), contents);
+  }
+
+  return root;
+}
+
+const SAFE_ACTION_MANIFEST = JSON.stringify({
+  dependencies: { "next-safe-action": "^8.0.0" },
+});
+
+test("warns when a next-safe-action client never reports its errors", async () => {
+  const warn = vi.spyOn(log, "warn");
+
+  const root = await writeProject({
+    "package.json": SAFE_ACTION_MANIFEST,
+    "lib/safe-action.ts":
+      "export const client = createSafeActionClient({ handleServerError: (e) => e.message });",
+    "node_modules/next-safe-action/index.js": "createSafeActionClient",
+  });
+
+  try {
+    warnIfActionErrorsSwallowed(root);
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(warn.mock.calls[0])).toContain("lib/safe-action.ts");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test.each([
+  {
+    name: "a client that reports errors",
+    files: {
+      "package.json": SAFE_ACTION_MANIFEST,
+      "lib/safe-action.ts":
+        "createSafeActionClient({ handleServerError(e) { captureError(e); return e.message; } });",
+    },
+  },
+  {
+    name: "a project without next-safe-action",
+    files: {
+      "package.json": JSON.stringify({ dependencies: {} }),
+      "lib/safe-action.ts": "createSafeActionClient({});",
+    },
+  },
+])("stays quiet for $name", async ({ files }) => {
+  const warn = vi.spyOn(log, "warn");
+
+  const root = await writeProject(files);
+
+  try {
+    warnIfActionErrorsSwallowed(root);
+
+    expect(warn).not.toHaveBeenCalled();
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test.each([
+  { value: "interfere_pk_us_legacy", warnings: 1 },
+  { value: "", warnings: 0 },
+  { value: undefined, warnings: 0 },
+])("a public key of $value warns $warnings times", ({ value, warnings }) => {
+  const warn = vi.spyOn(log, "warn");
+
+  warnIfPublicKeySet({ INTERFERE_PUBLIC_KEY: value });
+
+  expect(warn).toHaveBeenCalledTimes(warnings);
 });

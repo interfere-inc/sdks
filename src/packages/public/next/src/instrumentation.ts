@@ -1,8 +1,14 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
-import { startNodeRuntime } from "@interfere/server-core/node";
+import {
+  interfereTraceProcessor,
+  startNodeRuntime,
+} from "@interfere/server-core/node";
+import type { ManagedTracingInput } from "@interfere/server-core/node";
 import { serverCredential } from "@interfere/server-core/credential";
-import { containAsync } from "@interfere/server-core/contain";
+import { contain, containAsync } from "@interfere/server-core/contain";
 import { registeredTracerProvider } from "@interfere/server-core/ownership";
+import { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-processor";
+import type { SpanProcessor } from "@interfere/server-core/otel/sdk/trace/processing";
 import { readLogSourcingMode } from "@interfere/types/sdk/log-sourcing";
 import { readBakedBackendHosts } from "@interfere/types/sdk/remote-config/backend-hosts";
 import { readServerTracing } from "@interfere/types/sdk/server-tracing";
@@ -16,6 +22,7 @@ import { resolveReleaseSlug } from "./internal/release-slug.js";
 import { deadlineSpanProcessor } from "./internal/server/tracing/deadline-span-processor.js";
 import { managedPropagators } from "./internal/server/tracing/managed-propagators.js";
 import { serverPropagationTargets } from "./internal/server/tracing/propagation-targets.js";
+import { captureAfterFailures } from "./internal/server/capture/after-failures.js";
 import { installGlobalHandlers } from "./internal/server/capture/global-handlers.js";
 import { nextSpanExceptionProcessor } from "./internal/server/capture/next-span-exceptions.js";
 import { PrerenderSafeIdGenerator as ManagedIdGenerator } from "./internal/server/tracing/id-generator.js";
@@ -32,6 +39,36 @@ export { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-
 export type { ServerInstrumentationOptions } from "./internal/server/instrumentation-options.js";
 
 const VERCEL_DEFAULT_EXPORTERS = "auto";
+
+/**
+ * Span processors for an OpenTelemetry provider you register yourself, such as
+ * `registerOTel({ spanProcessors: [...interfereSpanProcessors(), "auto"] })`:
+ * each span is linked to the Interfere browser session and exported to
+ * Interfere. Without a credential only the session link is added.
+ */
+export function interfereSpanProcessors() {
+  const correlation = correlationSpanProcessor();
+
+  const exporter = contain("interfereSpanProcessors()", () => {
+    const env = readInterfereEnv();
+    const credential = serverCredential(env.apiKey, env.releaseToken);
+
+    return credential
+      ? interfereTraceProcessor({
+          apiUrl: env.apiUrl,
+          credential,
+          version: PRODUCER_VERSION,
+          vercel: readServerTracing().vercel,
+        })
+      : null;
+  });
+
+  const processors: SpanProcessor[] = exporter
+    ? [correlation, exporter]
+    : [correlation];
+
+  return processors;
+}
 
 /** Flushes Interfere's server providers within the platform export budget. */
 export async function flush() {
@@ -69,6 +106,61 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
     const idGenerator = new ManagedIdGenerator();
     const propagators = managedPropagators();
 
+    const registerPlatform = async ({
+      resourceAttributes,
+      spanProcessors,
+      sampler,
+      spanLimits,
+    }: ManagedTracingInput) => {
+      const { registerOTel } = await import("@vercel/otel");
+
+      const otlpEndpointConfigured = Boolean(
+        getStringFromEnv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") ||
+        getStringFromEnv("OTEL_EXPORTER_OTLP_ENDPOINT"),
+      );
+
+      const vercelExportersHaveDestination =
+        tracing.vercel || otlpEndpointConfigured;
+
+      const config: Configuration = {
+        serviceName: String(resourceAttributes["service.name"]),
+        attributes: resourceAttributes,
+        idGenerator,
+        instrumentations: [],
+        propagators: ["auto", ...propagators],
+        spanProcessors: vercelExportersHaveDestination
+          ? [VERCEL_DEFAULT_EXPORTERS, ...spanProcessors]
+          : spanProcessors,
+        traceSampler: sampler ?? "auto",
+        spanLimits,
+      };
+
+      const targets = serverPropagationTargets([
+        ...(readBakedBackendHosts() ?? []).map(
+          (host) => `https://${host.trim().toLowerCase().replace(/\.$/u, "")}`,
+        ),
+        ...(opts.propagateTo ?? []),
+      ]);
+
+      if (targets.length > 0 || opts.propagateTo !== undefined) {
+        config.instrumentations = ["fetch"];
+
+        config.instrumentationConfig = {
+          fetch: { propagateContextUrls: targets },
+        };
+      }
+
+      registerOTel(config);
+
+      const provider = registeredTracerProvider();
+
+      if (!provider) {
+        throw new Error("Platform tracing did not register a provider");
+      }
+
+      return provider;
+    };
+
     const pipeline = await startNodeRuntime({
       name: "@interfere/next",
       version: PRODUCER_VERSION,
@@ -89,6 +181,7 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
       idGenerator,
       propagator: new CompositePropagator({ propagators }),
       resourceAttributes: omitUndefined({
+        ...opts.resourceAttributes,
         "deployment.environment.name": env.nodeEnvironment,
         "interfere.sdk.name": "@interfere/next",
         "interfere.sdk.version": PRODUCER_VERSION,
@@ -101,59 +194,7 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
         "telemetry.sdk.language": "nodejs",
         "release.slug": slug || undefined,
       }),
-      registerPlatform: async ({
-        resourceAttributes,
-        spanProcessors,
-        sampler,
-      }) => {
-        const { registerOTel } = await import("@vercel/otel");
-
-        const otlpEndpointConfigured = Boolean(
-          getStringFromEnv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") ||
-          getStringFromEnv("OTEL_EXPORTER_OTLP_ENDPOINT"),
-        );
-
-        const vercelExportersHaveDestination =
-          tracing.vercel || otlpEndpointConfigured;
-
-        const config: Configuration = {
-          serviceName: String(resourceAttributes["service.name"]),
-          attributes: resourceAttributes,
-          idGenerator,
-          instrumentations: [],
-          propagators: ["auto", ...propagators],
-          spanProcessors: vercelExportersHaveDestination
-            ? [VERCEL_DEFAULT_EXPORTERS, ...spanProcessors]
-            : spanProcessors,
-          traceSampler: sampler ?? "auto",
-        };
-
-        const targets = serverPropagationTargets([
-          ...(readBakedBackendHosts() ?? []).map(
-            (host) =>
-              `https://${host.trim().toLowerCase().replace(/\.$/u, "")}`,
-          ),
-          ...(opts.propagateTo ?? []),
-        ]);
-
-        if (targets.length > 0 || opts.propagateTo !== undefined) {
-          config.instrumentations = ["fetch"];
-
-          config.instrumentationConfig = {
-            fetch: { propagateContextUrls: targets },
-          };
-        }
-
-        registerOTel(config);
-
-        const provider = registeredTracerProvider();
-
-        if (!provider) {
-          throw new Error("Platform tracing did not register a provider");
-        }
-
-        return provider;
-      },
+      registerPlatform,
     });
 
     installGlobalHandlers({
@@ -161,6 +202,10 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
       captureUnhandledRejection: opts.captureUnhandledRejection ?? true,
       flush,
     });
+
+    if (opts.consoleBridge !== false) {
+      captureAfterFailures();
+    }
 
     setServerFlush(flush);
 

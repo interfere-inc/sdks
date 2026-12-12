@@ -1,6 +1,10 @@
 import type { TracingOwnership } from "@interfere/types/sdk/remote-config/tracing-ownership";
 import { ProxyTracerProvider, logs, trace } from "@opentelemetry/api";
-import type { LoggerProvider, TracerProvider } from "@opentelemetry/api";
+import type {
+  Attributes,
+  LoggerProvider,
+  TracerProvider,
+} from "@opentelemetry/api";
 
 /** Logged once when managed `register()` finds a tracer provider another owner registered first. */
 export const EXISTING_PROVIDER_WARNING =
@@ -80,4 +84,38 @@ export function registeredLoggerProvider() {
   return (
     "_getDelegate" in provider ? null : provider
   ) satisfies LoggerProvider | null;
+}
+
+interface ProviderResource {
+  readonly _resource?: { readonly attributes?: Attributes };
+}
+
+function exposesResource(
+  provider: TracerProvider,
+): provider is TracerProvider & ProviderResource {
+  return "_resource" in provider;
+}
+
+/**
+ * The `service.name` on a registered provider's resource, or `null` when it
+ * cannot be read.
+ *
+ * WARNING: OpenTelemetry SDK 2.x and 3.x keep the resource in the private
+ * `_resource` field and expose no public accessor. Re-check when the SDK
+ * changes its provider shape.
+ */
+export function providerServiceName(provider: TracerProvider | null) {
+  if (provider === null || !exposesResource(provider)) {
+    return null;
+  }
+
+  // oxlint-disable-next-line eslint/no-underscore-dangle -- The SDK exposes the resource only through this private field.
+  const name = provider._resource?.attributes?.["service.name"];
+
+  // oxlint-disable-next-line anti-slop/no-runtime-typeof -- A private SDK field has no contract; only a string service name is usable.
+  if (typeof name !== "string" || name.startsWith("unknown_service")) {
+    return null;
+  }
+
+  return name;
 }

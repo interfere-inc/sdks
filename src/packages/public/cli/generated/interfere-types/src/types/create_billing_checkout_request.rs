@@ -9,6 +9,9 @@ pub struct CreateBillingCheckoutRequest {
     #[serde(rename = "cancelUrl")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cancel_url: Option<String>,
+    #[serde(rename = "gaClientId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ga_client_id: Option<String>,
     #[serde(rename = "intentId")]
     #[serde(default)]
     pub intent_id: String,
@@ -33,6 +36,7 @@ impl CreateBillingCheckoutRequest {
 pub struct CreateBillingCheckoutRequestBuilder {
     billing_interval: Option<CreateBillingCheckoutRequestBillingInterval>,
     cancel_url: Option<String>,
+    ga_client_id: Option<String>,
     intent_id: Option<String>,
     plan: Option<CreateBillingCheckoutRequestPlan>,
     promotion_code: Option<String>,
@@ -47,6 +51,11 @@ impl CreateBillingCheckoutRequestBuilder {
 
     pub fn cancel_url(mut self, value: impl Into<String>) -> Self {
         self.cancel_url = Some(value.into());
+        self
+    }
+
+    pub fn ga_client_id(mut self, value: impl Into<String>) -> Self {
+        self.ga_client_id = Some(value.into());
         self
     }
 
@@ -79,6 +88,7 @@ impl CreateBillingCheckoutRequestBuilder {
         Ok(CreateBillingCheckoutRequest {
             billing_interval: self.billing_interval.ok_or_else(|| BuildError::missing_field("billing_interval"))?,
             cancel_url: self.cancel_url,
+            ga_client_id: self.ga_client_id,
             intent_id: self.intent_id.ok_or_else(|| BuildError::missing_field("intent_id"))?,
             plan: self.plan,
             promotion_code: self.promotion_code,

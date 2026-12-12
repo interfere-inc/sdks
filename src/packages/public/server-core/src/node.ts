@@ -47,6 +47,7 @@ import {
 import type {
   IdGenerator,
   Sampler,
+  SpanLimits,
   SpanProcessor,
 } from "@opentelemetry/sdk-trace";
 
@@ -59,6 +60,7 @@ import { installFetchErrorEvidence } from "./fetch-error-evidence.js";
 import {
   EXISTING_PROPAGATOR_WARNING,
   EXISTING_PROVIDER_WARNING,
+  providerServiceName,
   registeredLoggerProvider,
   registeredTracerProvider,
   resolveTracingMode,
@@ -93,6 +95,7 @@ export interface ManagedTracingInput {
   resourceAttributes: Attributes;
   spanProcessors: SpanProcessor[];
   sampler: Sampler | undefined;
+  spanLimits: SpanLimits;
 }
 
 export interface NodeRuntimeInput {
@@ -119,6 +122,61 @@ function canFlush(
   provider: ApiTracerProvider,
 ): provider is ApiTracerProvider & Pick<TracerProvider, "forceFlush"> {
   return "forceFlush" in provider && typeof provider.forceFlush === "function";
+}
+
+export interface InterfereTraceProcessorInput {
+  apiUrl: string;
+  credential: ServerCredential;
+  version: string;
+  vercel: boolean;
+  compression?: ServerOptions["compression"];
+}
+
+/** A batching span processor that exports spans to Interfere's trace drain with the server credential. */
+export function interfereTraceProcessor(input: InterfereTraceProcessorInput) {
+  const timeout = input.vercel ? VERCEL_EXPORT_TIMEOUT_MS : 65_000;
+
+  return new BatchSpanProcessor(
+    omitUndefined({
+      exporter: new OTLPExporterBase(
+        collectorDelegate(
+          "traces",
+          {
+            headers: {
+              ...serverCredentialHeaders(input.credential),
+              "x-interfere-producer-version": input.version,
+            },
+            compression:
+              input.compression === "gzip"
+                ? CompressionAlgorithm.GZIP
+                : CompressionAlgorithm.NONE,
+            timeoutMillis: timeout,
+            url: drainUrl(input.apiUrl, "traces"),
+          },
+          JsonTraceSerializer,
+          TraceExporterMetricsHelper,
+        ),
+      ),
+      exportTimeoutMillis: input.vercel ? VERCEL_EXPORT_TIMEOUT_MS : 70_000,
+      maxExportBatchSize: getNumberFromEnv("OTEL_BSP_MAX_EXPORT_BATCH_SIZE"),
+      maxQueueSize: getNumberFromEnv("OTEL_BSP_MAX_QUEUE_SIZE"),
+      scheduledDelayMillis: getNumberFromEnv("OTEL_BSP_SCHEDULE_DELAY"),
+    }),
+  );
+}
+
+async function withinFlushBudget(budgetMs: number, flushes: Promise<unknown>) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const budget = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, budgetMs);
+  });
+
+  try {
+    await Promise.race([flushes, budget]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /** Builds the owned server pipeline; framework hooks supply only platform registration and request instrumentation. */
@@ -154,29 +212,13 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     ...(drain
       ? []
       : [
-          new BatchSpanProcessor(
-            omitUndefined({
-              exporter: new OTLPExporterBase(
-                collectorDelegate(
-                  "traces",
-                  {
-                    headers,
-                    compression,
-                    timeoutMillis: attemptTimeout,
-                    url: drainUrl(input.apiUrl, "traces"),
-                  },
-                  JsonTraceSerializer,
-                  TraceExporterMetricsHelper,
-                ),
-              ),
-              exportTimeoutMillis: batchTimeout,
-              maxExportBatchSize: getNumberFromEnv(
-                "OTEL_BSP_MAX_EXPORT_BATCH_SIZE",
-              ),
-              maxQueueSize: getNumberFromEnv("OTEL_BSP_MAX_QUEUE_SIZE"),
-              scheduledDelayMillis: getNumberFromEnv("OTEL_BSP_SCHEDULE_DELAY"),
-            }),
-          ),
+          interfereTraceProcessor({
+            apiUrl: input.apiUrl,
+            credential: input.credential,
+            version: input.version,
+            vercel: input.vercel,
+            compression: options.compression,
+          }),
         ]),
     // oxlint-disable-next-line eslint/no-underscore-dangle -- Published option that other @interfere packages pass across versions.
     ...(options._internalAdditionalSpanProcessors ?? []),
@@ -227,6 +269,15 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
         console.warn(EXISTING_PROVIDER_WARNING);
       }
 
+      const hostService = providerServiceName(registeredTracerProvider());
+      const interfereService = resourceAttributes["service.name"];
+
+      if (hostService && hostService !== interfereService) {
+        console.warn(
+          `[interfere] Your OpenTelemetry provider names this service "${hostService}", but Interfere names it "${String(interfereService)}", so its traces and Interfere's errors and releases appear as two services. Set Interfere's serviceName to "${hostService}".`,
+        );
+      }
+
       ownedProvider = new TracerProvider(
         omitUndefined({
           resource,
@@ -238,11 +289,12 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
       );
 
       provider = ownedProvider;
-    } else if (drain && input.registerPlatform) {
+    } else if (input.registerPlatform && (drain || input.vercel)) {
       provider = await input.registerPlatform({
         resourceAttributes,
         spanProcessors,
         sampler,
+        spanLimits,
       });
 
       ownsPropagator = false;
@@ -353,13 +405,16 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
         clientIp: options.privacy?.clientIp !== false,
       },
       flush: async () => {
-        await Promise.all([
-          canFlush(provider)
-            ? provider.forceFlush({ timeoutMillis: flushTimeout })
-            : undefined,
-          loggerProvider?.forceFlush({ timeoutMillis: flushTimeout }),
-          instrumentation?.flush(),
-        ]);
+        await withinFlushBudget(
+          flushTimeout,
+          Promise.all([
+            canFlush(provider)
+              ? provider.forceFlush({ timeoutMillis: flushTimeout })
+              : undefined,
+            loggerProvider?.forceFlush({ timeoutMillis: flushTimeout }),
+            instrumentation?.flush(),
+          ]),
+        );
       },
       shutdown,
     } satisfies ServerPipeline;
