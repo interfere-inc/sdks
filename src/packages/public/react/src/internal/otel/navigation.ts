@@ -12,12 +12,12 @@ const ATTR_NAVIGATION_TYPE = "browser.navigation.type" as const;
 
 const ATTR_VIEW_TRIGGER = "interfere.view.trigger" as const;
 
-const NAVIGATION_TYPES = {
+const NAVIGATION_TYPES: Partial<Record<ViewTrigger, string>> = {
   pageload: "pageload",
   popstate: "traverse",
   push: "push",
   replace: "replace",
-} satisfies Partial<Record<ViewTrigger, string>>;
+};
 
 export interface ViewTrackerInput {
   /** Fresh stamped SSR context from the document meta, sampled or not; the initial page view's log record carries it. */
@@ -58,6 +58,7 @@ export function installViewTracker(input: ViewTrackerInput) {
   const { views } = input;
   const redactUrl = input.redactUrl ?? ((url: string) => url);
   let lastEmittedId: string | undefined;
+  let lastEmittedHref: string | undefined;
 
   const logger = input.loggerProvider.getLogger(
     INTERFERE_BROWSER_EVENTS_LOGGER_NAME,
@@ -65,15 +66,16 @@ export function installViewTracker(input: ViewTrackerInput) {
 
   let active = true;
 
-  const emitView = (view: View) => {
+  const emit = (view: View) => {
     if (!active || lastEmittedId === view.id || !input.isEnabled()) {
       return;
     }
 
     lastEmittedId = view.id;
 
-    const navigationType =
-      view.trigger === "max_age" ? undefined : NAVIGATION_TYPES[view.trigger];
+    lastEmittedHref = comparableHref(globalThis.location.href);
+
+    const navigationType = NAVIGATION_TYPES[view.trigger];
 
     logger.emit({
       attributes: omitUndefined({
@@ -90,10 +92,23 @@ export function installViewTracker(input: ViewTrackerInput) {
     });
   };
 
-  const unsubscribe = views.onStart(emitView);
+  const unsubscribe = views.onStart((view) => {
+    if (view.trigger !== "max_age") {
+      emit(view);
+    }
+  });
 
   const recordCurrentView = () => {
-    emitView(views.current());
+    const view = views.current();
+
+    if (
+      view.trigger === "max_age" &&
+      lastEmittedHref === comparableHref(globalThis.location.href)
+    ) {
+      return;
+    }
+
+    emit(view);
   };
 
   const disposeNavigation = installViewNavigation(views);

@@ -119,13 +119,17 @@ describe(installViewTracker, () => {
     ]);
   });
 
-  test("deduplicates each current view across consent and max-age rotations", () => {
+  test("deduplicates each current view across consent toggles and max-age rotations", () => {
     const current = install();
+
+    current.recordCurrentView();
 
     for (let index = 0; index < 100; index += 1) {
       clock += 30 * 60 * 1000 + 1;
 
       current.recordCurrentView();
+
+      globalThis.history.pushState(null, "", `/dedupe-${index}`);
 
       enabled = false;
 
@@ -136,8 +140,8 @@ describe(installViewTracker, () => {
       current.recordCurrentView();
     }
 
-    expect(pageViews()).toHaveLength(100);
-    expect(new Set(pageViews().map((row) => row.viewId)).size).toBe(100);
+    expect(pageViews()).toHaveLength(101);
+    expect(new Set(pageViews().map((row) => row.viewId)).size).toBe(101);
 
     expect(Object.keys(current).toSorted()).toStrictEqual([
       "dispose",
@@ -232,7 +236,7 @@ describe(installViewTracker, () => {
     ]);
   });
 
-  test("a parked tab rotates to a max_age view after 30 minutes on one URL", () => {
+  test("a parked tab rotates its view id after 30 minutes on one URL without emitting a page view", () => {
     install().recordCurrentView();
 
     const first = views.viewId();
@@ -243,11 +247,35 @@ describe(installViewTracker, () => {
 
     expect(second).not.toBe(first);
 
-    expect(pageViews().at(-1)).toMatchObject({
-      trigger: "max_age",
-      type: undefined,
-      viewId: second,
-    });
+    tracker?.recordCurrentView();
+
+    expect(pageViews().map((row) => [row.trigger, row.viewId])).toStrictEqual([
+      ["pageload", first],
+    ]);
+  });
+
+  test("page events enabled after 30 minutes on one URL still emit that URL's page view, once", () => {
+    enabled = false;
+
+    const current = install();
+
+    clock += 30 * 60 * 1000 + 1;
+
+    enabled = true;
+
+    current.recordCurrentView();
+
+    current.recordCurrentView();
+
+    expect(pageViews().map((row) => [row.trigger, row.type])).toStrictEqual([
+      ["max_age", undefined],
+    ]);
+
+    clock += 30 * 60 * 1000 + 1;
+
+    current.recordCurrentView();
+
+    expect(pageViews()).toHaveLength(1);
   });
 
   test("view ids still change while page events are disabled, and no event is emitted", () => {
