@@ -508,7 +508,7 @@ Returns an installation URL for the requested integration and workspace.
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
-| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio` | Yes |  |
+| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio | hubspot | pylon` | Yes |  |
 | `--return-path` | `string` | No |  |
 | `--host` | `string` | No |  |
 | `--account-id` | `string` | No |  |
@@ -654,6 +654,16 @@ Lists the single-select and status fields on Attio Companies (and Workspaces whe
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
 
+#### `interfere integrations list-hubspot-tier-field-options`
+
+Lists the single-value dropdown properties on HubSpot Companies, with their options, that can hold the tier.
+
+`GET /v3/workspaces/{workspaceSlug}/integrations/hubspot/tier-field/options`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+
 #### `interfere integrations list-slack-channels`
 
 Lists channels accessible through the workspace Slack integration.
@@ -728,7 +738,7 @@ Disconnects the specified integration from the workspace.
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
-| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio | cli | mcp` | Yes |  |
+| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio | hubspot | pylon | cli | mcp` | Yes |  |
 | `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
 #### `interfere integrations update-attio-tier-field`
@@ -747,6 +757,17 @@ Choose which Attio single-select or status field holds the tier, or clear it. Re
 Turn platform-backed groups (GitHub teams) on or off for a GitHub integration. While off, its synced groups are hidden from assignee flows and ignored by automations. Turning it on needs the groups entitlement. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateGroupsEnabled`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere integrations update-hubspot-tier-field`
+
+Choose which HubSpot single-value dropdown company property holds the tier, or clear it. Read the options first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateHubspotTierField`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|

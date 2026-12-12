@@ -25,7 +25,11 @@ pub enum ConnectionProviderMetadata {
 
         ConnectionProviderMetadataNine(ConnectionProviderMetadataNine),
 
-        ConnectionProviderMetadataTierField(ConnectionProviderMetadataTierField),
+        ConnectionProviderMetadataWorkspaceLogoUrl(ConnectionProviderMetadataWorkspaceLogoUrl),
+
+        ConnectionProviderMetadataHubDomain(ConnectionProviderMetadataHubDomain),
+
+        ConnectionProviderMetadataOrganizationName(ConnectionProviderMetadataOrganizationName),
 
         ConnectionProviderMetadataAppUserId(ConnectionProviderMetadataAppUserId),
 }
@@ -71,8 +75,16 @@ impl ConnectionProviderMetadata {
         matches!(self, Self::ConnectionProviderMetadataNine(_))
     }
 
-    pub fn is_connection_provider_metadata_tier_field(&self) -> bool {
-        matches!(self, Self::ConnectionProviderMetadataTierField(_))
+    pub fn is_connection_provider_metadata_workspace_logo_url(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataWorkspaceLogoUrl(_))
+    }
+
+    pub fn is_connection_provider_metadata_hub_domain(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataHubDomain(_))
+    }
+
+    pub fn is_connection_provider_metadata_organization_name(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataOrganizationName(_))
     }
 
     pub fn is_connection_provider_metadata_app_user_id(&self) -> bool {
@@ -220,16 +232,44 @@ impl ConnectionProviderMetadata {
                 }
     }
 
-    pub fn as_connection_provider_metadata_tier_field(&self) -> Option<&ConnectionProviderMetadataTierField> {
+    pub fn as_connection_provider_metadata_workspace_logo_url(&self) -> Option<&ConnectionProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::ConnectionProviderMetadataTierField(value) => Some(value),
+                    Self::ConnectionProviderMetadataWorkspaceLogoUrl(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_connection_provider_metadata_tier_field(self) -> Option<ConnectionProviderMetadataTierField> {
+    pub fn into_connection_provider_metadata_workspace_logo_url(self) -> Option<ConnectionProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::ConnectionProviderMetadataTierField(value) => Some(value),
+                    Self::ConnectionProviderMetadataWorkspaceLogoUrl(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_connection_provider_metadata_hub_domain(&self) -> Option<&ConnectionProviderMetadataHubDomain> {
+        match self {
+                    Self::ConnectionProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_hub_domain(self) -> Option<ConnectionProviderMetadataHubDomain> {
+        match self {
+                    Self::ConnectionProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_connection_provider_metadata_organization_name(&self) -> Option<&ConnectionProviderMetadataOrganizationName> {
+        match self {
+                    Self::ConnectionProviderMetadataOrganizationName(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_organization_name(self) -> Option<ConnectionProviderMetadataOrganizationName> {
+        match self {
+                    Self::ConnectionProviderMetadataOrganizationName(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,7 +302,9 @@ impl fmt::Display for ConnectionProviderMetadata {
             Self::ConnectionProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::ConnectionProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

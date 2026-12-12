@@ -1999,6 +1999,27 @@
       }
     },
     {
+      "id": "update_hubspot_tier_field",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.updateHubspotTierField",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "tierField": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
       "id": "update_slack_chat_routing",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateSlackChatRouting",
@@ -2121,6 +2142,22 @@
       "response": {
         "status": 200,
         "body": "{\n  \"status\": \"refreshed\"\n}"
+      }
+    },
+    {
+      "id": "listhubspottierfieldoptions",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/hubspot/tier-field/options",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"properties\": [\n    {\n      \"name\": \"name\",\n      \"label\": \"label\",\n      \"options\": [\n        {\n          \"value\": \"value\",\n          \"label\": \"label\"\n        }\n      ]\n    }\n  ]\n}"
       }
     },
     {
@@ -6432,6 +6469,28 @@
       "expectError": true
     },
     {
+      "id": "update_hubspot_tier_field_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.updateHubspotTierField",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "tierField": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "update_slack_chat_routing_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateSlackChatRouting",
@@ -6554,6 +6613,23 @@
       "body": {
         "connectionId": "connectionId"
       },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "listhubspottierfieldoptions_error",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/hubspot/tier-field/options",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": null,
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,

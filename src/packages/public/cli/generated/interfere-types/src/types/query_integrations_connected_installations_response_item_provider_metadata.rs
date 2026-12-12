@@ -25,7 +25,11 @@ pub enum QueryIntegrationsConnectedInstallationsResponseItemProviderMetadata {
 
         QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataNine(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataNine),
 
-        QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField),
+        QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl),
+
+        QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain),
+
+        QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName),
 
         QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserId(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserId),
 }
@@ -71,8 +75,16 @@ impl QueryIntegrationsConnectedInstallationsResponseItemProviderMetadata {
         matches!(self, Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_connected_installations_response_item_provider_metadata_tier_field(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField(_))
+    pub fn is_query_integrations_connected_installations_response_item_provider_metadata_workspace_logo_url(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl(_))
+    }
+
+    pub fn is_query_integrations_connected_installations_response_item_provider_metadata_hub_domain(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain(_))
+    }
+
+    pub fn is_query_integrations_connected_installations_response_item_provider_metadata_organization_name(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName(_))
     }
 
     pub fn is_query_integrations_connected_installations_response_item_provider_metadata_app_user_id(&self) -> bool {
@@ -220,16 +232,44 @@ impl QueryIntegrationsConnectedInstallationsResponseItemProviderMetadata {
                 }
     }
 
-    pub fn as_query_integrations_connected_installations_response_item_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField> {
+    pub fn as_query_integrations_connected_installations_response_item_provider_metadata_workspace_logo_url(&self) -> Option<&QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_integrations_connected_installations_response_item_provider_metadata_tier_field(self) -> Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField> {
+    pub fn into_query_integrations_connected_installations_response_item_provider_metadata_workspace_logo_url(self) -> Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_connected_installations_response_item_provider_metadata_hub_domain(&self) -> Option<&QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_connected_installations_response_item_provider_metadata_hub_domain(self) -> Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_connected_installations_response_item_provider_metadata_organization_name(&self) -> Option<&QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_connected_installations_response_item_provider_metadata_organization_name(self) -> Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,7 +302,9 @@ impl fmt::Display for QueryIntegrationsConnectedInstallationsResponseItemProvide
             Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

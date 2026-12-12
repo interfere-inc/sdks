@@ -25,7 +25,11 @@ pub enum QueryIntegrationsVercelInstallationResponseProviderMetadata {
 
         QueryIntegrationsVercelInstallationResponseProviderMetadataNine(QueryIntegrationsVercelInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(QueryIntegrationsVercelInstallationResponseProviderMetadataTierField),
+        QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl(QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl),
+
+        QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain(QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain),
+
+        QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName(QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName),
 
         QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId),
 }
@@ -71,8 +75,16 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_vercel_installation_response_provider_metadata_tier_field(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(_))
+    pub fn is_query_integrations_vercel_installation_response_provider_metadata_workspace_logo_url(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl(_))
+    }
+
+    pub fn is_query_integrations_vercel_installation_response_provider_metadata_hub_domain(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain(_))
+    }
+
+    pub fn is_query_integrations_vercel_installation_response_provider_metadata_organization_name(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName(_))
     }
 
     pub fn is_query_integrations_vercel_installation_response_provider_metadata_app_user_id(&self) -> bool {
@@ -220,16 +232,44 @@ impl QueryIntegrationsVercelInstallationResponseProviderMetadata {
                 }
     }
 
-    pub fn as_query_integrations_vercel_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataTierField> {
+    pub fn as_query_integrations_vercel_installation_response_provider_metadata_workspace_logo_url(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_integrations_vercel_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataTierField> {
+    pub fn into_query_integrations_vercel_installation_response_provider_metadata_workspace_logo_url(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_vercel_installation_response_provider_metadata_hub_domain(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_vercel_installation_response_provider_metadata_hub_domain(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_vercel_installation_response_provider_metadata_organization_name(&self) -> Option<&QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_vercel_installation_response_provider_metadata_organization_name(self) -> Option<QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,7 +302,9 @@ impl fmt::Display for QueryIntegrationsVercelInstallationResponseProviderMetadat
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsVercelInstallationResponseProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsVercelInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

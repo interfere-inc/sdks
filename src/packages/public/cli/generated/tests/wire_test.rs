@@ -1561,6 +1561,11 @@ async fn wire_update_groups_enabled() {
 }
 
 #[tokio::test]
+async fn wire_update_hubspot_tier_field() {
+    run_case("update_hubspot_tier_field").await;
+}
+
+#[tokio::test]
 async fn wire_update_slack_chat_routing() {
     run_case("update_slack_chat_routing").await;
 }
@@ -1593,6 +1598,11 @@ async fn wire_scangithubrepository() {
 #[tokio::test]
 async fn wire_refreshgithubrepositories() {
     run_case("refreshgithubrepositories").await;
+}
+
+#[tokio::test]
+async fn wire_listhubspottierfieldoptions() {
+    run_case("listhubspottierfieldoptions").await;
 }
 
 #[tokio::test]
@@ -2676,6 +2686,11 @@ async fn wire_update_groups_enabled_error() {
 }
 
 #[tokio::test]
+async fn wire_update_hubspot_tier_field_error() {
+    run_case("update_hubspot_tier_field_error").await;
+}
+
+#[tokio::test]
 async fn wire_update_slack_chat_routing_error() {
     run_case("update_slack_chat_routing_error").await;
 }
@@ -2708,6 +2723,11 @@ async fn wire_scangithubrepository_error() {
 #[tokio::test]
 async fn wire_refreshgithubrepositories_error() {
     run_case("refreshgithubrepositories_error").await;
+}
+
+#[tokio::test]
+async fn wire_listhubspottierfieldoptions_error() {
+    run_case("listhubspottierfieldoptions_error").await;
 }
 
 #[tokio::test]

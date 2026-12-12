@@ -25,7 +25,11 @@ pub enum QueryIntegrationsAttioInstallationResponseProviderMetadata {
 
         QueryIntegrationsAttioInstallationResponseProviderMetadataNine(QueryIntegrationsAttioInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(QueryIntegrationsAttioInstallationResponseProviderMetadataTierField),
+        QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl(QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl),
+
+        QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain(QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain),
+
+        QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName(QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName),
 
         QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId),
 }
@@ -71,8 +75,16 @@ impl QueryIntegrationsAttioInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_attio_installation_response_provider_metadata_tier_field(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(_))
+    pub fn is_query_integrations_attio_installation_response_provider_metadata_workspace_logo_url(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl(_))
+    }
+
+    pub fn is_query_integrations_attio_installation_response_provider_metadata_hub_domain(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain(_))
+    }
+
+    pub fn is_query_integrations_attio_installation_response_provider_metadata_organization_name(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName(_))
     }
 
     pub fn is_query_integrations_attio_installation_response_provider_metadata_app_user_id(&self) -> bool {
@@ -220,16 +232,44 @@ impl QueryIntegrationsAttioInstallationResponseProviderMetadata {
                 }
     }
 
-    pub fn as_query_integrations_attio_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataTierField> {
+    pub fn as_query_integrations_attio_installation_response_provider_metadata_workspace_logo_url(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_integrations_attio_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataTierField> {
+    pub fn into_query_integrations_attio_installation_response_provider_metadata_workspace_logo_url(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_attio_installation_response_provider_metadata_hub_domain(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_attio_installation_response_provider_metadata_hub_domain(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_attio_installation_response_provider_metadata_organization_name(&self) -> Option<&QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_attio_installation_response_provider_metadata_organization_name(self) -> Option<QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,7 +302,9 @@ impl fmt::Display for QueryIntegrationsAttioInstallationResponseProviderMetadata
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsAttioInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsAttioInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsAttioInstallationResponseProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsAttioInstallationResponseProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsAttioInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

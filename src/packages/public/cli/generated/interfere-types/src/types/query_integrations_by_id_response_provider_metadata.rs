@@ -25,7 +25,11 @@ pub enum QueryIntegrationsByIdResponseProviderMetadata {
 
         QueryIntegrationsByIdResponseProviderMetadataNine(QueryIntegrationsByIdResponseProviderMetadataNine),
 
-        QueryIntegrationsByIdResponseProviderMetadataTierField(QueryIntegrationsByIdResponseProviderMetadataTierField),
+        QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl(QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl),
+
+        QueryIntegrationsByIdResponseProviderMetadataHubDomain(QueryIntegrationsByIdResponseProviderMetadataHubDomain),
+
+        QueryIntegrationsByIdResponseProviderMetadataOrganizationName(QueryIntegrationsByIdResponseProviderMetadataOrganizationName),
 
         QueryIntegrationsByIdResponseProviderMetadataAppUserId(QueryIntegrationsByIdResponseProviderMetadataAppUserId),
 }
@@ -71,8 +75,16 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_by_id_response_provider_metadata_tier_field(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataTierField(_))
+    pub fn is_query_integrations_by_id_response_provider_metadata_workspace_logo_url(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl(_))
+    }
+
+    pub fn is_query_integrations_by_id_response_provider_metadata_hub_domain(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataHubDomain(_))
+    }
+
+    pub fn is_query_integrations_by_id_response_provider_metadata_organization_name(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsByIdResponseProviderMetadataOrganizationName(_))
     }
 
     pub fn is_query_integrations_by_id_response_provider_metadata_app_user_id(&self) -> bool {
@@ -220,16 +232,44 @@ impl QueryIntegrationsByIdResponseProviderMetadata {
                 }
     }
 
-    pub fn as_query_integrations_by_id_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataTierField> {
+    pub fn as_query_integrations_by_id_response_provider_metadata_workspace_logo_url(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsByIdResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_integrations_by_id_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataTierField> {
+    pub fn into_query_integrations_by_id_response_provider_metadata_workspace_logo_url(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsByIdResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_by_id_response_provider_metadata_hub_domain(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_by_id_response_provider_metadata_hub_domain(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_by_id_response_provider_metadata_organization_name(&self) -> Option<&QueryIntegrationsByIdResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataOrganizationName(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_by_id_response_provider_metadata_organization_name(self) -> Option<QueryIntegrationsByIdResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsByIdResponseProviderMetadataOrganizationName(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,7 +302,9 @@ impl fmt::Display for QueryIntegrationsByIdResponseProviderMetadata {
             Self::QueryIntegrationsByIdResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsByIdResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsByIdResponseProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsByIdResponseProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsByIdResponseProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsByIdResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

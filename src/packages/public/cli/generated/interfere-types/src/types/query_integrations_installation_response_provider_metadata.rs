@@ -25,7 +25,11 @@ pub enum QueryIntegrationsInstallationResponseProviderMetadata {
 
         QueryIntegrationsInstallationResponseProviderMetadataNine(QueryIntegrationsInstallationResponseProviderMetadataNine),
 
-        QueryIntegrationsInstallationResponseProviderMetadataTierField(QueryIntegrationsInstallationResponseProviderMetadataTierField),
+        QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl(QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl),
+
+        QueryIntegrationsInstallationResponseProviderMetadataHubDomain(QueryIntegrationsInstallationResponseProviderMetadataHubDomain),
+
+        QueryIntegrationsInstallationResponseProviderMetadataOrganizationName(QueryIntegrationsInstallationResponseProviderMetadataOrganizationName),
 
         QueryIntegrationsInstallationResponseProviderMetadataAppUserId(QueryIntegrationsInstallationResponseProviderMetadataAppUserId),
 }
@@ -71,8 +75,16 @@ impl QueryIntegrationsInstallationResponseProviderMetadata {
         matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataNine(_))
     }
 
-    pub fn is_query_integrations_installation_response_provider_metadata_tier_field(&self) -> bool {
-        matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataTierField(_))
+    pub fn is_query_integrations_installation_response_provider_metadata_workspace_logo_url(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl(_))
+    }
+
+    pub fn is_query_integrations_installation_response_provider_metadata_hub_domain(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataHubDomain(_))
+    }
+
+    pub fn is_query_integrations_installation_response_provider_metadata_organization_name(&self) -> bool {
+        matches!(self, Self::QueryIntegrationsInstallationResponseProviderMetadataOrganizationName(_))
     }
 
     pub fn is_query_integrations_installation_response_provider_metadata_app_user_id(&self) -> bool {
@@ -220,16 +232,44 @@ impl QueryIntegrationsInstallationResponseProviderMetadata {
                 }
     }
 
-    pub fn as_query_integrations_installation_response_provider_metadata_tier_field(&self) -> Option<&QueryIntegrationsInstallationResponseProviderMetadataTierField> {
+    pub fn as_query_integrations_installation_response_provider_metadata_workspace_logo_url(&self) -> Option<&QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_integrations_installation_response_provider_metadata_tier_field(self) -> Option<QueryIntegrationsInstallationResponseProviderMetadataTierField> {
+    pub fn into_query_integrations_installation_response_provider_metadata_workspace_logo_url(self) -> Option<QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl> {
         match self {
-                    Self::QueryIntegrationsInstallationResponseProviderMetadataTierField(value) => Some(value),
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_installation_response_provider_metadata_hub_domain(&self) -> Option<&QueryIntegrationsInstallationResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_installation_response_provider_metadata_hub_domain(self) -> Option<QueryIntegrationsInstallationResponseProviderMetadataHubDomain> {
+        match self {
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataHubDomain(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_integrations_installation_response_provider_metadata_organization_name(&self) -> Option<&QueryIntegrationsInstallationResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataOrganizationName(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_integrations_installation_response_provider_metadata_organization_name(self) -> Option<QueryIntegrationsInstallationResponseProviderMetadataOrganizationName> {
+        match self {
+                    Self::QueryIntegrationsInstallationResponseProviderMetadataOrganizationName(value) => Some(value),
                     _ => None,
                 }
     }
@@ -262,7 +302,9 @@ impl fmt::Display for QueryIntegrationsInstallationResponseProviderMetadata {
             Self::QueryIntegrationsInstallationResponseProviderMetadataAssetsOnlyWorkers(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationResponseProviderMetadataChatRouting(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationResponseProviderMetadataNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryIntegrationsInstallationResponseProviderMetadataTierField(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsInstallationResponseProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsInstallationResponseProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryIntegrationsInstallationResponseProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::QueryIntegrationsInstallationResponseProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

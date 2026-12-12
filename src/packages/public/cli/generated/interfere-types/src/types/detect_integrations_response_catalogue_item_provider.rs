@@ -13,6 +13,8 @@ pub enum DetectIntegrationsResponseCatalogueItemProvider {
     Slack,
     Linear,
     Attio,
+    Hubspot,
+    Pylon,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -29,6 +31,8 @@ impl Serialize for DetectIntegrationsResponseCatalogueItemProvider {
             Self::Slack => serializer.serialize_str("slack"),
             Self::Linear => serializer.serialize_str("linear"),
             Self::Attio => serializer.serialize_str("attio"),
+            Self::Hubspot => serializer.serialize_str("hubspot"),
+            Self::Pylon => serializer.serialize_str("pylon"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -46,6 +50,8 @@ impl<'de> Deserialize<'de> for DetectIntegrationsResponseCatalogueItemProvider {
             "slack" => Ok(Self::Slack),
             "linear" => Ok(Self::Linear),
             "attio" => Ok(Self::Attio),
+            "hubspot" => Ok(Self::Hubspot),
+            "pylon" => Ok(Self::Pylon),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -62,6 +68,8 @@ impl fmt::Display for DetectIntegrationsResponseCatalogueItemProvider {
             Self::Slack => write!(f, "slack"),
             Self::Linear => write!(f, "linear"),
             Self::Attio => write!(f, "attio"),
+            Self::Hubspot => write!(f, "hubspot"),
+            Self::Pylon => write!(f, "pylon"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
