@@ -72233,7 +72233,7 @@
           }
         }
       },
-      "ErrorResponse_1b5a3bcf": {
+      "ErrorResponse_d6fb8d49": {
         "description": "Request conflicts with current state",
         "content": {
           "application/json": {
@@ -72246,14 +72246,14 @@
                       "const": true
                     },
                     "code": {
-                      "const": "TIERS_MANAGED_BY_ATTIO"
+                      "const": "TIERS_MANAGED_BY_CRM"
                     },
                     "status": {
                       "const": 409
                     },
                     "message": {
                       "type": "string",
-                      "default": "Tiers are managed in Attio."
+                      "default": "Tiers are managed in your CRM."
                     },
                     "data": {}
                   },
@@ -72272,7 +72272,7 @@
           }
         }
       },
-      "ErrorResponse_9099cac6": {
+      "ErrorResponse_e390c6ae": {
         "description": "Request conflicts with current state",
         "content": {
           "application/json": {
@@ -72310,14 +72310,14 @@
                       "const": true
                     },
                     "code": {
-                      "const": "TIERS_MANAGED_BY_ATTIO"
+                      "const": "TIERS_MANAGED_BY_CRM"
                     },
                     "status": {
                       "const": 409
                     },
                     "message": {
                       "type": "string",
-                      "default": "Tiers are managed in Attio."
+                      "default": "Tiers are managed in your CRM."
                     },
                     "data": {}
                   },
@@ -89403,7 +89403,7 @@
             "$ref": "#/components/responses/ErrorResponse_158b2372"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_1b5a3bcf"
+            "$ref": "#/components/responses/ErrorResponse_d6fb8d49"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -89645,7 +89645,7 @@
             "$ref": "#/components/responses/ErrorResponse_158b2372"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_1b5a3bcf"
+            "$ref": "#/components/responses/ErrorResponse_d6fb8d49"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -89755,7 +89755,7 @@
             "$ref": "#/components/responses/ErrorResponse_aacd3110"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_9099cac6"
+            "$ref": "#/components/responses/ErrorResponse_e390c6ae"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -89893,7 +89893,7 @@
             "$ref": "#/components/responses/ErrorResponse_d1adf7e2"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_1b5a3bcf"
+            "$ref": "#/components/responses/ErrorResponse_d6fb8d49"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
@@ -90017,7 +90017,7 @@
             "$ref": "#/components/responses/ErrorResponse_d1adf7e2"
           },
           "409": {
-            "$ref": "#/components/responses/ErrorResponse_9099cac6"
+            "$ref": "#/components/responses/ErrorResponse_e390c6ae"
           },
           "503": {
             "$ref": "#/components/responses/ErrorResponse_b7d254f6"
