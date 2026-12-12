@@ -1967,6 +1967,22 @@
       }
     },
     {
+      "id": "hubspot_installation",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/integrations.hubspotInstallation",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"enabledByUserId\": \"enabledByUserId\",\n  \"externalAccountId\": \"externalAccountId\",\n  \"id\": \"id\",\n  \"organizationId\": \"organizationId\",\n  \"provider\": \"github\",\n  \"providerMetadata\": {\n    \"provider\": \"opentelemetry\",\n    \"name\": \"name\",\n    \"installationUrl\": \"installationUrl\"\n  },\n  \"status\": \"connected\",\n  \"statusReason\": \"provider_suspended\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1\n}"
+      }
+    },
+    {
       "id": "slack_installation",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/integrations.slackInstallation",
@@ -6479,6 +6495,23 @@
       "id": "attio_installation_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/integrations.attioInstallation",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "hubspot_installation_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/integrations.hubspotInstallation",
       "params": {
         "workspace": "workspaceSlug"
       },

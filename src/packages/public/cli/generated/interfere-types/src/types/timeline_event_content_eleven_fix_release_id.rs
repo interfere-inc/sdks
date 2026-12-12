@@ -7,8 +7,8 @@ pub struct TimelineEventContentElevenFixReleaseId {
     #[serde(default)]
     pub version: String,
     #[serde(rename = "fixReleaseId")]
-    #[serde(default)]
-    pub fix_release_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix_release_id: Option<String>,
     #[serde(rename = "recurredOnReleaseId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recurred_on_release_id: Option<String>,
@@ -64,11 +64,10 @@ impl TimelineEventContentElevenFixReleaseIdBuilder {
     /// Consumes the builder and constructs a [`TimelineEventContentElevenFixReleaseId`].
     /// This method will fail if any of the following fields are not set:
     /// - [`version`](TimelineEventContentElevenFixReleaseIdBuilder::version)
-    /// - [`fix_release_id`](TimelineEventContentElevenFixReleaseIdBuilder::fix_release_id)
     pub fn build(self) -> Result<TimelineEventContentElevenFixReleaseId, BuildError> {
         Ok(TimelineEventContentElevenFixReleaseId {
             version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
-            fix_release_id: self.fix_release_id.ok_or_else(|| BuildError::missing_field("fix_release_id"))?,
+            fix_release_id: self.fix_release_id,
             recurred_on_release_id: self.recurred_on_release_id,
             finding_id: self.finding_id,
             recurrence: self.recurrence,

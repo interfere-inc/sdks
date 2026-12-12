@@ -1551,6 +1551,11 @@ async fn wire_attio_installation() {
 }
 
 #[tokio::test]
+async fn wire_hubspot_installation() {
+    run_case("hubspot_installation").await;
+}
+
+#[tokio::test]
 async fn wire_slack_installation() {
     run_case("slack_installation").await;
 }
@@ -2688,6 +2693,11 @@ async fn wire_repositories_error() {
 #[tokio::test]
 async fn wire_attio_installation_error() {
     run_case("attio_installation_error").await;
+}
+
+#[tokio::test]
+async fn wire_hubspot_installation_error() {
+    run_case("hubspot_installation_error").await;
 }
 
 #[tokio::test]

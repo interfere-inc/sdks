@@ -56,7 +56,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &GetIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsByIdResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -119,7 +119,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &CloudflareInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsCloudflareInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -320,7 +320,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &GheCloudInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsGheCloudInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -386,7 +386,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &GheServerInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsGheServerInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -452,7 +452,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &GithubInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsGithubInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -653,7 +653,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &InstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -857,7 +857,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &AttioInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsAttioInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -874,6 +874,72 @@ impl IntegrationsClient {
                 Method::POST,
                 &format!(
                     "v3/workspaces/{}/queries/integrations.attioInstallation",
+                    workspace
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Legacy alias for connections.hubspotInstallation. Read the HubSpot installation and its configured tier property for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .integrations
+    ///         .hubspot_installation(
+    ///             &"workspaceSlug".to_string(),
+    ///             &HubspotInstallationIntegrationsRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn hubspot_installation(
+        &self,
+        workspace: &str,
+        request: &HubspotInstallationIntegrationsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/queries/integrations.hubspotInstallation",
                     workspace
                 ),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
@@ -923,7 +989,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &SlackInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsSlackInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
@@ -989,7 +1055,7 @@ impl IntegrationsClient {
         workspace: &str,
         request: &VercelInstallationIntegrationsRequest,
         options: Option<RequestOptions>,
-    ) -> Result<Option<QueryIntegrationsVercelInstallationResponse>, ApiError> {
+    ) -> Result<Option<ConnectionOrNull>, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])

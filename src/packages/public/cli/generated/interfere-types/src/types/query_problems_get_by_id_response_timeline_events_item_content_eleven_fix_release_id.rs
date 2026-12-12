@@ -7,8 +7,8 @@ pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixRelease
     #[serde(default)]
     pub version: String,
     #[serde(rename = "fixReleaseId")]
-    #[serde(default)]
-    pub fix_release_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix_release_id: Option<String>,
     #[serde(rename = "recurredOnReleaseId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recurred_on_release_id: Option<String>,
@@ -64,11 +64,10 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixReleaseIdBuil
     /// Consumes the builder and constructs a [`QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixReleaseId`].
     /// This method will fail if any of the following fields are not set:
     /// - [`version`](QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixReleaseIdBuilder::version)
-    /// - [`fix_release_id`](QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixReleaseIdBuilder::fix_release_id)
     pub fn build(self) -> Result<QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixReleaseId, BuildError> {
         Ok(QueryProblemsGetByIdResponseTimelineEventsItemContentElevenFixReleaseId {
             version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
-            fix_release_id: self.fix_release_id.ok_or_else(|| BuildError::missing_field("fix_release_id"))?,
+            fix_release_id: self.fix_release_id,
             recurred_on_release_id: self.recurred_on_release_id,
             finding_id: self.finding_id,
             recurrence: self.recurrence,
