@@ -1221,13 +1221,28 @@ async fn wire_destroy() {
 }
 
 #[tokio::test]
+async fn wire_disable_auto_topup() {
+    run_case("disable_auto_topup").await;
+}
+
+#[tokio::test]
 async fn wire_remove_proxy_domain() {
     run_case("remove_proxy_domain").await;
 }
 
 #[tokio::test]
+async fn wire_set_auto_topup() {
+    run_case("set_auto_topup").await;
+}
+
+#[tokio::test]
 async fn wire_set_enterprise_connection_active() {
     run_case("set_enterprise_connection_active").await;
+}
+
+#[tokio::test]
+async fn wire_set_spend_cap() {
+    run_case("set_spend_cap").await;
 }
 
 #[tokio::test]
@@ -2346,13 +2361,28 @@ async fn wire_destroy_error() {
 }
 
 #[tokio::test]
+async fn wire_disable_auto_topup_error() {
+    run_case("disable_auto_topup_error").await;
+}
+
+#[tokio::test]
 async fn wire_remove_proxy_domain_error() {
     run_case("remove_proxy_domain_error").await;
 }
 
 #[tokio::test]
+async fn wire_set_auto_topup_error() {
+    run_case("set_auto_topup_error").await;
+}
+
+#[tokio::test]
 async fn wire_set_enterprise_connection_active_error() {
     run_case("set_enterprise_connection_active_error").await;
+}
+
+#[tokio::test]
+async fn wire_set_spend_cap_error() {
+    run_case("set_spend_cap_error").await;
 }
 
 #[tokio::test]

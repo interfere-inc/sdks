@@ -726,6 +726,22 @@
       }
     },
     {
+      "id": "disable_auto_topup",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.disableAutoTopup",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
       "id": "remove_proxy_domain",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/workspaces.removeProxyDomain",
@@ -735,6 +751,27 @@
       "body": {
         "args": {
           "name": "name"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
+      "id": "set_auto_topup",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.setAutoTopup",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "thresholdDollars": 1,
+          "topupDollars": 1
         }
       },
       "queryMatchers": [],
@@ -756,6 +793,27 @@
         "args": {
           "active": true,
           "id": "id"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
+      "id": "set_spend_cap",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.setSpendCap",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "capUnit": "credits",
+          "capAmount": null
         }
       },
       "queryMatchers": [],
@@ -5128,6 +5186,23 @@
       "expectError": true
     },
     {
+      "id": "disable_auto_topup_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.disableAutoTopup",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "remove_proxy_domain_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/workspaces.removeProxyDomain",
@@ -5137,6 +5212,28 @@
       "body": {
         "args": {
           "name": "name"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "set_auto_topup_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.setAutoTopup",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "thresholdDollars": 1,
+          "topupDollars": 1
         }
       },
       "queryMatchers": [],
@@ -5159,6 +5256,28 @@
         "args": {
           "active": true,
           "id": "id"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "set_spend_cap_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.setSpendCap",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "capUnit": "credits",
+          "capAmount": null
         }
       },
       "queryMatchers": [],

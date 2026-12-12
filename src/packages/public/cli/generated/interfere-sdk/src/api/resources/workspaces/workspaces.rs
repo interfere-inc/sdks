@@ -458,6 +458,73 @@ impl WorkspacesClient {
             .await
     }
 
+    /// Turn off credit auto top-up for the workspace. Hyperline stops buying credits automatically and the earlier low-balance threshold is restored. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workspaces
+    ///         .disable_auto_topup(
+    ///             &"workspaceSlug".to_string(),
+    ///             &DisableAutoTopupWorkspacesRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn disable_auto_topup(
+        &self,
+        workspace: &str,
+        request: &DisableAutoTopupWorkspacesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MutationWorkspacesDisableAutoTopupResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/actions/workspaces.disableAutoTopup",
+                    workspace
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Remove a tracking proxy domain. This can affect telemetry sent through that hostname. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
@@ -519,6 +586,77 @@ impl WorkspacesClient {
                 Method::POST,
                 &format!(
                     "v3/workspaces/{}/actions/workspaces.removeProxyDomain",
+                    workspace
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Turn on credit auto top-up, or change its amounts: buy topupDollars of credits whenever the balance falls below thresholdDollars. Needs a paid self-serve plan with a card; one top-up must lift the balance back above the threshold. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workspaces
+    ///         .set_auto_topup(
+    ///             &"workspaceSlug".to_string(),
+    ///             &SetAutoTopupWorkspacesRequest {
+    ///                 args: SetAutoTopupWorkspacesRequestArgs {
+    ///                     threshold_dollars: 1,
+    ///                     topup_dollars: 1,
+    ///                     ..Default::default()
+    ///                 },
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn set_auto_topup(
+        &self,
+        workspace: &str,
+        request: &SetAutoTopupWorkspacesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MutationWorkspacesSetAutoTopupResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/actions/workspaces.setAutoTopup",
                     workspace
                 ),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
@@ -592,6 +730,73 @@ impl WorkspacesClient {
                     "v3/workspaces/{}/actions/workspaces.setEnterpriseConnectionActive",
                     workspace
                 ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Set or remove the workspace's monthly credit spend limit. Self-serve plans cap in dollars; committed terms cap in credits at or above the committed amount. A null capAmount removes the limit. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workspaces
+    ///         .set_spend_cap(
+    ///             &"workspaceSlug".to_string(),
+    ///             &SetSpendCapWorkspacesRequest {
+    ///                 args: SetSpendCapWorkspacesRequestArgs {
+    ///                     cap_unit: SetSpendCapWorkspacesRequestArgsCapUnit::Credits,
+    ///                     cap_amount: None,
+    ///                 },
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn set_spend_cap(
+        &self,
+        workspace: &str,
+        request: &SetSpendCapWorkspacesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MutationWorkspacesSetSpendCapResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v3/workspaces/{}/actions/workspaces.setSpendCap", workspace),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,

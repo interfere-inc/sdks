@@ -2536,6 +2536,17 @@ Delete the workspace. This is a destructive administrative operation; verify the
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere workspaces disable-auto-topup`
+
+Turn off credit auto top-up for the workspace. Hyperline stops buying credits automatically and the earlier low-balance threshold is restored. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/workspaces.disableAutoTopup`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere workspaces lookup-network-asn`
 
 Ensures an ASN catalog record exists and schedules a registry lookup. Metadata is delivered through Zero.
@@ -2621,11 +2632,33 @@ Replaces the networks allowed to reach the workspace dashboard and API, and reco
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere workspaces set-auto-topup`
+
+Turn on credit auto top-up, or change its amounts: buy topupDollars of credits whenever the balance falls below thresholdDollars. Needs a paid self-serve plan with a card; one top-up must lift the balance back above the threshold. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/workspaces.setAutoTopup`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere workspaces set-enterprise-connection-active`
 
 Enable or disable an enterprise authentication connection. This changes how members can sign in. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/workspaces.setEnterpriseConnectionActive`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere workspaces set-spend-cap`
+
+Set or remove the workspace's monthly credit spend limit. Self-serve plans cap in dollars; committed terms cap in credits at or above the committed amount. A null capAmount removes the limit. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/workspaces.setSpendCap`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
