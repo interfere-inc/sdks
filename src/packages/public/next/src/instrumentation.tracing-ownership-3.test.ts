@@ -162,6 +162,11 @@ beforeEach(() => {
 afterEach(async () => {
   Object.assign(console, originalConsole);
 
+  Reflect.deleteProperty(
+    globalThis,
+    Symbol.for("@interfere/server-core/host-export"),
+  );
+
   const { uninstallGlobalHandlers } =
     await import("./internal/server/capture/global-handlers.js");
 
@@ -266,14 +271,14 @@ describe("tracing ownership", () => {
       });
   }
 
-  test("application mode delivers an error raised inside a host span to Interfere when the host exports nowhere", async () => {
+  test("an application-owned provider without interfereSpanProcessors() still gets errors raised inside its span delivered to Interfere", async () => {
     const host = hostOwnsOpenTelemetry();
 
     const bodies = await recordingCollector();
 
     const mod = await load();
 
-    await mod.register({ ...quiet, tracing: "application" });
+    await mod.register(quiet);
 
     const hostContext = await raiseInsideHostSpan(
       mod,
@@ -298,14 +303,16 @@ describe("tracing ownership", () => {
     });
   });
 
-  test('errors: "host" leaves an error raised inside a host span to the host exporter', async () => {
+  test("a host fed by interfereSpanProcessors() keeps an error raised inside its span on that span only", async () => {
     const host = hostOwnsOpenTelemetry();
 
     const bodies = await recordingCollector();
 
     const mod = await load();
 
-    await mod.register({ ...quiet, errors: "host", tracing: "application" });
+    expect(mod.interfereSpanProcessors()).toHaveLength(3);
+
+    await mod.register(quiet);
 
     await raiseInsideHostSpan(mod, "boom-for-the-host-exporter");
 

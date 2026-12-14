@@ -1,4 +1,3 @@
-import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { setInjectedConfiguration } from "@interfere/test-config/injected-configuration";
 /* oxlint-disable typescript/no-deprecated */
 import { mswServer } from "@interfere/test-config/msw-server";
@@ -150,7 +149,7 @@ function registrationWarnings() {
   return vi
     .mocked(console.warn)
     .mock.calls.filter(([message]) =>
-      String(message).includes("already registered"),
+      String(message).includes("interfereSpanProcessors()"),
     );
 }
 
@@ -169,9 +168,7 @@ test("a host that owns provider, propagator and context manager first keeps them
 
   const { register, flush, onRequestError } = await load();
 
-  await expect(
-    register({ ...options, tracing: "managed" }),
-  ).resolves.toBeUndefined();
+  await expect(register(options)).resolves.toBeUndefined();
 
   expect(registrationWarnings()).toHaveLength(1);
 
@@ -276,47 +273,42 @@ test("a guest SDK reading trace.getActiveSpan() inside an Interfere-managed span
   expect(requests.join("\n")).toContain(seen?.traceId);
 });
 
-test.each(["application", "auto", undefined] as const)(
-  "%s mode writes no global, warns nothing and records errors on the host's active span (N4)",
-  async (tracing) => {
-    const host = hostOwnsOpenTelemetry();
+test("a host provider registered first gets no Interfere global, one adoption message and errors on its active span (N4)", async () => {
+  const host = hostOwnsOpenTelemetry();
 
-    const loggerBefore = logs.getLoggerProvider();
+  const loggerBefore = logs.getLoggerProvider();
 
-    const { register, flush, onRequestError } = await load();
+  const { register, flush, onRequestError } = await load();
 
-    await register(omitUndefined({ ...options, tracing }));
+  await register(options);
 
-    expect(registrationWarnings()).toHaveLength(0);
+  expect(registrationWarnings()).toHaveLength(1);
 
-    expect(logs.getLoggerProvider()).toBe(loggerBefore);
+  expect(logs.getLoggerProvider()).toBe(loggerBefore);
 
-    expect(propagation.fields()).toStrictEqual(host.fields);
+  expect(propagation.fields()).toStrictEqual(host.fields);
 
-    await trace
-      .getTracer("host")
-      .startActiveSpan("host-render", async (span) => {
-        await onRequestError(
-          new Error("boom-in-host-span"),
-          { method: "GET", path: "/" },
-          REQUEST_CONTEXT,
-        );
+  await trace.getTracer("host").startActiveSpan("host-render", async (span) => {
+    await onRequestError(
+      new Error("boom-in-host-span"),
+      { method: "GET", path: "/" },
+      REQUEST_CONTEXT,
+    );
 
-        span.end();
-      });
+    span.end();
+  });
 
-    await flush();
+  await flush();
 
-    const hostRender = host.exporter
-      .getFinishedSpans()
-      .find((span) => span.name === "host-render");
+  const hostRender = host.exporter
+    .getFinishedSpans()
+    .find((span) => span.name === "host-render");
 
-    expect(
-      hostRender?.events.some(
-        (event) =>
-          event.name === "exception" &&
-          event.attributes?.["exception.message"] === "boom-in-host-span",
-      ),
-    ).toBe(true);
-  },
-);
+  expect(
+    hostRender?.events.some(
+      (event) =>
+        event.name === "exception" &&
+        event.attributes?.["exception.message"] === "boom-in-host-span",
+    ),
+  ).toBe(true);
+});

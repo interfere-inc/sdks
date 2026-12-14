@@ -122,20 +122,13 @@ afterAll(async () => {
 });
 
 test.each<{
-  tracing: "auto" | "managed" | undefined;
   ignoreUrls: RegExp[] | undefined;
-}>([
-  { tracing: undefined, ignoreUrls: undefined },
-  { tracing: "auto", ignoreUrls: [/\/custom$/u] },
-  { tracing: "managed", ignoreUrls: undefined },
-])(
-  "tracing $tracing routes each signal and excludes its own requests with ignores $ignoreUrls",
-  async ({ tracing, ignoreUrls }) => {
+}>([{ ignoreUrls: undefined }, { ignoreUrls: [/\/custom$/u] }])(
+  "routes each signal and excludes its own requests with ignores $ignoreUrls",
+  async ({ ignoreUrls }) => {
     expect.assertions(12);
 
-    await register(
-      omitUndefined({ consoleBridge: false, ignoreUrls, tracing }),
-    );
+    await register(omitUndefined({ consoleBridge: false, ignoreUrls }));
 
     const tracerProvider = sdkTracerProvider.parse(
       registerProvider.mock.calls[0]?.[0],

@@ -1,6 +1,10 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { receiver } from "@interfere/test-utils/vitest/telemetry-receiver";
-import { exceptions, exportedSpans } from "@interfere/test-utils/vitest/otlp";
+import {
+  attribute,
+  exceptions,
+  exportedSpans,
+} from "@interfere/test-utils/vitest/otlp";
 import { EXCEPTION_DELIVERY_ATTRIBUTE } from "@interfere/types/sdk/exception-delivery";
 
 import { context, logs, metrics, propagation, trace } from "@opentelemetry/api";
@@ -16,6 +20,7 @@ import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@interfere/server-core/otel/sdk/trace/processing";
+import type { SpanProcessor } from "@interfere/server-core/otel/sdk/trace/processing";
 import { TracerProvider } from "@interfere/server-core/otel/sdk/trace/provider";
 import { setImmediate } from "node:timers/promises";
 import {
@@ -41,6 +46,8 @@ let register: (typeof import("./register"))["register"];
 
 let captureError: (typeof import("./capture"))["captureError"];
 
+let interfereSpanProcessors: (typeof import("./span-processors"))["interfereSpanProcessors"];
+
 let registerProvider: MockInstance<typeof trace.setGlobalTracerProvider>;
 
 let registerLogger: MockInstance<typeof logs.setGlobalLoggerProvider>;
@@ -61,6 +68,8 @@ async function load() {
   ({ register } = await import("./register"));
 
   ({ captureError } = await import("./capture"));
+
+  ({ interfereSpanProcessors } = await import("./span-processors"));
 }
 
 beforeAll(async () => {
@@ -115,6 +124,11 @@ afterEach(async () => {
 
   propagation.disable();
 
+  Reflect.deleteProperty(
+    globalThis,
+    Symbol.for("@interfere/server-core/host-export"),
+  );
+
   vi.unstubAllEnvs();
 });
 
@@ -124,11 +138,11 @@ afterAll(async () => {
   vi.restoreAllMocks();
 });
 
-function hostOwnsOpenTelemetry() {
+function hostOwnsOpenTelemetry(processors: SpanProcessor[] = []) {
   const exporter = new InMemorySpanExporter();
 
   const provider = new TracerProvider({
-    spanProcessors: [new SimpleSpanProcessor({ exporter })],
+    spanProcessors: [...processors, new SimpleSpanProcessor({ exporter })],
   });
 
   expect(trace.setGlobalTracerProvider(provider)).toBe(true);
@@ -151,112 +165,90 @@ function expectNoGlobalWrites() {
   expect(registerInstrumentation).not.toHaveBeenCalled();
 }
 
-test.each([
-  {
-    tracing: undefined,
-    warnings: [
-      [
-        expect.stringContaining(
-          "[interfere] Adopted the OpenTelemetry tracer provider",
-        ),
-      ],
-    ],
-  },
-  {
-    tracing: "auto",
-    warnings: [
-      [
-        expect.stringContaining(
-          "[interfere] Adopted the OpenTelemetry tracer provider",
-        ),
-      ],
-    ],
-  },
-  { tracing: "application", warnings: [] },
-] as const)(
-  "tracing $tracing adopts the host provider and delivers captured errors through an isolated provider",
-  async ({ tracing, warnings }) => {
-    const host = hostOwnsOpenTelemetry();
-    const loggerBefore = logs.getLoggerProvider();
-
-    await register(omitUndefined({ consoleBridge: false, tracing }));
-
-    await register(omitUndefined({ consoleBridge: false, tracing }));
-
-    expectNoGlobalWrites();
-
-    expect(propagation.fields()).toStrictEqual(host.fields);
-    expect(logs.getLoggerProvider()).toBe(loggerBefore);
-    expect(warn.mock.calls).toStrictEqual(warnings);
-
-    const { runtime } = await import("./runtime");
-
-    expect(runtime.mode).toBe("application");
-
-    const hostContext = host.provider
-      .getTracer("host")
-      .startActiveSpan("host-request", (span) => {
-        captureError(new Error("boom-in-host"));
-
-        span.end();
-
-        return span.spanContext();
-      });
-
-    captureError(new Error("boom-outside"));
-
-    expect(
-      host.exporter
-        .getFinishedSpans()
-        .find((span) => span.name === "host-request")
-        ?.events.map((event) => event.attributes?.["exception.message"]),
-    ).toStrictEqual(["boom-in-host"]);
-
-    await expect
-      .poll(() => exceptions(collector.requests, "boom-outside"), {
-        timeout: 5000,
-      })
-      .toHaveLength(1);
-
-    const [outside] = exceptions(collector.requests, "boom-outside");
-
-    expect(outside?.parentSpanId).toBeUndefined();
-    expect(outside?.traceId).not.toBe(hostContext.traceId);
-
-    await expect
-      .poll(() => exceptions(collector.requests, "boom-in-host"), {
-        timeout: 5000,
-      })
-      .toHaveLength(1);
-
-    const [inside] = exceptions(collector.requests, "boom-in-host");
-
-    expect(inside?.traceId).not.toBe(hostContext.traceId);
-
-    expect(inside?.links).toMatchObject([
-      { traceId: hostContext.traceId, spanId: hostContext.spanId },
-    ]);
-
-    expect(
-      host.exporter.getFinishedSpans()[0]?.events[0]?.attributes,
-    ).toHaveProperty(EXCEPTION_DELIVERY_ATTRIBUTE, "interfere");
-
-    expect(
-      exportedSpans(collector.requests).map((span) => span.name),
-    ).not.toContain("host-request");
-  },
-);
-
-test('application mode with errors: "host" keeps the recording host span as the only copy', async () => {
+test("a host provider without interfereSpanProcessors() is adopted with one message and captured errors reach Interfere through an isolated provider", async () => {
   const host = hostOwnsOpenTelemetry();
+  const loggerBefore = logs.getLoggerProvider();
 
-  await register({
-    consoleBridge: false,
-    errors: "host",
-    tracing: "application",
-  });
+  await register({ consoleBridge: false });
+
+  await register({ consoleBridge: false });
 
   expectNoGlobalWrites();
+
+  expect(propagation.fields()).toStrictEqual(host.fields);
+  expect(logs.getLoggerProvider()).toBe(loggerBefore);
+
+  expect(warn.mock.calls).toStrictEqual([
+    [expect.stringContaining("add ...interfereSpanProcessors()")],
+  ]);
+
+  const { runtime } = await import("./runtime");
+
+  expect(runtime.ownsTracing).toBe(false);
+
+  const hostContext = host.provider
+    .getTracer("host")
+    .startActiveSpan("host-request", (span) => {
+      captureError(new Error("boom-in-host"));
+
+      span.end();
+
+      return span.spanContext();
+    });
+
+  captureError(new Error("boom-outside"));
+
+  expect(
+    host.exporter
+      .getFinishedSpans()
+      .find((span) => span.name === "host-request")
+      ?.events.map((event) => event.attributes?.["exception.message"]),
+  ).toStrictEqual(["boom-in-host"]);
+
+  await expect
+    .poll(() => exceptions(collector.requests, "boom-outside"), {
+      timeout: 5000,
+    })
+    .toHaveLength(1);
+
+  const [outside] = exceptions(collector.requests, "boom-outside");
+
+  expect(outside?.parentSpanId).toBeUndefined();
+  expect(outside?.traceId).not.toBe(hostContext.traceId);
+
+  await expect
+    .poll(() => exceptions(collector.requests, "boom-in-host"), {
+      timeout: 5000,
+    })
+    .toHaveLength(1);
+
+  const [inside] = exceptions(collector.requests, "boom-in-host");
+
+  expect(inside?.traceId).not.toBe(hostContext.traceId);
+
+  expect(inside?.links).toMatchObject([
+    { traceId: hostContext.traceId, spanId: hostContext.spanId },
+  ]);
+
+  expect(
+    host.exporter.getFinishedSpans()[0]?.events[0]?.attributes,
+  ).toHaveProperty(EXCEPTION_DELIVERY_ATTRIBUTE, "interfere");
+
+  expect(
+    exportedSpans(collector.requests).map((span) => span.name),
+  ).not.toContain("host-request");
+});
+
+test("a host provider fed by interfereSpanProcessors() carries every captured error on its own spans with Interfere's release", async () => {
+  expect.hasAssertions();
+
+  const host = hostOwnsOpenTelemetry(interfereSpanProcessors());
+
+  await register({ consoleBridge: false });
+
+  expectNoGlobalWrites();
+
+  expect(warn).not.toHaveBeenCalled();
 
   host.provider.getTracer("host").startActiveSpan("host-request", (span) => {
     captureError(new Error("host-only"));
@@ -266,48 +258,47 @@ test('application mode with errors: "host" keeps the recording host span as the 
 
   captureError(new Error("outside-host"));
 
-  await expect
-    .poll(() => exceptions(collector.requests, "outside-host"), {
-      timeout: 5000,
-    })
-    .toHaveLength(1);
+  const hostSpans = host.exporter.getFinishedSpans();
 
-  expect(exceptions(collector.requests, "host-only")).toStrictEqual([]);
-
-  const event = host.exporter.getFinishedSpans()[0]?.events[0];
+  const event = hostSpans.find((span) => span.name === "host-request")
+    ?.events[0];
 
   expect(event?.attributes).toHaveProperty("exception.message", "host-only");
   expect(event?.attributes).not.toHaveProperty(EXCEPTION_DELIVERY_ATTRIBUTE);
-});
-
-test("managed mode next to a registered provider warns once naming application mode and captures through an isolated provider", async () => {
-  vi.stubEnv("OTEL_TRACES_SAMPLER", "always_off");
-
-  const host = hostOwnsOpenTelemetry();
-
-  await register({ consoleBridge: false, tracing: "managed" });
-
-  expectNoGlobalWrites();
-
-  expect(warn.mock.calls).toStrictEqual([
-    [expect.stringContaining('register({ tracing: "application" })')],
-  ]);
-
-  host.provider.getTracer("host").startActiveSpan("host-request", (span) => {
-    captureError(new Error("boom-under-foreign"));
-
-    span.end();
-  });
 
   expect(
-    host.exporter.getFinishedSpans().flatMap((span) => span.events),
-  ).toStrictEqual([]);
+    hostSpans.flatMap((span) =>
+      span.events.map((item) => item.attributes?.["exception.message"]),
+    ),
+  ).toContain("outside-host");
+
+  expect(
+    hostSpans.flatMap((span) => Object.keys(span.resource.attributes)),
+  ).not.toContain("release.slug");
+
+  await host.provider.forceFlush();
 
   await expect
-    .poll(() => exceptions(collector.requests, "boom-under-foreign"), {
-      timeout: 5000,
-    })
-    .toHaveLength(1);
+    .poll(
+      () =>
+        ["host-only", "outside-host"].flatMap((message) =>
+          exceptions(collector.requests, message).map((delivered) => ({
+            links: delivered.links,
+            release: String(
+              attribute(delivered.resource, "release.slug"),
+            ).startsWith("rel_"),
+            sdk: attribute(delivered.resource, "interfere.sdk.name"),
+          })),
+        ),
+      { timeout: 5000 },
+    )
+    .toStrictEqual(
+      Array.from({ length: 2 }, () => ({
+        links: [],
+        release: true,
+        sdk: "@interfere/vite",
+      })),
+    );
 });
 
 test.each([
@@ -341,15 +332,15 @@ test.each([
 
     logs.setGlobalLoggerProvider(hostLogger);
 
+    trace.setGlobalTracerProvider(new TracerProvider());
+
     registerLogger.mockClear();
 
     try {
       const methods = ["debug", "log", "info", "warn", "error"] as const;
       const originals = { ...console };
 
-      await register(
-        omitUndefined({ tracing: "application" as const, consoleBridge }),
-      );
+      await register(omitUndefined({ consoleBridge }));
 
       for (const method of methods) {
         expect(console[method] !== originals[method]).toBe(

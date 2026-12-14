@@ -43,45 +43,45 @@ afterEach(async () => {
 });
 
 test.each([
-  ["managed", undefined],
-  ["managed", true],
-  ["managed", false],
-  ["application", undefined],
-  ["application", false],
-] as const)(
-  "%s Edge capture respects clientIp=%s",
-  async (tracing, clientIp) => {
-    const { register, onRequestError } =
-      await import("./instrumentation.edge.js");
+  ["Interfere-owned", undefined],
+  ["Interfere-owned", true],
+  ["Interfere-owned", false],
+  ["application-owned", undefined],
+  ["application-owned", false],
+] as const)("%s Edge capture respects clientIp=%s", async (owner, clientIp) => {
+  if (owner === "application-owned") {
+    trace.setGlobalTracerProvider(new TracerProvider());
+  }
 
-    await register({
-      tracing,
-      privacy: clientIp === undefined ? {} : { clientIp },
-    });
+  const { register, onRequestError } =
+    await import("./instrumentation.edge.js");
 
-    await onRequestError(
-      new Error("edge request failed"),
-      {
-        method: "GET",
-        path: "/orders",
-        headers: {
-          "x-forwarded-for": "203.0.113.7, 10.0.0.1",
-          "x-forwarded-host": "app.example.com",
-          authorization: "secret-credential",
-        },
+  await register({
+    privacy: clientIp === undefined ? {} : { clientIp },
+  });
+
+  await onRequestError(
+    new Error("edge request failed"),
+    {
+      method: "GET",
+      path: "/orders",
+      headers: {
+        "x-forwarded-for": "203.0.113.7, 10.0.0.1",
+        "x-forwarded-host": "app.example.com",
+        authorization: "secret-credential",
       },
-      { routePath: "/orders", routeType: "route", routerKind: "App Router" },
-    );
+    },
+    { routePath: "/orders", routeType: "route", routerKind: "App Router" },
+  );
 
-    await delivered();
+  await delivered();
 
-    expect(requests).toHaveLength(1);
+  expect(requests).toHaveLength(1);
 
-    const body = await requests[0]?.text();
+  const body = await requests[0]?.text();
 
-    expect(body).toContain("edge request failed");
-    expect(body).toContain("app.example.com");
-    expect(body).not.toContain("secret-credential");
-    expect(body?.includes("203.0.113.7, 10.0.0.1")).toBe(clientIp !== false);
-  },
-);
+  expect(body).toContain("edge request failed");
+  expect(body).toContain("app.example.com");
+  expect(body).not.toContain("secret-credential");
+  expect(body?.includes("203.0.113.7, 10.0.0.1")).toBe(clientIp !== false);
+});

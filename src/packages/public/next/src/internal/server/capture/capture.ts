@@ -16,8 +16,6 @@ import { flushServerTelemetry } from "../exporters/server-flush.js";
 import type { CaptureErrorContext, OnRequestErrorContext } from "../types.js";
 import { runtime } from "../runtime.js";
 
-export type ErrorDelivery = CapturePolicy["errors"];
-
 export function setIsolatedCaptureProvider(
   provider: TracerProvider,
   options: CapturePolicy,

@@ -2,7 +2,7 @@ import { onRequestError, register } from "../../src/instrumentation.edge.js";
 
 Object.assign(globalThis, {
   async qualify() {
-    await register({ tracing: "application" });
+    await register();
 
     await onRequestError(
       new Error("isolated-edge-export"),

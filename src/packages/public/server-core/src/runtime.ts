@@ -2,7 +2,6 @@ import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { isNonErrorException, toExceptions } from "@interfere/types/sdk/errors";
 import type { NonErrorException } from "@interfere/types/sdk/errors";
 import type { ErrorMechanism } from "@interfere/types/sdk/plugins/payload/errors";
-import type { TracingOwnership } from "@interfere/types/sdk/remote-config/tracing-ownership";
 import {
   EXCEPTION_DELIVERY,
   EXCEPTION_DELIVERY_ATTRIBUTE,
@@ -20,11 +19,18 @@ import {
   isSpanContextValid,
   trace,
 } from "@opentelemetry/api";
-import type { Attributes, TracerProvider } from "@opentelemetry/api";
+import type {
+  Attributes,
+  Context,
+  Link,
+  Span,
+  TracerProvider,
+} from "@opentelemetry/api";
 
 import { getNumberFromEnv } from "@opentelemetry/core";
 
 import { contain, containAsync } from "./contain.js";
+import { hostExportsToInterfere } from "./host-export.js";
 import {
   CAPTURE_KIND_ATTRIBUTE,
   configuredSampler,
@@ -57,15 +63,12 @@ export function configuredTraceOptions(defaultValueLengthLimit?: number) {
 }
 
 export interface CapturePolicy {
-  errors: "host" | "interfere";
-  recordOnHostSpan: boolean;
   urlRedaction: UrlRedactionPolicy;
   /** Capture forwarded client IPs by default; false omits them from exception events. */
   clientIp?: boolean;
 }
 
 export interface ServerPipeline {
-  mode: TracingOwnership;
   provider: TracerProvider;
   isolated: boolean;
   capture: CapturePolicy;
@@ -89,8 +92,6 @@ export class ServerRuntime {
   private pipeline: ServerPipeline | null = null;
   private isolatedProvider: TracerProvider | null = null;
   private policy: CapturePolicy = {
-    errors: "interfere",
-    recordOnHostSpan: true,
     urlRedaction: resolveUrlRedaction(),
   };
 
@@ -98,8 +99,9 @@ export class ServerRuntime {
     this.name = name;
   }
 
-  get mode() {
-    return (this.pipeline?.mode ?? "managed") satisfies TracingOwnership;
+  /** Whether Interfere owns the process's tracer provider rather than an application-owned one. */
+  get ownsTracing() {
+    return this.isolatedProvider === null;
   }
 
   async register(start: () => Promise<ServerPipeline | null>) {
@@ -223,69 +225,83 @@ export class ServerRuntime {
         ATTRIBUTE_VALUE_LENGTH_LIMIT,
       );
 
-      const host = trace.getActiveSpan();
+      const active = trace.getActiveSpan();
 
-      const active =
-        this.isolatedProvider && !this.policy.recordOnHostSpan
-          ? undefined
-          : host;
+      const isolated = this.isolatedProvider;
+
+      const hostExport = isolated !== null && hostExportsToInterfere();
+
+      const separate = isolated !== null && !hostExport;
 
       const timestamp = Date.now();
 
-      const separate =
-        this.isolatedProvider !== null && this.policy.errors === "interfere";
+      const record = (span: Span, recorded: Attributes) => {
+        span.addEvent("exception", recorded, timestamp);
+
+        if (!mechanism.handled) {
+          span.setStatus({
+            code: SpanStatusCode.ERROR,
+            message: statusMessage,
+          });
+        }
+      };
 
       if (active && isExportedSpan(active)) {
-        active.addEvent(
-          "exception",
+        record(
+          active,
           separate
             ? {
                 ...attrs,
                 [EXCEPTION_DELIVERY_ATTRIBUTE]: EXCEPTION_DELIVERY.interfere,
               }
             : attrs,
-          timestamp,
         );
-
-        if (!mechanism.handled) {
-          active.setStatus({
-            code: SpanStatusCode.ERROR,
-            message: statusMessage,
-          });
-        }
 
         if (!separate) {
           return;
         }
       }
 
-      const tracer = (
-        this.isolatedProvider ?? trace.getTracerProvider()
-      ).getTracer(this.name);
+      const start = (
+        provider: TracerProvider,
+        links: Link[] | undefined,
+        parentContext: Context | undefined,
+      ) =>
+        provider.getTracer(this.name).startSpan(
+          exceptionSpanName(value),
+          omitUndefined({
+            attributes: { [CAPTURE_KIND_ATTRIBUTE]: "exception" },
+            kind: SpanKind.INTERNAL,
+            links,
+          }),
+          parentContext,
+        );
 
-      const parent = host?.spanContext();
+      if (isolated === null || hostExport) {
+        const span = start(trace.getTracerProvider(), undefined, undefined);
 
-      const span = tracer.startSpan(
-        exceptionSpanName(value),
-        omitUndefined({
-          attributes: { [CAPTURE_KIND_ATTRIBUTE]: "exception" },
-          kind: SpanKind.INTERNAL,
-          links:
-            this.isolatedProvider && parent && isSpanContextValid(parent)
-              ? [{ context: parent }]
-              : undefined,
-        }),
-        this.isolatedProvider ? ROOT_CONTEXT : undefined,
+        if (isolated === null || isExportedSpan(span)) {
+          record(span, attrs);
+
+          span.end();
+
+          return;
+        }
+
+        span.end();
+      }
+
+      const parent = active?.spanContext();
+
+      const span = start(
+        isolated,
+        parent && isSpanContextValid(parent)
+          ? [{ context: parent }]
+          : undefined,
+        ROOT_CONTEXT,
       );
 
-      span.addEvent("exception", attrs, timestamp);
-
-      if (!mechanism.handled) {
-        span.setStatus({
-          code: SpanStatusCode.ERROR,
-          message: statusMessage,
-        });
-      }
+      record(span, attrs);
 
       span.end();
     });

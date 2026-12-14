@@ -137,7 +137,6 @@ test.each([
     const { traceMeta } = await import("./request/trace");
 
     await register({
-      tracing: "managed",
       consoleBridge: false,
       propagateContextUrls: urls(target.url),
     });

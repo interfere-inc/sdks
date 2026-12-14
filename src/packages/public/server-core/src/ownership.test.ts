@@ -4,6 +4,8 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 await import("./ownership.js");
 
+await import("./host-export.js");
+
 beforeEach(() => {
   vi.resetModules();
 });
@@ -11,49 +13,52 @@ beforeEach(() => {
 afterEach(() => {
   trace.disable();
 
+  Reflect.deleteProperty(
+    globalThis,
+    Symbol.for("@interfere/server-core/host-export"),
+  );
+
   vi.unstubAllGlobals();
 
   vi.restoreAllMocks();
 });
 
-test("auto owns tracing only when no provider is registered and warns once on adoption", async () => {
-  const { resolveTracingMode } = await import("./ownership.js");
+test("interfere owns tracing only when no provider is registered and warns once on adoption", async () => {
+  const { interfereOwnsTracing } = await import("./ownership.js");
 
   const warn = vi.spyOn(console, "warn");
 
-  expect(resolveTracingMode(undefined)).toBe("managed");
-  expect(resolveTracingMode("auto")).toBe("managed");
+  expect(interfereOwnsTracing()).toBe(true);
   expect(warn).not.toHaveBeenCalled();
 
   const host = new TracerProvider();
 
   trace.setGlobalTracerProvider(host);
 
-  expect(resolveTracingMode(undefined)).toBe("application");
-  expect(resolveTracingMode("auto")).toBe("application");
-  expect(resolveTracingMode("managed")).toBe("managed");
+  expect(interfereOwnsTracing()).toBe(false);
+  expect(interfereOwnsTracing()).toBe(false);
 
   expect(warn.mock.calls).toStrictEqual([
-    [
-      expect.stringContaining(
-        "[interfere] Adopted the OpenTelemetry tracer provider",
-      ),
-    ],
+    [expect.stringContaining("add ...interfereSpanProcessors()")],
   ]);
 
   await host.shutdown();
 });
 
-test("explicit application tracing adopts a registered provider silently", async () => {
-  const { resolveTracingMode } = await import("./ownership.js");
+test("a provider fed by interfereSpanProcessors() is adopted silently", async () => {
+  const { interfereOwnsTracing } = await import("./ownership.js");
+
+  const { markHostExport } = await import("./host-export.js");
 
   const warn = vi.spyOn(console, "warn");
+
+  markHostExport();
 
   const host = new TracerProvider();
 
   trace.setGlobalTracerProvider(host);
 
-  expect(resolveTracingMode("application")).toBe("application");
+  expect(interfereOwnsTracing()).toBe(false);
   expect(warn).not.toHaveBeenCalled();
 
   await host.shutdown();

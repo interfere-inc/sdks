@@ -8,7 +8,6 @@ import {
   resolveUrlRedaction,
 } from "@interfere/types/sdk/url-redaction";
 import type { UrlRedactionOption } from "@interfere/types/sdk/url-redaction";
-import type { TracingOwnership } from "@interfere/types/sdk/remote-config/tracing-ownership";
 import {
   SeverityNumber,
   context,
@@ -66,14 +65,14 @@ import {
   httpServerMetricsProcessor,
   installHttpClientMetrics,
 } from "./http-metrics.js";
+import { bindHostMeter } from "./host-export.js";
 import {
   EXISTING_PROPAGATOR_WARNING,
-  EXISTING_PROVIDER_WARNING,
   datadogTracerActive,
+  interfereOwnsTracing,
   providerServiceName,
   registeredLoggerProvider,
   registeredTracerProvider,
-  resolveTracingMode,
 } from "./ownership.js";
 import {
   ATTRIBUTE_VALUE_LENGTH_LIMIT,
@@ -85,23 +84,25 @@ import { interfereTraceProcessor } from "./trace-processor.js";
 
 import { exceptionSampler, metricsRecordingSampler } from "./sampler.js";
 
-export { interfereTraceProcessor } from "./trace-processor.js";
+export {
+  interfereSpanProcessors,
+  interfereTraceProcessor,
+} from "./trace-processor.js";
 
-export type { InterfereTraceProcessorInput } from "./trace-processor.js";
+export type {
+  InterfereSpanProcessorsInput,
+  InterfereTraceProcessorInput,
+} from "./trace-processor.js";
 
 export interface ServerOptions {
   /** Forward console calls at or above the selected level. Defaults to debug. */
   consoleBridge?: boolean | { level?: "debug" | "info" | "warn" | "error" };
-  /** Deliver exceptions through Interfere or the application provider. Defaults to Interfere. */
-  errors?: "interfere" | "host";
   /** Privacy controls applied before captured telemetry is exported. */
   privacy?: {
     urls?: UrlRedactionOption;
     /** Capture forwarded client IPs with server errors. Defaults to true. */
     clientIp?: boolean;
   };
-  /** Adopt an existing application provider by default; otherwise manage one. */
-  tracing?: TracingOwnership | "auto";
   /** Export HTTP server and client request duration metrics. Defaults to true. */
   metrics?: boolean;
   /** OTLP compression. Defaults to none. */
@@ -143,9 +144,7 @@ export interface NodeRuntimeInput {
 /** Builds the owned server pipeline; framework hooks supply only platform registration and request instrumentation. */
 export async function startNodeRuntime(input: NodeRuntimeInput) {
   const { options, resourceAttributes } = input;
-  const mode = resolveTracingMode(options.tracing);
-  const existing = mode === "managed" ? registeredTracerProvider() : null;
-  const ownsTracing = mode === "managed" && existing === null;
+  const ownsTracing = interfereOwnsTracing();
   const drain = input.drain && ownsTracing;
   const resource = resourceFromAttributes(resourceAttributes);
   const urlRedaction = resolveUrlRedaction(options.privacy?.urls);
@@ -164,8 +163,9 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
       : CompressionAlgorithm.NONE;
 
   const meterProvider =
-    ownsTracing && options.metrics !== false
-      ? new MeterProvider({
+    options.metrics === false
+      ? undefined
+      : new MeterProvider({
           resource,
           readers: [
             new PeriodicExportingMetricReader({
@@ -187,8 +187,7 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
               exportIntervalMillis: 30_000,
             }),
           ],
-        })
-      : undefined;
+        });
 
   const { sampler: headSampler, spanLimits } = configuredTraceOptions(
     ATTRIBUTE_VALUE_LENGTH_LIMIT,
@@ -197,7 +196,7 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
   const spanProcessors: SpanProcessor[] = [
     containSpanProcessor(createUrlRedactionSpanProcessor(urlRedaction)),
     correlationSpanProcessor(),
-    ...(meterProvider
+    ...(meterProvider && ownsTracing
       ? [
           containSpanProcessor(
             httpServerMetricsProcessor(
@@ -222,7 +221,9 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
   ];
 
   const sampler = exceptionSampler(
-    meterProvider ? metricsRecordingSampler(headSampler) : headSampler,
+    meterProvider && ownsTracing
+      ? metricsRecordingSampler(headSampler)
+      : headSampler,
   );
 
   let provider: ApiTracerProvider;
@@ -235,6 +236,7 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
   let restoreFetch: (() => void) | null | undefined;
   let stopClientMetrics: (() => void) | undefined;
   let stopPropagation: (() => void) | undefined;
+  let unbindHostMeter: (() => void) | undefined;
 
   async function shutdown() {
     restoreConsole?.();
@@ -244,6 +246,8 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     stopClientMetrics?.();
 
     stopPropagation?.();
+
+    unbindHostMeter?.();
 
     await instrumentation?.shutdown();
 
@@ -278,10 +282,6 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
 
   try {
     if (!ownsTracing) {
-      if (existing) {
-        console.warn(EXISTING_PROVIDER_WARNING);
-      }
-
       const hostService = providerServiceName(registeredTracerProvider());
       const interfereService = resourceAttributes["service.name"];
 
@@ -343,10 +343,7 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
       trace.setGlobalTracerProvider(nodeProvider);
     }
 
-    const hostLogger =
-      !ownsTracing && mode === "application"
-        ? registeredLoggerProvider()
-        : null;
+    const hostLogger = ownsTracing ? null : registeredLoggerProvider();
 
     const bridgeTarget = input.logDrain
       ? logs
@@ -379,27 +376,29 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
       logs.setGlobalLoggerProvider(loggerProvider);
     }
 
-    if (ownsTracing) {
-      const requests = ownsPropagator && !drain;
+    const requests = ownsTracing && ownsPropagator && !drain;
 
-      if (meterProvider) {
+    if (meterProvider) {
+      const meter = meterProvider.getMeter("@interfere/server-core");
+
+      if (ownsTracing) {
         metrics.setGlobalMeterProvider(meterProvider);
-
-        if (!(input.instrument && requests)) {
-          const apiOrigin = URL.canParse(input.apiUrl)
-            ? new URL(input.apiUrl).origin
-            : undefined;
-
-          stopClientMetrics = installHttpClientMetrics(
-            meterProvider.getMeter("@interfere/server-core"),
-            {
-              ignore: (url) =>
-                apiOrigin !== undefined && url.startsWith(apiOrigin),
-            },
-          );
-        }
+      } else {
+        unbindHostMeter = bindHostMeter(meter);
       }
 
+      if (!(input.instrument && requests)) {
+        const apiOrigin = URL.canParse(input.apiUrl)
+          ? new URL(input.apiUrl).origin
+          : undefined;
+
+        stopClientMetrics = installHttpClientMetrics(meter, {
+          ignore: (url) => apiOrigin !== undefined && url.startsWith(apiOrigin),
+        });
+      }
+    }
+
+    if (ownsTracing) {
       if (
         requests &&
         !input.instrument &&
@@ -445,12 +444,9 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     }
 
     return {
-      mode,
       provider,
       isolated: !ownsTracing,
       capture: {
-        errors: options.errors ?? "interfere",
-        recordOnHostSpan: mode === "application",
         urlRedaction,
         clientIp: options.privacy?.clientIp !== false,
       },

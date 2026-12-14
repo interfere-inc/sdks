@@ -130,7 +130,7 @@ test.each([
       startNodeRuntime({
         ...input,
         resourceAttributes: { "service.name": interfere },
-        options: { consoleBridge: false, tracing: "application" },
+        options: { consoleBridge: false },
       }),
     );
 

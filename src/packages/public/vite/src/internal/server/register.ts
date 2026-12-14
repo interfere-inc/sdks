@@ -27,6 +27,7 @@ import { RequestPropagation } from "./request/propagation";
 import type { ServerInstrumentationOptions } from "./instrumentation-options";
 import { ensureRemoteConfig } from "./remote-config";
 import { runtime } from "./runtime";
+import { releaseIdentity } from "./span-processors";
 
 function resolveServiceName(opts: ServerInstrumentationOptions) {
   return (
@@ -100,13 +101,11 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
       vercel: tracing.vercel,
       propagator: requestPropagation,
       resourceAttributes: omitUndefined({
+        ...releaseIdentity(slug),
         "deployment.environment.name": env.nodeEnvironment,
-        "interfere.sdk.name": "@interfere/vite",
-        "interfere.sdk.version": PRODUCER_VERSION,
         "service.name": serviceName,
         "service.namespace": opts.serviceNamespace,
         "telemetry.sdk.language": "nodejs",
-        "release.slug": slug || undefined,
       }),
       instrument: (tracerProvider, _resource, requests, meterProvider) => {
         const stop = requests

@@ -193,36 +193,32 @@ The browser guard matters for TanStack Start because prerender can evaluate the 
 
 Render `<TraceMeta />` from `@interfere/vite/server` in the document `<head>` so the browser SDK links each page to its server render. It emits `traceparent`, `tracestate` and `baggage` meta tags for the active request span, including the freshness stamp the browser requires, and renders nothing when no span is active.
 
-| Server `register()` option | Default       | Behavior                                                                                                                                                                                                                                                      |
-| -------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tracing`                  | `"auto"`      | Adopts an already registered tracer provider; otherwise manages tracing. Set `"managed"` or `"application"` to override in code.                                                                                                                              |
-| `errors`                   | `"interfere"` | Delivers captured errors through Interfere, linked to the active host span. `"host"` keeps a recording host span as the only copy; without one, Interfere still delivers the error.                                                                           |
-| `consoleBridge`            | `true`        | `false` disables console logs; `{ level: "warn" }` bridges warnings and errors only. Levels are `debug`, `info` (including `log`), `warn`, and `error`. Omitted `level` means `debug`; lower-level methods remain untouched. Log drain mode skips the bridge. |
+| Server `register()` option | Default | Behavior                                                                                                                                                                                                                                                      |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `consoleBridge`            | `true`  | `false` disables console logs; `{ level: "warn" }` bridges warnings and errors only. Levels are `debug`, `info` (including `log`), `warn`, and `error`. Omitted `level` means `debug`; lower-level methods remain untouched. Log drain mode skips the bridge. |
 
 Request middleware failures capture the `x-forwarded-for` client IP header by default. Set `register({ privacy: { clientIp: false } })` to omit it from captured exception events. For manual `captureError()` calls, pass the request's `headers` alongside its `method` and `path` to include the same header. Authorization and cookie headers are not captured.
 
-### When your application already owns OpenTelemetry
+### Using Datadog, Sentry or OpenTelemetry too
 
-Register your provider before calling Interfere's `register()`. The default `tracing: "auto"` adopts it and logs one diagnostic message at debug level. Use `tracing: "application"` to select application ownership explicitly:
+You don't need to configure anything. `register()` checks whether an OpenTelemetry tracer provider is already registered.
+
+- With none, Interfere registers its tracer, logger and meter providers, propagator chain and outbound `fetch` instrumentation.
+- With one, such as Sentry, dd-trace or your own `NodeSDK`, Interfere uses it and leaves its exporters alone. Server errors and request metrics still reach Interfere, console logs go to your logger provider or, without one, to Interfere, and Interfere logs one message saying so. `TraceMeta` and `traceMeta()` emit nothing, because your provider owns the request span.
+
+To get your provider's traces into Interfere too, register it first and add Interfere's span processors to it:
 
 ```ts
 // server entry
-import { register } from "@interfere/vite/server";
+import { NodeSDK } from "@opentelemetry/sdk-node";
+import { interfereSpanProcessors, register } from "@interfere/vite/server";
 
-await register({ tracing: "application" });
+new NodeSDK({ spanProcessors: [...interfereSpanProcessors()] }).start();
+
+await register();
 ```
 
-`register({ tracing: "application" })` writes no OpenTelemetry global and installs no instrumentation. By default, captured errors reach Interfere through its private provider as exception spans linked to your active host span, even when your provider exports nowhere Interfere reads. Recording host spans also keep the exception event and unhandled-error status. The host event carries a delivery marker so ingest keeps one copy when both providers export to Interfere. Set `errors: "host"` when your host provider already delivers errors to Interfere and should be the only copy; errors without a recording host span still ship through Interfere. The `console.*` bridge emits into the logger provider you registered, or into a private Interfere provider when you registered none. `TraceMeta` and `traceMeta()` emit nothing in this mode. To send ordinary host traces as well as captured errors, configure your provider with the standard exporter variables, or use a collector that fans out:
-
-```bash
-OTEL_EXPORTER_OTLP_ENDPOINT="https://api.interfere.com/drain"
-OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
-OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer%20${INTERFERE_API_KEY}"
-```
-
-The key needs the **Send telemetry** permission. Tracing defaults to automatic detection; code is the only place to override it, with no dashboard setting. Configure browser ownership separately with `init({ tracing: { mode: "application" } })` when your browser already has a tracing owner.
-
-With no registered tracer provider, the default `tracing: "auto"` registers Interfere's tracer, logger and meter providers, propagator chain and outbound `fetch` instrumentation. Explicit `tracing: "managed"` selects this behavior too. If another library registered a tracer provider first, explicit managed `register()` logs one warning naming `tracing: "application"`, keeps capturing errors through its own isolated provider and writes no other OpenTelemetry global.
+They export each span to Interfere with your release and environment, without changing what your own exporters see, link it to the browser session and record HTTP request metrics. Captured errors then travel on your provider's spans, so they pass through its span processors too. Without them, Interfere delivers each error through its own exporter, linked to your active span.
 
 ### Browser trace headers
 

@@ -53,7 +53,7 @@ afterAll(async () => {
 describe.each([
   {
     otel: "true",
-    warning: "[interfere] Adopted the OpenTelemetry tracer provider",
+    warning: "[interfere] Found an OpenTelemetry tracer provider",
   },
   {
     otel: "false",

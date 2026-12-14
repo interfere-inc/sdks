@@ -6,5 +6,5 @@ export { onRequestError } from "@interfere/next/instrumentation";
 export async function register() {
   registerOTel({ serviceName: "storefront" });
 
-  await registerInterfere({ tracing: "application" });
+  await registerInterfere();
 }

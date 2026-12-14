@@ -264,43 +264,40 @@ describe("tracing ownership", () => {
     expect(warnings("already registered")).toHaveLength(0);
   });
 
-  test.each(["managed", "application"] as const)(
-    "an always_off OTEL_TRACES_SAMPLER never silences %s-mode capture through the isolated provider",
-    async (tracing) => {
-      vi.stubEnv("OTEL_TRACES_SAMPLER", "always_off");
+  test("an always_off OTEL_TRACES_SAMPLER never silences capture beside a host provider", async () => {
+    vi.stubEnv("OTEL_TRACES_SAMPLER", "always_off");
 
-      const bodies = await recordingCollector();
+    const bodies = await recordingCollector();
 
-      hostOwnsOpenTelemetry();
+    hostOwnsOpenTelemetry();
 
-      const mod = await load();
+    const mod = await load();
 
-      await mod.register({ ...quiet, tracing });
+    await mod.register(quiet);
 
-      await trace
-        .getTracer("host")
-        .startActiveSpan("host-render", async (span) => {
-          await mod.onRequestError(
-            new Error(`boom-under-always-off-${tracing}`),
-            { method: "GET", path: "/" },
-            REQUEST_CONTEXT,
-          );
+    await trace
+      .getTracer("host")
+      .startActiveSpan("host-render", async (span) => {
+        await mod.onRequestError(
+          new Error("boom-under-always-off-host"),
+          { method: "GET", path: "/" },
+          REQUEST_CONTEXT,
+        );
 
-          span.end();
-        });
+        span.end();
+      });
 
-      await mod.flush();
+    await mod.flush();
 
-      expect(bodies.join("\n")).toContain(`boom-under-always-off-${tracing}`);
-    },
-  );
+    expect(bodies.join("\n")).toContain("boom-under-always-off-host");
+  });
 
   test("errors recorded on the host span carry Interfere URL redaction", async () => {
     const host = hostOwnsOpenTelemetry();
 
     const mod = await load();
 
-    await mod.register({ ...quiet, tracing: "application" });
+    await mod.register(quiet);
 
     await trace
       .getTracer("host")

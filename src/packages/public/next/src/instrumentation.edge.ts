@@ -15,6 +15,8 @@ import {
   resourceFromAttributes,
 } from "@interfere/server-core/otel/resources";
 import { SimpleSpanProcessor } from "@interfere/server-core/otel/sdk/trace/processing";
+import type { SpanProcessor } from "@interfere/server-core/otel/sdk/trace/processing";
+import { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-processor";
 import { TracerProvider } from "@interfere/server-core/otel/sdk/trace/provider";
 import { AlwaysOnSampler } from "@interfere/server-core/otel/sdk/trace/sampling";
 
@@ -28,16 +30,23 @@ import type { ServerInstrumentationOptions } from "./internal/server/instrumenta
 import { setServerFlush } from "./internal/server/exporters/server-flush.js";
 import { containSpanProcessor } from "@interfere/server-core/contained-span-processor";
 import { nextSpanExceptionProcessor } from "./internal/server/capture/next-span-exceptions.js";
-import {
-  EXISTING_PROVIDER_WARNING,
-  registeredTracerProvider,
-  resolveTracingMode,
-} from "@interfere/server-core/ownership";
+import { interfereOwnsTracing } from "@interfere/server-core/ownership";
 import { PRODUCER_VERSION } from "./internal/version.js";
 
 export { onRequestError } from "./internal/server/capture/capture.js";
 
 export { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-processor";
+
+/**
+ * Span processors for an OpenTelemetry provider you register yourself. On the
+ * Edge runtime they link each span to the Interfere browser session; Interfere
+ * keeps delivering Edge errors through its own exporter.
+ */
+export function interfereSpanProcessors() {
+  const processors: SpanProcessor[] = [correlationSpanProcessor()];
+
+  return processors;
+}
 
 export type { ServerInstrumentationOptions } from "./internal/server/instrumentation-options.js";
 
@@ -66,9 +75,7 @@ function edgeExportCredential(env: {
  * instead: a
  * `TracerProvider` + `SimpleSpanProcessor` exporting via {@link FetchTraceExporter}.
  * Edge always exports directly because Vercel Trace Drains do not forward custom Edge spans.
- * `tracing: "auto"` (default) adopts a registered provider, otherwise uses managed tracing.
- * `tracing: "managed"` registers that provider globally unless
- * another provider is already registered; `tracing: "application"` keeps it
+ * When another tracer provider is already registered, Interfere keeps its own
  * as an isolated capture provider and writes no OpenTelemetry global.
  * Never rejects: an Interfere failure logs one warning and the app runs without Interfere.
  */
@@ -104,12 +111,7 @@ function start(opts: ServerInstrumentationOptions) {
     );
   }
 
-  const mode = resolveTracingMode(opts.tracing);
-
-  const existingProvider =
-    mode === "managed" ? registeredTracerProvider() : null;
-
-  const isolated = mode === "application" || existingProvider !== null;
+  const isolated = !interfereOwnsTracing();
   const urlRedaction = resolveUrlRedaction(opts.privacy?.urls);
 
   const { sampler, spanLimits } = configuredTraceOptions();
@@ -149,17 +151,11 @@ function start(opts: ServerInstrumentationOptions) {
     }),
   );
 
-  if (isolated) {
-    if (existingProvider !== null) {
-      console.warn(EXISTING_PROVIDER_WARNING);
-    }
-  } else {
+  if (!isolated) {
     trace.setGlobalTracerProvider(provider);
   }
 
   runtime.configureCapture(isolated ? provider : null, {
-    errors: opts.errors ?? "interfere",
-    recordOnHostSpan: mode === "application",
     urlRedaction,
     clientIp: opts.privacy?.clientIp !== false,
   });

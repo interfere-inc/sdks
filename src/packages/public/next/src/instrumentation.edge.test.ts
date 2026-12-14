@@ -216,21 +216,26 @@ test("resolves and warns once when a registration step throws", async () => {
   );
 });
 
-test("application mode registers no global provider and captures errors through its isolated provider", async () => {
+test("a provider registered first stays global, warns once and Interfere captures errors through its isolated provider", async () => {
   vi.stubEnv("OTEL_TRACES_SAMPLER", "always_off");
+
+  const foreign = new TracerProvider();
+
+  expect(trace.setGlobalTracerProvider(foreign)).toBe(true);
+
+  registration.mockClear();
 
   const { onRequestError, register } =
     await import("./instrumentation.edge.js");
 
-  await expect(register({ tracing: "application" })).resolves.toBeUndefined();
+  await expect(register()).resolves.toBeUndefined();
 
   expect(registration).not.toHaveBeenCalled();
 
-  const span = trace.getTracer("edge-test").startSpan("unowned");
+  // oxlint-disable-next-line typescript/no-deprecated -- OTel 1.x exposes the registered provider through its proxy delegate.
+  const provider = trace.getTracerProvider() as ProxyTracerProvider;
 
-  expect(span.isRecording()).toBe(false);
-
-  span.end();
+  expect(provider.getDelegate()).toBe(foreign);
 
   await onRequestError(
     new Error("edge-application-error"),
@@ -250,12 +255,14 @@ test("application mode registers no global provider and captures errors through 
     vi
       .mocked(console.warn)
       .mock.calls.filter(([message]) =>
-        String(message).includes("already registered"),
+        String(message).includes("interfereSpanProcessors()"),
       ),
-  ).toStrictEqual([]);
+  ).toHaveLength(1);
+
+  await foreign.shutdown();
 });
 
-async function raiseInsideApplicationSpan(message: string) {
+test("an application provider registered first gets the error on its span and Interfere delivers a marked linked copy", async () => {
   const exporter = new InMemorySpanExporter();
 
   const application = new TracerProvider({
@@ -264,17 +271,22 @@ async function raiseInsideApplicationSpan(message: string) {
 
   trace.setGlobalTracerProvider(application);
 
+  registration.mockClear();
+
   context.setGlobalContextManager(
     new AsyncLocalStorageContextManager().enable(),
   );
 
-  const { onRequestError } = await import("./instrumentation.edge.js");
+  const { onRequestError, register } =
+    await import("./instrumentation.edge.js");
+
+  await expect(register()).resolves.toBeUndefined();
 
   const spanContext = await trace
     .getTracer("edge-application")
     .startActiveSpan("host-render", async (span) => {
       await onRequestError(
-        new Error(message),
+        new Error("edge-application-span-error"),
         { method: "GET", path: "/" },
         { routerKind: "App Router", routePath: "/", routeType: "render" },
       );
@@ -287,18 +299,6 @@ async function raiseInsideApplicationSpan(message: string) {
     });
 
   context.disable();
-
-  return { exporter, spanContext };
-}
-
-test("application mode delivers an error raised inside a recording application span and marks the application copy", async () => {
-  const { register } = await import("./instrumentation.edge.js");
-
-  await expect(register({ tracing: "application" })).resolves.toBeUndefined();
-
-  const { exporter, spanContext } = await raiseInsideApplicationSpan(
-    "edge-application-span-error",
-  );
 
   await delivered();
 
@@ -314,51 +314,6 @@ test("application mode delivers an error raised inside a recording application s
     "exception.message": "edge-application-span-error",
     [EXCEPTION_DELIVERY_ATTRIBUTE]: "interfere",
   });
-});
 
-test('errors: "host" leaves an error raised inside a recording application span to the application exporter', async () => {
-  const { register } = await import("./instrumentation.edge.js");
-
-  await expect(
-    register({ errors: "host", tracing: "application" }),
-  ).resolves.toBeUndefined();
-
-  const { exporter } = await raiseInsideApplicationSpan(
-    "edge-application-host-only",
-  );
-
-  expect(requests).toStrictEqual([]);
-
-  expect(exporter.getFinishedSpans()[0]?.events[0]?.attributes).toMatchObject({
-    "exception.message": "edge-application-host-only",
-  });
-
-  expect(
-    exporter.getFinishedSpans()[0]?.events[0]?.attributes,
-  ).not.toHaveProperty(EXCEPTION_DELIVERY_ATTRIBUTE);
-});
-
-test("a foreign edge provider registered first stays global and Interfere warns once (E1)", async () => {
-  const foreign = new TracerProvider();
-
-  expect(trace.setGlobalTracerProvider(foreign)).toBe(true);
-
-  const { register } = await import("./instrumentation.edge.js");
-
-  await expect(register({ tracing: "managed" })).resolves.toBeUndefined();
-
-  // oxlint-disable-next-line typescript/no-deprecated -- OTel 1.x exposes the registered provider through its proxy delegate.
-  const provider = trace.getTracerProvider() as ProxyTracerProvider;
-
-  const delegate = provider.getDelegate();
-
-  expect(delegate).toBe(foreign);
-
-  expect(
-    vi
-      .mocked(console.warn)
-      .mock.calls.filter(([message]) =>
-        String(message).includes("already registered"),
-      ),
-  ).toHaveLength(1);
+  await application.shutdown();
 });

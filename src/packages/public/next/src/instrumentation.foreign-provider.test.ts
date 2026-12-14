@@ -120,7 +120,7 @@ afterAll(() => {
   server.close();
 });
 
-test("managed register() after a foreign tracer provider leaves the provider, context manager and propagator untouched and still flushes", async () => {
+test("register() after a foreign tracer provider leaves the provider, context manager and propagator untouched and still flushes", async () => {
   expect.hasAssertions();
 
   const foreign = registerForeignProvider();
@@ -129,7 +129,7 @@ test("managed register() after a foreign tracer provider leaves the provider, co
 
   const mod = await load();
 
-  await mod.register({ tracing: "managed" });
+  await mod.register();
 
   expect(activeDelegate()).toBe(foreign);
 
@@ -142,26 +142,26 @@ test("managed register() after a foreign tracer provider leaves the provider, co
   await expect(mod.flush()).resolves.toBeUndefined();
 });
 
-test("managed register() after a foreign tracer provider names tracing application mode as the fix", async () => {
+test("register() after a foreign tracer provider names interfereSpanProcessors() as the way to send its traces", async () => {
   expect.hasAssertions();
 
   registerForeignProvider();
 
   const mod = await load();
 
-  await mod.register({ tracing: "managed" });
+  await mod.register();
 
   expect(warn.mock.calls).toStrictEqual([
-    [expect.stringContaining('tracing: "application"')],
+    [expect.stringContaining("add ...interfereSpanProcessors()")],
   ]);
 });
 
-test("a foreign provider that replaces the proxy delegate after managed register() does not break flush", async () => {
+test("a foreign provider that replaces the proxy delegate after register() does not break flush", async () => {
   expect.hasAssertions();
 
   const mod = await load();
 
-  await mod.register({ tracing: "managed" });
+  await mod.register();
 
   const interfereDelegate = activeDelegate();
 
@@ -174,8 +174,15 @@ test("a foreign provider that replaces the proxy delegate after managed register
   await expect(mod.flush()).resolves.toBeUndefined();
 });
 
-test('register({ tracing: "application" }) writes no OpenTelemetry global and emits no warning', async () => {
+test("a foreign provider fed by interfereSpanProcessors() keeps every OpenTelemetry global and emits no warning", async () => {
   expect.hasAssertions();
+
+  onTestFinished(() => {
+    Reflect.deleteProperty(
+      globalThis,
+      Symbol.for("@interfere/server-core/host-export"),
+    );
+  });
 
   const foreign = registerForeignProvider();
   const loggerProvider = logs.getLoggerProvider();
@@ -183,9 +190,9 @@ test('register({ tracing: "application" }) writes no OpenTelemetry global and em
 
   const mod = await load();
 
-  const options = { consoleBridge: true, tracing: "application" } as const;
+  expect(mod.interfereSpanProcessors()).toHaveLength(3);
 
-  await mod.register({ ...options });
+  await mod.register({ consoleBridge: true });
 
   expect(activeDelegate()).toBe(foreign);
 

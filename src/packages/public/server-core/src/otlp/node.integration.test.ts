@@ -121,7 +121,7 @@ test.each(["2.0", "1.1"])(
         apiUrl: `https://127.0.0.1:${port}`,
         credential: { apiKey: "test-key" },
         resourceAttributes: {},
-        options: { consoleBridge: false, tracing: "managed" },
+        options: { consoleBridge: false },
         drain: false,
         logDrain: true,
         vercel: false,

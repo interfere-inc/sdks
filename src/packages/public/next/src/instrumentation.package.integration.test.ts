@@ -41,14 +41,13 @@ beforeAll(async () => {
       await writeFile(
         source,
         `
-import { correlationSpanProcessor, flush, onRequestError, register } from "@interfere/next/instrumentation";
+import { flush, interfereSpanProcessors, onRequestError, register } from "@interfere/next/instrumentation";
 import type { ServerInstrumentationOptions } from "@interfere/next/instrumentation";
 import { registerOTel } from "@vercel/otel";
-registerOTel({ serviceName: "user-dashboard", spanProcessors: [correlationSpanProcessor(), "auto"] });
+registerOTel({ serviceName: "user-dashboard", spanProcessors: [...interfereSpanProcessors(), "auto"] });
 const options: ServerInstrumentationOptions = {
   consoleBridge: false,
   serviceName: "user-dashboard",
-  tracing: "auto",
   propagateTo: ["https://api.example.com"],
 };
 void register(options);
@@ -107,11 +106,11 @@ void onRequestError;
       await writeFile(
         source,
         `
-import { correlationSpanProcessor, register } from "@interfere/next/instrumentation";
+import { interfereSpanProcessors, register } from "@interfere/next/instrumentation";
 import type { SpanProcessor } from "@interfere/server-core/otel/sdk/trace/processing";
-const processor: SpanProcessor = correlationSpanProcessor();
-void processor;
-const pending: Promise<void> = register({ tracing: "application" });
+const processors: SpanProcessor[] = interfereSpanProcessors();
+void processors;
+const pending: Promise<void> = register();
 void pending;
 `,
       );

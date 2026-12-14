@@ -104,7 +104,7 @@ test("registration and flush share startup; shutdown permits a fresh owned pipel
   await Promise.all([...registrations, flushing]);
 
   expect(flushed).toBe(true);
-  expect(runtime.mode).toBe("managed");
+  expect(runtime.ownsTracing).toBe(true);
 
   const first = registeredTracerProvider();
 
@@ -208,69 +208,59 @@ test("a release token travels in its header and never in the query", async () =>
   expect(exported?.headers.has("authorization")).toBe(false);
 });
 
-test.each([
-  ["interfere", 1],
-  ["host", 0],
-] as const)(
-  "application ownership survives capture delivery through %s",
-  async (errors, copies) => {
-    const exporter = new InMemorySpanExporter();
+test("an application-owned provider keeps ownership while Interfere delivers one linked copy", async () => {
+  const exporter = new InMemorySpanExporter();
 
-    host = new TracerProvider({
-      spanProcessors: [new SimpleSpanProcessor({ exporter })],
-    });
+  host = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter })],
+  });
 
-    trace.setGlobalTracerProvider(host);
+  trace.setGlobalTracerProvider(host);
 
-    manager = new AsyncLocalStorageContextManager().enable();
+  manager = new AsyncLocalStorageContextManager().enable();
 
-    context.setGlobalContextManager(manager);
+  context.setGlobalContextManager(manager);
 
-    const propagator = new W3CTraceContextPropagator();
+  const propagator = new W3CTraceContextPropagator();
 
-    propagation.setGlobalPropagator(propagator);
+  propagation.setGlobalPropagator(propagator);
 
-    await runtime.register(async () =>
-      startNodeRuntime({ ...input, options: { consoleBridge: false, errors } }),
+  await runtime.register(async () => startNodeRuntime(input));
+
+  expect(runtime.ownsTracing).toBe(false);
+
+  host.getTracer("host").startActiveSpan("request", (span) => {
+    runtime.recordException(
+      new Error("failed https://service.example/?token=private-secret"),
+      { type: "manual.api.capture", handled: false },
     );
 
-    expect(runtime.mode).toBe("application");
+    span.end();
+  });
 
-    host.getTracer("host").startActiveSpan("request", (span) => {
-      runtime.recordException(
-        new Error("failed https://service.example/?token=private-secret"),
-        { type: "manual.api.capture", handled: false },
-      );
+  await runtime.flush();
 
-      span.end();
-    });
+  const hostSpans = exporter.getFinishedSpans();
 
-    await runtime.flush();
+  expect(hostSpans).toHaveLength(1);
+  expect(hostSpans[0]?.events).toHaveLength(1);
+  expect(hostSpans[0]?.status.code).toBe(2);
 
-    const hostSpans = exporter.getFinishedSpans();
+  expect(JSON.stringify(hostSpans.map((span) => span.events))).not.toContain(
+    "private-secret",
+  );
 
-    expect(hostSpans).toHaveLength(1);
-    expect(hostSpans[0]?.events).toHaveLength(1);
-    expect(hostSpans[0]?.status.code).toBe(2);
+  const delivered = exportedSpans(collector.requests);
 
-    expect(JSON.stringify(hostSpans.map((span) => span.events))).not.toContain(
-      "private-secret",
-    );
+  expect(delivered.map((span) => span.links[0]?.spanId)).toStrictEqual([
+    hostSpans[0]?.spanContext().spanId,
+  ]);
 
-    const delivered = exportedSpans(collector.requests);
+  await runtime.shutdown();
 
-    expect(delivered).toHaveLength(copies);
-
-    expect(delivered.map((span) => span.links[0]?.spanId)).toStrictEqual(
-      Array.from({ length: copies }, () => hostSpans[0]?.spanContext().spanId),
-    );
-
-    await runtime.shutdown();
-
-    expect(registeredTracerProvider()).toBe(host);
-    expect(propagation.fields()).toStrictEqual(propagator.fields());
-  },
-);
+  expect(registeredTracerProvider()).toBe(host);
+  expect(propagation.fields()).toStrictEqual(propagator.fields());
+});
 
 test.each([
   [undefined, "undefined"],

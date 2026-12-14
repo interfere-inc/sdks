@@ -33,12 +33,9 @@ test("on workerd, a finished request exports its server span in the browser's tr
   propagation.setGlobalPropagator(new W3CTraceContextPropagator());
 
   await runtime.register(async () => ({
-    mode: "managed",
     provider,
     isolated: false,
     capture: {
-      errors: "interfere",
-      recordOnHostSpan: false,
       urlRedaction: resolveUrlRedaction(),
     },
     flush: async () => provider.forceFlush(),

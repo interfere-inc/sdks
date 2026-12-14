@@ -1,14 +1,12 @@
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import {
-  interfereTraceProcessor,
+  interfereSpanProcessors as coreSpanProcessors,
   startNodeRuntime,
 } from "@interfere/server-core/node";
 import type { ManagedTracingInput } from "@interfere/server-core/node";
 import { serverCredential } from "@interfere/server-core/credential";
 import { contain, containAsync } from "@interfere/server-core/contain";
 import { registeredTracerProvider } from "@interfere/server-core/ownership";
-import { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-processor";
-import type { SpanProcessor } from "@interfere/server-core/otel/sdk/trace/processing";
 import { readLogSourcingMode } from "@interfere/types/sdk/log-sourcing";
 import { readBakedBackendHosts } from "@interfere/types/sdk/remote-config/backend-hosts";
 import { readServerTracing } from "@interfere/types/sdk/server-tracing";
@@ -40,34 +38,42 @@ export type { ServerInstrumentationOptions } from "./internal/server/instrumenta
 
 const VERCEL_DEFAULT_EXPORTERS = "auto";
 
+function releaseIdentity(slug: string | null) {
+  return omitUndefined({
+    "interfere.sdk.name": "@interfere/next",
+    "interfere.sdk.version": PRODUCER_VERSION,
+    "release.slug": slug || undefined,
+  });
+}
+
 /**
  * Span processors for an OpenTelemetry provider you register yourself, such as
  * `registerOTel({ spanProcessors: [...interfereSpanProcessors(), "auto"] })`:
- * each span is linked to the Interfere browser session and exported to
- * Interfere. Without a credential only the session link is added.
+ * they link each span to the Interfere browser session, record HTTP server
+ * metrics and export the spans to Interfere with your release. Errors then
+ * travel on your provider's spans. Without a credential only the session link
+ * is added.
  */
 export function interfereSpanProcessors() {
-  const correlation = correlationSpanProcessor();
-
-  const exporter = contain("interfereSpanProcessors()", () => {
+  const input = contain("interfereSpanProcessors()", () => {
     const env = readInterfereEnv();
     const credential = serverCredential(env.apiKey, env.releaseToken);
 
     return credential
-      ? interfereTraceProcessor({
+      ? {
           apiUrl: env.apiUrl,
           credential,
           version: PRODUCER_VERSION,
           vercel: readServerTracing().vercel,
-        })
+          resourceAttributes: releaseIdentity(resolveReleaseSlug().slug),
+          defaultResourceAttributes: {
+            "deployment.environment.name": env.nodeEnvironment,
+          },
+        }
       : null;
   });
 
-  const processors: SpanProcessor[] = exporter
-    ? [correlation, exporter]
-    : [correlation];
-
-  return processors;
+  return coreSpanProcessors(input);
 }
 
 /** Flushes Interfere's server providers within the platform export budget. */
@@ -187,9 +193,8 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
       propagator: new CompositePropagator({ propagators }),
       resourceAttributes: omitUndefined({
         ...opts.resourceAttributes,
+        ...releaseIdentity(slug),
         "deployment.environment.name": env.nodeEnvironment,
-        "interfere.sdk.name": "@interfere/next",
-        "interfere.sdk.version": PRODUCER_VERSION,
         "service.name":
           opts.serviceName ||
           getStringFromEnv("OTEL_SERVICE_NAME") ||
@@ -197,7 +202,6 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
           defaultServiceName(),
         "service.namespace": opts.serviceNamespace,
         "telemetry.sdk.language": "nodejs",
-        "release.slug": slug || undefined,
       }),
       registerPlatform,
       propagationTargets,

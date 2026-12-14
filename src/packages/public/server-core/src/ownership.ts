@@ -1,4 +1,3 @@
-import type { TracingOwnership } from "@interfere/types/sdk/remote-config/tracing-ownership";
 import { ProxyTracerProvider, logs, trace } from "@opentelemetry/api";
 import type {
   Attributes,
@@ -6,13 +5,11 @@ import type {
   TracerProvider,
 } from "@opentelemetry/api";
 
-/** Logged once when managed `register()` finds a tracer provider another owner registered first. */
-export const EXISTING_PROVIDER_WARNING =
-  '[interfere] Another OpenTelemetry tracer provider is already registered (for example by Sentry or @vercel/otel), so Interfere captures server errors through its own exporter and does not own request tracing. If that provider is yours, call register({ tracing: "application" }) and export its traces to Interfere over standard OTLP.';
+import { hostExportsToInterfere } from "./host-export.js";
 
-/** Logged once when managed `register()` owns the tracer provider but another owner registered the propagator first. */
+/** Logged once when Interfere owns the tracer provider but another owner registered the propagator first. */
 export const EXISTING_PROPAGATOR_WARNING =
-  '[interfere] Another OpenTelemetry propagator already owns trace headers, so Interfere will not inject its own. If that propagator is yours, call register({ tracing: "application" }).';
+  "[interfere] Another OpenTelemetry propagator already owns trace headers, so Interfere will not inject its own.";
 
 // oxlint-disable-next-line typescript/no-deprecated -- OTel 1.x exposes the registered provider only through its proxy delegate; a fresh proxy yields the shared no-op delegate.
 const UNREGISTERED_TRACER_PROVIDER = new ProxyTracerProvider().getDelegate();
@@ -31,7 +28,7 @@ export function registeredTracerProvider() {
 }
 
 const ADOPTED_PROVIDER_WARNING =
-  '[interfere] Adopted the OpenTelemetry tracer provider this application registered first (for example Sentry or dd-trace). Server errors still reach Interfere; request traces reach Interfere only if that provider exports them over OTLP. Call register({ tracing: "application" }) to confirm this setup and silence this message.';
+  "[interfere] Found an OpenTelemetry tracer provider this application registered first (for example @vercel/otel, Sentry or dd-trace), so Interfere records on its spans and leaves its exporters alone. Server errors and request metrics still reach Interfere. To send its traces to Interfere too, add ...interfereSpanProcessors() to its span processors.";
 
 const DATADOG_TRACER_WARNING =
   "[interfere] dd-trace is also tracing this process without its OpenTelemetry bridge, so Datadog and Interfere record separate traces and dd-trace owns outbound trace headers. Set DD_TRACE_OTEL_ENABLED=true and register dd-trace's TracerProvider before Interfere to keep one trace.";
@@ -45,34 +42,26 @@ let adoptionLogged = false;
 let datadogLogged = false;
 
 /**
- * The tracing owner for this process: the explicit `register({ tracing })`
- * option, else auto, which adopts an already registered provider and
- * otherwise manages tracing.
+ * Whether Interfere owns OpenTelemetry tracing for this process: true unless
+ * another owner registered a tracer provider first. Logs once when it adopts
+ * a provider that does not export to Interfere.
  */
-export function resolveTracingMode(
-  requested: TracingOwnership | "auto" = "auto",
-) {
-  let mode: TracingOwnership;
+export function interfereOwnsTracing() {
+  const owns = registeredTracerProvider() === null;
 
-  if (requested === "auto") {
-    mode = registeredTracerProvider() === null ? "managed" : "application";
-  } else {
-    mode = requested;
-  }
-
-  if (requested === "auto" && mode === "application" && !adoptionLogged) {
+  if (!owns && !adoptionLogged && !hostExportsToInterfere()) {
     adoptionLogged = true;
 
     console.warn(ADOPTED_PROVIDER_WARNING);
   }
 
-  if (mode === "managed" && datadogTracerActive() && !datadogLogged) {
+  if (owns && datadogTracerActive() && !datadogLogged) {
     datadogLogged = true;
 
     console.warn(DATADOG_TRACER_WARNING);
   }
 
-  return mode satisfies TracingOwnership;
+  return owns;
 }
 
 /**

@@ -29,7 +29,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("managed mode next to a registered provider delivers a throwing request middleware error to Interfere", async () => {
+test("a registered host provider still gets a throwing request middleware error delivered to Interfere", async () => {
   const collector = await receiver();
 
   vi.stubEnv("INTERFERE_API_KEY", "interfere_ak_test");
@@ -64,7 +64,7 @@ test("managed mode next to a registered provider delivers a throwing request mid
     await import("../../../tanstack-start");
 
   try {
-    await register({ consoleBridge: false, tracing: "managed" });
+    await register({ consoleBridge: false });
 
     await expect(
       interfereRequestMiddleware.options.server?.({

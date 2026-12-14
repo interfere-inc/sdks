@@ -209,7 +209,7 @@ describe("request-trace", () => {
 
     vi.stubEnv("INTERFERE_API_URL", collector.url);
 
-    await register({ tracing: "application", consoleBridge: false });
+    await register({ consoleBridge: false });
 
     try {
       const result = await withRequestSpan(
@@ -241,14 +241,16 @@ describe("trace meta ownership", () => {
 
     propagation.setGlobalPropagator(new W3CTraceContextPropagator());
 
-    const span = new TracerProvider()
-      .getTracer("ownership")
-      .startSpan("render");
+    const host = new TracerProvider();
+
+    trace.setGlobalTracerProvider(host);
+
+    const span = host.getTracer("ownership").startSpan("render");
 
     const active = trace.setSpan(ROOT_CONTEXT, span);
 
     try {
-      await register({ tracing: "application", consoleBridge: false });
+      await register({ consoleBridge: false });
 
       expect(context.with(active, () => traceMeta())).toStrictEqual([]);
 
@@ -263,6 +265,8 @@ describe("trace meta ownership", () => {
       await collector.close();
 
       span.end();
+
+      trace.disable();
 
       context.disable();
 

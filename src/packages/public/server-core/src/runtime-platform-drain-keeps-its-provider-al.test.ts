@@ -10,11 +10,7 @@ import {
 } from "@opentelemetry/api";
 import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import { W3CTraceContextPropagator } from "@opentelemetry/core";
-import {
-  InMemorySpanExporter,
-  SimpleSpanProcessor,
-  TracerProvider,
-} from "@opentelemetry/sdk-trace";
+import { TracerProvider } from "@opentelemetry/sdk-trace";
 import {
   InMemoryLogRecordExporter,
   LoggerProvider,
@@ -120,43 +116,6 @@ test("platform drain keeps its provider alive after SDK shutdown", async () => {
   expect(span?.isRecording()).toBe(true);
 
   span?.end();
-});
-
-test("explicit managed mode isolates errors from an existing host", async () => {
-  const exporter = new InMemorySpanExporter();
-
-  host = new TracerProvider({
-    spanProcessors: [new SimpleSpanProcessor({ exporter })],
-  });
-
-  trace.setGlobalTracerProvider(host);
-
-  const warn = vi.spyOn(console, "warn");
-
-  await runtime.register(async () =>
-    startNodeRuntime({
-      ...input,
-      options: { consoleBridge: false, tracing: "managed" },
-    }),
-  );
-
-  runtime.recordException(new Error("isolated capture"), {
-    type: "manual.api.capture",
-    handled: true,
-  });
-
-  await runtime.flush();
-
-  expect(exportedSpans(collector.requests)).toHaveLength(1);
-  expect(exporter.getFinishedSpans()).toStrictEqual([]);
-
-  expect(warn).toHaveBeenCalledWith(
-    expect.stringContaining("Another OpenTelemetry tracer provider"),
-  );
-
-  await runtime.shutdown();
-
-  expect(registeredTracerProvider()).toBe(host);
 });
 
 test("console level and compression apply while preserving a host propagator and context", async () => {

@@ -281,13 +281,11 @@ test.each(["full", "drain"] as const)(
     const { register, flush, onRequestError } =
       await import("./instrumentation.js");
 
-    await expect(
-      register({ ...options, tracing: "managed" }),
-    ).resolves.toBeUndefined();
+    await expect(register(options)).resolves.toBeUndefined();
 
     expect(
       warn.mock.calls.filter(([message]) =>
-        String(message).includes("already registered"),
+        String(message).includes("interfereSpanProcessors()"),
       ),
     ).toHaveLength(1);
 

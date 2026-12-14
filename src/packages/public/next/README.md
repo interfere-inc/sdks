@@ -224,13 +224,13 @@ You don't need to change anything. Interfere works alongside them.
 
 If another tool writes `traceparent` and Interfere doesn't recognise it, such as New Relic or an in-house interceptor, set `tracing: { propagation: "external" }` in `init()`. Interfere then writes no `traceparent` or `tracestate` and still records every request.
 
-**On the server**, `register()` checks whether an OpenTelemetry tracer provider is already registered.
+**On the server**, `register()` checks whether an OpenTelemetry tracer provider is already registered. There's nothing to configure.
 
 - With none, Interfere sets up tracing for you. On Vercel it builds on `@vercel/otel`, so Trace Drains to other vendors keep receiving your server spans. Pass `resourceAttributes` to `register()` to keep attributes your dashboards filter on.
-- With one, such as Sentry or `@vercel/otel`, Interfere uses it and leaves its exporters alone. Server errors still reach Interfere. Your traces reach Interfere only if that provider exports them to Interfere. Interfere logs one message saying so.
+- With one, such as Sentry or `@vercel/otel`, Interfere uses it and leaves its exporters alone. Server errors and request metrics still reach Interfere. Console logs go to your logger provider or, without one, to Interfere. Interfere logs one message saying so.
 - If `dd-trace` traces the same process without its OpenTelemetry bridge, Datadog and Interfere record separate traces. Set `DD_TRACE_OTEL_ENABLED=true` and register Datadog's tracer provider before Interfere to keep one trace.
 
-To keep your own provider on purpose, register it first and add Interfere's span processors to it. They link each server span to the browser session and export it to Interfere:
+To get your provider's traces into Interfere too, register it first and add `...interfereSpanProcessors()` to it:
 
 ```ts
 // instrumentation.ts
@@ -248,11 +248,11 @@ export async function register() {
     spanProcessors: [...interfereSpanProcessors(), "auto"],
   });
 
-  await registerInterfere({ tracing: "application" });
+  await registerInterfere();
 }
 ```
 
-`tracing: "application"` confirms the setup and silences the message. Don't also add the Interfere Trace Drain on Vercel, or spans arrive twice. Use the same service name for your provider and Interfere; `register()` warns when they differ.
+They export each span to Interfere with your release and environment, without changing what your own exporters see, link it to the browser session and record HTTP request metrics. Captured errors then travel on your provider's spans, so they pass through its span processors too. Don't also add the Interfere Trace Drain on Vercel, or spans arrive twice. Use the same service name for your provider and Interfere; `register()` warns when they differ.
 
 ## Privacy and consent
 
@@ -403,7 +403,6 @@ Your app's own origin always receives trace headers, as do the backend hosts lis
 | `consoleBridge`      | `true`                  | Sends server `console` output to Interfere. `false` turns it off; `{ level: "warn" }` sends warnings and errors only. |
 | `privacy.clientIp`   | `true`                  | `false` leaves the client IP out of server errors.                                                                    |
 | `privacy.urls`       | Built-in redaction      | Same as the browser option.                                                                                           |
-| `tracing`            | `"auto"`                | `"application"` keeps your own OpenTelemetry provider. See [above](#using-datadog-sentry-or-opentelemetry-too).       |
 | `resourceAttributes` | None                    | Extra OpenTelemetry resource attributes for every server span, such as `deployment.environment`.                      |
 | `serviceName`        | Build service name      | Names the service on server telemetry.                                                                                |
 | `propagateTo`        | Workspace backend hosts | More exact HTTPS origins that server `fetch` sends trace headers to.                                                  |
@@ -475,14 +474,14 @@ pnpm's `minimumReleaseAge` and Bun's `minimumReleaseAge` hold back new versions.
 
 Upgrade every `@interfere/*` package together. Most apps change nothing else.
 
-| 12.x                                                    | 13.x                                                                                                                                          |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<InterfereProvider errorBoundary={false}>`             | `<InterfereProvider captureRenderErrors={false}>`                                                                                             |
-| `init({ tracing: { apiHosts: ["api.example.com"] } })`  | `init({ tracing: { propagateTo: ["https://api.example.com"] } })`                                                                             |
-| `tracing.propagateContextUrls`, wildcard origins        | Removed. List each origin in `propagateTo`.                                                                                                   |
-| `<TraceMeta />` from `@interfere/next/server`           | Remove it. `withInterfere()` adds the trace metadata.                                                                                         |
-| The server OpenTelemetry kit (`buildInterfereOtelKit`)  | Removed. Use `register({ tracing: "application" })` with `interfereSpanProcessors()`, as [above](#using-datadog-sentry-or-opentelemetry-too). |
-| A 12.x service name that differs from your package name | Set `serviceName` in `withInterfere()` to keep it. Find it under **Data** in the dashboard.                                                   |
+| 12.x                                                    | 13.x                                                                                                                  |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `<InterfereProvider errorBoundary={false}>`             | `<InterfereProvider captureRenderErrors={false}>`                                                                     |
+| `init({ tracing: { apiHosts: ["api.example.com"] } })`  | `init({ tracing: { propagateTo: ["https://api.example.com"] } })`                                                     |
+| `tracing.propagateContextUrls`, wildcard origins        | Removed. List each origin in `propagateTo`.                                                                           |
+| `<TraceMeta />` from `@interfere/next/server`           | Remove it. `withInterfere()` adds the trace metadata.                                                                 |
+| The server OpenTelemetry kit (`buildInterfereOtelKit`)  | Removed. Add `...interfereSpanProcessors()` to your provider, as [above](#using-datadog-sentry-or-opentelemetry-too). |
+| A 12.x service name that differs from your package name | Set `serviceName` in `withInterfere()` to keep it. Find it under **Data** in the dashboard.                           |
 
 The [13.0 release notes](./CHANGELOG.md) list every change.
 

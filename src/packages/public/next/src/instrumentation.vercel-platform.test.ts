@@ -194,6 +194,9 @@ test("interfereSpanProcessors() exports an application-owned @vercel/otel provid
   expect(paths).toStrictEqual(["/drain/v1/traces"]);
   expect(requests[0]).toContain("host-span");
   expect(requests[0]).toContain("application-owned");
+  expect(requests[0]).toContain("release.slug");
+  expect(requests[0]).toContain("0123456");
+  expect(requests[0]).toContain("@interfere/next");
 });
 
 test("interfereSpanProcessors() only correlates when no credential is configured", async () => {

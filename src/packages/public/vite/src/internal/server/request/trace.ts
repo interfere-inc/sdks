@@ -31,7 +31,7 @@ export interface TraceMetaDescriptor {
 export function traceMeta() {
   const span = trace.getActiveSpan();
 
-  if (!span || runtime.mode === "application") {
+  if (!span || !runtime.ownsTracing) {
     return [] satisfies TraceMetaDescriptor[];
   }
 
@@ -60,8 +60,18 @@ export async function withRequestSpan<T>(
   request: Request,
   next: () => Promise<T>,
 ) {
-  if (!isEnabledOnServer() || runtime.mode === "application") {
+  if (!isEnabledOnServer()) {
     return next();
+  }
+
+  if (!runtime.ownsTracing) {
+    try {
+      return await next();
+    } catch (error) {
+      captureRequestError(request, error);
+
+      throw error;
+    }
   }
 
   return context.with(extractParent(request), async () =>
@@ -124,14 +134,19 @@ function fail(span: Span, request: Request, error: unknown) {
   });
 
   context.with(trace.setSpan(context.active(), span), () => {
-    captureError(error, {
-      mechanism: { handled: false, type: MECHANISM_TYPE.node.captureError },
-      request: {
-        method: request.method,
-        path: new URL(request.url).pathname,
-        headers: request.headers,
-      },
-    });
+    captureRequestError(request, error);
+  });
+}
+
+// oxlint-disable-next-line anti-slop/no-unknown-parameters -- Request handlers and response streams can throw any value.
+function captureRequestError(request: Request, error: unknown) {
+  captureError(error, {
+    mechanism: { handled: false, type: MECHANISM_TYPE.node.captureError },
+    request: {
+      method: request.method,
+      path: new URL(request.url).pathname,
+      headers: request.headers,
+    },
   });
 }
 

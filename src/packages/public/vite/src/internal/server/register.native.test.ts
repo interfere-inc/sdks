@@ -54,7 +54,7 @@ test("workerd sends server traces through its fetch transport", async () => {
     apiUrl: "https://collector.test",
     credential: { releaseToken: "test-key" },
     resourceAttributes: {},
-    options: { consoleBridge: false, tracing: "application" },
+    options: { consoleBridge: false },
     drain: false,
     logDrain: true,
     vercel: false,

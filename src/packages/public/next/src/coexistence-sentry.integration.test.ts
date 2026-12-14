@@ -123,7 +123,7 @@ test("real @sentry/nextjs and Interfere both capture one route error without bre
 
   expect(interfereWarnings()).toStrictEqual([
     expect.stringContaining(
-      "[interfere] Adopted the OpenTelemetry tracer provider",
+      "[interfere] Found an OpenTelemetry tracer provider",
     ),
   ]);
 });
@@ -151,7 +151,7 @@ test("an outbound fetch under real @sentry/nextjs carries at most one traceparen
 
   expect(interfereWarnings()).toStrictEqual([
     expect.stringContaining(
-      "[interfere] Adopted the OpenTelemetry tracer provider",
+      "[interfere] Found an OpenTelemetry tracer provider",
     ),
   ]);
 });

@@ -18,13 +18,10 @@ let registeredFlushes = 0;
 let exporting: (() => void) | null = null;
 
 const capture = {
-  errors: "interfere",
-  recordOnHostSpan: false,
   urlRedaction: resolveUrlRedaction(),
 } as const;
 
 const pipeline = {
-  mode: "managed",
   provider: trace.getTracerProvider(),
   isolated: false,
   capture,
@@ -43,7 +40,6 @@ const pipeline = {
 } as const;
 
 const registeredPipeline = {
-  mode: "managed",
   provider: trace.getTracerProvider(),
   isolated: false,
   capture,

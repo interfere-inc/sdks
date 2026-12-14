@@ -254,6 +254,8 @@ describe("tracing ownership", () => {
 
       logs.setGlobalLoggerProvider(hostLogger);
 
+      trace.setGlobalTracerProvider(new TracerProvider());
+
       const mod = await load();
 
       const methods = ["debug", "log", "info", "warn", "error"] as const;
@@ -264,7 +266,6 @@ describe("tracing ownership", () => {
           captureUncaughtException: false,
           captureUnhandledRejection: false,
           consoleBridge,
-          tracing: "application" as const,
         }),
       );
 
@@ -289,8 +290,10 @@ describe("tracing ownership", () => {
     },
   );
 
-  test("application mode bridges console into a private, unregistered logger provider when the host registered none", async () => {
+  test("an application-owned tracer provider gets console bridged into a private, unregistered logger provider when the host registered none", async () => {
     const bodies = await recordingCollector();
+
+    trace.setGlobalTracerProvider(new TracerProvider());
 
     const records = new InMemoryLogRecordExporter();
 
@@ -302,7 +305,6 @@ describe("tracing ownership", () => {
         new SimpleLogRecordProcessor({ exporter: records }),
       ],
       consoleBridge: true,
-      tracing: "application",
     });
 
     console.info("bridged privately");

@@ -10,6 +10,7 @@ import {
 } from "@interfere/server-core/otel/sdk/trace/processing";
 import { TracerProvider } from "@interfere/server-core/otel/sdk/trace/provider";
 import { AlwaysOffSampler } from "@interfere/server-core/otel/sdk/trace/sampling";
+import { interfereSpanProcessors } from "@interfere/server-core/node";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 type Capture = typeof import("./capture.js");
@@ -108,15 +109,18 @@ afterEach(async () => {
 
   await interfere.provider.shutdown();
 
+  Reflect.deleteProperty(
+    globalThis,
+    Symbol.for("@interfere/server-core/host-export"),
+  );
+
   vi.unstubAllEnvs();
 });
 
-test("application mode records on the host span and delivers a linked copy through Interfere's provider", async () => {
+test("an application-owned provider gets the record on its span and delivers a linked copy through Interfere's provider", async () => {
   hostOwnsOpenTelemetry();
 
   capture.setIsolatedCaptureProvider(interfere.provider, {
-    errors: "interfere",
-    recordOnHostSpan: true,
     urlRedaction: resolveUrlRedaction(undefined),
   });
 
@@ -163,12 +167,19 @@ test("application mode records on the host span and delivers a linked copy throu
   ]);
 });
 
-test('errors: "host" keeps the host span as the only copy', async () => {
+test("a host fed by interfereSpanProcessors() keeps its span as the only copy", async () => {
   hostOwnsOpenTelemetry();
 
+  interfereSpanProcessors({
+    apiUrl: "https://collector.invalid",
+    credential: { apiKey: "host-export" },
+    version: "1.0.0",
+    vercel: false,
+    resourceAttributes: {},
+    defaultResourceAttributes: {},
+  });
+
   capture.setIsolatedCaptureProvider(interfere.provider, {
-    errors: "host",
-    recordOnHostSpan: true,
     urlRedaction: resolveUrlRedaction(undefined),
   });
 
@@ -185,8 +196,6 @@ test("an unsampled host span gets no record and Interfere's copy still links to 
   hostOwnsOpenTelemetry(new AlwaysOffSampler());
 
   capture.setIsolatedCaptureProvider(interfere.provider, {
-    errors: "interfere",
-    recordOnHostSpan: true,
     urlRedaction: resolveUrlRedaction(undefined),
   });
 
@@ -199,28 +208,6 @@ test("an unsampled host span gets no record and Interfere's copy still links to 
   expect(exceptionEvent(interfere.exporter)?.attributes).not.toHaveProperty(
     EXCEPTION_DELIVERY_ATTRIBUTE,
   );
-
-  expect(delivered?.links.map((link) => link.context)).toStrictEqual([
-    hostContext,
-  ]);
-});
-
-test("managed mode next to a foreign provider ignores the recording host span", async () => {
-  hostOwnsOpenTelemetry();
-
-  capture.setIsolatedCaptureProvider(interfere.provider, {
-    errors: "interfere",
-    recordOnHostSpan: false,
-    urlRedaction: resolveUrlRedaction(undefined),
-  });
-
-  const hostContext = await raiseInsideHostSpan("boom");
-
-  expect(
-    host.exporter.getFinishedSpans().flatMap((s) => s.events),
-  ).toStrictEqual([]);
-
-  const [delivered] = interfere.exporter.getFinishedSpans();
 
   expect(delivered?.links.map((link) => link.context)).toStrictEqual([
     hostContext,
