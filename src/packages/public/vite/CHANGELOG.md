@@ -1,5 +1,24 @@
 # @interfere/vite
 
+## 13.11.0
+
+### Minor Changes
+
+- ee2cf3c: Breaking: server `register()` no longer takes `tracing` or `errors`; Interfere detects an existing OpenTelemetry provider by itself, and adding `...interfereSpanProcessors()` to that provider gives it the same release identity, request metrics and error delivery as Interfere's own tracing.
+
+### Patch Changes
+
+- Updated dependencies [ee2cf3c]
+  - @interfere/server-core@0.6.0
+  - @interfere/types@11.8.0
+  - @interfere/build@0.10.1
+  - @interfere/react@13.11.0
+
+### Network
+
+- Data sent and consent:
+  - ee2cf3c: when your app already owns an OpenTelemetry provider, the server now also sends HTTP request duration metrics, and spans exported through `interfereSpanProcessors()` carry `release.slug`, `interfere.sdk.name`, `interfere.sdk.version` and, when your provider sets none, `deployment.environment.name`.
+
 ## 13.10.0
 
 ### Patch Changes

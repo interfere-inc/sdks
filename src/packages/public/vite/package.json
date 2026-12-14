@@ -1,6 +1,6 @@
 {
   "name": "@interfere/vite",
-  "version": "13.10.0",
+  "version": "13.11.0",
   "description": "Vite build plugin and client + server initialization for Interfere.",
   "keywords": [
     "error-tracking",
