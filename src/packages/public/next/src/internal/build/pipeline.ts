@@ -1,15 +1,12 @@
-import { omitUndefined } from "@interfere/helpers/omit-undefined";
+import { publishSourceMaps } from "@interfere/build/publish-source-maps";
 import { sourceMapUploadFetch } from "@interfere/build/source-map-upload-fetch";
-import { uploadSourceMapChunks } from "@interfere/build/upload-source-map-chunks";
 import { preflightReleaseBinding } from "@interfere/build/release-request";
 import { InterfereClient } from "@interfere/javascript";
 import type { Interfere } from "@interfere/javascript";
-import { completeSourceMapsResponse } from "@interfere/types/data/source-maps";
 import { releaseBuildResultSchema } from "@interfere/types/releases/build-telemetry";
 import { createReleaseResponse } from "@interfere/types/releases/definition";
 import type { ReleaseSlug } from "@interfere/types/releases/slug";
 import { classifyReleasePipelineError } from "@interfere/types/sdk/build-diagnostics";
-import { extractRichness } from "@interfere/types/sdk/source-map-richness";
 
 import type {
   ProductionCompileContext,
@@ -26,8 +23,6 @@ import { cleanupBuildSourceMaps } from "./source-maps/cleanup.js";
 import { reportUnmappedChunks } from "./source-maps/guard.js";
 import { uploadableSourceMaps } from "./source-maps/ignore.js";
 import { EMPTY_TELEMETRY } from "./telemetry.js";
-
-const MILLIS_PER_SECOND = 1000;
 
 export async function runBuildPipeline(
   context: ProductionCompileContext,
@@ -134,61 +129,14 @@ export async function runBuildPipeline(
     timing.createRelease = Math.round(registered - registering);
 
     if (metadata.uploadSourceMaps) {
-      const signFiles = uploads.map((file) => ({
-        path: file.path,
-        sizeBytes: new TextEncoder().encode(file.content).byteLength,
-        sha256: file.hash,
-        ...extractRichness(file.content),
-      }));
-
-      const environment = metadata.environment ?? undefined;
-
-      const signed = await client.releases.signSourceMapUploads(
-        { releaseSlug, environment, files: signFiles },
-        { abortSignal: AbortSignal.timeout(60_000) },
-      );
-
-      timing.totalBytes = await uploadSourceMapChunks({
-        compression: "gzip",
+      timing.totalBytes = await publishSourceMaps({
+        bundler,
         client,
-        environment,
-        releaseSlug,
+        environment: metadata.environment ?? undefined,
         files: uploads,
-        signed,
+        releaseSlug,
+        sourceFileCount,
       });
-
-      const accepted = completeSourceMapsResponse.safeParse(
-        await client.releases.finalizeSourceMaps(
-          {
-            releaseSlug,
-            environment,
-            bundler,
-            sourceFileCount,
-            files: uploads.map(({ path, hash, debugId, chunkUrl, chunkUrls }) =>
-              omitUndefined({
-                path,
-                hash,
-                debugId,
-                chunkUrl,
-                chunkUrls,
-              }),
-            ),
-          },
-          {
-            abortSignal: AbortSignal.timeout(
-              Math.max(0, signed.expiresAt * MILLIS_PER_SECOND - Date.now()),
-            ),
-          },
-        ),
-      );
-
-      if (
-        !accepted.success ||
-        !accepted.data.ok ||
-        accepted.data.fileCount !== uploads.length
-      ) {
-        throw new Error("Source-map server did not accept the complete batch");
-      }
     }
 
     timing.upload = metadata.uploadSourceMaps

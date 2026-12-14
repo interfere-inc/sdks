@@ -14,7 +14,7 @@ export function interfereInjectedValues(
   apiHost: string | undefined,
   serviceName: string | undefined,
 ) {
-  const releaseToken = config.registeredRelease?.token || undefined;
+  const releaseToken = config.releaseToken || undefined;
 
   return omitUndefined({
     [SERVICE_NAME_GLOBAL]: serviceName,

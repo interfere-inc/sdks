@@ -97,6 +97,16 @@
         "types": "./dist/release/slug.d.cts",
         "default": "./dist/release/slug.cjs"
       }
+    },
+    "./publish-source-maps": {
+      "import": {
+        "types": "./dist/source-maps/publish.d.mts",
+        "default": "./dist/source-maps/publish.mjs"
+      },
+      "require": {
+        "types": "./dist/source-maps/publish.d.cts",
+        "default": "./dist/source-maps/publish.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -110,6 +120,7 @@
     "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
+    "@interfere/helpers": "workspace:^",
     "@interfere/javascript": "workspace:^",
     "@interfere/types": "workspace:^",
     "zod": "catalog:"

@@ -1,3 +1,4 @@
+import { deriveReleaseSlug } from "@interfere/types/releases/slug";
 import { rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -168,6 +169,58 @@ describe("release binding preflight", () => {
       expect(baked).toContain("__INTERFERE_RELEASE_SLUG__");
       expect(baked).not.toContain("__INTERFERE_DISABLED__");
       expect(baked).not.toContain("interfere_secret_us_test_123");
+    });
+  });
+
+  test("bakes a pre-minted release token into a build that has no workspace secret", async () => {
+    expect.hasAssertions();
+
+    await withTempProject("next-preminted-token-", async (projectDir) => {
+      prepareBuildProject(projectDir, "cli", "interfere_secret_us_unused");
+
+      vi.stubEnv("INTERFERE_API_KEY", undefined);
+
+      vi.stubEnv("INTERFERE_RELEASE_TOKEN", "irt_preminted_by_ci");
+
+      createReleaseFixture(projectDir);
+
+      const config = await withInterfere()(PHASE_PRODUCTION_BUILD);
+
+      const baked = JSON.stringify(config.turbopack);
+
+      expect(baked).toContain("irt_preminted_by_ci");
+      expect(baked).not.toContain("interfere_secret_us_unused");
+
+      expect(
+        releaseRequests.filter((request) => request.method === "POST"),
+      ).toHaveLength(0);
+    });
+  });
+
+  test("bakes the commit's release slug next to a pre-minted token", async () => {
+    expect.hasAssertions();
+
+    const commitSha = "fedcba9876543210fedcba9876543210fedcba98";
+
+    await withTempProject("next-minted-slug-", async (projectDir) => {
+      prepareBuildProject(projectDir, "cli", "interfere_secret_us_unused");
+
+      vi.stubEnv("INTERFERE_API_KEY", undefined);
+
+      vi.stubEnv("NEXT_PUBLIC_INTERFERE_BUILD_ID", undefined);
+
+      vi.stubEnv("INTERFERE_SOURCE_ID", commitSha);
+
+      vi.stubEnv("INTERFERE_RELEASE_TOKEN", "irt_minted_outside");
+
+      createReleaseFixture(projectDir, { releaseToken: "irt_minted_outside" });
+
+      const baked = JSON.stringify(
+        (await withInterfere()(PHASE_PRODUCTION_BUILD)).turbopack,
+      );
+
+      expect(baked).toContain(deriveReleaseSlug(commitSha));
+      expect(baked).toContain("irt_minted_outside");
     });
   });
 });

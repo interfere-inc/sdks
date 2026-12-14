@@ -18,6 +18,7 @@
       "name": "@interfere/build",
       "version": "0.9.2",
       "dependencies": {
+        "@interfere/helpers": "workspace:^",
         "@interfere/javascript": "workspace:^",
         "@interfere/types": "workspace:^",
         "zod": "catalog:",

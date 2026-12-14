@@ -23,10 +23,10 @@ export function interfereCompilerConfig(
         await existingHook(context);
       }
 
-      if (!config.registeredRelease?.token) {
+      if (!config.releaseToken) {
         log.warn("No browser credential", [
           "This build has no release token, so it sends no browser events.",
-          "Set INTERFERE_API_KEY on builds that you deploy and withInterfere() bakes in a release token.",
+          "Set INTERFERE_API_KEY on builds that you deploy and withInterfere() bakes in a release token, or set INTERFERE_RELEASE_TOKEN to a token minted outside the build.",
         ]);
       }
 

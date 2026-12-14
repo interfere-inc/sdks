@@ -41,6 +41,7 @@ interface BuildPreflight {
   readonly releaseConfig: ResolvedBuildConfig["releaseConfig"];
   readonly surfaceConfig: ServiceConfig | undefined;
   readonly registeredRelease: ResolvedBuildConfig["registeredRelease"];
+  readonly releaseToken?: string | undefined;
   readonly releaseSlug?: ReleaseSlug;
 }
 
@@ -200,6 +201,7 @@ async function mintLocalDevelopmentRelease(config: ResolvedBuildConfig) {
     return {
       ...WITHOUT_PREFLIGHT,
       registeredRelease,
+      releaseToken: registeredRelease.token,
       releaseSlug: LOCAL_DEV_RELEASE_SLUG,
     } satisfies BuildPreflight;
   }
@@ -211,12 +213,30 @@ async function mintLocalDevelopmentRelease(config: ResolvedBuildConfig) {
   return WITHOUT_PREFLIGHT;
 }
 
+async function preflightMintedRelease(
+  config: ResolvedBuildConfig,
+  releaseToken: string,
+) {
+  return {
+    ...WITHOUT_PREFLIGHT,
+    releaseToken,
+    surfaceConfig: await resolveServiceConfig(
+      config.apiUrl,
+      { releaseToken },
+      crypto.randomUUID(),
+      { serviceName: config.serviceName },
+    ),
+  } satisfies BuildPreflight;
+}
+
 // oxlint-disable-next-line typescript/promise-function-async -- Ineligible builds do not start asynchronous preflight work.
 function preflightBuild(config: ResolvedBuildConfig) {
   const client = releaseClient(config);
 
   if (!client) {
-    return null;
+    return config.mintedReleaseToken
+      ? preflightMintedRelease(config, config.mintedReleaseToken)
+      : null;
   }
 
   return preflightReleaseBinding(client).then(async (releaseConfig) => {
@@ -233,6 +253,7 @@ function preflightBuild(config: ResolvedBuildConfig) {
     return {
       releaseConfig: releaseConfig ?? undefined,
       registeredRelease: registered,
+      releaseToken: registered?.token ?? undefined,
       surfaceConfig: registered?.token
         ? await resolveServiceConfig(
             config.apiUrl,
@@ -252,7 +273,7 @@ function preflightBuild(config: ResolvedBuildConfig) {
  * warnings.
  */
 export function createBuildPreflight() {
-  const preflights = new Map<string, ReturnType<typeof preflightBuild>>();
+  const preflights = new Map<string, Promise<BuildPreflight> | null>();
 
   const withBuildPreflight: (
     mode: PreflightMode | null,

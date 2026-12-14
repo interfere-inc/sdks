@@ -410,12 +410,15 @@ Your app's own origin always receives trace headers, as do the backend hosts lis
 
 ### Environment variables
 
-| Variable                | Required                   | What it does                                                                                                                                                                       |
-| ----------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `INTERFERE_API_KEY`     | For builds and server data | Workspace secret with `release:write` for release registration and automatic source-map publication, and `org:telemetry:write` for server telemetry. Never ship it to the browser. |
-| `OTEL_SERVICE_NAME`     | No                         | Service name when `serviceName` is not set in the build config; otherwise defaults to the unscoped package name.                                                                   |
-| `INTERFERE_ENVIRONMENT` | No                         | Labels the deployment, such as `staging` or `production`. Defaults to `VERCEL_ENV` on Vercel.                                                                                      |
-| `INTERFERE_SOURCE_ID`   | No                         | The commit SHA, if your CI doesn't expose one (`VERCEL_GIT_COMMIT_SHA`, `GITHUB_SHA`) and the build has no git checkout.                                                           |
+| Variable                  | Required                   | What it does                                                                                                                                                                       |
+| ------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `INTERFERE_API_KEY`       | For builds and server data | Workspace secret with `release:write` for release registration and automatic source-map publication, and `org:telemetry:write` for server telemetry. Never ship it to the browser. |
+| `OTEL_SERVICE_NAME`       | No                         | Service name when `serviceName` is not set in the build config; otherwise defaults to the unscoped package name.                                                                   |
+| `INTERFERE_ENVIRONMENT`   | No                         | Labels the deployment, such as `staging` or `production`. Defaults to `VERCEL_ENV` on Vercel.                                                                                      |
+| `INTERFERE_SOURCE_ID`     | No                         | The commit SHA, if your CI doesn't expose one (`VERCEL_GIT_COMMIT_SHA`, `GITHUB_SHA`) and the build has no git checkout.                                                           |
+| `INTERFERE_RELEASE_TOKEN` | No                         | A release token minted outside the build. The build bakes it when it has no `INTERFERE_API_KEY`. It is browser-safe.                                                               |
+
+If the build runner may not hold a workspace secret, mint the release token in a job that does, as the [CLI README](https://www.npmjs.com/package/@interfere/cli) describes, and pass it to the build as `INTERFERE_RELEASE_TOKEN`. That build uploads no source maps.
 
 ## Troubleshooting
 
@@ -460,6 +463,7 @@ For a backend host from your workspace settings, Interfere adds no headers until
 - Check the build's release-registration and upload diagnostics. Missing source maps affect stack-trace resolution; they do not require a separate browser credential.
 - The build needs a commit SHA. Most CI systems provide one. Otherwise set `INTERFERE_SOURCE_ID`.
 - Check that `sourceMaps.upload` isn't `false`.
+- A build that bakes `INTERFERE_RELEASE_TOKEN` without `INTERFERE_API_KEY` uploads no source maps.
 
 A failed upload never fails your build. Only a misconfiguration fails it, such as a secret key with the wrong prefix.
 

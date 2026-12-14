@@ -1,4 +1,5 @@
 /* oxlint-disable typescript/no-unnecessary-condition */
+import { parseEnvValue } from "@interfere/types/sdk/env";
 import type { Interfere } from "@interfere/javascript";
 import { resolveBuildReleaseSlug } from "@interfere/build/release-slug";
 import { resolveBuildServiceName } from "@interfere/build/service-name";
@@ -25,6 +26,7 @@ import {
   serviceGlobals,
 } from "./internal/build/preflight.js";
 import { resolveBrowserApiHost } from "./internal/build/browser-api-host.js";
+import { resolveBrowserSourceMaps } from "./internal/build/browser-source-maps.js";
 import type { ServiceConfig } from "./internal/build/preflight.js";
 import { configureBuild } from "./internal/build/configure-build.js";
 import { interfereCompilerConfig } from "./internal/build/production-publication.js";
@@ -117,6 +119,10 @@ export interface ResolvedBuildConfig {
    * pipeline reuses it, so a build creates its release once.
    */
   readonly registeredRelease?: CreateReleaseResponse | undefined;
+  /** A release token minted outside the build, from `INTERFERE_RELEASE_TOKEN`, used when the build has no workspace secret. */
+  readonly mintedReleaseToken?: string | undefined;
+  /** The token baked into the bundle: the registered release's, or the minted one. */
+  readonly releaseToken?: string | undefined;
   readonly serviceName?: string | undefined;
   /**
    * When `true` (default), the build pipeline deletes source maps from the
@@ -214,24 +220,6 @@ export function withInterfere(
   };
 
   return returnValue;
-}
-
-function resolveBrowserSourceMaps(
-  config: ResolvedBuildConfig,
-  productionBrowserSourceMaps: boolean | undefined,
-) {
-  const releasing = config.apiKey !== null && config.uploadSourceMaps;
-
-  if (releasing && productionBrowserSourceMaps === false) {
-    log.warn("Forcing productionBrowserSourceMaps", [
-      "withInterfere() requires production source maps to symbolicate errors.",
-      "Your `productionBrowserSourceMaps: false` was overridden to `true`.",
-    ]);
-  }
-
-  return (releasing ? true : productionBrowserSourceMaps) satisfies
-    | boolean
-    | undefined;
 }
 
 function disabledInterfereConfig(nextConfig: NextConfigWithInterfere) {
@@ -332,7 +320,7 @@ function buildResolvedInterfereConfig(
     },
   });
 
-  const browserCredential = Boolean(config.registeredRelease?.token);
+  const browserCredential = Boolean(config.releaseToken);
 
   if (browserCredential && !build.clientInstrumentationApplies) {
     log.warn("Missing instrumentation client", [
@@ -402,6 +390,9 @@ function resolveBuildConfig(settings: NextPluginConfig, phase: string) {
 
   return {
     apiKey: apiKey ?? null,
+    mintedReleaseToken:
+      // oxlint-disable-next-line node/no-process-env
+      parseEnvValue(process.env["INTERFERE_RELEASE_TOKEN"]) ?? undefined,
     apiUrl,
     buildId: commitSha,
     environment,
