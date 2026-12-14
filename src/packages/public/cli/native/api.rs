@@ -279,7 +279,7 @@ fn path_only(path: &str) -> &str {
     path.split(['?', '#']).next().unwrap_or(path)
 }
 
-fn request_base(ctx: &AppContext) -> Result<String, CliError> {
+pub fn request_base(ctx: &AppContext) -> Result<String, CliError> {
     match ctx.base_url_override() {
         Some(override_url) => {
             let url = Url::parse(override_url)

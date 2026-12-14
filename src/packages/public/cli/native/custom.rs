@@ -52,4 +52,13 @@ pub fn register(app: CliApp, login: Arc<InterfereLoginFlow>) -> CliApp {
             ),
         OpenApiBinding::handler(super::inspect::run),
     )
+    .command_under(
+        &["releases"],
+        super::release::mint_command(),
+        OpenApiBinding::handler(super::release::run_mint),
+    )
+    .command(
+        super::sourcemaps::command(),
+        OpenApiBinding::handler(super::sourcemaps::run),
+    )
 }

@@ -90,7 +90,7 @@ Company IDs come from `interfere companies list`. Reading and updating company c
 
 ## Credentials and workspaces
 
-`INTERFERE_ACCESS_TOKEN` supplies a user access token for noninteractive runs. Build API operations use a workspace secret. The CLI currently reads it from `INTERFERE_SECRET_KEY`; the SDK build plugins read the same kind of credential from `INTERFERE_API_KEY`. Each credential applies only to API operations that accept it. Never put workspace secrets in browser code.
+`INTERFERE_ACCESS_TOKEN` supplies a user access token for noninteractive runs. Build API operations use a workspace secret. API commands read it from `INTERFERE_SECRET_KEY`; the SDK build plugins read the same kind of credential from `INTERFERE_API_KEY`, and `interfere releases mint` and `interfere sourcemaps upload` read either, preferring `INTERFERE_SECRET_KEY`. Each credential applies only to API operations that accept it. Never put workspace secrets in browser code.
 
 Set `INTERFERE_WORKSPACE` or pass `--workspace` for workspace operations. Named profiles can store workspace defaults and credentials. Use `interfere profiles --help` for profile commands. Explicit flags override profile values, and profile values override environment variables.
 
@@ -100,7 +100,7 @@ Use `interfere services --help` to discover service reads and settings commands.
 
 Interfere organizes telemetry by service. `serviceName`, with an optional `serviceNamespace`, names the service, and every request carries it: SDK requests send `x-interfere-service` and `x-interfere-service-namespace`, and OTLP requests use the `service.name` and `service.namespace` resource attributes. Interfere records a service the first time it sees one, within the workspace's service limit.
 
-Build plugins use a workspace secret with `release:write` and a service name to register releases and bake release tokens into browser bundles. Servers and collectors use a workspace secret with `org:telemetry:write`. Source-map publication is automatic in the framework plugins.
+Build plugins use a workspace secret with `release:write` and a service name to register releases and bake release tokens into browser bundles. Servers and collectors use a workspace secret with `org:telemetry:write`. Source-map publication is automatic in the framework plugins; outside them, [`interfere releases mint` and `interfere sourcemaps upload`](#releases-and-source-maps-from-ci) do the same work.
 
 Keep the service name aligned between the build plugin, browser initialization and server registration. This is telemetry identity, separate from the CLI's `--workspace` selection.
 
@@ -108,15 +108,13 @@ Keep the service name aligned between the build plugin, browser initialization a
 
 A website can send traces and logs with the stock OpenTelemetry browser exporters and no Interfere SDK. The credential is a release token, never a workspace secret: a secret in a page is public, and the gateway does not allow `Authorization` or `x-api-key` in browser requests.
 
-Mint the token at build time with a workspace secret that has `release:write`. The release names the service through the `x-interfere-service` header, and the response's `token` is the value to ship. Without that header the release has no service and `token` is `null`:
+Mint the token at build time with a workspace secret that has `release:write`. [`interfere releases mint`](#releases-and-source-maps-from-ci) registers the release for the commit and service and prints only the token:
 
 ```sh
-curl -sS https://api.interfere.com/v3/releases \
-  -H "x-api-key: $INTERFERE_API_KEY" \
-  -H "x-interfere-service: checkout-web" \
-  -H "content-type: application/json" \
-  -d '{"buildId":"'"$GITHUB_SHA"'","destination":null,"source":{"provider":"github","branch":"main","commitSha":"'"$GITHUB_SHA"'","commitMessage":"deploy"}}'
+INTERFERE_RELEASE_TOKEN=$(interfere releases mint --commit "$GITHUB_SHA" --service checkout-web --environment production)
 ```
+
+The command sends `POST /v3/releases` with the `x-interfere-service` header, and the response's `token` is the value to ship. A release registered without that header has no service and its `token` is `null`.
 
 Build the token into the bundle, then point the OTLP/HTTP JSON exporter at the drain with it:
 
@@ -146,12 +144,36 @@ Use `interfere keys public --help` to inspect the legacy key-management commands
 
 ### Environment variables
 
-| Variable                 | Description                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `INTERFERE_PUBLIC_KEY`   | Deprecated legacy public key for older API operations; not used in new SDK setup.       |
-| `INTERFERE_SECRET_KEY`   | CLI credential source for a workspace build secret; SDKs use INTERFERE_API_KEY instead. |
-| `INTERFERE_ACCESS_TOKEN` | User access token for noninteractive API commands.                                      |
-| `INTERFERE_WORKSPACE`    | Default workspace for workspace operations.                                             |
+| Variable                 | Description                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `INTERFERE_PUBLIC_KEY`   | Deprecated legacy public key for older API operations; not used in new SDK setup.                |
+| `INTERFERE_SECRET_KEY`   | CLI credential source for a workspace build secret; SDKs use INTERFERE_API_KEY instead.          |
+| `INTERFERE_API_KEY`      | Workspace secret for `releases mint` and `sourcemaps upload` when INTERFERE_SECRET_KEY is unset. |
+| `INTERFERE_ACCESS_TOKEN` | User access token for noninteractive API commands.                                               |
+| `INTERFERE_WORKSPACE`    | Default workspace for workspace operations.                                                      |
+
+## Releases and source maps from CI
+
+Two commands do what the framework build plugins do at build time, for a trusted job that holds the workspace secret:
+
+```sh
+interfere releases mint --commit SHA --service NAME [--environment ENV]
+interfere sourcemaps upload --commit SHA --service NAME [--environment ENV] [--bundler NAME] DIR...
+```
+
+- `releases mint` registers the release for a full 40-character commit SHA and a service, and prints only its release token on stdout, so `token=$(interfere releases mint ...)` works. Diagnostics go to stderr. It exits nonzero when the credential is missing or not a workspace secret, when the API refuses the registration, or when the release has no token. The release slug is `rel_` plus the first 16 hex characters of the commit, the same slug a build plugin bakes for that commit outside Vercel, and registering it again is an idempotent update.
+- `sourcemaps upload` finds every `.js`, `.mjs` and `.cjs` file with a sibling `.map` file under each folder, registers the commit's release, and publishes the maps to it. Upload paths are relative to each folder's parent, so `.next/static` uploads as `static/chunks/...`; Interfere matches them to the `_next/static/chunks/...` URLs in stack traces. A chunk's `//# debugId=` comment, else the map's `debugId`, identifies each map. The command never writes or deletes files, and it exits nonzero when no pairs are found or the API refuses any step. `--bundler` (`webpack` by default; also `turbopack`, `rollup`, `rolldown` or `tsc`) records which bundler built the maps.
+- Both commands read the workspace secret from `INTERFERE_SECRET_KEY`, then `INTERFERE_API_KEY`, and refuse a release token or public key before sending anything. The secret needs `release:write`. `--environment` defaults to `CLOUDFLARE_ENV`, `VERCEL_TARGET_ENV` or `VERCEL_ENV`; `INTERFERE_ENVIRONMENT` still selects the CLI's API environment, not the deploy environment. `--dry-run` prints the release request or the files it would upload without sending anything.
+
+### Builds without a workspace secret
+
+Keep the workspace secret out of the build entirely: a trusted job mints the token before the build and uploads the maps after it.
+
+1. The trusted job runs `interfere releases mint --commit "$SHA" --service checkout-web --environment production` and passes the output to the build as `INTERFERE_RELEASE_TOKEN`, with `INTERFERE_SOURCE_ID` set to the same commit. A release token is safe to bake into the browser bundle. `@interfere/next` reads it in place of minting one, so the build needs no secret. The build bakes the same release slug only outside Vercel: a Vercel build adds its deployment ID to the slug.
+2. The build keeps its source maps: set `productionBrowserSourceMaps: true` and `experimental.serverSourceMaps: true` in `next.config`, and wrap it with `withInterfere({ sourceMaps: { purge: false } }, nextConfig)` so the plugin leaves the maps on disk. Export the build's `.next/static` and `.next/server` folders to the trusted job, then delete every `.map` file from the deployable output. Source maps must not ship to production.
+3. The trusted job runs `interfere sourcemaps upload --commit "$SHA" --service checkout-web --environment production .next/static .next/server` on the exported folders.
+
+Use the same commit, service and environment in both steps.
 
 ## Preview environment
 

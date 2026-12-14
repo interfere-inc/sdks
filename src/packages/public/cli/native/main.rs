@@ -3,6 +3,8 @@ mod custom;
 mod environment;
 mod inspect;
 mod login;
+mod release;
+mod sourcemaps;
 mod tls;
 
 use std::sync::Arc;

@@ -972,7 +972,9 @@ dependencies = [
 name = "interfere-cli"
 version = "1.31.0"
 dependencies = [
+ "base64 0.22.1",
  "clap",
+ "flate2",
  "interfere-cli-runtime",
  "interfere_sdk",
  "rcgen",
@@ -980,6 +982,7 @@ dependencies = [
  "rustls",
  "serde",
  "serde_json",
+ "sha2",
  "tokio",
  "wiremock",
 ]

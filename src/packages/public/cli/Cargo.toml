@@ -14,11 +14,15 @@ path = "native/main.rs"
 [dependencies]
 fern_cli_sdk = { package = "interfere-cli-runtime", path = "generated" }
 interfere_sdk = { path = "generated/interfere-sdk" }
+base64 = "0.22"
 clap = { version = "4", features = ["derive", "string", "env"] }
+flate2 = "1"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
