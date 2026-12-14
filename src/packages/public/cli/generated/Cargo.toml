@@ -73,6 +73,7 @@ tracing-appender = "0.2"
 unicode-normalization = "0.1.25"
 form_urlencoded = "1"
 jmespath = "0.3"
+flate2 = "1"
 
 [dependencies.interfere_sdk]
 path = "interfere-sdk"

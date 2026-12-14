@@ -992,6 +992,7 @@ dependencies = [
  "clap_complete",
  "clap_mangen",
  "dotenvy",
+ "flate2",
  "form_urlencoded",
  "futures-util",
  "hmac",
