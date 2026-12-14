@@ -1,5 +1,9 @@
 # @interfere/cli-linux-arm64
 
+## 1.32.0
+
+No changes in this release.
+
 ## 1.31.0
 
 No changes in this release.

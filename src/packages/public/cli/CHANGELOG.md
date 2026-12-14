@@ -1,5 +1,12 @@
 # @interfere/cli
 
+## 1.32.0
+
+### Minor Changes
+
+- b05f534: Add `interfere releases mint` and `interfere sourcemaps upload`, so a trusted job can register a commit's release, hand its release token to a build and publish the build's source maps without giving the build a workspace secret.
+- Regenerate CLI commands and API types from the current API schema.
+
 ## 1.31.0
 
 ### Minor Changes

@@ -1,5 +1,9 @@
 # @interfere/react
 
+## 13.10.0
+
+No changes in this release.
+
 ## 13.9.0
 
 No changes in this release.

@@ -1,5 +1,11 @@
 # @interfere/build
 
+## 0.10.0
+
+### Minor Changes
+
+- d2ae351: A Next.js build without `INTERFERE_API_KEY` now bakes the browser-safe release token from `INTERFERE_RELEASE_TOKEN`, so the build runner needs no workspace secret.
+
 ## 0.9.2
 
 ### Patch Changes

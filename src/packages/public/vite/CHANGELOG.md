@@ -1,5 +1,13 @@
 # @interfere/vite
 
+## 13.10.0
+
+### Patch Changes
+
+- Updated dependencies [d2ae351]
+  - @interfere/build@0.10.0
+  - @interfere/react@13.10.0
+
 ## 13.9.0
 
 ### Minor Changes
