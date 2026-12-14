@@ -17,6 +17,10 @@ import { runtime } from "../runtime";
 
 const TRACER_NAME = "@interfere/vite/tanstack-start";
 
+const ATTR_HTTP_RESPONSE_STATUS_CODE = "http.response.status_code" as const;
+
+const ATTR_ERROR_TYPE = "error.type" as const;
+
 const PROPAGATED_FIELDS = ["traceparent", "tracestate", "baggage"] as const;
 
 export interface TraceMetaDescriptor {
@@ -96,7 +100,15 @@ function extractParent(request: Request) {
   }
 }
 
-function end(span: Span) {
+function end(span: Span, status?: number) {
+  if (status !== undefined) {
+    span.setAttribute(ATTR_HTTP_RESPONSE_STATUS_CODE, status);
+
+    if (status >= 500) {
+      span.setAttribute(ATTR_ERROR_TYPE, String(status));
+    }
+  }
+
   span.end();
 
   flushAfterRequest();
@@ -105,6 +117,11 @@ function end(span: Span) {
 // oxlint-disable-next-line anti-slop/no-unknown-parameters -- Request handlers and response streams can throw any value.
 function fail(span: Span, request: Request, error: unknown) {
   span.setStatus({ code: SpanStatusCode.ERROR });
+
+  span.setAttributes({
+    [ATTR_HTTP_RESPONSE_STATUS_CODE]: 500,
+    [ATTR_ERROR_TYPE]: error instanceof Error ? error.name : "_OTHER",
+  });
 
   context.with(trace.setSpan(context.active(), span), () => {
     captureError(error, {
@@ -122,7 +139,7 @@ function endWithBody<T>(span: Span, request: Request, result: T) {
   const response = responseOf(result);
 
   if (!response?.body) {
-    end(span);
+    end(span, response?.status);
 
     return result;
   }
@@ -172,9 +189,13 @@ function observeBody(
 
     if (error !== undefined) {
       fail(span, request, error);
+
+      end(span);
+
+      return;
     }
 
-    end(span);
+    end(span, response.status);
   };
 
   const observed = new Response(

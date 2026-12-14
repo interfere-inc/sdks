@@ -3,35 +3,18 @@
 import { drainUrl } from "@interfere/constants/api";
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { installGlobalHandlers } from "@interfere/server-core/global-handlers";
-import {
-  JsonMetricsSerializer,
-  MetricsExporterMetricsHelper,
-} from "@interfere/server-core/otel/otlp-transformer";
-import { collectorDelegate } from "@interfere/server-core/otlp-http";
 import { startNodeRuntime } from "@interfere/server-core/node";
-import {
-  serverCredential,
-  serverCredentialHeaders,
-} from "@interfere/server-core/credential";
+import { serverCredential } from "@interfere/server-core/credential";
 import { resolveLogSourcingMode } from "@interfere/types/sdk/log-sourcing";
 import { resolveServerTracing } from "@interfere/types/sdk/server-tracing";
-import { metrics } from "@opentelemetry/api";
 import { getStringFromEnv } from "@interfere/server-core/otel/core/environment";
 import {
   CompositePropagator,
   W3CBaggagePropagator,
   W3CTraceContextPropagator,
 } from "@interfere/server-core/otel/core/propagation";
-import {
-  AggregationTemporalityPreference,
-  OTLPMetricExporterBase,
-} from "@interfere/server-core/otel/exporter-metrics-otlp-http";
 import { registerInstrumentations } from "@interfere/server-core/otel/instrumentation";
 import { defaultServiceName } from "@interfere/server-core/otel/resources";
-import {
-  MeterProvider,
-  PeriodicExportingMetricReader,
-} from "@interfere/server-core/otel/sdk/metrics";
 
 import { outboundInstrumentations } from "#outbound-instrumentation";
 
@@ -125,56 +108,28 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
         "telemetry.sdk.language": "nodejs",
         "release.slug": slug || undefined,
       }),
-      instrument: (tracerProvider, resource, requests) => {
-        const meterProvider = new MeterProvider({
-          resource,
-          readers: [
-            new PeriodicExportingMetricReader({
-              exporter: new OTLPMetricExporterBase(
-                collectorDelegate(
-                  "metrics",
-                  {
-                    url: drainUrl(env.apiUrl, "metrics"),
-                    headers: {
-                      ...serverCredentialHeaders(credential),
-                      "x-interfere-producer-version": PRODUCER_VERSION,
-                    },
-                  },
-                  JsonMetricsSerializer,
-                  MetricsExporterMetricsHelper,
-                ),
-                {
-                  temporalityPreference: AggregationTemporalityPreference.DELTA,
-                },
-              ),
-              exportIntervalMillis: 30_000,
-            }),
-          ],
-        });
-
-        metrics.setGlobalMeterProvider(meterProvider);
-
+      instrument: (tracerProvider, _resource, requests, meterProvider) => {
         const stop = requests
-          ? registerInstrumentations({
-              tracerProvider,
-              meterProvider,
-              instrumentations: outboundInstrumentations(
-                ignoreUrls,
-                requestPropagation,
-              ),
-            })
+          ? registerInstrumentations(
+              omitUndefined({
+                tracerProvider,
+                meterProvider,
+                instrumentations: outboundInstrumentations(
+                  ignoreUrls,
+                  requestPropagation,
+                ),
+              }),
+            )
           : undefined;
 
         return {
-          flush: async () => meterProvider.forceFlush(),
+          flush: async () => {
+            await Promise.resolve();
+          },
           shutdown: async () => {
             stop?.();
 
-            if (metrics.getMeterProvider() === meterProvider) {
-              metrics.disable();
-            }
-
-            await meterProvider.shutdown();
+            await Promise.resolve();
           },
         };
       },

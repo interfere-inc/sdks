@@ -1,3 +1,4 @@
+import { canFlush, withinFlushBudget } from "./flush.js";
 import { drainUrl } from "@interfere/constants/api";
 import { omitUndefined } from "@interfere/helpers/omit-undefined";
 import { correlationSpanProcessor } from "@interfere/types/sdk/correlation-span-processor";
@@ -12,6 +13,7 @@ import {
   SeverityNumber,
   context,
   logs,
+  metrics,
   propagation,
   trace,
 } from "@opentelemetry/api";
@@ -23,9 +25,15 @@ import type {
 import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import { getNumberFromEnv } from "@opentelemetry/core";
 import {
+  AggregationTemporalityPreference,
+  OTLPMetricExporterBase,
+} from "@opentelemetry/exporter-metrics-otlp-http";
+import {
   JsonLogsSerializer,
+  JsonMetricsSerializer,
   JsonTraceSerializer,
   LogsExporterMetricsHelper,
+  MetricsExporterMetricsHelper,
   TraceExporterMetricsHelper,
 } from "@opentelemetry/otlp-transformer";
 import { collectorDelegate } from "#otlp-http";
@@ -39,6 +47,10 @@ import {
   LoggerProvider,
 } from "@opentelemetry/sdk-logs";
 import type { LogRecordProcessor } from "@opentelemetry/sdk-logs";
+import {
+  MeterProvider,
+  PeriodicExportingMetricReader,
+} from "@opentelemetry/sdk-metrics";
 import {
   AlwaysOnSampler,
   BatchSpanProcessor,
@@ -58,6 +70,10 @@ import { containSpanProcessor } from "./contained-span-processor.js";
 import { contain } from "./contain.js";
 import { installFetchErrorEvidence } from "./fetch-error-evidence.js";
 import {
+  httpServerMetricsProcessor,
+  installHttpClientMetrics,
+} from "./http-metrics.js";
+import {
   EXISTING_PROPAGATOR_WARNING,
   EXISTING_PROVIDER_WARNING,
   providerServiceName,
@@ -70,7 +86,7 @@ import {
   configuredTraceOptions,
 } from "./runtime.js";
 import type { ServerPipeline } from "./runtime.js";
-import { exceptionSampler } from "./sampler.js";
+import { exceptionSampler, metricsRecordingSampler } from "./sampler.js";
 
 export interface ServerOptions {
   /** Forward console calls at or above the selected level. Defaults to debug. */
@@ -85,6 +101,8 @@ export interface ServerOptions {
   };
   /** Adopt an existing application provider by default; otherwise manage one. */
   tracing?: TracingOwnership | "auto";
+  /** Export HTTP server and client request duration metrics. Defaults to true. */
+  metrics?: boolean;
   /** OTLP compression. Defaults to none. */
   compression?: "gzip" | "none";
   _internalAdditionalSpanProcessors?: SpanProcessor[];
@@ -111,17 +129,13 @@ export interface NodeRuntimeInput {
   propagator: TextMapPropagator;
   idGenerator?: IdGenerator;
   registerPlatform?: (input: ManagedTracingInput) => Promise<ApiTracerProvider>;
+  /** When requests is true the callback owns outbound request instrumentation, which records http.client.request.duration to meterProvider. */
   instrument?: (
     provider: ApiTracerProvider,
     resource: ReturnType<typeof resourceFromAttributes>,
     requests: boolean,
+    meterProvider: MeterProvider | undefined,
   ) => Pick<ServerPipeline, "flush" | "shutdown">;
-}
-
-function canFlush(
-  provider: ApiTracerProvider,
-): provider is ApiTracerProvider & Pick<TracerProvider, "forceFlush"> {
-  return "forceFlush" in provider && typeof provider.forceFlush === "function";
 }
 
 export interface InterfereTraceProcessorInput {
@@ -165,20 +179,6 @@ export function interfereTraceProcessor(input: InterfereTraceProcessorInput) {
   );
 }
 
-async function withinFlushBudget(budgetMs: number, flushes: Promise<unknown>) {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
-  const budget = new Promise<void>((resolve) => {
-    timer = setTimeout(resolve, budgetMs);
-  });
-
-  try {
-    await Promise.race([flushes, budget]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 /** Builds the owned server pipeline; framework hooks supply only platform registration and request instrumentation. */
 export async function startNodeRuntime(input: NodeRuntimeInput) {
   const { options, resourceAttributes } = input;
@@ -197,18 +197,54 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     "x-interfere-producer-version": input.version,
   };
 
-  const { sampler: headSampler, spanLimits } = configuredTraceOptions(
-    ATTRIBUTE_VALUE_LENGTH_LIMIT,
-  );
-
   const compression =
     options.compression === "gzip"
       ? CompressionAlgorithm.GZIP
       : CompressionAlgorithm.NONE;
 
+  const meterProvider =
+    ownsTracing && options.metrics !== false
+      ? new MeterProvider({
+          resource,
+          readers: [
+            new PeriodicExportingMetricReader({
+              exporter: new OTLPMetricExporterBase(
+                collectorDelegate(
+                  "metrics",
+                  {
+                    headers,
+                    compression,
+                    url: drainUrl(input.apiUrl, "metrics"),
+                  },
+                  JsonMetricsSerializer,
+                  MetricsExporterMetricsHelper,
+                ),
+                {
+                  temporalityPreference: AggregationTemporalityPreference.DELTA,
+                },
+              ),
+              exportIntervalMillis: 30_000,
+            }),
+          ],
+        })
+      : undefined;
+
+  const { sampler: headSampler, spanLimits } = configuredTraceOptions(
+    ATTRIBUTE_VALUE_LENGTH_LIMIT,
+  );
+
   const spanProcessors: SpanProcessor[] = [
     containSpanProcessor(createUrlRedactionSpanProcessor(urlRedaction)),
     correlationSpanProcessor(),
+    ...(meterProvider
+      ? [
+          containSpanProcessor(
+            httpServerMetricsProcessor(
+              meterProvider.getMeter("@interfere/server-core"),
+            ),
+          ),
+        ]
+      : []),
     ...(drain
       ? []
       : [
@@ -224,7 +260,9 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     ...(options._internalAdditionalSpanProcessors ?? []),
   ];
 
-  const sampler = exceptionSampler(headSampler);
+  const sampler = exceptionSampler(
+    meterProvider ? metricsRecordingSampler(headSampler) : headSampler,
+  );
 
   let provider: ApiTracerProvider;
   let ownedProvider: TracerProvider | undefined;
@@ -234,13 +272,20 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
   let instrumentation: Pick<ServerPipeline, "flush" | "shutdown"> | undefined;
   let restoreConsole: (() => void) | undefined;
   let restoreFetch: (() => void) | null | undefined;
+  let stopClientMetrics: (() => void) | undefined;
 
   async function shutdown() {
     restoreConsole?.();
 
     restoreFetch?.();
 
+    stopClientMetrics?.();
+
     await instrumentation?.shutdown();
+
+    if (meterProvider && metrics.getMeterProvider() === meterProvider) {
+      metrics.disable();
+    }
 
     if (ownedProvider && registeredTracerProvider() === ownedProvider) {
       trace.disable();
@@ -260,7 +305,11 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
       logs.disable();
     }
 
-    await Promise.all([ownedProvider?.shutdown(), loggerProvider?.shutdown()]);
+    await Promise.all([
+      ownedProvider?.shutdown(),
+      loggerProvider?.shutdown(),
+      meterProvider?.shutdown(),
+    ]);
   }
 
   try {
@@ -367,10 +416,31 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     }
 
     if (ownsTracing) {
+      const requests = ownsPropagator && !drain;
+
+      if (meterProvider) {
+        metrics.setGlobalMeterProvider(meterProvider);
+
+        if (!(input.instrument && requests)) {
+          const apiOrigin = URL.canParse(input.apiUrl)
+            ? new URL(input.apiUrl).origin
+            : undefined;
+
+          stopClientMetrics = installHttpClientMetrics(
+            meterProvider.getMeter("@interfere/server-core"),
+            {
+              ignore: (url) =>
+                apiOrigin !== undefined && url.startsWith(apiOrigin),
+            },
+          );
+        }
+      }
+
       instrumentation = input.instrument?.(
         provider,
         resource,
-        ownsPropagator && !drain,
+        requests,
+        meterProvider,
       );
 
       restoreFetch = contain("fetch error evidence", installFetchErrorEvidence);
@@ -412,6 +482,7 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
               ? provider.forceFlush({ timeoutMillis: flushTimeout })
               : undefined,
             loggerProvider?.forceFlush({ timeoutMillis: flushTimeout }),
+            meterProvider?.forceFlush({ timeoutMillis: flushTimeout }),
             instrumentation?.flush(),
           ]),
         );

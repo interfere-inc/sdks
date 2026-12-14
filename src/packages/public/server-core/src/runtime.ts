@@ -25,7 +25,11 @@ import type { Attributes, TracerProvider } from "@opentelemetry/api";
 import { getNumberFromEnv } from "@opentelemetry/core";
 
 import { contain, containAsync } from "./contain.js";
-import { CAPTURE_KIND_ATTRIBUTE, configuredSampler } from "./sampler.js";
+import {
+  CAPTURE_KIND_ATTRIBUTE,
+  configuredSampler,
+  isExportedSpan,
+} from "./sampler.js";
 
 /** Longest span attribute or status message a managed pipeline exports. */
 export const ATTRIBUTE_VALUE_LENGTH_LIMIT = 65_536;
@@ -231,7 +235,7 @@ export class ServerRuntime {
       const separate =
         this.isolatedProvider !== null && this.policy.errors === "interfere";
 
-      if (active?.isRecording()) {
+      if (active && isExportedSpan(active)) {
         active.addEvent(
           "exception",
           separate

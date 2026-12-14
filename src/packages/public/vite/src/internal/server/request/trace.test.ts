@@ -151,6 +151,45 @@ describe("request-trace", () => {
     expect(span?.events.some((e) => e.name === "exception")).toBe(true);
   });
 
+  test("records the response status on the SERVER span so request metrics can use it", async () => {
+    const result = await withRequestSpan(
+      new Request("https://app.test/missing"),
+      async () => new Response("nope", { status: 404 }),
+    );
+
+    await result.text();
+
+    expect(
+      exporter.getFinishedSpans()[0]?.attributes["http.response.status_code"],
+    ).toBe(404);
+  });
+
+  test("records a streamed response status once the body completes", async () => {
+    const result = await withRequestSpan(
+      new Request("https://app.test/stream"),
+      async () => new Response("streamed", { status: 201 }),
+    );
+
+    await result.text();
+
+    expect(
+      exporter.getFinishedSpans()[0]?.attributes["http.response.status_code"],
+    ).toBe(201);
+  });
+
+  test("a thrown request is a 500 with its error type", async () => {
+    await expect(
+      withRequestSpan(new Request("https://app.test/page"), async () => {
+        throw new TypeError("ssr boom");
+      }),
+    ).rejects.toThrow("ssr boom");
+
+    const [span] = exporter.getFinishedSpans();
+
+    expect(span?.attributes["http.response.status_code"]).toBe(500);
+    expect(span?.attributes["error.type"]).toBe("TypeError");
+  });
+
   test("runs next without a span when the SDK is disabled", async () => {
     vi.stubEnv("INTERFERE_API_KEY", undefined);
 

@@ -8,6 +8,7 @@ import {
 import { SpanKind, trace } from "@opentelemetry/api";
 import type { Span } from "@opentelemetry/api";
 import { containAsync, reportContainedFailure } from "./contain.js";
+import { isExportedSpan } from "./sampler.js";
 
 export const ERROR_RESPONSE_EVENT = "http.client.error_response";
 
@@ -79,7 +80,7 @@ export function installFetchErrorEvidence() {
 
     const response = await original(...args);
 
-    if (!span?.isRecording() || response.status < 400) {
+    if (!span || !isExportedSpan(span) || response.status < 400) {
       return response;
     }
 
