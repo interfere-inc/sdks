@@ -1865,63 +1865,6 @@ impl IntegrationsClient {
             .await
     }
 
-    /// Enables the managed OpenTelemetry integration for a workspace.
-    ///
-    /// # Arguments
-    ///
-    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use interfere_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         api_key: Some("<value>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = InterfereClient::new(config).expect("Failed to build client");
-    ///     client
-    ///         .integrations
-    ///         .enable_otel_integration(&"workspaceSlug".to_string(), None)
-    ///         .await;
-    /// }
-    /// ```
-    pub async fn enable_otel_integration(
-        &self,
-        workspace: &str,
-        options: Option<RequestOptions>,
-    ) -> Result<EnableOtelIntegrationResponse, ApiError> {
-        let endpoint_auth_headers = self
-            .http_client
-            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
-            .await?;
-        let options = {
-            let mut o = options.unwrap_or_default();
-            for (header_key, header_value) in endpoint_auth_headers {
-                o.additional_headers.insert(header_key, header_value);
-            }
-            o.max_retries = Some(0);
-            Some(o)
-        };
-        self.http_client
-            .execute_request(
-                Method::POST,
-                &format!("v3/workspaces/{}/integrations/otel/enable", workspace),
-                None,
-                None,
-                options,
-            )
-            .await
-    }
-
     /// Sends a test message through the workspace Slack integration.
     ///
     /// # Arguments

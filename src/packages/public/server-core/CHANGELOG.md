@@ -1,5 +1,20 @@
 # @interfere/server-core
 
+## 0.5.0
+
+### Minor Changes
+
+- b83c32f: Server SDKs now export the standard OpenTelemetry `http.server.request.duration` and `http.client.request.duration` metrics, and `metrics: false` turns them off.
+
+- b974fe7: Server `fetch` now sends trace headers to `register({ propagateTo })` origins and workspace backend hosts wherever Interfere manages tracing, not only on Vercel.
+
+### Network
+
+- Headers:
+  - b974fe7: off Vercel, server requests to `propagateTo` origins and workspace backend hosts now carry `traceparent`, `tracestate` and `baggage`; a header the request already has is never replaced.
+- Data sent and consent:
+  - b83c32f: `@interfere/next` and `@interfere/vite` send duration histograms to the existing Interfere metrics endpoint every 30 seconds, carrying only the HTTP method, response status, route template, URL scheme, error type and, for outbound requests, the target host and port, and never raw paths or query strings.
+
 ## 0.4.0
 
 ### Minor Changes

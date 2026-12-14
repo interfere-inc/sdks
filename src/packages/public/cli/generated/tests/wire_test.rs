@@ -1626,11 +1626,6 @@ async fn wire_listhubspottierfieldoptions() {
 }
 
 #[tokio::test]
-async fn wire_enableotelintegration() {
-    run_case("enableotelintegration").await;
-}
-
-#[tokio::test]
 async fn wire_sendslacktestmessage() {
     run_case("sendslacktestmessage").await;
 }
@@ -2768,11 +2763,6 @@ async fn wire_refreshgithubrepositories_error() {
 #[tokio::test]
 async fn wire_listhubspottierfieldoptions_error() {
     run_case("listhubspottierfieldoptions_error").await;
-}
-
-#[tokio::test]
-async fn wire_enableotelintegration_error() {
-    run_case("enableotelintegration_error").await;
 }
 
 #[tokio::test]

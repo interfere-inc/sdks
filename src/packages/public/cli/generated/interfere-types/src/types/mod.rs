@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 1921 types for API operations
+//! - **Request/Response Types**: 1920 types for API operations
 //! - **Model Types**: 680 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2244,7 +2244,6 @@ pub mod refresh_github_repositories_response;
 pub mod list_hubspot_tier_field_options_response_properties_item_options_item;
 pub mod list_hubspot_tier_field_options_response_properties_item;
 pub mod list_hubspot_tier_field_options_response;
-pub mod enable_otel_integration_response;
 pub mod send_slack_test_message_response;
 pub mod list_slack_channels_response_channels_item;
 pub mod list_slack_channels_response;
@@ -4846,7 +4845,6 @@ pub use refresh_github_repositories_response::RefreshGithubRepositoriesResponse;
 pub use list_hubspot_tier_field_options_response_properties_item_options_item::ListHubspotTierFieldOptionsResponsePropertiesItemOptionsItem;
 pub use list_hubspot_tier_field_options_response_properties_item::ListHubspotTierFieldOptionsResponsePropertiesItem;
 pub use list_hubspot_tier_field_options_response::ListHubspotTierFieldOptionsResponse;
-pub use enable_otel_integration_response::EnableOtelIntegrationResponse;
 pub use send_slack_test_message_response::SendSlackTestMessageResponse;
 pub use list_slack_channels_response_channels_item::ListSlackChannelsResponseChannelsItem;
 pub use list_slack_channels_response::ListSlackChannelsResponse;

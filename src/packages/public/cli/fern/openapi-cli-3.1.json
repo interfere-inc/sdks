@@ -9075,7 +9075,6 @@
                       "session-route",
                       "page-load-refusal",
                       "connection-outage",
-                      "successor-datasource",
                       "manual"
                     ],
                     "type": "string"
@@ -28616,7 +28615,6 @@
                               "session-route",
                               "page-load-refusal",
                               "connection-outage",
-                              "successor-datasource",
                               "manual"
                             ],
                             "type": "string"
@@ -34134,7 +34132,6 @@
                                 "session-route",
                                 "page-load-refusal",
                                 "connection-outage",
-                                "successor-datasource",
                                 "manual"
                               ],
                               "type": "string"
@@ -50986,18 +50983,6 @@
         },
         "required": [
           "properties"
-        ]
-      },
-      "EnableOtelIntegrationResponse": {
-        "type": "object",
-        "properties": {
-          "connectionId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        },
-        "required": [
-          "connectionId"
         ]
       },
       "SendSlackTestMessageResponse": {
@@ -75594,107 +75579,6 @@
           }
         ],
         "x-interfere-read-only": true
-      }
-    },
-    "/v3/workspaces/{workspaceSlug}/integrations/otel/enable": {
-      "post": {
-        "operationId": "enableOtelIntegration",
-        "summary": "Enable OpenTelemetry integration",
-        "description": "Enables the managed OpenTelemetry integration for a workspace.",
-        "tags": [
-          "Integrations"
-        ],
-        "parameters": [
-          {
-            "name": "workspaceSlug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
-            },
-            "x-fern-parameter-name": "workspace"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnableOtelIntegrationResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/RpcValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/ErrorResponse_d7174de4"
-          },
-          "403": {
-            "$ref": "#/components/responses/ErrorResponse_10ef468d"
-          },
-          "404": {
-            "$ref": "#/components/responses/ErrorResponse_aacd3110"
-          },
-          "409": {
-            "description": "Request conflicts with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "defined": {
-                          "const": true
-                        },
-                        "code": {
-                          "const": "OTEL_INSTALLATION_UNAVAILABLE"
-                        },
-                        "status": {
-                          "const": 409
-                        },
-                        "message": {
-                          "type": "string",
-                          "default": "The OpenTelemetry installation requires repair before it can be enabled."
-                        },
-                        "data": {}
-                      },
-                      "required": [
-                        "defined",
-                        "code",
-                        "status",
-                        "message"
-                      ]
-                    },
-                    {
-                      "$ref": "#/components/schemas/RpcUnexpectedError"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "503": {
-            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
-          }
-        },
-        "x-cloudflare-labels": [
-          "cf-api-endpoint"
-        ],
-        "security": [
-          {
-            "clerkSession": []
-          }
-        ],
-        "x-interfere-read-only": false,
-        "x-fern-retries": {
-          "disabled": true
-        }
       }
     },
     "/v3/workspaces/{workspaceSlug}/integrations/slack/test": {

@@ -2235,22 +2235,6 @@
       }
     },
     {
-      "id": "enableotelintegration",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/integrations/otel/enable",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": null,
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 200,
-        "body": "{\n  \"connectionId\": \"connectionId\"\n}"
-      }
-    },
-    {
       "id": "sendslacktestmessage",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/integrations/slack/test",
@@ -6778,23 +6762,6 @@
       "id": "listhubspottierfieldoptions_error",
       "method": "GET",
       "path": "/v3/workspaces/{workspace}/integrations/hubspot/tier-field/options",
-      "params": {
-        "workspace": "workspaceSlug"
-      },
-      "body": null,
-      "queryMatchers": [],
-      "headerMatchers": [],
-      "requiresAuth": true,
-      "response": {
-        "status": 422,
-        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
-      },
-      "expectError": true
-    },
-    {
-      "id": "enableotelintegration_error",
-      "method": "POST",
-      "path": "/v3/workspaces/{workspace}/integrations/otel/enable",
       "params": {
         "workspace": "workspaceSlug"
       },

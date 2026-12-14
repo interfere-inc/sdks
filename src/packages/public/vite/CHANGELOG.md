@@ -1,5 +1,23 @@
 # @interfere/vite
 
+## 13.9.0
+
+### Minor Changes
+
+- b83c32f: Server SDKs now export the standard OpenTelemetry `http.server.request.duration` and `http.client.request.duration` metrics, and `metrics: false` turns them off.
+
+### Patch Changes
+
+- Updated dependencies [b83c32f]
+- Updated dependencies [b974fe7]
+  - @interfere/server-core@0.5.0
+  - @interfere/react@13.9.0
+
+### Network
+
+- Data sent and consent:
+  - b83c32f: `@interfere/next` and `@interfere/vite` send duration histograms to the existing Interfere metrics endpoint every 30 seconds, carrying only the HTTP method, response status, route template, URL scheme, error type and, for outbound requests, the target host and port, and never raw paths or query strings.
+
 ## 13.8.0
 
 ### Minor Changes

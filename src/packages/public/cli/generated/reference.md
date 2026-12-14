@@ -535,16 +535,6 @@ Enables the Custom integration for the workspace.
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
 
-#### `interfere integrations enable-otel-integration`
-
-Enables the managed OpenTelemetry integration for a workspace.
-
-`POST /v3/workspaces/{workspaceSlug}/integrations/otel/enable`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-
 #### `interfere integrations get`
 
 Legacy alias for connections.byId. Read an integration record by ID. Use integrations.installations to discover installed integrations first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
