@@ -106,6 +106,16 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
     const idGenerator = new ManagedIdGenerator();
     const propagators = managedPropagators();
 
+    let resolvedTargets: RegExp[] | undefined;
+
+    const propagationTargets = () =>
+      (resolvedTargets ??= serverPropagationTargets([
+        ...(readBakedBackendHosts() ?? []).map(
+          (host) => `https://${host.trim().toLowerCase().replace(/\.$/u, "")}`,
+        ),
+        ...(opts.propagateTo ?? []),
+      ]));
+
     const registerPlatform = async ({
       resourceAttributes,
       spanProcessors,
@@ -135,12 +145,7 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
         spanLimits,
       };
 
-      const targets = serverPropagationTargets([
-        ...(readBakedBackendHosts() ?? []).map(
-          (host) => `https://${host.trim().toLowerCase().replace(/\.$/u, "")}`,
-        ),
-        ...(opts.propagateTo ?? []),
-      ]);
+      const targets = propagationTargets();
 
       if (targets.length > 0 || opts.propagateTo !== undefined) {
         config.instrumentations = ["fetch"];
@@ -195,6 +200,7 @@ export async function register(opts: ServerInstrumentationOptions = {}) {
         "release.slug": slug || undefined,
       }),
       registerPlatform,
+      propagationTargets,
     });
 
     installGlobalHandlers({

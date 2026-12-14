@@ -2,89 +2,58 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
-pub struct QueryProblemsMergePartnersResponseItemPriorityFloorBasis {
-    #[serde(rename = "activeUsers")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub active_users: Option<i64>,
-    #[serde(rename = "affectedUsers")]
-    #[serde(default)]
-    pub affected_users: i64,
-    #[serde(rename = "evaluatedAt")]
-    #[serde(default)]
-    pub evaluated_at: i64,
-    #[serde(default)]
-    pub raised: bool,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[serde(default)]
-    #[serde(with = "crate::core::number_serializers::option")]
-    pub share: Option<f64>,
-    #[serde(default)]
-    pub stale: bool,
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(untagged)]
+pub enum QueryProblemsMergePartnersResponseItemPriorityFloorBasis {
+        QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied(QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied),
+
+        QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised(QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised),
 }
 
 impl QueryProblemsMergePartnersResponseItemPriorityFloorBasis {
-    pub fn builder() -> QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder {
-        <QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder as Default>::default()
+    pub fn is_query_problems_merge_partners_response_item_priority_floor_basis_applied(&self) -> bool {
+        matches!(self, Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied(_))
+    }
+
+    pub fn is_query_problems_merge_partners_response_item_priority_floor_basis_raised(&self) -> bool {
+        matches!(self, Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised(_))
+    }
+
+
+    pub fn as_query_problems_merge_partners_response_item_priority_floor_basis_applied(&self) -> Option<&QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied> {
+        match self {
+                    Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_merge_partners_response_item_priority_floor_basis_applied(self) -> Option<QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied> {
+        match self {
+                    Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_problems_merge_partners_response_item_priority_floor_basis_raised(&self) -> Option<&QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised> {
+        match self {
+                    Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_merge_partners_response_item_priority_floor_basis_raised(self) -> Option<QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised> {
+        match self {
+                    Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
-#[derive(Clone, PartialEq, Default, Debug)]
-#[non_exhaustive]
-pub struct QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder {
-    active_users: Option<i64>,
-    affected_users: Option<i64>,
-    evaluated_at: Option<i64>,
-    raised: Option<bool>,
-    share: Option<f64>,
-    stale: Option<bool>,
-}
-
-impl QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder {
-    pub fn active_users(mut self, value: i64) -> Self {
-        self.active_users = Some(value);
-        self
-    }
-
-    pub fn affected_users(mut self, value: i64) -> Self {
-        self.affected_users = Some(value);
-        self
-    }
-
-    pub fn evaluated_at(mut self, value: i64) -> Self {
-        self.evaluated_at = Some(value);
-        self
-    }
-
-    pub fn raised(mut self, value: bool) -> Self {
-        self.raised = Some(value);
-        self
-    }
-
-    pub fn share(mut self, value: f64) -> Self {
-        self.share = Some(value);
-        self
-    }
-
-    pub fn stale(mut self, value: bool) -> Self {
-        self.stale = Some(value);
-        self
-    }
-
-    /// Consumes the builder and constructs a [`QueryProblemsMergePartnersResponseItemPriorityFloorBasis`].
-    /// This method will fail if any of the following fields are not set:
-    /// - [`affected_users`](QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder::affected_users)
-    /// - [`evaluated_at`](QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder::evaluated_at)
-    /// - [`raised`](QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder::raised)
-    /// - [`stale`](QueryProblemsMergePartnersResponseItemPriorityFloorBasisBuilder::stale)
-    pub fn build(self) -> Result<QueryProblemsMergePartnersResponseItemPriorityFloorBasis, BuildError> {
-        Ok(QueryProblemsMergePartnersResponseItemPriorityFloorBasis {
-            active_users: self.active_users,
-            affected_users: self.affected_users.ok_or_else(|| BuildError::missing_field("affected_users"))?,
-            evaluated_at: self.evaluated_at.ok_or_else(|| BuildError::missing_field("evaluated_at"))?,
-            raised: self.raised.ok_or_else(|| BuildError::missing_field("raised"))?,
-            share: self.share,
-            stale: self.stale.ok_or_else(|| BuildError::missing_field("stale"))?,
-        })
+impl fmt::Display for QueryProblemsMergePartnersResponseItemPriorityFloorBasis {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisApplied(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsMergePartnersResponseItemPriorityFloorBasisRaised(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+        }
     }
 }

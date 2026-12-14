@@ -406,7 +406,7 @@ Your app's own origin always receives trace headers, as do the backend hosts lis
 | `tracing`            | `"auto"`                | `"application"` keeps your own OpenTelemetry provider. See [above](#using-datadog-sentry-or-opentelemetry-too).       |
 | `resourceAttributes` | None                    | Extra OpenTelemetry resource attributes for every server span, such as `deployment.environment`.                      |
 | `serviceName`        | Build service name      | Names the service on server telemetry.                                                                                |
-| `propagateTo`        | Workspace backend hosts | More exact HTTPS origins that server `fetch` sends trace headers to on Vercel.                                        |
+| `propagateTo`        | Workspace backend hosts | More exact HTTPS origins that server `fetch` sends trace headers to.                                                  |
 
 ### Environment variables
 

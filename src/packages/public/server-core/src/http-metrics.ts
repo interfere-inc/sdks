@@ -155,10 +155,12 @@ export function httpServerMetricsProcessor(meter: Meter) {
   } satisfies SpanProcessor;
 }
 
-interface UndiciRequest {
+export interface UndiciRequest {
   method?: string;
   origin?: string | URL;
   path?: string;
+  headers?: string[] | string;
+  addHeader?: (name: string, value: string) => void;
 }
 
 interface UndiciError {
@@ -178,7 +180,7 @@ interface Pending {
 }
 
 // oxlint-disable-next-line anti-slop/no-unknown-parameters -- diagnostics_channel publishes untyped messages; this is the boundary that narrows them.
-function parseMessage(message: unknown) {
+export function parseMessage(message: unknown) {
   return message instanceof Object &&
     "request" in message &&
     message.request instanceof Object

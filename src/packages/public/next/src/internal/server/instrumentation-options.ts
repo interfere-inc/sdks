@@ -17,7 +17,7 @@ export interface ServerInstrumentationOptions extends ServerOptions {
    * `true`. Disable to run your own handler.
    */
   captureUnhandledRejection?: boolean;
-  /** Additional exact HTTPS origins for server fetch propagation beyond configured backend hosts when Interfere manages tracing on Vercel or in drain mode. Application-owned instrumentation is unchanged. */
+  /** Additional exact HTTPS origins for server fetch propagation beyond configured backend hosts whenever Interfere manages tracing. Application-owned instrumentation is unchanged. */
   propagateTo?: string[];
   /**
    * Application service name. Defaults to `OTEL_SERVICE_NAME`, then the

@@ -23,7 +23,6 @@ import type {
   TextMapPropagator,
 } from "@opentelemetry/api";
 import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
-import { getNumberFromEnv } from "@opentelemetry/core";
 import {
   AggregationTemporalityPreference,
   OTLPMetricExporterBase,
@@ -31,10 +30,8 @@ import {
 import {
   JsonLogsSerializer,
   JsonMetricsSerializer,
-  JsonTraceSerializer,
   LogsExporterMetricsHelper,
   MetricsExporterMetricsHelper,
-  TraceExporterMetricsHelper,
 } from "@opentelemetry/otlp-transformer";
 import { collectorDelegate } from "#otlp-http";
 import {
@@ -51,11 +48,7 @@ import {
   MeterProvider,
   PeriodicExportingMetricReader,
 } from "@opentelemetry/sdk-metrics";
-import {
-  AlwaysOnSampler,
-  BatchSpanProcessor,
-  TracerProvider,
-} from "@opentelemetry/sdk-trace";
+import { AlwaysOnSampler, TracerProvider } from "@opentelemetry/sdk-trace";
 import type {
   IdGenerator,
   Sampler,
@@ -76,6 +69,7 @@ import {
 import {
   EXISTING_PROPAGATOR_WARNING,
   EXISTING_PROVIDER_WARNING,
+  datadogTracerActive,
   providerServiceName,
   registeredLoggerProvider,
   registeredTracerProvider,
@@ -86,7 +80,14 @@ import {
   configuredTraceOptions,
 } from "./runtime.js";
 import type { ServerPipeline } from "./runtime.js";
+import { installOutboundPropagation } from "./outbound-propagation.js";
+import { interfereTraceProcessor } from "./trace-processor.js";
+
 import { exceptionSampler, metricsRecordingSampler } from "./sampler.js";
+
+export { interfereTraceProcessor } from "./trace-processor.js";
+
+export type { InterfereTraceProcessorInput } from "./trace-processor.js";
 
 export interface ServerOptions {
   /** Forward console calls at or above the selected level. Defaults to debug. */
@@ -129,6 +130,7 @@ export interface NodeRuntimeInput {
   propagator: TextMapPropagator;
   idGenerator?: IdGenerator;
   registerPlatform?: (input: ManagedTracingInput) => Promise<ApiTracerProvider>;
+  propagationTargets?: () => readonly RegExp[];
   /** When requests is true the callback owns outbound request instrumentation, which records http.client.request.duration to meterProvider. */
   instrument?: (
     provider: ApiTracerProvider,
@@ -136,47 +138,6 @@ export interface NodeRuntimeInput {
     requests: boolean,
     meterProvider: MeterProvider | undefined,
   ) => Pick<ServerPipeline, "flush" | "shutdown">;
-}
-
-export interface InterfereTraceProcessorInput {
-  apiUrl: string;
-  credential: ServerCredential;
-  version: string;
-  vercel: boolean;
-  compression?: ServerOptions["compression"];
-}
-
-/** A batching span processor that exports spans to Interfere's trace drain with the server credential. */
-export function interfereTraceProcessor(input: InterfereTraceProcessorInput) {
-  const timeout = input.vercel ? VERCEL_EXPORT_TIMEOUT_MS : 65_000;
-
-  return new BatchSpanProcessor(
-    omitUndefined({
-      exporter: new OTLPExporterBase(
-        collectorDelegate(
-          "traces",
-          {
-            headers: {
-              ...serverCredentialHeaders(input.credential),
-              "x-interfere-producer-version": input.version,
-            },
-            compression:
-              input.compression === "gzip"
-                ? CompressionAlgorithm.GZIP
-                : CompressionAlgorithm.NONE,
-            timeoutMillis: timeout,
-            url: drainUrl(input.apiUrl, "traces"),
-          },
-          JsonTraceSerializer,
-          TraceExporterMetricsHelper,
-        ),
-      ),
-      exportTimeoutMillis: input.vercel ? VERCEL_EXPORT_TIMEOUT_MS : 70_000,
-      maxExportBatchSize: getNumberFromEnv("OTEL_BSP_MAX_EXPORT_BATCH_SIZE"),
-      maxQueueSize: getNumberFromEnv("OTEL_BSP_MAX_QUEUE_SIZE"),
-      scheduledDelayMillis: getNumberFromEnv("OTEL_BSP_SCHEDULE_DELAY"),
-    }),
-  );
 }
 
 /** Builds the owned server pipeline; framework hooks supply only platform registration and request instrumentation. */
@@ -273,6 +234,7 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
   let restoreConsole: (() => void) | undefined;
   let restoreFetch: (() => void) | null | undefined;
   let stopClientMetrics: (() => void) | undefined;
+  let stopPropagation: (() => void) | undefined;
 
   async function shutdown() {
     restoreConsole?.();
@@ -280,6 +242,8 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
     restoreFetch?.();
 
     stopClientMetrics?.();
+
+    stopPropagation?.();
 
     await instrumentation?.shutdown();
 
@@ -432,6 +396,22 @@ export async function startNodeRuntime(input: NodeRuntimeInput) {
               ignore: (url) =>
                 apiOrigin !== undefined && url.startsWith(apiOrigin),
             },
+          );
+        }
+      }
+
+      if (
+        requests &&
+        !input.instrument &&
+        input.propagationTargets &&
+        !datadogTracerActive()
+      ) {
+        const targets = input.propagationTargets();
+
+        if (targets.length > 0) {
+          stopPropagation = installOutboundPropagation(
+            input.propagator,
+            targets,
           );
         }
       }

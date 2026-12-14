@@ -36,6 +36,11 @@ const ADOPTED_PROVIDER_WARNING =
 const DATADOG_TRACER_WARNING =
   "[interfere] dd-trace is also tracing this process without its OpenTelemetry bridge, so Datadog and Interfere record separate traces and dd-trace owns outbound trace headers. Set DD_TRACE_OTEL_ENABLED=true and register dd-trace's TracerProvider before Interfere to keep one trace.";
 
+/** Whether dd-trace instruments this process; without its OpenTelemetry bridge it writes outbound trace headers itself. */
+export function datadogTracerActive() {
+  return "_ddtrace" in globalThis;
+}
+
 let adoptionLogged = false;
 let datadogLogged = false;
 
@@ -61,7 +66,7 @@ export function resolveTracingMode(
     console.warn(ADOPTED_PROVIDER_WARNING);
   }
 
-  if (mode === "managed" && "_ddtrace" in globalThis && !datadogLogged) {
+  if (mode === "managed" && datadogTracerActive() && !datadogLogged) {
     datadogLogged = true;
 
     console.warn(DATADOG_TRACER_WARNING);
