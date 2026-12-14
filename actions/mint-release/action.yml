@@ -1,0 +1,46 @@
+name: Interfere mint release
+description: Register this commit's Interfere release and output its browser-safe release token, for a build that holds no workspace secret.
+
+inputs:
+  api-key:
+    description: Interfere workspace secret with release:write. Use it only in the job that runs this action.
+    required: true
+  service:
+    description: The service name the build reports, the same as withInterfere's serviceName.
+    required: true
+  commit:
+    description: The 40-character commit SHA the build is made from.
+    default: ${{ github.sha }}
+  environment:
+    description: The deploy environment, such as production or preview.
+    default: ""
+  cli-version:
+    description: The @interfere/cli version to run.
+    default: "1.32.0"
+
+outputs:
+  release-token:
+    description: The release token. It is browser-safe; pass it to the build as INTERFERE_RELEASE_TOKEN.
+    value: ${{ steps.mint.outputs.release-token }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: "24"
+        package-manager-cache: false
+    - id: mint
+      shell: bash
+      env:
+        INTERFERE_API_KEY: ${{ inputs.api-key }}
+        SERVICE: ${{ inputs.service }}
+        COMMIT: ${{ inputs.commit }}
+        DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+        CLI_VERSION: ${{ inputs.cli-version }}
+      run: |
+        set -euo pipefail
+        args=(releases mint --commit "$COMMIT" --service "$SERVICE")
+        if [ -n "$DEPLOY_ENVIRONMENT" ]; then args+=(--environment "$DEPLOY_ENVIRONMENT"); fi
+        token="$(npx --yes "@interfere/cli@$CLI_VERSION" "${args[@]}")"
+        echo "release-token=$token" >> "$GITHUB_OUTPUT"

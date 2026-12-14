@@ -1,0 +1,51 @@
+name: Interfere upload source maps
+description: Upload a build's exported source maps to this commit's Interfere release, from a job that holds the workspace secret.
+
+inputs:
+  api-key:
+    description: Interfere workspace secret with release:write.
+    required: true
+  service:
+    description: The service name the build reports, the same as withInterfere's serviceName.
+    required: true
+  directories:
+    description: Folders of built .js files with their .map files, one per line, such as .next/static and .next/server.
+    required: true
+  commit:
+    description: The 40-character commit SHA the build was made from.
+    default: ${{ github.sha }}
+  environment:
+    description: The deploy environment, such as production or preview.
+    default: ""
+  bundler:
+    description: The bundler that produced the files, such as webpack or turbopack.
+    default: ""
+  cli-version:
+    description: The @interfere/cli version to run.
+    default: "1.32.0"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: "24"
+        package-manager-cache: false
+    - shell: bash
+      env:
+        INTERFERE_API_KEY: ${{ inputs.api-key }}
+        SERVICE: ${{ inputs.service }}
+        DIRECTORIES: ${{ inputs.directories }}
+        COMMIT: ${{ inputs.commit }}
+        DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+        BUNDLER: ${{ inputs.bundler }}
+        CLI_VERSION: ${{ inputs.cli-version }}
+      run: |
+        set -euo pipefail
+        args=(sourcemaps upload --commit "$COMMIT" --service "$SERVICE")
+        if [ -n "$DEPLOY_ENVIRONMENT" ]; then args+=(--environment "$DEPLOY_ENVIRONMENT"); fi
+        if [ -n "$BUNDLER" ]; then args+=(--bundler "$BUNDLER"); fi
+        while IFS= read -r directory; do
+          if [ -n "$directory" ]; then args+=("$directory"); fi
+        done <<< "$DIRECTORIES"
+        npx --yes "@interfere/cli@$CLI_VERSION" "${args[@]}"
