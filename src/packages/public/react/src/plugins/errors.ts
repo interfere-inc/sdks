@@ -73,6 +73,7 @@ const RESOURCE_RATE_WINDOW_MS = 60_000;
 interface ResourceError {
   readonly tag: string;
   readonly url: string;
+  readonly rel?: string;
 }
 
 function resourceError(target: EventTarget | null) {
@@ -96,7 +97,9 @@ function resourceError(target: EventTarget | null) {
 
   if (target instanceof HTMLLinkElement) {
     return (
-      target.href ? { tag: target.localName, url: target.href } : null
+      target.href
+        ? { tag: target.localName, url: target.href, rel: target.rel }
+        : null
     ) satisfies ResourceError | null;
   }
 
@@ -343,6 +346,9 @@ const errorsPlugin: Plugin = {
           serialized: {
             url: resource.url,
             "interfere.resource.tag": resource.tag,
+            ...(resource.rel
+              ? { "interfere.resource.rel": resource.rel }
+              : null),
             ...loads.readResource(
               resource.url,
               cspBlocks.blockFor(resource.url),

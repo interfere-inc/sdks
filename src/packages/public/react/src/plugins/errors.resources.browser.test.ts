@@ -145,6 +145,50 @@ test("redacts sensitive values in resource-load messages by default", async () =
   expect(JSON.stringify(attributes)).not.toContain("signed-secret");
 });
 
+test.each(["modulepreload", "preload"])(
+  "records the rel of a failed %s link without changing its message",
+  async (rel) => {
+    const url = `https://cdn.app.test/${rel}.js`;
+    const element = document.createElement("link");
+
+    worker.use(
+      http.get(url, () => new HttpResponse("missing", { status: 404 })),
+    );
+
+    const failed = new Promise<void>((resolve) => {
+      element.addEventListener("error", () => resolve(), { once: true });
+    });
+
+    element.rel = rel;
+    element.as = "script";
+    element.href = url;
+
+    document.head.append(element);
+
+    onTestFinished(() => {
+      element.remove();
+    });
+
+    await failed;
+
+    const [attributes] = exporter
+      .getFinishedSpans()
+      .flatMap((span) => span.events.map((event) => event.attributes));
+
+    expect(attributes?.["exception.message"]).toBe(
+      `Failed to load link: ${url}`,
+    );
+
+    expect(
+      JSON.parse(String(attributes?.["interfere.exception.serialized"])),
+    ).toMatchObject({
+      url,
+      "interfere.resource.tag": "link",
+      "interfere.resource.rel": rel,
+    });
+  },
+);
+
 const RECORDED_LOAD = z.record(z.string(), z.union([z.string(), z.number()]));
 
 const engine = server.browser === "webkit" ? "webkit" : "gecko-or-blink";
