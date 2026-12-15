@@ -25340,7 +25340,9 @@
                     "subscriptions-comment",
                     "team-membership-request",
                     "workspace-billing",
-                    "workspace-integration-status"
+                    "workspace-integration-status",
+                    "workspace-pick-slack-channel",
+                    "workspace-pick-slack-channel-followup"
                   ],
                   "type": "string"
                 },
@@ -66536,7 +66538,9 @@
                             "subscriptions-comment",
                             "team-membership-request",
                             "workspace-billing",
-                            "workspace-integration-status"
+                            "workspace-integration-status",
+                            "workspace-pick-slack-channel",
+                            "workspace-pick-slack-channel-followup"
                           ],
                           "type": "string"
                         }
