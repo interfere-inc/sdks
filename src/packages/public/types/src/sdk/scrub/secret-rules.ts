@@ -137,6 +137,9 @@ function* linesOf(content: string) {
 export function findSecrets(content: string) {
   const hits: SecretHit[] = [];
   const lowered = content.toLowerCase();
+  const whole = [{ start: 0, text: content }];
+
+  let lines: { start: number; text: string }[] | undefined;
 
   for (const rule of rules) {
     const detector = rule.meta.id.replace(RULE_ID_PREFIX, "");
@@ -158,9 +161,7 @@ export function findSecrets(content: string) {
       }
 
       const texts =
-        pattern.scope === "line"
-          ? linesOf(content)
-          : [{ start: 0, text: content }];
+        pattern.scope === "line" ? (lines ??= [...linesOf(content)]) : whole;
 
       for (const { start, text } of texts) {
         for (const match of text.matchAll(pattern.pattern)) {
