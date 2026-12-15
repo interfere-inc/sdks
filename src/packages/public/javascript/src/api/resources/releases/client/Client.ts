@@ -32,6 +32,7 @@ export class ReleasesClient {
      * @param {ReleasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Interfere.UnauthorizedError}
+     * @throws {@link Interfere.PaymentRequiredError}
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ConflictError}
      * @throws {@link Interfere.UnprocessableEntityError}
@@ -109,6 +110,8 @@ export class ReleasesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Interfere.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 402:
+                    throw new Interfere.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Interfere.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -245,6 +248,7 @@ export class ReleasesClient {
      * @param {ReleasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Interfere.UnauthorizedError}
+     * @throws {@link Interfere.PaymentRequiredError}
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ConflictError}
      * @throws {@link Interfere.UnprocessableEntityError}
@@ -318,6 +322,8 @@ export class ReleasesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Interfere.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 402:
+                    throw new Interfere.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Interfere.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -427,6 +433,7 @@ export class ReleasesClient {
      * @param {ReleasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Interfere.UnauthorizedError}
+     * @throws {@link Interfere.PaymentRequiredError}
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ConflictError}
      * @throws {@link Interfere.ServiceUnavailableError}
@@ -492,6 +499,8 @@ export class ReleasesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Interfere.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 402:
+                    throw new Interfere.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Interfere.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -517,6 +526,7 @@ export class ReleasesClient {
      * @param {ReleasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Interfere.UnauthorizedError}
+     * @throws {@link Interfere.PaymentRequiredError}
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ConflictError}
      * @throws {@link Interfere.ContentTooLargeError}
@@ -598,6 +608,8 @@ export class ReleasesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Interfere.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 402:
+                    throw new Interfere.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Interfere.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -637,6 +649,7 @@ export class ReleasesClient {
      * @param {ReleasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Interfere.UnauthorizedError}
+     * @throws {@link Interfere.PaymentRequiredError}
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ConflictError}
      * @throws {@link Interfere.UnprocessableEntityError}
@@ -714,6 +727,8 @@ export class ReleasesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Interfere.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 402:
+                    throw new Interfere.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Interfere.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -751,6 +766,7 @@ export class ReleasesClient {
      * @param {ReleasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Interfere.UnauthorizedError}
+     * @throws {@link Interfere.PaymentRequiredError}
      * @throws {@link Interfere.ForbiddenError}
      * @throws {@link Interfere.ServiceUnavailableError}
      * @throws {@link errors.InterfereError}
@@ -816,6 +832,8 @@ export class ReleasesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Interfere.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 402:
+                    throw new Interfere.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Interfere.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 503:

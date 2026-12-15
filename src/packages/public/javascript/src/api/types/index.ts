@@ -27,6 +27,7 @@ export * from "./IdentitySignature.js";
 export * from "./IngestUnavailableProblem.js";
 export * from "./ManifestBundler.js";
 export * from "./OrgRef.js";
+export * from "./PaymentRequiredErrorBody.js";
 export * from "./ReleaseBuildRef.js";
 export * from "./ReleaseBuildResult.js";
 export * from "./ReleaseDestination.js";

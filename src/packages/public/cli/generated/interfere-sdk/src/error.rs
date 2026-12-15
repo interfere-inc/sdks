@@ -13,6 +13,8 @@ pub enum ApiError {
         message: String,
         auth_type: Option<String>,
     },
+    #[error("PaymentRequiredError: {message}")]
+    PaymentRequiredError { message: String },
     #[error("ForbiddenError: Access forbidden - {message}")]
     ForbiddenError {
         message: String,
@@ -119,6 +121,23 @@ impl ApiError {
                 return Self::UnauthorizedError {
                     message: body.unwrap_or("Unknown error").to_string(),
                     auth_type: None,
+                };
+            }
+            402 => {
+                // Parse error body for PaymentRequiredError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::PaymentRequiredError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::PaymentRequiredError {
+                    message: body.unwrap_or("Unknown error").to_string(),
                 };
             }
             403 => {

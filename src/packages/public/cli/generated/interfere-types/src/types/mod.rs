@@ -6,7 +6,7 @@
 //! ## Type Categories
 //!
 //! - **Request/Response Types**: 1924 types for API operations
-//! - **Model Types**: 682 types for data representation
+//! - **Model Types**: 684 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
 pub mod traces_trace_detail_request_occurred_at;
@@ -177,6 +177,8 @@ pub mod users_invitations_revoke_invitations_request_args;
 pub mod users_requests_accept_requests_request_args_role;
 pub mod users_requests_accept_requests_request_args;
 pub mod users_requests_reject_requests_request_args;
+pub mod payment_required_error_body_code;
+pub mod payment_required_error_body;
 pub mod conflict_error_body_code;
 pub mod conflict_error_body;
 pub mod too_many_requests_error_body_code;
@@ -2784,6 +2786,8 @@ pub use users_invitations_revoke_invitations_request_args::RevokeInvitationsRequ
 pub use users_requests_accept_requests_request_args_role::AcceptRequestsRequestArgsRole;
 pub use users_requests_accept_requests_request_args::AcceptRequestsRequestArgs;
 pub use users_requests_reject_requests_request_args::RejectRequestsRequestArgs;
+pub use payment_required_error_body_code::PaymentRequiredErrorBodyCode;
+pub use payment_required_error_body::PaymentRequiredErrorBody;
 pub use conflict_error_body_code::ConflictErrorBodyCode;
 pub use conflict_error_body::ConflictErrorBody;
 pub use too_many_requests_error_body_code::TooManyRequestsErrorBodyCode;

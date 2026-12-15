@@ -2,6 +2,7 @@ export * from "./BadRequestError.js";
 export * from "./ConflictError.js";
 export * from "./ContentTooLargeError.js";
 export * from "./ForbiddenError.js";
+export * from "./PaymentRequiredError.js";
 export * from "./ServiceUnavailableError.js";
 export * from "./TooManyRequestsError.js";
 export * from "./UnauthorizedError.js";

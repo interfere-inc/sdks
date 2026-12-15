@@ -54167,6 +54167,33 @@
           }
         }
       },
+      "ErrorResponse_c38a279f": {
+        "description": "An active subscription is required; do not retry",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "INGEST_SUBSCRIPTION_REQUIRED"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                },
+                "service": {
+                  "$ref": "#/components/schemas/ErrorService"
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          }
+        }
+      },
       "ErrorResponse_d8af65c0": {
         "description": "Secret key lacks the required scope or its network is blocked",
         "content": {
@@ -55931,6 +55958,21 @@
           "401": {
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
           },
+          "402": {
+            "description": "INGEST_SUBSCRIPTION_REQUIRED: ingestion is disabled; do not retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RpcStatus"
+                }
+              },
+              "application/x-protobuf": {
+                "schema": {
+                  "description": "google.rpc.Status protobuf message"
+                }
+              }
+            }
+          },
           "403": {
             "description": "The service filters this deployment environment",
             "content": {
@@ -56764,6 +56806,9 @@
           "401": {
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+          },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
           },
@@ -57007,6 +57052,9 @@
           "401": {
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+          },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
           },
@@ -57165,6 +57213,9 @@
           "401": {
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+          },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
           },
@@ -57269,6 +57320,9 @@
           },
           "401": {
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
+          },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -57401,6 +57455,9 @@
           "401": {
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+          },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
           },
@@ -57481,6 +57538,9 @@
           "401": {
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+          },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
           },
@@ -57543,6 +57603,9 @@
           },
           "401": {
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
+          },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
           },
           "503": {
             "description": "A dependency failed while accepting the request; retry with backoff after the Retry-After delay",
@@ -57626,6 +57689,9 @@
           },
           "401": {
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
+          },
+          "402": {
+            "$ref": "#/components/responses/ErrorResponse_c38a279f"
           },
           "403": {
             "description": "Signature does not match identifier",
