@@ -5,45 +5,45 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve {
-        QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause(QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause),
+        QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId(QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId),
 
-        QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne(QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne),
+        QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore(QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore),
 }
 
 impl QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve {
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_twelve_cause(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause(_))
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_twelve_fix_release_id(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId(_))
     }
 
-    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_twelve_one(&self) -> bool {
-        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne(_))
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_twelve_cosine_score(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore(_))
     }
 
 
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_twelve_cause(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause> {
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_twelve_fix_release_id(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_twelve_cause(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause> {
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_twelve_fix_release_id(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_twelve_one(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne> {
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_twelve_cosine_score(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_twelve_one(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne> {
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_twelve_cosine_score(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore> {
         match self {
-                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne(value) => Some(value),
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore(value) => Some(value),
                     _ => None,
                 }
     }
@@ -52,8 +52,8 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve {
 impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentTwelve {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCause(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveFixReleaseId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentTwelveCosineScore(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

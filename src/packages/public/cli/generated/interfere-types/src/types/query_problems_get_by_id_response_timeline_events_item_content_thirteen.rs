@@ -2,34 +2,58 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-#[serde(transparent)]
-pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen {
-    pub release: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease>,
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(untagged)]
+pub enum QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen {
+        QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause(QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause),
+
+        QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne(QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne),
 }
 
 impl QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen {
-    pub fn builder() -> QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenBuilder {
-        <QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenBuilder as Default>::default()
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_thirteen_cause(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause(_))
+    }
+
+    pub fn is_query_problems_get_by_id_response_timeline_events_item_content_thirteen_one(&self) -> bool {
+        matches!(self, Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne(_))
+    }
+
+
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_thirteen_cause(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause> {
+        match self {
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_thirteen_cause(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause> {
+        match self {
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_problems_get_by_id_response_timeline_events_item_content_thirteen_one(&self) -> Option<&QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne> {
+        match self {
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_get_by_id_response_timeline_events_item_content_thirteen_one(self) -> Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne> {
+        match self {
+                    Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
-#[derive(Clone, PartialEq, Default, Debug)]
-#[non_exhaustive]
-pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenBuilder {
-    release: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease>,
-}
-
-impl QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenBuilder {
-    pub fn release(mut self, value: QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenRelease) -> Self {
-        self.release = Some(value);
-        self
-    }
-
-    /// Consumes the builder and constructs a [`QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen`].
-    pub fn build(self) -> Result<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen, BuildError> {
-        Ok(QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen {
-            release: self.release,
-        })
+impl fmt::Display for QueryProblemsGetByIdResponseTimelineEventsItemContentThirteen {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+        }
     }
 }

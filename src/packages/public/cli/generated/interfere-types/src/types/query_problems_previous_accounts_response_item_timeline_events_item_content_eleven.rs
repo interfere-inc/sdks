@@ -5,55 +5,66 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEleven {
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId),
+        StringToValueMap(HashMap<String, serde_json::Value>),
 
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore),
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId),
+
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers),
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEleven {
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_fix_release_id(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId(_))
+    pub fn is_string_to_value_map(&self) -> bool {
+        matches!(self, Self::StringToValueMap(_))
     }
 
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_cosine_score(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore(_))
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_confirmation_id(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId(_))
+    }
+
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_affected_users(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers(_))
     }
 
 
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_fix_release_id(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId> {
+    pub fn as_string_to_value_map(&self) -> Option<&HashMap<String, serde_json::Value>> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId(value) => Some(value),
+                    Self::StringToValueMap(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_fix_release_id(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId> {
+    pub fn into_string_to_value_map(self) -> Option<HashMap<String, serde_json::Value>> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId(value) => Some(value),
+                    Self::StringToValueMap(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_cosine_score(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore> {
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_confirmation_id(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_cosine_score(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore> {
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_confirmation_id(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenConfirmationId(value) => Some(value),
                     _ => None,
                 }
     }
-}
 
-impl fmt::Display for QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentEleven {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_affected_users(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers> {
         match self {
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenFixReleaseId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenCosineScore(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-        }
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_eleven_affected_users(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers> {
+        match self {
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentElevenAffectedUsers(value) => Some(value),
+                    _ => None,
+                }
     }
 }

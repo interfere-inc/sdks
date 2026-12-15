@@ -5,55 +5,66 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum TimelineEventContentEleven {
-        TimelineEventContentElevenFixReleaseId(TimelineEventContentElevenFixReleaseId),
+        StringToValueMap(HashMap<String, serde_json::Value>),
 
-        TimelineEventContentElevenCosineScore(TimelineEventContentElevenCosineScore),
+        TimelineEventContentElevenConfirmationId(TimelineEventContentElevenConfirmationId),
+
+        TimelineEventContentElevenAffectedUsers(TimelineEventContentElevenAffectedUsers),
 }
 
 impl TimelineEventContentEleven {
-    pub fn is_timeline_event_content_eleven_fix_release_id(&self) -> bool {
-        matches!(self, Self::TimelineEventContentElevenFixReleaseId(_))
+    pub fn is_string_to_value_map(&self) -> bool {
+        matches!(self, Self::StringToValueMap(_))
     }
 
-    pub fn is_timeline_event_content_eleven_cosine_score(&self) -> bool {
-        matches!(self, Self::TimelineEventContentElevenCosineScore(_))
+    pub fn is_timeline_event_content_eleven_confirmation_id(&self) -> bool {
+        matches!(self, Self::TimelineEventContentElevenConfirmationId(_))
+    }
+
+    pub fn is_timeline_event_content_eleven_affected_users(&self) -> bool {
+        matches!(self, Self::TimelineEventContentElevenAffectedUsers(_))
     }
 
 
-    pub fn as_timeline_event_content_eleven_fix_release_id(&self) -> Option<&TimelineEventContentElevenFixReleaseId> {
+    pub fn as_string_to_value_map(&self) -> Option<&HashMap<String, serde_json::Value>> {
         match self {
-                    Self::TimelineEventContentElevenFixReleaseId(value) => Some(value),
+                    Self::StringToValueMap(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_timeline_event_content_eleven_fix_release_id(self) -> Option<TimelineEventContentElevenFixReleaseId> {
+    pub fn into_string_to_value_map(self) -> Option<HashMap<String, serde_json::Value>> {
         match self {
-                    Self::TimelineEventContentElevenFixReleaseId(value) => Some(value),
+                    Self::StringToValueMap(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn as_timeline_event_content_eleven_cosine_score(&self) -> Option<&TimelineEventContentElevenCosineScore> {
+    pub fn as_timeline_event_content_eleven_confirmation_id(&self) -> Option<&TimelineEventContentElevenConfirmationId> {
         match self {
-                    Self::TimelineEventContentElevenCosineScore(value) => Some(value),
+                    Self::TimelineEventContentElevenConfirmationId(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_timeline_event_content_eleven_cosine_score(self) -> Option<TimelineEventContentElevenCosineScore> {
+    pub fn into_timeline_event_content_eleven_confirmation_id(self) -> Option<TimelineEventContentElevenConfirmationId> {
         match self {
-                    Self::TimelineEventContentElevenCosineScore(value) => Some(value),
+                    Self::TimelineEventContentElevenConfirmationId(value) => Some(value),
                     _ => None,
                 }
     }
-}
 
-impl fmt::Display for TimelineEventContentEleven {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    pub fn as_timeline_event_content_eleven_affected_users(&self) -> Option<&TimelineEventContentElevenAffectedUsers> {
         match self {
-            Self::TimelineEventContentElevenFixReleaseId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::TimelineEventContentElevenCosineScore(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-        }
+                    Self::TimelineEventContentElevenAffectedUsers(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_timeline_event_content_eleven_affected_users(self) -> Option<TimelineEventContentElevenAffectedUsers> {
+        match self {
+                    Self::TimelineEventContentElevenAffectedUsers(value) => Some(value),
+                    _ => None,
+                }
     }
 }

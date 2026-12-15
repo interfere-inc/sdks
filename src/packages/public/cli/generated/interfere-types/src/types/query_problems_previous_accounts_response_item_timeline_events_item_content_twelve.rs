@@ -5,45 +5,45 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve {
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause),
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId),
 
-        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne),
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore),
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve {
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_cause(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause(_))
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_fix_release_id(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId(_))
     }
 
-    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_one(&self) -> bool {
-        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne(_))
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_cosine_score(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore(_))
     }
 
 
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_cause(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause> {
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_fix_release_id(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_cause(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause> {
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_fix_release_id(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_one(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne> {
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_cosine_score(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_one(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne> {
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_twelve_cosine_score(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore> {
         match self {
-                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne(value) => Some(value),
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore(value) => Some(value),
                     _ => None,
                 }
     }
@@ -52,8 +52,8 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve {
 impl fmt::Display for QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelve {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCause(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveFixReleaseId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentTwelveCosineScore(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

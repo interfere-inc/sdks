@@ -2,34 +2,58 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-#[serde(transparent)]
-pub struct TimelineEventContentThirteen {
-    pub release: Option<TimelineEventContentThirteenRelease>,
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(untagged)]
+pub enum TimelineEventContentThirteen {
+        TimelineEventContentThirteenCause(TimelineEventContentThirteenCause),
+
+        TimelineEventContentThirteenOne(TimelineEventContentThirteenOne),
 }
 
 impl TimelineEventContentThirteen {
-    pub fn builder() -> TimelineEventContentThirteenBuilder {
-        <TimelineEventContentThirteenBuilder as Default>::default()
+    pub fn is_timeline_event_content_thirteen_cause(&self) -> bool {
+        matches!(self, Self::TimelineEventContentThirteenCause(_))
+    }
+
+    pub fn is_timeline_event_content_thirteen_one(&self) -> bool {
+        matches!(self, Self::TimelineEventContentThirteenOne(_))
+    }
+
+
+    pub fn as_timeline_event_content_thirteen_cause(&self) -> Option<&TimelineEventContentThirteenCause> {
+        match self {
+                    Self::TimelineEventContentThirteenCause(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_timeline_event_content_thirteen_cause(self) -> Option<TimelineEventContentThirteenCause> {
+        match self {
+                    Self::TimelineEventContentThirteenCause(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_timeline_event_content_thirteen_one(&self) -> Option<&TimelineEventContentThirteenOne> {
+        match self {
+                    Self::TimelineEventContentThirteenOne(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_timeline_event_content_thirteen_one(self) -> Option<TimelineEventContentThirteenOne> {
+        match self {
+                    Self::TimelineEventContentThirteenOne(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
-#[derive(Clone, PartialEq, Default, Debug)]
-#[non_exhaustive]
-pub struct TimelineEventContentThirteenBuilder {
-    release: Option<TimelineEventContentThirteenRelease>,
-}
-
-impl TimelineEventContentThirteenBuilder {
-    pub fn release(mut self, value: TimelineEventContentThirteenRelease) -> Self {
-        self.release = Some(value);
-        self
-    }
-
-    /// Consumes the builder and constructs a [`TimelineEventContentThirteen`].
-    pub fn build(self) -> Result<TimelineEventContentThirteen, BuildError> {
-        Ok(TimelineEventContentThirteen {
-            release: self.release,
-        })
+impl fmt::Display for TimelineEventContentThirteen {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::TimelineEventContentThirteenCause(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TimelineEventContentThirteenOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+        }
     }
 }

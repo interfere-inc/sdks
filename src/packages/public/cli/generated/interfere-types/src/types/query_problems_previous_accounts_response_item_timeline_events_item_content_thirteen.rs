@@ -2,34 +2,58 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-#[serde(transparent)]
-pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen {
-    pub release: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenRelease>,
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(untagged)]
+pub enum QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen {
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause),
+
+        QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne),
 }
 
 impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen {
-    pub fn builder() -> QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenBuilder {
-        <QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenBuilder as Default>::default()
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen_cause(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause(_))
+    }
+
+    pub fn is_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen_one(&self) -> bool {
+        matches!(self, Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne(_))
+    }
+
+
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen_cause(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause> {
+        match self {
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen_cause(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause> {
+        match self {
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen_one(&self) -> Option<&QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne> {
+        match self {
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_query_problems_previous_accounts_response_item_timeline_events_item_content_thirteen_one(self) -> Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne> {
+        match self {
+                    Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
-#[derive(Clone, PartialEq, Default, Debug)]
-#[non_exhaustive]
-pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenBuilder {
-    release: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenRelease>,
-}
-
-impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenBuilder {
-    pub fn release(mut self, value: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenRelease) -> Self {
-        self.release = Some(value);
-        self
-    }
-
-    /// Consumes the builder and constructs a [`QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen`].
-    pub fn build(self) -> Result<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen, BuildError> {
-        Ok(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen {
-            release: self.release,
-        })
+impl fmt::Display for QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteen {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+        }
     }
 }
