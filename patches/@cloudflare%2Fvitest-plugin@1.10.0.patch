@@ -1,5 +1,5 @@
 diff --git a/dist/pool/index.mjs b/dist/pool/index.mjs
-index fbd1de0a21..cdab0734ab 100644
+index fbd1de0a2104a0c935750e6cd3dc97ddc07f1da0..f9bd92c897632c60b849adfcbe6e1eab90c3393b 100644
 --- a/dist/pool/index.mjs
 +++ b/dist/pool/index.mjs
 @@ -153,18 +153,7 @@ function get_escaped_char(char) {
@@ -40,7 +40,7 @@ index fbd1de0a21..cdab0734ab 100644
  	options.miniflare.rootPath = rootPath;
  	options.miniflare.workers = [];
  	if (workers !== void 0) options.miniflare.workers = workers.map((worker, i) => {
-@@ -15965,11 +15958,22 @@ function inlineCachedModule(module, cacheContents) {
+@@ -15965,14 +15958,26 @@ function inlineCachedModule(module, cacheContents) {
  		code
  	};
  }
@@ -62,21 +62,22 @@ index fbd1de0a21..cdab0734ab 100644
 +* the map can reference the same cache file. The smallest modules are kept
 +* first: each kept module saves one round trip.
  */
++const cachedModuleContents = /* @__PURE__ */ new Map();
  function inlineCachedModules(response) {
- 	const cacheContents = /* @__PURE__ */ new Map();
-@@ -15980,18 +15984,47 @@ function inlineCachedModules(response) {
+-	const cacheContents = /* @__PURE__ */ new Map();
++	const cacheContents = cachedModuleContents;
+ 	let inlined;
+ 	try {
+ 		inlined = inlineCachedModule(response, cacheContents);
+@@ -15980,18 +15985,47 @@ function inlineCachedModules(response) {
  		return response;
  	}
  	if (inlined !== response || response === null || typeof response !== "object" || Array.isArray(response)) return inlined;
 -	let hasCachedModules = false;
--	const entries = Object.entries(response).flatMap(([specifier, module]) => {
 +	const sizes = /* @__PURE__ */ new Map();
 +	for (const module of Object.values(response)) {
 +		if (!isCachedModule(module) || sizes.has(module.tmp)) continue;
- 		try {
--			const inlinedModule = inlineCachedModule(module, cacheContents);
--			hasCachedModules ||= inlinedModule !== module;
--			return [[specifier, inlinedModule]];
++		try {
 +			sizes.set(module.tmp, fs.statSync(module.tmp).size);
 +		} catch {
 +			sizes.set(module.tmp, Infinity);
@@ -90,10 +91,13 @@ index fbd1de0a21..cdab0734ab 100644
 +		budget -= size;
 +		keep.add(tmp);
 +	}
-+	const entries = Object.entries(response).flatMap(([specifier, module]) => {
+ 	const entries = Object.entries(response).flatMap(([specifier, module]) => {
 +		if (!isCachedModule(module)) return [[specifier, module]];
 +		if (!keep.has(module.tmp)) return [];
-+		try {
+ 		try {
+-			const inlinedModule = inlineCachedModule(module, cacheContents);
+-			hasCachedModules ||= inlinedModule !== module;
+-			return [[specifier, inlinedModule]];
 +			return [[specifier, inlineCachedModule(module, cacheContents)]];
  		} catch {
 -			hasCachedModules = true;
@@ -119,7 +123,7 @@ index fbd1de0a21..cdab0734ab 100644
  }
  var CloudflarePoolWorker = class {
  	options;
-@@ -16030,6 +16063,8 @@ var CloudflarePoolWorker = class {
+@@ -16030,6 +16064,8 @@ var CloudflarePoolWorker = class {
  		this.socket = await connectToMiniflareSocket(this.mf, getRunnerName(this.options.project));
  	}
  	async stop() {
@@ -128,7 +132,7 @@ index fbd1de0a21..cdab0734ab 100644
  		this.socket?.close();
  		this.socket = void 0;
  		this.moduleFetchRequestIds.clear();
-@@ -16073,14 +16108,17 @@ var CloudflarePoolWorker = class {
+@@ -16073,14 +16109,17 @@ var CloudflarePoolWorker = class {
  			}
  		};
  		const rpcResponse = message;
@@ -149,7 +153,7 @@ index fbd1de0a21..cdab0734ab 100644
  	}
  	on(event, callback) {
  		assert(this.socket, "Message received from Worker before initialisation");
-@@ -16525,9 +16563,10 @@ async function buildProjectMiniflareOptions(ctx, project, customOptions, main) {
+@@ -16525,9 +16564,10 @@ async function buildProjectMiniflareOptions(ctx, project, customOptions, main) {
  	}
  	return {
  		...SHARED_MINIFLARE_OPTIONS,
@@ -162,7 +166,7 @@ index fbd1de0a21..cdab0734ab 100644
  		workers: [runnerWorker, ...auxiliaryWorkers]
  	};
 diff --git a/dist/worker/index.mjs b/dist/worker/index.mjs
-index 045f680f85..85f2b34209 100644
+index 045f680f85016ab9807b4d44805adc4f5a7d5cd4..85f2b342096611f9c541bf15bbc8fbfb1edcf8b2 100644
 --- a/dist/worker/index.mjs
 +++ b/dist/worker/index.mjs
 @@ -1095,6 +1095,15 @@ var __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__ = class extends DurableObject
