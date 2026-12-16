@@ -1,0 +1,87 @@
+diff --git a/dist/src/index.js b/dist/src/index.js
+index a339216dbb..8bc16ea15f 100644
+--- a/dist/src/index.js
++++ b/dist/src/index.js
+@@ -98581,7 +98581,8 @@ var UnsafeDirectSocketSchema = external_exports.strictObject({
+ var OutboundServiceSchema = external_exports.discriminatedUnion("type", [
+   FetcherBindingSchema,
+   NodeHandlerBindingSchema,
+-  WorkerBindingSchema
++  WorkerBindingSchema,
++  NetworkServiceBindingSchema
+ ]);
+ var DevConfigSchema = external_exports.strictObject({
+   /** Absolute base directory for path options. Defaults to cwd. */
+@@ -107605,6 +107606,7 @@ var NODE_PLATFORM_IMPL = {
+ // src/plugins/core/proxy/client.ts
+ var kAddress = /* @__PURE__ */ Symbol("kAddress");
+ var kName = /* @__PURE__ */ Symbol("kName");
++var kForceAsync = Symbol("kForceAsync");
+ var kIsFunction = /* @__PURE__ */ Symbol("kIsFunction");
+ var kStreamLength = /* @__PURE__ */ Symbol.for("miniflare.kStreamLength");
+ function isNativeTarget(value) {
+@@ -107801,6 +107803,7 @@ var ProxyStubHandler = class extends Function {
+   target;
+   #version;
+   #stringifiedTarget;
++  #forceAsync = false;
+   #knownValues = /* @__PURE__ */ new Map();
+   #knownDescriptors = /* @__PURE__ */ new Map();
+   #knownOwnKeys;
+@@ -107912,7 +107915,7 @@ var ProxyStubHandler = class extends Function {
+       }
+       return res.body;
+     }
+-    (0, import_node_assert15.default)(typeHeader === "Promise");
++    if (res.status !== 500) (0, import_node_assert15.default)(typeHeader === "Promise");
+     let stringifiedResult;
+     let unbufferedStream;
+     const stringifiedSizeHeader = res.headers.get(
+@@ -107964,6 +107967,13 @@ var ProxyStubHandler = class extends Function {
+     }
+     return result;
+   }
++  set(_target, key, value) {
++    if (key === kForceAsync) {
++      this.#forceAsync = value === true;
++      return true;
++    }
++    return Reflect.set(_target, key, value);
++  }
+   get(_target, key, _receiver) {
+     this.#assertSafe();
+     if (key === kAddress) {
+@@ -108095,7 +108105,7 @@ var ProxyStubHandler = class extends Function {
+     if (knownAsync || // Durable Object stub RPC calls should always be async to avoid blocking
+     // the Node.js event loop with `Atomics.wait()`. This allows Promise.race()
+     // and timeouts to work correctly when racing against DO method calls.
+-    isDurableObjectStub(targetName) || // Dev control calls can wait on Node.js (see `isDevControlCall()`)
++    isDurableObjectStub(targetName) || this.#forceAsync || // Dev control calls can wait on Node.js (see `isDevControlCall()`)
+     isDevControlCall(targetName, key) || // We assume every call with `ReadableStream`/`Blob` arguments is async.
+     // Note that you can't consume `ReadableStream`/`Blob` synchronously: if
+     // you tried a similar trick to `SynchronousFetcher`, blocking the main
+@@ -120160,7 +120170,7 @@ function convertOutboundService(binding, isRemote) {
+     return void 0;
+   }
+   const converted = convertServiceDesignator(binding, isRemote);
+-  if (converted.type === "fetcher" || converted.type === "node-handler") {
++  if (converted.type === "fetcher" || converted.type === "node-handler" || converted.type === "network") {
+     return converted;
+   }
+   if (converted.type === "worker" && typeof converted.worker === "string") {
+@@ -123058,6 +123068,7 @@ See https://developers.cloudflare.com/cloudflare-one/access-controls/service-cre
+             proxy !== void 0,
+             `Expected ${proxyBindingName} to be bound`
+           );
++          if (proxy[kName] === "Fetcher") proxy[kForceAsync] = true;
+           if (binding.proxyOverrideHandler) {
+             proxy = new Proxy(proxy, binding.proxyOverrideHandler);
+           }
+@@ -123082,6 +123093,7 @@ See https://developers.cloudflare.com/cloudflare-one/access-controls/service-cre
+         workerName
+       )}`
+     );
++    fetcher[kForceAsync] = true;
+     return fetcher;
+   }
+   async #getProxy(pluginName, bindingName, workerName) {
