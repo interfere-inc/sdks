@@ -535,7 +535,7 @@ impl ReleasesClient {
             .await
     }
 
-    /// List releases for a service by its ID to correlate a problem with deployed versions. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+    /// List releases for a service by its ID to correlate a problem with deployed versions. Each release carries sourceMapCount: above zero means that build published its source maps, null or zero that none arrived. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
     ///
     /// # Arguments
     ///
@@ -601,7 +601,7 @@ impl ReleasesClient {
             .await
     }
 
-    /// Read the latest release for the selected service using the documented arguments. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+    /// Read the latest release for the selected service using the documented arguments. Check its sourceMapCount after a deploy to confirm the newest build published source maps; this works on any connection, with no API key. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
     ///
     /// # Arguments
     ///

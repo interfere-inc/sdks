@@ -277,7 +277,7 @@ impl ServicesClient {
             .await
     }
 
-    /// Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for a Custom destination, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    /// Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from integrations.connectedInstallations first (for a Custom destination, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
     ///
@@ -349,7 +349,7 @@ impl ServicesClient {
             .await
     }
 
-    /// Link a service to a repository and, optionally, the repository folder that holds its code. Resolve the service ID from services.forWorkspace and the repository from connections.githubRepositories first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    /// Link a service to a repository and, optionally, the repository folder that holds its code. Resolve the service ID from services.forWorkspace and the repository from integrations.githubRepositories first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
     ///
@@ -1015,7 +1015,6 @@ impl ServicesClient {
             for (header_key, header_value) in endpoint_auth_headers {
                 o.additional_headers.insert(header_key, header_value);
             }
-            o.max_retries = Some(0);
             Some(o)
         };
         self.http_client

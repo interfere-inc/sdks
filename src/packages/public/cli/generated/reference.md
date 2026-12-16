@@ -457,7 +457,7 @@ List findings grouped under a problem, newest last-seen first. Resolve problemId
 
 #### `interfere integrations attio-installation`
 
-Legacy alias for connections.attioInstallation. Read the Attio installation and its configured tier field for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the Attio installation and its configured tier field for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.attioInstallation`
 
@@ -468,7 +468,7 @@ Legacy alias for connections.attioInstallation. Read the Attio installation and 
 
 #### `interfere integrations cloudflare-installation`
 
-Legacy alias for connections.cloudflareInstallation. Read the workspace’s Cloudflare installation. No installation ID is required. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the workspace’s Cloudflare installation. No installation ID is required. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.cloudflareInstallation`
 
@@ -479,7 +479,7 @@ Legacy alias for connections.cloudflareInstallation. Read the workspace’s Clou
 
 #### `interfere integrations cloudflare-installations`
 
-Legacy alias for connections.cloudflareInstallations. List Cloudflare installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List Cloudflare installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.cloudflareInstallations`
 
@@ -490,7 +490,7 @@ Legacy alias for connections.cloudflareInstallations. List Cloudflare installati
 
 #### `interfere integrations connected-installations`
 
-Legacy alias for connections.connectedInstallations. List connected integration installations for the required providers array. Inspect these before proposing installation or configuration changes. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List connected integration installations for the required providers array. Inspect these before proposing installation or configuration changes. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.connectedInstallations`
 
@@ -501,7 +501,7 @@ Legacy alias for connections.connectedInstallations. List connected integration 
 
 #### `interfere integrations create-integration-install-url`
 
-Returns an installation URL for the requested integration and workspace.
+Returns an installation URL for the requested integration and workspace, which the user opens in their browser to approve. Issuing the URL records a pending installation and needs integration settings write permission, so a read-only connection cannot call it.
 
 `GET /v3/workspaces/{workspaceSlug}/integrations/{connectionId}/install`
 
@@ -516,7 +516,7 @@ Returns an installation URL for the requested integration and workspace.
 
 #### `interfere integrations detect-integrations`
 
-During setup, call once with no signals to get the signal catalogue (signal id and what to look for), scan the repository and environment variable names locally, then call again with the matching signal ids and where you found each. Unknown signal ids are rejected. Returns every supported integration with its connection status, whether the company likely uses it, the evidence, and the next step; for likely but unconnected integrations the next step is createIntegrationInstallUrl, which the user completes in their browser. Never send secret values as evidence. Catalogued tools Interfere does not integrate with are listed under unsupported.
+During setup, call once with no signals to get the signal catalogue (signal id and what to look for), scan the repository and environment variable names locally, then call again with the matching signal ids and where you found each. Unknown signal ids are rejected. Returns every supported integration with its connection status, whether the company likely uses it, the evidence, and the next step. Never send secret values as evidence. Catalogued tools Interfere does not integrate with are listed under unsupported. For a likely but unconnected integration the next step is createIntegrationInstallUrl, which the user completes in their browser.
 
 `POST /v3/workspaces/{workspaceSlug}/integrations/detect`
 
@@ -537,7 +537,7 @@ Enables the Custom integration for the workspace.
 
 #### `interfere integrations get`
 
-Legacy alias for connections.byId. Read an integration record by ID. Use integrations.installations to discover installed integrations first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read an integration record by ID. Use integrations.installations to discover installed integrations first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.byId`
 
@@ -548,7 +548,7 @@ Legacy alias for connections.byId. Read an integration record by ID. Use integra
 
 #### `interfere integrations ghe-cloud-installation`
 
-Legacy alias for connections.gheCloudInstallation. Read the workspace’s GitHub Enterprise Cloud installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the workspace’s GitHub Enterprise Cloud installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.gheCloudInstallation`
 
@@ -559,7 +559,7 @@ Legacy alias for connections.gheCloudInstallation. Read the workspace’s GitHub
 
 #### `interfere integrations ghe-server-installation`
 
-Legacy alias for connections.gheServerInstallation. Read the workspace’s GitHub Enterprise Server installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the workspace’s GitHub Enterprise Server installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.gheServerInstallation`
 
@@ -570,7 +570,7 @@ Legacy alias for connections.gheServerInstallation. Read the workspace’s GitHu
 
 #### `interfere integrations github-installation`
 
-Legacy alias for connections.githubInstallation. Read the workspace’s GitHub installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the workspace’s GitHub installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.githubInstallation`
 
@@ -581,7 +581,7 @@ Legacy alias for connections.githubInstallation. Read the workspace’s GitHub i
 
 #### `interfere integrations github-repositories`
 
-Legacy alias for connections.githubRepositories. List GitHub repository records available through the workspace's installation. Repository IDs are distinct from installation IDs. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List GitHub repository records available through the workspace's installation. Repository IDs are distinct from installation IDs. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.githubRepositories`
 
@@ -592,7 +592,7 @@ Legacy alias for connections.githubRepositories. List GitHub repository records 
 
 #### `interfere integrations group-integrations`
 
-Legacy alias for connections.groupIntegrations. List connected GitHub-family installations that can supply groups. Check each installation's groups metadata for whether group sync is enabled and its sync status. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List connected GitHub-family installations that can supply groups. Check each installation's groups metadata for whether group sync is enabled and its sync status. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.groupIntegrations`
 
@@ -603,7 +603,7 @@ Legacy alias for connections.groupIntegrations. List connected GitHub-family ins
 
 #### `interfere integrations hubspot-installation`
 
-Legacy alias for connections.hubspotInstallation. Read the HubSpot installation and its configured tier property for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the HubSpot installation and its configured tier property for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.hubspotInstallation`
 
@@ -614,7 +614,7 @@ Legacy alias for connections.hubspotInstallation. Read the HubSpot installation 
 
 #### `interfere integrations installation`
 
-Legacy alias for connections.installation. Read one integration installation by its documented arguments. Discover candidates with integrations.installations. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read one integration installation by its documented arguments. Discover candidates with integrations.installations. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.installation`
 
@@ -625,7 +625,7 @@ Legacy alias for connections.installation. Read one integration installation by 
 
 #### `interfere integrations installations`
 
-Legacy alias for connections.installations. List integration installations to discover provider, connection state and installation identifiers. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List integration installations to discover provider, connection state and installation identifiers. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.installations`
 
@@ -688,7 +688,7 @@ Refreshes repositories available to the connected GitHub installation.
 
 #### `interfere integrations repositories`
 
-Legacy alias for connections.repositories. List repository mappings for integrations. Inspect mappings before linking an app to a repository. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List repository mappings for integrations. Inspect mappings before linking an app to a repository. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.repositories`
 
@@ -721,7 +721,7 @@ Sends a test message through the workspace Slack integration.
 
 #### `interfere integrations slack-installation`
 
-Legacy alias for connections.slackInstallation. Read the Slack installation and configuration for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the Slack installation and configuration for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.slackInstallation`
 
@@ -788,7 +788,7 @@ Change Slack chat routing for an integration. Inspect the installation and chann
 
 #### `interfere integrations vercel-installation`
 
-Legacy alias for connections.vercelInstallation. Read the workspace’s Vercel installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. Read the workspace’s Vercel installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.vercelInstallation`
 
@@ -799,7 +799,7 @@ Legacy alias for connections.vercelInstallation. Read the workspace’s Vercel i
 
 #### `interfere integrations vercel-installations`
 
-Legacy alias for connections.vercelInstallations. List Vercel installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Legacy alias. List Vercel installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/integrations.vercelInstallations`
 
@@ -807,6 +807,17 @@ Legacy alias for connections.vercelInstallations. List Vercel installations avai
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere integrations website-sdk-draft-status`
+
+Returns the current state of the listed automatic SDK setup attempts in this workspace: the repository, folder and base commit each one targeted, and its status. A failed, refused or unsupported attempt carries the reason, an unsupported or skipped one the folders it could not set up, and a drafted one its pull request and the languages left unfinished. Read this before setting up by hand a repository where automatic setup stopped. Attempt IDs come from the setup prompt the Interfere app copies.
+
+`POST /v3/workspaces/{workspaceSlug}/integrations/github/sdk-drafts/status`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
 ---
 
@@ -1357,7 +1368,7 @@ Durably accepts all signed files and their verified manifest. R2 publication ret
 
 #### `interfere releases for-service`
 
-List releases for a service by its ID to correlate a problem with deployed versions. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+List releases for a service by its ID to correlate a problem with deployed versions. Each release carries sourceMapCount: above zero means that build published its source maps, null or zero that none arrived. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/releases.forService`
 
@@ -1385,7 +1396,7 @@ Reads the exact environment upload session and verifies its published manifest w
 
 #### `interfere releases latest-by-service`
 
-Read the latest release for the selected service using the documented arguments. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+Read the latest release for the selected service using the documented arguments. Check its sourceMapCount after a deploy to confirm the newest build published source maps; this works on any connection, with no API key. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/releases.latestByService`
 
@@ -1656,7 +1667,7 @@ Read one OpenTelemetry service in this workspace by its ID. Requires integration
 
 #### `interfere services link-destination`
 
-Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for a Custom destination, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from integrations.connectedInstallations first (for a Custom destination, pass resourceId "cli"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/services.linkDestination`
 
@@ -1667,7 +1678,7 @@ Link a service to the Vercel project, Cloudflare Worker or Custom destination it
 
 #### `interfere services link-repository`
 
-Link a service to a repository and, optionally, the repository folder that holds its code. Resolve the service ID from services.forWorkspace and the repository from connections.githubRepositories first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Link a service to a repository and, optionally, the repository folder that holds its code. Resolve the service ID from services.forWorkspace and the repository from integrations.githubRepositories first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/services.linkRepository`
 

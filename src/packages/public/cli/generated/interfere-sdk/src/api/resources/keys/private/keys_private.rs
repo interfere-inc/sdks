@@ -398,7 +398,6 @@ impl PrivateClient {
             for (header_key, header_value) in endpoint_auth_headers {
                 o.additional_headers.insert(header_key, header_value);
             }
-            o.max_retries = Some(0);
             Some(o)
         };
         self.http_client

@@ -1621,6 +1621,11 @@ async fn wire_refreshgithubrepositories() {
 }
 
 #[tokio::test]
+async fn wire_websitesdkdraftstatus() {
+    run_case("websitesdkdraftstatus").await;
+}
+
+#[tokio::test]
 async fn wire_listhubspottierfieldoptions() {
     run_case("listhubspottierfieldoptions").await;
 }
@@ -2758,6 +2763,11 @@ async fn wire_scangithubrepository_error() {
 #[tokio::test]
 async fn wire_refreshgithubrepositories_error() {
     run_case("refreshgithubrepositories_error").await;
+}
+
+#[tokio::test]
+async fn wire_websitesdkdraftstatus_error() {
+    run_case("websitesdkdraftstatus_error").await;
 }
 
 #[tokio::test]

@@ -2219,6 +2219,26 @@
       }
     },
     {
+      "id": "websitesdkdraftstatus",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/integrations/github/sdk-drafts/status",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "attemptIds": [
+          "attemptIds"
+        ]
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"attempts\": [\n    {\n      \"base\": {\n        \"ref\": \"ref\",\n        \"sha\": \"sha\",\n        \"source\": \"selected\"\n      },\n      \"consent\": {\n        \"confirmedAt\": 1,\n        \"confirmedBy\": \"confirmedBy\",\n        \"version\": \"website-sdk-draft-consent.v1\"\n      },\n      \"contractVersion\": \"contractVersion\",\n      \"createdAt\": 1,\n      \"id\": \"id\",\n      \"idempotencyKey\": \"idempotencyKey\",\n      \"organizationId\": \"organizationId\",\n      \"recipe\": {\n        \"id\": \"id\",\n        \"version\": 1\n      },\n      \"requestDigest\": \"requestDigest\",\n      \"setupPath\": \"frontend\",\n      \"state\": {\n        \"status\": \"queued\"\n      },\n      \"target\": {\n        \"connectionId\": \"connectionId\",\n        \"installationId\": \"installationId\",\n        \"path\": \"path\",\n        \"repositoryFullName\": \"repositoryFullName\",\n        \"repositoryId\": \"repositoryId\"\n      },\n      \"updatedAt\": 1\n    }\n  ]\n}"
+      }
+    },
+    {
       "id": "listhubspottierfieldoptions",
       "method": "GET",
       "path": "/v3/workspaces/{workspace}/integrations/hubspot/tier-field/options",
@@ -6748,6 +6768,27 @@
       },
       "body": {
         "connectionId": "connectionId"
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "websitesdkdraftstatus_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/integrations/github/sdk-drafts/status",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "attemptIds": [
+          "attemptIds"
+        ]
       },
       "queryMatchers": [],
       "headerMatchers": [],

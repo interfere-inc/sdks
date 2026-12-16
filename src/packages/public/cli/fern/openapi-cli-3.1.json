@@ -51009,6 +51009,815 @@
           "status"
         ]
       },
+      "WebsiteSdkDraftStatusResponse": {
+        "type": "object",
+        "properties": {
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "base": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "source": {
+                      "enum": [
+                        "selected",
+                        "default"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "sha",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "confirmedAt": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Milliseconds since the Unix epoch in UTC."
+                    },
+                    "confirmedBy": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "version": {
+                      "const": "website-sdk-draft-consent.v1"
+                    }
+                  },
+                  "required": [
+                    "confirmedAt",
+                    "confirmedBy",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                },
+                "contractVersion": {
+                  "const": 1
+                },
+                "createdAt": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Milliseconds since the Unix epoch in UTC."
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "idempotencyKey": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "organizationId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "recipe": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                },
+                "requestDigest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "setupPath": {
+                  "enum": [
+                    "frontend",
+                    "backend",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                "state": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "queued"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "accepted"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "dispatched"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "generating"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "validating"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "publishing"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "baseDrift": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "observedBaseSha": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-f]{40}$"
+                                }
+                              },
+                              "required": [
+                                "observedBaseSha"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "pullRequest": {
+                          "type": "object",
+                          "properties": {
+                            "headRef": {
+                              "type": "string"
+                            },
+                            "headSha": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{40}$"
+                            },
+                            "number": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "headRef",
+                            "headSha",
+                            "number",
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "status": {
+                          "const": "drafted"
+                        },
+                        "unfinished": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 256,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "folders": {
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 256,
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "language": {
+                                "enum": [
+                                  "collector",
+                                  "dotnet",
+                                  "go",
+                                  "java",
+                                  "javascript",
+                                  "php",
+                                  "python",
+                                  "ruby",
+                                  "rust"
+                                ],
+                                "type": "string"
+                              },
+                              "reason": {
+                                "enum": [
+                                  "conflict",
+                                  "failed",
+                                  "timed_out"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "folders",
+                              "language",
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "baseDrift",
+                        "pullRequest",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "baseDrift": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "observedBaseSha": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-f]{40}$"
+                                }
+                              },
+                              "required": [
+                                "observedBaseSha"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "pullRequest": {
+                          "type": "object",
+                          "properties": {
+                            "headRef": {
+                              "type": "string"
+                            },
+                            "headSha": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{40}$"
+                            },
+                            "number": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "headRef",
+                            "headSha",
+                            "number",
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "evidence": {
+                          "enum": [
+                            "pull_request",
+                            "telemetry"
+                          ],
+                          "type": "string"
+                        },
+                        "status": {
+                          "const": "merged"
+                        }
+                      },
+                      "required": [
+                        "baseDrift",
+                        "pullRequest",
+                        "evidence",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "baseDrift": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "observedBaseSha": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-f]{40}$"
+                                }
+                              },
+                              "required": [
+                                "observedBaseSha"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "pullRequest": {
+                          "type": "object",
+                          "properties": {
+                            "headRef": {
+                              "type": "string"
+                            },
+                            "headSha": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{40}$"
+                            },
+                            "number": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "headRef",
+                            "headSha",
+                            "number",
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "status": {
+                          "const": "closed"
+                        }
+                      },
+                      "required": [
+                        "baseDrift",
+                        "pullRequest",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "folders": {
+                          "type": "object",
+                          "properties": {
+                            "setUp": {
+                              "type": "array",
+                              "maxItems": 256,
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "skipped": {
+                              "type": "array",
+                              "maxItems": 256,
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "enum": [
+                                      "library",
+                                      "not_recognized",
+                                      "ambiguous",
+                                      "already_configured",
+                                      "not_supported",
+                                      "folder_limit",
+                                      "not_applied",
+                                      "guest_unclassified",
+                                      "not_a_service",
+                                      "outside_workspace_list",
+                                      "too_deep",
+                                      "unsupported_runtime"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "unchecked": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "unfinished": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 256,
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "folders": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "maxItems": 256,
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "language": {
+                                    "enum": [
+                                      "collector",
+                                      "dotnet",
+                                      "go",
+                                      "java",
+                                      "javascript",
+                                      "php",
+                                      "python",
+                                      "ruby",
+                                      "rust"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "enum": [
+                                      "conflict",
+                                      "failed",
+                                      "timed_out"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "folders",
+                                  "language",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "setUp",
+                            "skipped",
+                            "unchecked"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "reason": {
+                          "enum": [
+                            "already_configured",
+                            "no_diff",
+                            "source_not_found",
+                            "already_fixed"
+                          ],
+                          "type": "string"
+                        },
+                        "status": {
+                          "const": "no_op"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "folders": {
+                          "type": "object",
+                          "properties": {
+                            "setUp": {
+                              "type": "array",
+                              "maxItems": 256,
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "skipped": {
+                              "type": "array",
+                              "maxItems": 256,
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "enum": [
+                                      "library",
+                                      "not_recognized",
+                                      "ambiguous",
+                                      "already_configured",
+                                      "not_supported",
+                                      "folder_limit",
+                                      "not_applied",
+                                      "guest_unclassified",
+                                      "not_a_service",
+                                      "outside_workspace_list",
+                                      "too_deep",
+                                      "unsupported_runtime"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "unchecked": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "unfinished": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 256,
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "folders": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "maxItems": 256,
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "language": {
+                                    "enum": [
+                                      "collector",
+                                      "dotnet",
+                                      "go",
+                                      "java",
+                                      "javascript",
+                                      "php",
+                                      "python",
+                                      "ruby",
+                                      "rust"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "enum": [
+                                      "conflict",
+                                      "failed",
+                                      "timed_out"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "folders",
+                                  "language",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "setUp",
+                            "skipped",
+                            "unchecked"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "reason": {
+                          "enum": [
+                            "unsupported_recipe",
+                            "unsupported_repository",
+                            "ambiguous_directory"
+                          ],
+                          "type": "string"
+                        },
+                        "status": {
+                          "const": "unsupported"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "flag_off",
+                            "access_revoked",
+                            "not_entitled",
+                            "consent_invalid",
+                            "base_incompatible",
+                            "policy_blocked"
+                          ],
+                          "type": "string"
+                        },
+                        "status": {
+                          "const": "refused"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "enum": [
+                            "sandbox_failed",
+                            "validation_failed",
+                            "publish_failed",
+                            "repository_too_large",
+                            "timed_out"
+                          ],
+                          "type": "string"
+                        },
+                        "status": {
+                          "const": "failed"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "target": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "folders": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 256,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installationId": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,18}$"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "repositoryFullName": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 201
+                    },
+                    "repositoryId": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,18}$"
+                    }
+                  },
+                  "required": [
+                    "connectionId",
+                    "installationId",
+                    "path",
+                    "repositoryFullName",
+                    "repositoryId"
+                  ],
+                  "additionalProperties": false
+                },
+                "updatedAt": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Milliseconds since the Unix epoch in UTC."
+                }
+              },
+              "required": [
+                "base",
+                "consent",
+                "contractVersion",
+                "createdAt",
+                "id",
+                "idempotencyKey",
+                "organizationId",
+                "recipe",
+                "requestDigest",
+                "setupPath",
+                "state",
+                "target",
+                "updatedAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "attempts"
+        ],
+        "additionalProperties": false
+      },
       "ListHubspotTierFieldOptionsResponse": {
         "type": "object",
         "properties": {
@@ -60465,7 +61274,7 @@
       "post": {
         "operationId": "integrations_get",
         "summary": "integrations get",
-        "description": "Legacy alias for connections.byId. Read an integration record by ID. Use integrations.installations to discover installed integrations first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read an integration record by ID. Use integrations.installations to discover installed integrations first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -60553,7 +61362,7 @@
       "post": {
         "operationId": "integrations_cloudflareInstallation",
         "summary": "integrations cloudflareInstallation",
-        "description": "Legacy alias for connections.cloudflareInstallation. Read the workspace’s Cloudflare installation. No installation ID is required. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the workspace’s Cloudflare installation. No installation ID is required. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -60629,7 +61438,7 @@
       "post": {
         "operationId": "integrations_cloudflareInstallations",
         "summary": "integrations cloudflareInstallations",
-        "description": "Legacy alias for connections.cloudflareInstallations. List Cloudflare installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List Cloudflare installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -60705,7 +61514,7 @@
       "post": {
         "operationId": "integrations_connectedInstallations",
         "summary": "integrations connectedInstallations",
-        "description": "Legacy alias for connections.connectedInstallations. List connected integration installations for the required providers array. Inspect these before proposing installation or configuration changes. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List connected integration installations for the required providers array. Inspect these before proposing installation or configuration changes. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -60797,7 +61606,7 @@
       "post": {
         "operationId": "integrations_gheCloudInstallation",
         "summary": "integrations gheCloudInstallation",
-        "description": "Legacy alias for connections.gheCloudInstallation. Read the workspace’s GitHub Enterprise Cloud installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the workspace’s GitHub Enterprise Cloud installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -60873,7 +61682,7 @@
       "post": {
         "operationId": "integrations_gheServerInstallation",
         "summary": "integrations gheServerInstallation",
-        "description": "Legacy alias for connections.gheServerInstallation. Read the workspace’s GitHub Enterprise Server installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the workspace’s GitHub Enterprise Server installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -60949,7 +61758,7 @@
       "post": {
         "operationId": "integrations_githubInstallation",
         "summary": "integrations githubInstallation",
-        "description": "Legacy alias for connections.githubInstallation. Read the workspace’s GitHub installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the workspace’s GitHub installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61025,7 +61834,7 @@
       "post": {
         "operationId": "integrations_githubRepositories",
         "summary": "integrations githubRepositories",
-        "description": "Legacy alias for connections.githubRepositories. List GitHub repository records available through the workspace's installation. Repository IDs are distinct from installation IDs. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List GitHub repository records available through the workspace's installation. Repository IDs are distinct from installation IDs. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61101,7 +61910,7 @@
       "post": {
         "operationId": "integrations_groupIntegrations",
         "summary": "integrations groupIntegrations",
-        "description": "Legacy alias for connections.groupIntegrations. List connected GitHub-family installations that can supply groups. Check each installation's groups metadata for whether group sync is enabled and its sync status. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List connected GitHub-family installations that can supply groups. Check each installation's groups metadata for whether group sync is enabled and its sync status. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61177,7 +61986,7 @@
       "post": {
         "operationId": "integrations_installation",
         "summary": "integrations installation",
-        "description": "Legacy alias for connections.installation. Read one integration installation by its documented arguments. Discover candidates with integrations.installations. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read one integration installation by its documented arguments. Discover candidates with integrations.installations. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61266,7 +62075,7 @@
       "post": {
         "operationId": "integrations_installations",
         "summary": "integrations installations",
-        "description": "Legacy alias for connections.installations. List integration installations to discover provider, connection state and installation identifiers. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List integration installations to discover provider, connection state and installation identifiers. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61358,7 +62167,7 @@
       "post": {
         "operationId": "integrations_repositories",
         "summary": "integrations repositories",
-        "description": "Legacy alias for connections.repositories. List repository mappings for integrations. Inspect mappings before linking an app to a repository. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List repository mappings for integrations. Inspect mappings before linking an app to a repository. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61447,7 +62256,7 @@
       "post": {
         "operationId": "integrations_attioInstallation",
         "summary": "integrations attioInstallation",
-        "description": "Legacy alias for connections.attioInstallation. Read the Attio installation and its configured tier field for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the Attio installation and its configured tier field for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61523,7 +62332,7 @@
       "post": {
         "operationId": "integrations_hubspotInstallation",
         "summary": "integrations hubspotInstallation",
-        "description": "Legacy alias for connections.hubspotInstallation. Read the HubSpot installation and its configured tier property for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the HubSpot installation and its configured tier property for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61599,7 +62408,7 @@
       "post": {
         "operationId": "integrations_slackInstallation",
         "summary": "integrations slackInstallation",
-        "description": "Legacy alias for connections.slackInstallation. Read the Slack installation and configuration for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the Slack installation and configuration for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61675,7 +62484,7 @@
       "post": {
         "operationId": "integrations_vercelInstallation",
         "summary": "integrations vercelInstallation",
-        "description": "Legacy alias for connections.vercelInstallation. Read the workspace’s Vercel installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. Read the workspace’s Vercel installation. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -61751,7 +62560,7 @@
       "post": {
         "operationId": "integrations_vercelInstallations",
         "summary": "integrations vercelInstallations",
-        "description": "Legacy alias for connections.vercelInstallations. List Vercel installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Legacy alias. List Vercel installations available in this workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "integrations"
         ],
@@ -63421,7 +64230,7 @@
       "post": {
         "operationId": "releases_forService",
         "summary": "releases forService",
-        "description": "List releases for a service by its ID to correlate a problem with deployed versions. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "List releases for a service by its ID to correlate a problem with deployed versions. Each release carries sourceMapCount: above zero means that build published its source maps, null or zero that none arrived. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "releases"
         ],
@@ -63509,7 +64318,7 @@
       "post": {
         "operationId": "releases_latestByService",
         "summary": "releases latestByService",
-        "description": "Read the latest release for the selected service using the documented arguments. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "Read the latest release for the selected service using the documented arguments. Check its sourceMapCount after a deploy to confirm the newest build published source maps; this works on any connection, with no API key. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "releases"
         ],
@@ -68871,7 +69680,7 @@
       "post": {
         "operationId": "services_linkDestination",
         "summary": "services linkDestination",
-        "description": "Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from connections.connectedInstallations first (for a Custom destination, pass resourceId \"cli\"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "description": "Link a service to the Vercel project, Cloudflare Worker or Custom destination it deploys through. Resolve the service ID from services.forWorkspace and the connection and project or Worker ID from integrations.connectedInstallations first (for a Custom destination, pass resourceId \"cli\"); linking replaces the service's current destination. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
         "tags": [
           "services"
         ],
@@ -68973,7 +69782,7 @@
       "post": {
         "operationId": "services_linkRepository",
         "summary": "services linkRepository",
-        "description": "Link a service to a repository and, optionally, the repository folder that holds its code. Resolve the service ID from services.forWorkspace and the repository from connections.githubRepositories first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "description": "Link a service to a repository and, optionally, the repository folder that holds its code. Resolve the service ID from services.forWorkspace and the repository from integrations.githubRepositories first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
         "tags": [
           "services"
         ],
@@ -71080,15 +71889,12 @@
             "clerkSession": []
           }
         ],
-        "x-interfere-read-only": false,
+        "x-interfere-read-only": true,
         "x-fern-sdk-group-name": [
           "keys",
           "private"
         ],
-        "x-fern-sdk-method-name": "get",
-        "x-fern-retries": {
-          "disabled": true
-        }
+        "x-fern-sdk-method-name": "get"
       },
       "delete": {
         "operationId": "keys_private_delete",
@@ -75003,7 +75809,7 @@
       "post": {
         "operationId": "detectIntegrations",
         "summary": "Detect integrations the company uses",
-        "description": "During setup, call once with no signals to get the signal catalogue (signal id and what to look for), scan the repository and environment variable names locally, then call again with the matching signal ids and where you found each. Unknown signal ids are rejected. Returns every supported integration with its connection status, whether the company likely uses it, the evidence, and the next step; for likely but unconnected integrations the next step is createIntegrationInstallUrl, which the user completes in their browser. Never send secret values as evidence. Catalogued tools Interfere does not integrate with are listed under unsupported.",
+        "description": "During setup, call once with no signals to get the signal catalogue (signal id and what to look for), scan the repository and environment variable names locally, then call again with the matching signal ids and where you found each. Unknown signal ids are rejected. Returns every supported integration with its connection status, whether the company likely uses it, the evidence, and the next step. Never send secret values as evidence. Catalogued tools Interfere does not integrate with are listed under unsupported. For a likely but unconnected integration the next step is createIntegrationInstallUrl, which the user completes in their browser.",
         "tags": [
           "Integrations"
         ],
@@ -75556,6 +76362,90 @@
         }
       }
     },
+    "/v3/workspaces/{workspaceSlug}/integrations/github/sdk-drafts/status": {
+      "post": {
+        "operationId": "websiteSdkDraftStatus",
+        "summary": "Read SDK setup attempts",
+        "description": "Returns the current state of the listed automatic SDK setup attempts in this workspace: the repository, folder and base commit each one targeted, and its status. A failed, refused or unsupported attempt carries the reason, an unsupported or skipped one the folders it could not set up, and a drafted one its pull request and the languages left unfinished. Read this before setting up by hand a repository where automatic setup stopped. Attempt IDs come from the setup prompt the Interfere app copies.",
+        "tags": [
+          "Integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "attemptIds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                "required": [
+                  "attemptIds"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebsiteSdkDraftStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_d7174de4"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse_aacd3110"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
+          }
+        },
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true
+      }
+    },
     "/v3/workspaces/{workspaceSlug}/integrations/hubspot/tier-field/options": {
       "get": {
         "operationId": "listHubspotTierFieldOptions",
@@ -76025,7 +76915,7 @@
       "get": {
         "operationId": "createIntegrationInstallUrl",
         "summary": "Get integration installation URL",
-        "description": "Returns an installation URL for the requested integration and workspace.",
+        "description": "Returns an installation URL for the requested integration and workspace, which the user opens in their browser to approve. Issuing the URL records a pending installation and needs integration settings write permission, so a read-only connection cannot call it.",
         "tags": [
           "Integrations"
         ],
@@ -78041,10 +78931,7 @@
             "clerkSession": []
           }
         ],
-        "x-interfere-read-only": false,
-        "x-fern-retries": {
-          "disabled": true
-        }
+        "x-interfere-read-only": true
       }
     },
     "/v3/workspaces/{workspaceSlug}/services": {
