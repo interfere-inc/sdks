@@ -5870,6 +5870,56 @@
                     },
                     "default": {}
                   },
+                  "projectRepositories": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "framework": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "repositoryId": {
+                          "type": "string"
+                        },
+                        "repositoryName": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "rootDirectory": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "framework",
+                        "repositoryId",
+                        "repositoryName",
+                        "rootDirectory"
+                      ]
+                    }
+                  },
                   "accountType": {
                     "const": "team"
                   },
@@ -5951,6 +6001,56 @@
                       ]
                     },
                     "default": {}
+                  },
+                  "projectRepositories": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "framework": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "repositoryId": {
+                          "type": "string"
+                        },
+                        "repositoryName": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "rootDirectory": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "framework",
+                        "repositoryId",
+                        "repositoryName",
+                        "rootDirectory"
+                      ]
+                    }
                   },
                   "accountType": {
                     "const": "user"
@@ -19713,6 +19813,56 @@
                       },
                       "default": {}
                     },
+                    "projectRepositories": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "framework": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "repositoryId": {
+                            "type": "string"
+                          },
+                          "repositoryName": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "rootDirectory": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "framework",
+                          "repositoryId",
+                          "repositoryName",
+                          "rootDirectory"
+                        ]
+                      }
+                    },
                     "accountType": {
                       "const": "team"
                     },
@@ -19794,6 +19944,56 @@
                         ]
                       },
                       "default": {}
+                    },
+                    "projectRepositories": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "framework": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "repositoryId": {
+                            "type": "string"
+                          },
+                          "repositoryName": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "rootDirectory": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "framework",
+                          "repositoryId",
+                          "repositoryName",
+                          "rootDirectory"
+                        ]
+                      }
                     },
                     "accountType": {
                       "const": "user"
@@ -22007,6 +22207,56 @@
                       },
                       "default": {}
                     },
+                    "projectRepositories": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "framework": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "repositoryId": {
+                            "type": "string"
+                          },
+                          "repositoryName": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "rootDirectory": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "framework",
+                          "repositoryId",
+                          "repositoryName",
+                          "rootDirectory"
+                        ]
+                      }
+                    },
                     "accountType": {
                       "const": "team"
                     },
@@ -22088,6 +22338,56 @@
                         ]
                       },
                       "default": {}
+                    },
+                    "projectRepositories": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "framework": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "repositoryId": {
+                            "type": "string"
+                          },
+                          "repositoryName": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "rootDirectory": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "framework",
+                          "repositoryId",
+                          "repositoryName",
+                          "rootDirectory"
+                        ]
+                      }
                     },
                     "accountType": {
                       "const": "user"

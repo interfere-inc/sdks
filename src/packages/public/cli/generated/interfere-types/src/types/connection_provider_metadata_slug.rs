@@ -13,6 +13,9 @@ pub struct ConnectionProviderMetadataSlug {
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub projects: Option<HashMap<String, Option<String>>>,
+    #[serde(rename = "projectRepositories")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project_repositories: Option<HashMap<String, ConnectionProviderMetadataSlugProjectRepositoriesValue>>,
     #[serde(rename = "accountType")]
     pub account_type: ConnectionProviderMetadataSlugAccountType,
     #[serde(default)]
@@ -43,6 +46,7 @@ pub struct ConnectionProviderMetadataSlugBuilder {
     installation_url: Option<String>,
     name: Option<String>,
     projects: Option<HashMap<String, Option<String>>>,
+    project_repositories: Option<HashMap<String, ConnectionProviderMetadataSlugProjectRepositoriesValue>>,
     account_type: Option<ConnectionProviderMetadataSlugAccountType>,
     id: Option<String>,
     slug: Option<String>,
@@ -69,6 +73,11 @@ impl ConnectionProviderMetadataSlugBuilder {
 
     pub fn projects(mut self, value: HashMap<String, Option<String>>) -> Self {
         self.projects = Some(value);
+        self
+    }
+
+    pub fn project_repositories(mut self, value: HashMap<String, ConnectionProviderMetadataSlugProjectRepositoriesValue>) -> Self {
+        self.project_repositories = Some(value);
         self
     }
 
@@ -114,6 +123,7 @@ impl ConnectionProviderMetadataSlugBuilder {
             installation_url: self.installation_url,
             name: self.name,
             projects: self.projects,
+            project_repositories: self.project_repositories,
             account_type: self.account_type.ok_or_else(|| BuildError::missing_field("account_type"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             slug: self.slug.ok_or_else(|| BuildError::missing_field("slug"))?,

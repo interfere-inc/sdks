@@ -13,6 +13,9 @@ pub struct ConnectionProviderMetadataEmail {
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub projects: Option<HashMap<String, Option<String>>>,
+    #[serde(rename = "projectRepositories")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project_repositories: Option<HashMap<String, ConnectionProviderMetadataEmailProjectRepositoriesValue>>,
     #[serde(rename = "accountType")]
     pub account_type: ConnectionProviderMetadataEmailAccountType,
     #[serde(default)]
@@ -45,6 +48,7 @@ pub struct ConnectionProviderMetadataEmailBuilder {
     installation_url: Option<String>,
     name: Option<String>,
     projects: Option<HashMap<String, Option<String>>>,
+    project_repositories: Option<HashMap<String, ConnectionProviderMetadataEmailProjectRepositoriesValue>>,
     account_type: Option<ConnectionProviderMetadataEmailAccountType>,
     email: Option<String>,
     id: Option<String>,
@@ -72,6 +76,11 @@ impl ConnectionProviderMetadataEmailBuilder {
 
     pub fn projects(mut self, value: HashMap<String, Option<String>>) -> Self {
         self.projects = Some(value);
+        self
+    }
+
+    pub fn project_repositories(mut self, value: HashMap<String, ConnectionProviderMetadataEmailProjectRepositoriesValue>) -> Self {
+        self.project_repositories = Some(value);
         self
     }
 
@@ -123,6 +132,7 @@ impl ConnectionProviderMetadataEmailBuilder {
             installation_url: self.installation_url,
             name: self.name,
             projects: self.projects,
+            project_repositories: self.project_repositories,
             account_type: self.account_type.ok_or_else(|| BuildError::missing_field("account_type"))?,
             email: self.email.ok_or_else(|| BuildError::missing_field("email"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
