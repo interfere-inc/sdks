@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 1991 types for API operations
+//! - **Request/Response Types**: 1993 types for API operations
 //! - **Model Types**: 686 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2310,6 +2310,8 @@ pub mod website_sdk_draft_status_response_attempts_item_state_ten;
 pub mod website_sdk_draft_status_response_attempts_item_state_eleven_reason;
 pub mod website_sdk_draft_status_response_attempts_item_state_eleven_status;
 pub mod website_sdk_draft_status_response_attempts_item_state_eleven;
+pub mod website_sdk_draft_status_response_attempts_item_state_status_reason_zero;
+pub mod website_sdk_draft_status_response_attempts_item_state_status_reason_one;
 pub mod website_sdk_draft_status_response_attempts_item_state_status_reason;
 pub mod website_sdk_draft_status_response_attempts_item_state_status_status;
 pub mod website_sdk_draft_status_response_attempts_item_state_status;
@@ -4988,6 +4990,8 @@ pub use website_sdk_draft_status_response_attempts_item_state_ten::WebsiteSdkDra
 pub use website_sdk_draft_status_response_attempts_item_state_eleven_reason::WebsiteSdkDraftStatusResponseAttemptsItemStateElevenReason;
 pub use website_sdk_draft_status_response_attempts_item_state_eleven_status::WebsiteSdkDraftStatusResponseAttemptsItemStateElevenStatus;
 pub use website_sdk_draft_status_response_attempts_item_state_eleven::WebsiteSdkDraftStatusResponseAttemptsItemStateEleven;
+pub use website_sdk_draft_status_response_attempts_item_state_status_reason_zero::WebsiteSdkDraftStatusResponseAttemptsItemStateStatusReasonZero;
+pub use website_sdk_draft_status_response_attempts_item_state_status_reason_one::WebsiteSdkDraftStatusResponseAttemptsItemStateStatusReasonOne;
 pub use website_sdk_draft_status_response_attempts_item_state_status_reason::WebsiteSdkDraftStatusResponseAttemptsItemStateStatusReason;
 pub use website_sdk_draft_status_response_attempts_item_state_status_status::WebsiteSdkDraftStatusResponseAttemptsItemStateStatusStatus;
 pub use website_sdk_draft_status_response_attempts_item_state_status::WebsiteSdkDraftStatusResponseAttemptsItemStateStatus;

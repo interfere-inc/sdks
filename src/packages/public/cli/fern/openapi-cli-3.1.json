@@ -52025,14 +52025,20 @@
                       "type": "object",
                       "properties": {
                         "reason": {
-                          "enum": [
-                            "sandbox_failed",
-                            "validation_failed",
-                            "publish_failed",
-                            "repository_too_large",
-                            "timed_out"
-                          ],
-                          "type": "string"
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "sandbox_failed",
+                                "validation_failed",
+                                "publish_failed",
+                                "timed_out"
+                              ],
+                              "type": "string"
+                            },
+                            {
+                              "const": "repository_too_large"
+                            }
+                          ]
                         },
                         "status": {
                           "const": "failed"
