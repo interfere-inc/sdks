@@ -1255,7 +1255,7 @@ Reopen a Problem marked incorrect, or one that is not a problem, as allowed by t
 
 #### `interfere problems update-assignee`
 
-Change a confirmed problem's assignee to a workspace member (assigneeUserId) or a group (assigneeGroupId), never both. Resolve the problem ID and the member or group ID before writing; list assignable groups with workspaceGroups.assignable. A group that is not assignable is rejected. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Change a confirmed problem's assignee to a workspace member (assigneeUserId) or a group (assigneeGroupId), never both. Resolve the problem ID and the member or group ID before writing; list assignable groups with workspaceGroups.assignable. A group that is not assignable is rejected. An unconfirmed problem is refused with PROBLEM_NOT_ASSIGNABLE and left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/problems.updateAssignee`
 
