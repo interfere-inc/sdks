@@ -15,6 +15,7 @@ Full command reference for `interfere`.
 - [`interfere environments`](#interfere-environments)
 - [`interfere feedback`](#interfere-feedback)
 - [`interfere findings`](#interfere-findings)
+- [`interfere groups`](#interfere-groups)
 - [`interfere integrations`](#interfere-integrations)
 - [`interfere keys private`](#interfere-keys-private)
 - [`interfere keys public`](#interfere-keys-public)
@@ -450,6 +451,21 @@ List findings grouped under a problem, newest last-seen first. Resolve problemId
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
+---
+
+### `interfere groups`
+
+#### `interfere groups assignable`
+
+List the groups a Problem can be assigned to, both GitHub teams and directory (SCIM) groups, with their names. Pass a returned id as assigneeGroupId to problems.updateAssignee. A GitHub team is listed only while its integration is connected with groups enabled and the workspace has directory sync; a directory group only while its directory is enabled. Returns up to 1000 groups ordered by name. Readable with problems read permission. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+
+`POST /v3/workspaces/{workspaceSlug}/queries/workspaceGroups.assignable`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
 ---
 
@@ -1239,7 +1255,7 @@ Reopen a Problem marked incorrect, or one that is not a problem, as allowed by t
 
 #### `interfere problems update-assignee`
 
-Change a confirmed problem's assignee. Resolve the problem and workspace member IDs before writing. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+Change a confirmed problem's assignee to a workspace member (assigneeUserId) or a group (assigneeGroupId), never both. Resolve the problem ID and the member or group ID before writing; list assignable groups with workspaceGroups.assignable. A group that is not assignable is rejected. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/problems.updateAssignee`
 
@@ -1575,7 +1591,7 @@ Enable or disable a SCIM provisioning directory. Inspect scim.directories.list f
 
 #### `interfere scim groups assignable`
 
-List provisioned SCIM groups that Problems can be assigned to. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+List provisioned SCIM groups, including groups in a disabled directory that a Problem cannot be assigned to. Use workspaceGroups.assignable for the groups problems.updateAssignee accepts. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/scimGroups.assignable`
 

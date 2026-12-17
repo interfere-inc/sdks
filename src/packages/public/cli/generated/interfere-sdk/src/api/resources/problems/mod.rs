@@ -678,7 +678,7 @@ impl ProblemsClient {
             .await
     }
 
-    /// Change a confirmed problem's assignee. Resolve the problem and workspace member IDs before writing. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    /// Change a confirmed problem's assignee to a workspace member (assigneeUserId) or a group (assigneeGroupId), never both. Resolve the problem ID and the member or group ID before writing; list assignable groups with workspaceGroups.assignable. A group that is not assignable is rejected. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
     ///

@@ -2,11 +2,11 @@ use crate::api::*;
 use crate::{ApiError, ClientConfig, HttpClient, RequestOptions};
 use reqwest::Method;
 
-pub struct GroupsClient {
+pub struct GroupsClient2 {
     pub http_client: HttpClient,
 }
 
-impl GroupsClient {
+impl GroupsClient2 {
     pub fn new(config: ClientConfig) -> Result<Self, ApiError> {
         Ok(Self {
             http_client: HttpClient::new(config.clone())?,
@@ -77,7 +77,7 @@ impl GroupsClient {
             .await
     }
 
-    /// List provisioned SCIM groups that Problems can be assigned to. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+    /// List provisioned SCIM groups, including groups in a disabled directory that a Problem cannot be assigned to. Use workspaceGroups.assignable for the groups problems.updateAssignee accepts. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
     ///
     /// # Arguments
     ///

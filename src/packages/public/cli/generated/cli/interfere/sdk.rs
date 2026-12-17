@@ -96,6 +96,7 @@ pub fn client(ctx: &AppContext) -> interfere_sdk::api::ApiClient {
             timeline: interfere_sdk::api::resources::problems::TimelineClient { http_client: http_client.clone() },
         },
         services: interfere_sdk::api::ServicesClient { http_client: http_client.clone() },
+        groups: interfere_sdk::api::GroupsClient { http_client: http_client.clone() },
         billing: interfere_sdk::api::BillingClient {
             http_client: http_client.clone(),
             invoices: interfere_sdk::api::resources::billing::InvoicesClient { http_client: http_client.clone() },
@@ -114,7 +115,7 @@ pub fn client(ctx: &AppContext) -> interfere_sdk::api::ApiClient {
         scim: interfere_sdk::api::ScimClient {
             http_client: http_client.clone(),
             directories: interfere_sdk::api::resources::scim::DirectoriesClient { http_client: http_client.clone() },
-            groups: interfere_sdk::api::resources::scim::GroupsClient { http_client: http_client.clone() },
+            groups: interfere_sdk::api::resources::scim::GroupsClient2 { http_client: http_client.clone() },
         },
         sso: interfere_sdk::api::SsoClient {
             http_client: http_client.clone(),

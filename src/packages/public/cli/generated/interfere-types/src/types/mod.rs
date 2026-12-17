@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 1993 types for API operations
+//! - **Request/Response Types**: 1997 types for API operations
 //! - **Model Types**: 686 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2077,6 +2077,9 @@ pub mod query_support_threads_for_org_response_item;
 pub mod query_support_threads_for_org_response;
 pub mod query_users_me_response_source;
 pub mod query_users_me_response;
+pub mod query_workspace_groups_assignable_response_item_source;
+pub mod query_workspace_groups_assignable_response_item;
+pub mod query_workspace_groups_assignable_response;
 pub mod mutation_api_keys_revoke_response;
 pub mod mutation_api_keys_update_name_response;
 pub mod mutation_environments_delete_response;
@@ -2620,6 +2623,7 @@ pub mod create_service_request;
 pub mod delete_service_request;
 pub mod set_service_reportable_environment_request;
 pub mod set_service_source_request;
+pub mod assignable_groups_request;
 pub mod create_billing_checkout_request;
 pub mod create_billing_portal_request;
 pub mod create_tiers_request;
@@ -2650,7 +2654,7 @@ pub mod list_directories_request;
 pub mod assignable_directories_request;
 pub mod set_enabled_directories_request;
 pub mod list_groups_request;
-pub mod assignable_groups_request;
+pub mod assignable_groups_request_request;
 pub mod list_connections_request;
 pub mod for_thread_messages_request;
 pub mod create_messages_request;
@@ -4757,6 +4761,9 @@ pub use query_support_threads_for_org_response_item::QuerySupportThreadsForOrgRe
 pub use query_support_threads_for_org_response::QuerySupportThreadsForOrgResponse;
 pub use query_users_me_response_source::QueryUsersMeResponseSource;
 pub use query_users_me_response::QueryUsersMeResponse;
+pub use query_workspace_groups_assignable_response_item_source::QueryWorkspaceGroupsAssignableResponseItemSource;
+pub use query_workspace_groups_assignable_response_item::QueryWorkspaceGroupsAssignableResponseItem;
+pub use query_workspace_groups_assignable_response::QueryWorkspaceGroupsAssignableResponse;
 pub use mutation_api_keys_revoke_response::MutationApiKeysRevokeResponse;
 pub use mutation_api_keys_update_name_response::MutationApiKeysUpdateNameResponse;
 pub use mutation_environments_delete_response::MutationEnvironmentsDeleteResponse;
@@ -5300,6 +5307,7 @@ pub use create_service_request::CreateServiceRequest;
 pub use delete_service_request::DeleteServiceRequest;
 pub use set_service_reportable_environment_request::SetServiceReportableEnvironmentRequest;
 pub use set_service_source_request::SetServiceSourceRequest;
+pub use assignable_groups_request::AssignableGroupsRequest;
 pub use create_billing_checkout_request::CreateBillingCheckoutRequest;
 pub use create_billing_portal_request::CreateBillingPortalRequest;
 pub use create_tiers_request::CreateTiersRequest;
@@ -5330,7 +5338,7 @@ pub use list_directories_request::ListDirectoriesRequest;
 pub use assignable_directories_request::AssignableDirectoriesRequest;
 pub use set_enabled_directories_request::SetEnabledDirectoriesRequest;
 pub use list_groups_request::ListGroupsRequest;
-pub use assignable_groups_request::AssignableGroupsRequest;
+pub use assignable_groups_request_request::AssignableGroupsRequest2;
 pub use list_connections_request::ListConnectionsRequest;
 pub use for_thread_messages_request::ForThreadMessagesRequest;
 pub use create_messages_request::CreateMessagesRequest;

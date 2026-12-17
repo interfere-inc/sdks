@@ -167,6 +167,9 @@
       "name": "support.threads"
     },
     {
+      "name": "groups"
+    },
+    {
       "name": "keys.public"
     },
     {
@@ -47950,6 +47953,51 @@
           }
         ]
       },
+      "Query_workspaceGroups_assignableResponse": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              ]
+            },
+            "source": {
+              "enum": [
+                "github_team",
+                "scim_group"
+              ],
+              "type": "string"
+            },
+            "handle": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "memberCount": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "id",
+            "source",
+            "handle",
+            "name",
+            "memberCount"
+          ]
+        }
+      },
       "Mutation_apiKeys_revokeResponse": {
         "type": "object",
         "properties": {
@@ -65319,7 +65367,7 @@
       "post": {
         "operationId": "scim_groups_assignable",
         "summary": "scim groups assignable",
-        "description": "List provisioned SCIM groups that Problems can be assigned to. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "description": "List provisioned SCIM groups, including groups in a disabled directory that a Problem cannot be assigned to. Use workspaceGroups.assignable for the groups problems.updateAssignee accepts. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
         "tags": [
           "scim.groups"
         ],
@@ -65988,6 +66036,82 @@
         "x-internal": false,
         "x-fern-sdk-group-name": [
           "users"
+        ]
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/queries/workspaceGroups.assignable": {
+      "post": {
+        "operationId": "groups_assignable",
+        "summary": "groups assignable",
+        "description": "List the groups a Problem can be assigned to, both GitHub teams and directory (SCIM) groups, with their names. Pass a returned id as assigneeGroupId to problems.updateAssignee. A GitHub team is listed only while its integration is connected with groups enabled and the workspace has directory sync; a directory group only while its directory is enabled. Returns up to 1000 groups ordered by name. Readable with problems read permission. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.",
+        "tags": [
+          "groups"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Query_workspaceGroups_assignableResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "assignable",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "groups"
         ]
       }
     },
@@ -69238,7 +69362,7 @@
       "post": {
         "operationId": "problems_updateAssignee",
         "summary": "problems updateAssignee",
-        "description": "Change a confirmed problem's assignee. Resolve the problem and workspace member IDs before writing. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "description": "Change a confirmed problem's assignee to a workspace member (assigneeUserId) or a group (assigneeGroupId), never both. Resolve the problem ID and the member or group ID before writing; list assignable groups with workspaceGroups.assignable. A group that is not assignable is rejected. Unconfirmed problems are left unchanged. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
         "tags": [
           "problems"
         ],
@@ -80584,6 +80708,9 @@
     },
     "feedback": {
       "summary": "Submit workspace or problem feedback"
+    },
+    "groups": {
+      "summary": "List the groups that problems can be assigned to"
     },
     "findings": {
       "summary": "Inspect findings associated with a problem"

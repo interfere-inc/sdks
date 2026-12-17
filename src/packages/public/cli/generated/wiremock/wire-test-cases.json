@@ -3415,6 +3415,22 @@
       }
     },
     {
+      "id": "assignable_1",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/workspaceGroups.assignable",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"id\": \"id\",\n    \"source\": \"github_team\",\n    \"handle\": \"handle\",\n    \"name\": \"name\",\n    \"memberCount\": 1\n  }\n]"
+      }
+    },
+    {
       "id": "createbillingcheckout",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/billing/checkout",
@@ -4085,7 +4101,7 @@
       }
     },
     {
-      "id": "assignable_1",
+      "id": "assignable_2",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/scimDirectories.assignable",
       "params": {
@@ -4138,7 +4154,7 @@
       }
     },
     {
-      "id": "assignable_2",
+      "id": "assignable_3",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/scimGroups.assignable",
       "params": {
@@ -8038,6 +8054,23 @@
       "expectError": true
     },
     {
+      "id": "assignable_1_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/workspaceGroups.assignable",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "createbillingcheckout_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/billing/checkout",
@@ -8741,7 +8774,7 @@
       "expectError": true
     },
     {
-      "id": "assignable_1_error",
+      "id": "assignable_2_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/scimDirectories.assignable",
       "params": {
@@ -8797,7 +8830,7 @@
       "expectError": true
     },
     {
-      "id": "assignable_2_error",
+      "id": "assignable_3_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/scimGroups.assignable",
       "params": {

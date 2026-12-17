@@ -20,6 +20,7 @@
 //! - **Manage workspace members, invitations, and your profile**
 //! - **Problems**
 //! - **Services**
+//! - **List the groups that problems can be assigned to**
 //! - **Billing**
 //! - **Manage the tiers that label companies**
 //! - **Replay**
@@ -40,6 +41,7 @@ pub mod drain;
 pub mod environments;
 pub mod feedback;
 pub mod findings;
+pub mod groups;
 pub mod integrations;
 pub mod keys;
 pub mod network;
@@ -77,6 +79,7 @@ pub struct ApiClient {
     pub users: UsersClient,
     pub problems: ProblemsClient,
     pub services: ServicesClient,
+    pub groups: GroupsClient,
     pub billing: BillingClient,
     pub tiers: TiersClient,
     pub replay: ReplayClient,
@@ -109,6 +112,7 @@ impl ApiClient {
             users: UsersClient::new(config.clone())?,
             problems: ProblemsClient::new(config.clone())?,
             services: ServicesClient::new(config.clone())?,
+            groups: GroupsClient::new(config.clone())?,
             billing: BillingClient::new(config.clone())?,
             tiers: TiersClient::new(config.clone())?,
             replay: ReplayClient::new(config.clone())?,
@@ -130,6 +134,7 @@ pub use drain::DrainClient;
 pub use environments::EnvironmentsClient;
 pub use feedback::FeedbackClient;
 pub use findings::FindingsClient;
+pub use groups::GroupsClient;
 pub use integrations::IntegrationsClient;
 pub use keys::KeysClient;
 pub use network::NetworkClient;

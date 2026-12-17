@@ -1936,6 +1936,11 @@ async fn wire_setservicesource() {
 }
 
 #[tokio::test]
+async fn wire_assignable_1() {
+    run_case("assignable_1").await;
+}
+
+#[tokio::test]
 async fn wire_createbillingcheckout() {
     run_case("createbillingcheckout").await;
 }
@@ -2101,8 +2106,8 @@ async fn wire_list_11() {
 }
 
 #[tokio::test]
-async fn wire_assignable_1() {
-    run_case("assignable_1").await;
+async fn wire_assignable_2() {
+    run_case("assignable_2").await;
 }
 
 #[tokio::test]
@@ -2116,8 +2121,8 @@ async fn wire_list_12() {
 }
 
 #[tokio::test]
-async fn wire_assignable_2() {
-    run_case("assignable_2").await;
+async fn wire_assignable_3() {
+    run_case("assignable_3").await;
 }
 
 #[tokio::test]
@@ -3081,6 +3086,11 @@ async fn wire_setservicesource_error() {
 }
 
 #[tokio::test]
+async fn wire_assignable_1_error() {
+    run_case("assignable_1_error").await;
+}
+
+#[tokio::test]
 async fn wire_createbillingcheckout_error() {
     run_case("createbillingcheckout_error").await;
 }
@@ -3246,8 +3256,8 @@ async fn wire_list_11_error() {
 }
 
 #[tokio::test]
-async fn wire_assignable_1_error() {
-    run_case("assignable_1_error").await;
+async fn wire_assignable_2_error() {
+    run_case("assignable_2_error").await;
 }
 
 #[tokio::test]
@@ -3261,8 +3271,8 @@ async fn wire_list_12_error() {
 }
 
 #[tokio::test]
-async fn wire_assignable_2_error() {
-    run_case("assignable_2_error").await;
+async fn wire_assignable_3_error() {
+    run_case("assignable_3_error").await;
 }
 
 #[tokio::test]
