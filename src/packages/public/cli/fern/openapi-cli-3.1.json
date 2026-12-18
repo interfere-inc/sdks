@@ -12460,6 +12460,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -12575,6 +12585,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -12850,6 +12861,16 @@
                           }
                         ]
                       },
+                      "heardAboutAnsweredAt": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "id": {
                         "type": "string",
                         "format": "uuid"
@@ -12965,6 +12986,7 @@
                       "emailPrimary",
                       "firstName",
                       "githubLogin",
+                      "heardAboutAnsweredAt",
                       "id",
                       "imageUrl",
                       "initials",
@@ -20821,6 +20843,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -20936,6 +20968,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -23215,6 +23248,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -23330,6 +23373,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -24696,6 +24740,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -24811,6 +24865,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -24944,6 +24999,16 @@
                 }
               ]
             },
+            "heardAboutAnsweredAt": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "id": {
               "type": "string",
               "format": "uuid"
@@ -25059,6 +25124,7 @@
             "emailPrimary",
             "firstName",
             "githubLogin",
+            "heardAboutAnsweredAt",
             "id",
             "imageUrl",
             "initials",
@@ -32810,6 +32876,16 @@
                           }
                         ]
                       },
+                      "heardAboutAnsweredAt": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "id": {
                         "type": "string",
                         "format": "uuid"
@@ -32925,6 +33001,7 @@
                       "emailPrimary",
                       "firstName",
                       "githubLogin",
+                      "heardAboutAnsweredAt",
                       "id",
                       "imageUrl",
                       "initials",
@@ -38578,6 +38655,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -38693,6 +38780,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -40416,6 +40504,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -40531,6 +40629,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -41448,6 +41547,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -41563,6 +41672,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -47366,6 +47476,16 @@
                         }
                       ]
                     },
+                    "heardAboutAnsweredAt": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid"
@@ -47481,6 +47601,7 @@
                     "emailPrimary",
                     "firstName",
                     "githubLogin",
+                    "heardAboutAnsweredAt",
                     "id",
                     "imageUrl",
                     "initials",
@@ -47821,6 +47942,16 @@
                   }
                 ]
               },
+              "heardAboutAnsweredAt": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "id": {
                 "type": "string",
                 "format": "uuid"
@@ -47936,6 +48067,7 @@
               "emailPrimary",
               "firstName",
               "githubLogin",
+              "heardAboutAnsweredAt",
               "id",
               "imageUrl",
               "initials",

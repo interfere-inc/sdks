@@ -44,6 +44,11 @@ pub struct QueryIntegrationsInstallationsResponseItemEnabledBy {
     #[serde(rename = "githubLogin")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub github_login: Option<String>,
+    #[serde(rename = "heardAboutAnsweredAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub heard_about_answered_at: Option<f64>,
     #[serde(default)]
     pub id: String,
     #[serde(rename = "imageUrl")]
@@ -86,6 +91,7 @@ pub struct QueryIntegrationsInstallationsResponseItemEnabledByBuilder {
     email_primary: Option<String>,
     first_name: Option<String>,
     github_login: Option<String>,
+    heard_about_answered_at: Option<f64>,
     id: Option<String>,
     image_url: Option<String>,
     initials: Option<String>,
@@ -150,6 +156,11 @@ impl QueryIntegrationsInstallationsResponseItemEnabledByBuilder {
 
     pub fn github_login(mut self, value: impl Into<String>) -> Self {
         self.github_login = Some(value.into());
+        self
+    }
+
+    pub fn heard_about_answered_at(mut self, value: f64) -> Self {
+        self.heard_about_answered_at = Some(value);
         self
     }
 
@@ -222,6 +233,7 @@ impl QueryIntegrationsInstallationsResponseItemEnabledByBuilder {
             email_primary: self.email_primary.ok_or_else(|| BuildError::missing_field("email_primary"))?,
             first_name: self.first_name,
             github_login: self.github_login,
+            heard_about_answered_at: self.heard_about_answered_at,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             image_url: self.image_url,
             initials: self.initials.ok_or_else(|| BuildError::missing_field("initials"))?,
