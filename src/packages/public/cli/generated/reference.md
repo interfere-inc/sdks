@@ -826,14 +826,14 @@ Legacy alias. List Vercel installations available in this workspace. Pass the wo
 
 #### `interfere integrations website-sdk-draft-status`
 
-Returns the current state of the listed automatic SDK setup attempts in this workspace: the repository, folder and base commit each one targeted, and its status. A failed, refused or unsupported attempt carries the reason, an unsupported or skipped one the folders it could not set up, and a drafted one its pull request and the languages left unfinished. Read this before setting up by hand a repository where automatic setup stopped. Attempt IDs come from the setup prompt the Interfere app copies.
+Returns the state of the requested automatic SDK setup attempts in this workspace, including the target repository, folder and base commit. Attempt IDs come from the setup prompt the Interfere app copies. Omit attemptIds to list recorded open setup pull requests, and pass nextAfterAttemptId as afterAttemptId to read the next page.
 
 `POST /v3/workspaces/{workspaceSlug}/integrations/github/sdk-drafts/status`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+| `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
 ---
 

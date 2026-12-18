@@ -52297,6 +52297,10 @@
               ],
               "additionalProperties": false
             }
+          },
+          "nextAfterAttemptId": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": [
@@ -76928,7 +76932,7 @@
       "post": {
         "operationId": "websiteSdkDraftStatus",
         "summary": "Read SDK setup attempts",
-        "description": "Returns the current state of the listed automatic SDK setup attempts in this workspace: the repository, folder and base commit each one targeted, and its status. A failed, refused or unsupported attempt carries the reason, an unsupported or skipped one the folders it could not set up, and a drafted one its pull request and the languages left unfinished. Read this before setting up by hand a repository where automatic setup stopped. Attempt IDs come from the setup prompt the Interfere app copies.",
+        "description": "Returns the state of the requested automatic SDK setup attempts in this workspace, including the target repository, folder and base commit. Attempt IDs come from the setup prompt the Interfere app copies. Omit attemptIds to list recorded open setup pull requests, and pass nextAfterAttemptId as afterAttemptId to read the next page.",
         "tags": [
           "Integrations"
         ],
@@ -76946,12 +76950,16 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
+                  "afterAttemptId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
                   "attemptIds": {
                     "type": "array",
                     "minItems": 1,
@@ -76962,9 +76970,6 @@
                     }
                   }
                 },
-                "required": [
-                  "attemptIds"
-                ],
                 "additionalProperties": false
               }
             }
