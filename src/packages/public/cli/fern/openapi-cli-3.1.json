@@ -55466,8 +55466,8 @@
           }
         }
       },
-      "ErrorResponse_c38a279f": {
-        "description": "An active subscription is required; do not retry",
+      "ErrorResponse_db296890": {
+        "description": "Ingestion requires an active subscription with a verifiable plan and billing period. Do not retry.",
         "content": {
           "application/json": {
             "schema": {
@@ -55476,7 +55476,8 @@
                 "code": {
                   "type": "string",
                   "enum": [
-                    "INGEST_SUBSCRIPTION_REQUIRED"
+                    "INGEST_SUBSCRIPTION_REQUIRED",
+                    "INGEST_SUBSCRIPTION_UNKNOWN"
                   ]
                 },
                 "message": {
@@ -57258,7 +57259,7 @@
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
           },
           "402": {
-            "description": "INGEST_SUBSCRIPTION_REQUIRED: ingestion is disabled; do not retry",
+            "description": "INGEST_SUBSCRIPTION_REQUIRED or INGEST_SUBSCRIPTION_UNKNOWN. Do not retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -58106,7 +58107,7 @@
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -58352,7 +58353,7 @@
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -58513,7 +58514,7 @@
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -58621,7 +58622,7 @@
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -58755,7 +58756,7 @@
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -58838,7 +58839,7 @@
             "$ref": "#/components/responses/ErrorResponse_63a433b7"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "$ref": "#/components/responses/ErrorResponse_d8af65c0"
@@ -58904,7 +58905,7 @@
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "503": {
             "description": "A dependency failed while accepting the request; retry with backoff after the Retry-After delay",
@@ -58990,7 +58991,7 @@
             "$ref": "#/components/responses/ErrorResponse_4a0d528a"
           },
           "402": {
-            "$ref": "#/components/responses/ErrorResponse_c38a279f"
+            "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
             "description": "Signature does not match identifier",

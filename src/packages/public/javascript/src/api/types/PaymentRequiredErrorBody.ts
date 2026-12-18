@@ -11,6 +11,7 @@ export interface PaymentRequiredErrorBody {
 export namespace PaymentRequiredErrorBody {
     export const Code = {
         IngestSubscriptionRequired: "INGEST_SUBSCRIPTION_REQUIRED",
+        IngestSubscriptionUnknown: "INGEST_SUBSCRIPTION_UNKNOWN",
     } as const;
     export type Code = (typeof Code)[keyof typeof Code];
 }
