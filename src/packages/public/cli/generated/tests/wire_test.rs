@@ -1706,6 +1706,21 @@ async fn wire_update_timezone() {
 }
 
 #[tokio::test]
+async fn wire_editable() {
+    run_case("editable").await;
+}
+
+#[tokio::test]
+async fn wire_sidebar() {
+    run_case("sidebar").await;
+}
+
+#[tokio::test]
+async fn wire_navigation_anchor() {
+    run_case("navigation_anchor").await;
+}
+
+#[tokio::test]
 async fn wire_editable_properties() {
     run_case("editable_properties").await;
 }
@@ -2853,6 +2868,21 @@ async fn wire_update_open_links_in_desktop_error() {
 #[tokio::test]
 async fn wire_update_timezone_error() {
     run_case("update_timezone_error").await;
+}
+
+#[tokio::test]
+async fn wire_editable_error() {
+    run_case("editable_error").await;
+}
+
+#[tokio::test]
+async fn wire_sidebar_error() {
+    run_case("sidebar_error").await;
+}
+
+#[tokio::test]
+async fn wire_navigation_anchor_error() {
+    run_case("navigation_anchor_error").await;
 }
 
 #[tokio::test]
