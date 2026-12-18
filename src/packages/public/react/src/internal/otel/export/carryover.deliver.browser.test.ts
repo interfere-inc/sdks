@@ -5,7 +5,7 @@ import { InterfereError } from "@interfere/javascript";
 import { toError } from "@interfere/types/sdk/errors";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, onTestFinished, test } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 import { worker } from "../../../../test/msw.js";
 import {
   hidePage,

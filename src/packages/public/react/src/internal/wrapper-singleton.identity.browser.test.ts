@@ -1,7 +1,7 @@
 import { setInjectedConfiguration } from "@interfere/test-config/injected-configuration";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import { fetchesSettled, worker } from "../../test/msw.js";
 import { createWrapperSingleton } from "./wrapper-singleton.js";

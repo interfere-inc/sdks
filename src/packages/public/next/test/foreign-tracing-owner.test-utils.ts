@@ -9,7 +9,7 @@ import { chromium } from "@playwright/test";
 import { reportChromiumFailures } from "./chromium-diagnostics.js";
 import type { Browser, Page } from "@playwright/test";
 import { afterAll, beforeAll, onTestFinished } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 import { application } from "@interfere/test-utils/vitest/packed-application";
 import { receiver } from "@interfere/test-utils/vitest/telemetry-receiver";
 import {

@@ -11,7 +11,7 @@ import { EventType, IncrementalSource } from "@rrweb/types";
 import { chromium } from "playwright";
 import type { Browser } from "playwright";
 import { HttpResponse, getResponse, http } from "msw";
-import { z } from "zod";
+import * as z from "zod";
 
 let browser: Browser;
 let temporary: string;

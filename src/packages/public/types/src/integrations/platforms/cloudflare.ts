@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 const cloudflareDestinationIdEnvKeySchema = z.enum([
   "CF_VERSION_ID",

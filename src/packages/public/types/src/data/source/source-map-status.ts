@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import { releaseSlugSchema } from "../../releases/slug.ts";
 import { sourceMapPublicationDiagnostics } from "./source-map-diagnostics.ts";

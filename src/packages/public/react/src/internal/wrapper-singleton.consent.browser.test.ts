@@ -2,7 +2,7 @@ import { setInjectedConfiguration } from "@interfere/test-config/injected-config
 import { context, propagation, trace } from "@opentelemetry/api";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import { DISABLE_ALL_PLUGINS } from "../../test/fixtures/disable-all-plugins.js";
 import { createError } from "../../test/fixtures/errors.js";

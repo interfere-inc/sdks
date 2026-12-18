@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 export const SOURCE_MAP_UPLOAD_BYTES = 8 * 1024 * 1024;
 /** Batch size advertised to released SDKs, which reject larger capabilities. */

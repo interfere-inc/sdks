@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 const vercelDestinationIdEnvKeySchema = z.enum(["VERCEL_DEPLOYMENT_ID"]);
 

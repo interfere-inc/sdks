@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import { method } from "./browser-prototype.ts";
 import type { TestScope } from "./browser-storage-scope.ts";

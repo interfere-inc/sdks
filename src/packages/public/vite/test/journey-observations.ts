@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 import type { ReceivedRequest } from "@interfere/test-utils/vitest/telemetry-receiver";
 
 const identity = z.object({

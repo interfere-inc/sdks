@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 export const pageviewFactsPayloadSchema = z.object({
   referrer: z.string().optional(),

@@ -9,7 +9,7 @@ import { resolveDeployEnvironment } from "@interfere/types/sdk/deploy-environmen
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { z } from "zod";
+import * as z from "zod";
 
 import { runReleasePipeline } from "./internal/build/pipeline";
 import {

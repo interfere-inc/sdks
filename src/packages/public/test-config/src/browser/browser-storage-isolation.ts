@@ -1,5 +1,5 @@
 import { afterAll, beforeEach } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import { installCookieNamespace } from "./browser-cookie-namespace.ts";
 import { installStorageNamespace } from "./browser-storage-namespace.ts";

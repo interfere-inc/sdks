@@ -1,6 +1,6 @@
 import net from "node:net";
 import { afterAll, afterEach } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 import {
   isOutboundAllowed,
   networkAllowEnv,

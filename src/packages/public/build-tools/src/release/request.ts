@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 import type { Interfere, InterfereClient } from "@interfere/javascript";
 import { releaseDestinationProviderSchema } from "@interfere/types/integrations";
 import type { ReleaseDestinationProvider } from "@interfere/types/integrations";

@@ -10,7 +10,7 @@ import { promisify } from "node:util";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { HttpResponse, http } from "msw";
 import { setupServer } from "msw/node";
-import { z } from "zod";
+import * as z from "zod";
 import {
   assertNoIsolationViolations,
   drainIsolationViolations,

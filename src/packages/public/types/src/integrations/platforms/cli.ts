@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 export const cliIntegration = z.object({
   metadata: z.object({

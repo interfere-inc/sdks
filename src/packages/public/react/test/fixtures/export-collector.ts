@@ -11,7 +11,7 @@ import type { ReadableSpan } from "@opentelemetry/sdk-trace";
 
 import { createTraceExporter } from "../../src/internal/otel/exporter.js";
 import { HttpResponse, http } from "msw";
-import { z } from "zod";
+import * as z from "zod";
 
 import { createCountSignal } from "./upload-signal.js";
 import { decodedBodyText } from "./request-body.js";

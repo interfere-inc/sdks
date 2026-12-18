@@ -4,7 +4,7 @@ import type { Browser } from "@playwright/test";
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
-import { z } from "zod";
+import * as z from "zod";
 import {
   afterAll,
   assert,

@@ -2,7 +2,7 @@ import { SpanKind, SpanStatusCode } from "@opentelemetry/api";
 import type { ExportResult } from "@opentelemetry/core";
 import { resourceFromAttributes } from "@opentelemetry/resources";
 import type { ReadableSpan } from "@opentelemetry/sdk-trace";
-import { z } from "zod";
+import * as z from "zod";
 
 import { createTraceExporter } from "./exporter.js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";

@@ -3,7 +3,7 @@ import { record } from "rrweb";
 import { startReplayHarness } from "../../../../test/fixtures/replay.test-utils.js";
 import { replayUploads } from "../../../../test/fixtures/replay-uploads.js";
 import { expect, test, vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 // oxlint-disable-next-line anti-slop/no-module-mocking -- Observes rrweb checkout configuration; emitted snapshots alone cannot distinguish its timer from our buffer timer.
 vi.mock(import("rrweb"), { spy: true });

@@ -2,7 +2,7 @@ import { browserStorage } from "@interfere/test-config/browser-storage";
 import { JsonTraceSerializer } from "@opentelemetry/otlp-transformer";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import {
   CLIENT_OPTIONS,

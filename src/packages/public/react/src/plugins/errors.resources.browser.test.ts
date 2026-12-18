@@ -9,7 +9,7 @@ import { setupErrorsPlugin } from "../../test/fixtures/errors.test-utils.js";
 
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { server } from "vitest/browser";
-import { z } from "zod";
+import * as z from "zod";
 
 const ANY_VIEW_ID: unknown = expect.any(String);
 

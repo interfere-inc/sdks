@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import { sourceMapBatchCapability } from "./source-map-upload-batch.ts";
 

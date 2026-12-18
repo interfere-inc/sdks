@@ -1,7 +1,7 @@
 import type { UserConfig } from "tsdown";
 import babel from "@rolldown/plugin-babel";
 import reactCompiler from "babel-plugin-react-compiler";
-import { z } from "zod";
+import * as z from "zod";
 // @boundaries-ignore the SDK packages share one OpenTelemetry vendoring plugin, which the SDK mirror exports beside them
 import {
   otelNeverBundle,

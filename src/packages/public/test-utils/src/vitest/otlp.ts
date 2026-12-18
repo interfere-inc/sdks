@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 import type { ReceivedRequest } from "./telemetry-receiver";
 
 const attributes = z.array(

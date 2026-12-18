@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 import { githubEnterpriseServerHostSchema } from "./github-host";
 
 const HOST_REGEX = /^https?:\/\//u;

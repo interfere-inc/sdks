@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import type { Context, TextMapSetter } from "@opentelemetry/api";
 import { W3CTraceContextPropagator } from "@interfere/server-core/otel/core/propagation";

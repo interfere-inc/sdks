@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { TraceMap, originalPositionFor } from "@jridgewell/trace-mapping";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { HttpResponse } from "msw";
-import { z } from "zod";
+import * as z from "zod";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { application } from "@interfere/test-utils/vitest/packed-application";
 import { receiver } from "@interfere/test-utils/vitest/telemetry-receiver";

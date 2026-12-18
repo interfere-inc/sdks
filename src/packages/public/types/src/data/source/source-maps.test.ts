@@ -1,5 +1,5 @@
 import { runInNewContext } from "node:vm";
-import { z } from "zod";
+import * as z from "zod";
 import {
   completeSourceMapsRequest,
   debugIdRuntimeSnippet,

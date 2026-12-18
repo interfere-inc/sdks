@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 
-import { z } from "zod";
+import * as z from "zod";
 
 import type { DiscoveryResult, SourceMapFile } from "./discover.js";
 import {

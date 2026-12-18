@@ -2,7 +2,7 @@ import type { InterfereClient } from "@interfere/javascript";
 import { toError } from "@interfere/types/sdk/errors";
 import { ExportResultCode } from "@interfere/server-core/otel/core/export";
 import type { ExportResult } from "@interfere/server-core/otel/core/export";
-import { z } from "zod";
+import * as z from "zod";
 
 export function exportTracePayload(
   payload: Uint8Array | null | undefined,

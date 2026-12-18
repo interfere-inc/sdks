@@ -3,7 +3,7 @@ import net from "node:net";
 import { constants } from "node:os";
 import process from "node:process";
 import { afterAll, afterEach } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 import { isLoopbackHost } from "../network/network-allowlist.ts";
 import { guardSpawner } from "./guarded-spawner.ts";
 import type { Spawner } from "./guarded-spawner.ts";

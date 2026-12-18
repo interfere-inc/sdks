@@ -4,7 +4,7 @@ import {
   init as initializeSentry,
 } from "@sentry/browser";
 import { posthog } from "posthog-js/dist/module.full.no-external";
-import { z } from "zod";
+import * as z from "zod";
 import {
   InMemoryLogRecordExporter,
   SimpleLogRecordProcessor,

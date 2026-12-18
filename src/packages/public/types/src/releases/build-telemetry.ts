@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 /**
  * Outcome of one release-pipeline run, as reported by an SDK build

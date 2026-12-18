@@ -17,7 +17,7 @@ import {
   test,
   vi,
 } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import { DISABLE_ALL_PLUGINS } from "../../test/fixtures/disable-all-plugins.js";
 import { worker } from "../../test/msw.js";

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 /** Version of the capture protocol the current backend speaks; bumped only for an incompatible change. */
 export const CAPTURE_PROTOCOL_VERSION = 1;

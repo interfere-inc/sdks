@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 import config from "../tsdown.config";
 
 test("passes glob entries to rolldown in a stable order", async () => {

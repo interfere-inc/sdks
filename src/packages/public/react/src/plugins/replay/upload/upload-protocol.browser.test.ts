@@ -5,7 +5,7 @@ import { startReplayHarness } from "../../../../test/fixtures/replay.test-utils.
 import type { ReplayHarness } from "../../../../test/fixtures/replay.test-utils.js";
 import { replayUploads } from "../../../../test/fixtures/replay-uploads.js";
 import { beforeEach, expect, test, vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 let replay: ReplayHarness;
 

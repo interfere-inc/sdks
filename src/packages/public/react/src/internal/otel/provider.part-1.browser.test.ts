@@ -17,7 +17,7 @@ import { requestObservationLogger } from "./request-observer/request-observer-ev
 import type { OtelProviderHandle } from "./provider.js";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import { worker } from "../../../test/msw.js";
 import {

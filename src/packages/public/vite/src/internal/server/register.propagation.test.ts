@@ -7,7 +7,7 @@ import { MeterProvider } from "@interfere/server-core/otel/sdk/metrics";
 import type { TracerProvider } from "@interfere/server-core/otel/sdk/trace/provider";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { MockInstance } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 const lifecycle = z.object({
   forceFlush: z.function(),

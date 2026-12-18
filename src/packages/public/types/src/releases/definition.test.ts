@@ -1,6 +1,6 @@
 import { createReleaseRequest, createReleaseResponse } from "./definition.ts";
 import { describe, expect, test } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 describe("createReleaseRequestSchema", () => {
   const validSource = {

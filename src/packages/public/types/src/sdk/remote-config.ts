@@ -1,4 +1,5 @@
-import { catch as catchSchema, z } from "zod";
+import * as z from "zod";
+import { catch as catchSchema } from "zod";
 
 import { ANONYMOUS_REPLAY_POLICIES } from "./remote-config/anonymous-replay.ts";
 import { protocolVersionSchema } from "./remote-config/protocol.ts";

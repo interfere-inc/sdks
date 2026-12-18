@@ -1,4 +1,5 @@
-import { catch as catchSchema, z } from "zod";
+import * as z from "zod";
+import { catch as catchSchema } from "zod";
 
 import { remoteConfigSchema } from "./remote-config.ts";
 

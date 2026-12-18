@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import type { Browser, BrowserContext, Page } from "@playwright/test";

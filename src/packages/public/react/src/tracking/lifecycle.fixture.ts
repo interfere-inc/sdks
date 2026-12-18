@@ -2,7 +2,7 @@ import { sessionIdSchema } from "@interfere/types/data/session";
 import { identifyParamsSchema } from "@interfere/types/sdk/identify";
 import { HttpResponse, http } from "msw";
 import { vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod";
 
 import { fetchesSettled, worker } from "../../test/msw.js";
 import { resetPageLifecycleForTests } from "../internal/page-lifecycle/page-lifecycle.js";

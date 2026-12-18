@@ -10,7 +10,7 @@ import {
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Rolldown, TsdownHooks, UserConfig } from "tsdown";
-import { z } from "zod";
+import * as z from "zod";
 
 const NODE_MODULES = "/node_modules/";
 
