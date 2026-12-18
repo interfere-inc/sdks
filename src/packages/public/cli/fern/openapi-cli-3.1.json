@@ -55094,8 +55094,23 @@
                           ],
                           "type": "string"
                         },
+                        "rule": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "status": {
                           "const": "refused"
+                        },
+                        "step": {
+                          "type": "string",
+                          "minLength": 1
                         }
                       },
                       "required": [

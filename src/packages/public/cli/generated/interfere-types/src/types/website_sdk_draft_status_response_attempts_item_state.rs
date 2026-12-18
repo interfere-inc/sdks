@@ -27,7 +27,7 @@ pub enum WebsiteSdkDraftStatusResponseAttemptsItemState {
 
         WebsiteSdkDraftStatusResponseAttemptsItemStateTen(WebsiteSdkDraftStatusResponseAttemptsItemStateTen),
 
-        WebsiteSdkDraftStatusResponseAttemptsItemStateEleven(WebsiteSdkDraftStatusResponseAttemptsItemStateEleven),
+        WebsiteSdkDraftStatusResponseAttemptsItemStateRule(WebsiteSdkDraftStatusResponseAttemptsItemStateRule),
 
         WebsiteSdkDraftStatusResponseAttemptsItemStateStatus(WebsiteSdkDraftStatusResponseAttemptsItemStateStatus),
 }
@@ -77,8 +77,8 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemState {
         matches!(self, Self::WebsiteSdkDraftStatusResponseAttemptsItemStateTen(_))
     }
 
-    pub fn is_website_sdk_draft_status_response_attempts_item_state_eleven(&self) -> bool {
-        matches!(self, Self::WebsiteSdkDraftStatusResponseAttemptsItemStateEleven(_))
+    pub fn is_website_sdk_draft_status_response_attempts_item_state_rule(&self) -> bool {
+        matches!(self, Self::WebsiteSdkDraftStatusResponseAttemptsItemStateRule(_))
     }
 
     pub fn is_website_sdk_draft_status_response_attempts_item_state_status(&self) -> bool {
@@ -240,16 +240,16 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemState {
                 }
     }
 
-    pub fn as_website_sdk_draft_status_response_attempts_item_state_eleven(&self) -> Option<&WebsiteSdkDraftStatusResponseAttemptsItemStateEleven> {
+    pub fn as_website_sdk_draft_status_response_attempts_item_state_rule(&self) -> Option<&WebsiteSdkDraftStatusResponseAttemptsItemStateRule> {
         match self {
-                    Self::WebsiteSdkDraftStatusResponseAttemptsItemStateEleven(value) => Some(value),
+                    Self::WebsiteSdkDraftStatusResponseAttemptsItemStateRule(value) => Some(value),
                     _ => None,
                 }
     }
 
-    pub fn into_website_sdk_draft_status_response_attempts_item_state_eleven(self) -> Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEleven> {
+    pub fn into_website_sdk_draft_status_response_attempts_item_state_rule(self) -> Option<WebsiteSdkDraftStatusResponseAttemptsItemStateRule> {
         match self {
-                    Self::WebsiteSdkDraftStatusResponseAttemptsItemStateEleven(value) => Some(value),
+                    Self::WebsiteSdkDraftStatusResponseAttemptsItemStateRule(value) => Some(value),
                     _ => None,
                 }
     }
@@ -283,7 +283,7 @@ impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemState {
             Self::WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDrift(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::WebsiteSdkDraftStatusResponseAttemptsItemStateNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::WebsiteSdkDraftStatusResponseAttemptsItemStateTen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
-            Self::WebsiteSdkDraftStatusResponseAttemptsItemStateEleven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WebsiteSdkDraftStatusResponseAttemptsItemStateRule(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::WebsiteSdkDraftStatusResponseAttemptsItemStateStatus(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }

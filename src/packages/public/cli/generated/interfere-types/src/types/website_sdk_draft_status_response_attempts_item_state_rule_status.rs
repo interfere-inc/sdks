@@ -3,11 +3,11 @@ pub use crate::prelude::*;
 use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateElevenStatus {
+pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateRuleStatus {
     #[serde(rename = "refused")]
     Refused,
 }
-impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemStateElevenStatus {
+impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemStateRuleStatus {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
             Self::Refused => "refused",
