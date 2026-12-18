@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2055 types for API operations
+//! - **Request/Response Types**: 2057 types for API operations
 //! - **Model Types**: 686 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -84,6 +84,8 @@ pub mod users_update_locale_users_request_args;
 pub mod users_update_name_users_request_args;
 pub mod users_update_open_links_in_desktop_users_request_args;
 pub mod users_update_timezone_users_request_args;
+pub mod problems_editable_problems_request_args_basis;
+pub mod problems_editable_problems_request_args;
 pub mod problems_navigation_anchor_problems_request_args;
 pub mod problems_editable_properties_problems_request_args;
 pub mod problems_previous_accounts_problems_request_args;
@@ -2826,6 +2828,8 @@ pub use users_update_locale_users_request_args::UpdateLocaleUsersRequestArgs;
 pub use users_update_name_users_request_args::UpdateNameUsersRequestArgs;
 pub use users_update_open_links_in_desktop_users_request_args::UpdateOpenLinksInDesktopUsersRequestArgs;
 pub use users_update_timezone_users_request_args::UpdateTimezoneUsersRequestArgs;
+pub use problems_editable_problems_request_args_basis::EditableProblemsRequestArgsBasis;
+pub use problems_editable_problems_request_args::EditableProblemsRequestArgs;
 pub use problems_navigation_anchor_problems_request_args::NavigationAnchorProblemsRequestArgs;
 pub use problems_editable_properties_problems_request_args::EditablePropertiesProblemsRequestArgs;
 pub use problems_previous_accounts_problems_request_args::PreviousAccountsProblemsRequestArgs;

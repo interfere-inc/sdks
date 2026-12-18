@@ -1067,7 +1067,7 @@ Mark a problem as incorrect with a reason: noise, notAMalfunction or wontFix, or
 
 #### `interfere problems editable`
 
-List visible problems eligible for category, priority and assignee edits. Writes still require permission. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
+List visible problems eligible for category, priority and assignee edits. Set basis to status for active, recovering and resolved problems or evidence for other problems confirmed by an agent. Omit the argument for both groups. Writes still require permission. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
 
 `POST /v3/workspaces/{workspaceSlug}/queries/problems.editable`
 
