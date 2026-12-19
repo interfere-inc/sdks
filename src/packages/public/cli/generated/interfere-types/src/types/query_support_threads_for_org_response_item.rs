@@ -17,6 +17,8 @@ pub struct QuerySupportThreadsForOrgResponseItem {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub updated_at: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<QuerySupportThreadsForOrgResponseItemChannel>,
     #[serde(rename = "createdByUserId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_by_user_id: Option<String>,
@@ -50,6 +52,7 @@ pub struct QuerySupportThreadsForOrgResponseItemBuilder {
     created_at: Option<f64>,
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
+    channel: Option<QuerySupportThreadsForOrgResponseItemChannel>,
     created_by_user_id: Option<String>,
     id: Option<String>,
     last_message_at: Option<f64>,
@@ -72,6 +75,11 @@ impl QuerySupportThreadsForOrgResponseItemBuilder {
 
     pub fn updated_at(mut self, value: f64) -> Self {
         self.updated_at = Some(value);
+        self
+    }
+
+    pub fn channel(mut self, value: QuerySupportThreadsForOrgResponseItemChannel) -> Self {
+        self.channel = Some(value);
         self
     }
 
@@ -123,6 +131,7 @@ impl QuerySupportThreadsForOrgResponseItemBuilder {
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            channel: self.channel,
             created_by_user_id: self.created_by_user_id,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             last_message_at: self.last_message_at,

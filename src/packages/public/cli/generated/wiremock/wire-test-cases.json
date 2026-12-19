@@ -4250,7 +4250,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"author\": \"customer\",\n    \"authorUserId\": \"authorUserId\",\n    \"id\": \"id\",\n    \"organizationId\": \"organizationId\",\n    \"sentAt\": 1.1,\n    \"text\": \"text\",\n    \"threadId\": \"threadId\",\n    \"authorUser\": {\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1,\n      \"clerkUserId\": \"clerkUserId\",\n      \"deactivatedAt\": 1.1,\n      \"department\": \"department\",\n      \"desktopAppSeenAt\": 1.1,\n      \"displayName\": \"displayName\",\n      \"emailPrimary\": \"emailPrimary\",\n      \"firstName\": \"firstName\",\n      \"githubLogin\": \"githubLogin\",\n      \"heardAboutAnsweredAt\": 1.1,\n      \"id\": \"id\",\n      \"imageUrl\": \"imageUrl\",\n      \"initials\": \"initials\",\n      \"lastName\": \"lastName\",\n      \"locale\": \"locale\",\n      \"openLinksInDesktop\": true,\n      \"source\": \"clerk\",\n      \"timezone\": \"timezone\",\n      \"title\": \"title\"\n    }\n  }\n]"
+        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"author\": \"customer\",\n    \"authorImageUrl\": \"authorImageUrl\",\n    \"authorName\": \"authorName\",\n    \"authorUserId\": \"authorUserId\",\n    \"id\": \"id\",\n    \"organizationId\": \"organizationId\",\n    \"sentAt\": 1.1,\n    \"text\": \"text\",\n    \"threadId\": \"threadId\",\n    \"authorUser\": {\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1,\n      \"clerkUserId\": \"clerkUserId\",\n      \"deactivatedAt\": 1.1,\n      \"department\": \"department\",\n      \"desktopAppSeenAt\": 1.1,\n      \"displayName\": \"displayName\",\n      \"emailPrimary\": \"emailPrimary\",\n      \"firstName\": \"firstName\",\n      \"githubLogin\": \"githubLogin\",\n      \"heardAboutAnsweredAt\": 1.1,\n      \"id\": \"id\",\n      \"imageUrl\": \"imageUrl\",\n      \"initials\": \"initials\",\n      \"lastName\": \"lastName\",\n      \"locale\": \"locale\",\n      \"openLinksInDesktop\": true,\n      \"source\": \"clerk\",\n      \"timezone\": \"timezone\",\n      \"title\": \"title\"\n    }\n  }\n]"
       }
     },
     {
@@ -4290,7 +4290,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1,\n  \"createdByUserId\": \"createdByUserId\",\n  \"id\": \"id\",\n  \"lastMessageAt\": 1.1,\n  \"organizationId\": \"organizationId\",\n  \"previewText\": \"previewText\",\n  \"status\": \"TODO\",\n  \"title\": \"title\"\n}"
+        "body": "{\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1,\n  \"channel\": \"API\",\n  \"createdByUserId\": \"createdByUserId\",\n  \"id\": \"id\",\n  \"lastMessageAt\": 1.1,\n  \"organizationId\": \"organizationId\",\n  \"previewText\": \"previewText\",\n  \"status\": \"TODO\",\n  \"title\": \"title\"\n}"
       }
     },
     {
@@ -4306,7 +4306,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"lastMessageAt\": 1.1,\n    \"organizationId\": \"organizationId\",\n    \"previewText\": \"previewText\",\n    \"status\": \"TODO\",\n    \"title\": \"title\"\n  }\n]"
+        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"channel\": \"API\",\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"lastMessageAt\": 1.1,\n    \"organizationId\": \"organizationId\",\n    \"previewText\": \"previewText\",\n    \"status\": \"TODO\",\n    \"title\": \"title\"\n  }\n]"
       }
     },
     {

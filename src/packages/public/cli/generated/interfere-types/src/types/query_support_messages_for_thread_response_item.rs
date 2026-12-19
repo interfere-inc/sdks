@@ -18,6 +18,12 @@ pub struct QuerySupportMessagesForThreadResponseItem {
     #[serde(with = "crate::core::number_serializers")]
     pub updated_at: f64,
     pub author: QuerySupportMessagesForThreadResponseItemAuthor,
+    #[serde(rename = "authorImageUrl")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub author_image_url: Option<String>,
+    #[serde(rename = "authorName")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub author_name: Option<String>,
     #[serde(rename = "authorUserId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author_user_id: Option<String>,
@@ -53,6 +59,8 @@ pub struct QuerySupportMessagesForThreadResponseItemBuilder {
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
     author: Option<QuerySupportMessagesForThreadResponseItemAuthor>,
+    author_image_url: Option<String>,
+    author_name: Option<String>,
     author_user_id: Option<String>,
     id: Option<String>,
     organization_id: Option<String>,
@@ -80,6 +88,16 @@ impl QuerySupportMessagesForThreadResponseItemBuilder {
 
     pub fn author(mut self, value: QuerySupportMessagesForThreadResponseItemAuthor) -> Self {
         self.author = Some(value);
+        self
+    }
+
+    pub fn author_image_url(mut self, value: impl Into<String>) -> Self {
+        self.author_image_url = Some(value.into());
+        self
+    }
+
+    pub fn author_name(mut self, value: impl Into<String>) -> Self {
+        self.author_name = Some(value.into());
         self
     }
 
@@ -134,6 +152,8 @@ impl QuerySupportMessagesForThreadResponseItemBuilder {
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
             author: self.author.ok_or_else(|| BuildError::missing_field("author"))?,
+            author_image_url: self.author_image_url,
+            author_name: self.author_name,
             author_user_id: self.author_user_id,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,

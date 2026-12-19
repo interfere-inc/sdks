@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2057 types for API operations
+//! - **Request/Response Types**: 2059 types for API operations
 //! - **Model Types**: 686 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2127,8 +2127,10 @@ pub mod query_support_messages_for_thread_response_item_author_user_source;
 pub mod query_support_messages_for_thread_response_item_author_user;
 pub mod query_support_messages_for_thread_response_item;
 pub mod query_support_messages_for_thread_response;
+pub mod query_support_threads_by_id_response_channel;
 pub mod query_support_threads_by_id_response_status;
 pub mod query_support_threads_by_id_response;
+pub mod query_support_threads_for_org_response_item_channel;
 pub mod query_support_threads_for_org_response_item_status;
 pub mod query_support_threads_for_org_response_item;
 pub mod query_support_threads_for_org_response;
@@ -4871,8 +4873,10 @@ pub use query_support_messages_for_thread_response_item_author_user_source::Quer
 pub use query_support_messages_for_thread_response_item_author_user::QuerySupportMessagesForThreadResponseItemAuthorUser;
 pub use query_support_messages_for_thread_response_item::QuerySupportMessagesForThreadResponseItem;
 pub use query_support_messages_for_thread_response::QuerySupportMessagesForThreadResponse;
+pub use query_support_threads_by_id_response_channel::QuerySupportThreadsByIdResponseChannel;
 pub use query_support_threads_by_id_response_status::QuerySupportThreadsByIdResponseStatus;
 pub use query_support_threads_by_id_response::QuerySupportThreadsByIdResponse;
+pub use query_support_threads_for_org_response_item_channel::QuerySupportThreadsForOrgResponseItemChannel;
 pub use query_support_threads_for_org_response_item_status::QuerySupportThreadsForOrgResponseItemStatus;
 pub use query_support_threads_for_org_response_item::QuerySupportThreadsForOrgResponseItem;
 pub use query_support_threads_for_org_response::QuerySupportThreadsForOrgResponse;

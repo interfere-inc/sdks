@@ -50242,6 +50242,40 @@
               ],
               "type": "string"
             },
+            "authorImageUrl": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "authorName": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "authorUserId": {
               "anyOf": [
                 {
@@ -50528,6 +50562,8 @@
             "deletedAt",
             "updatedAt",
             "author",
+            "authorImageUrl",
+            "authorName",
             "authorUserId",
             "id",
             "organizationId",
@@ -50558,6 +50594,33 @@
               },
               "updatedAt": {
                 "type": "number"
+              },
+              "channel": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "API",
+                          "CHAT",
+                          "DISCORD",
+                          "EMAIL",
+                          "IMPORT",
+                          "INTERNAL",
+                          "MS_TEAMS",
+                          "SLACK"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "createdByUserId": {
                 "anyOf": [
@@ -50628,6 +50691,7 @@
               "createdAt",
               "deletedAt",
               "updatedAt",
+              "channel",
               "createdByUserId",
               "id",
               "lastMessageAt",
@@ -50663,6 +50727,33 @@
             },
             "updatedAt": {
               "type": "number"
+            },
+            "channel": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "API",
+                        "CHAT",
+                        "DISCORD",
+                        "EMAIL",
+                        "IMPORT",
+                        "INTERNAL",
+                        "MS_TEAMS",
+                        "SLACK"
+                      ],
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "createdByUserId": {
               "anyOf": [
@@ -50733,6 +50824,7 @@
             "createdAt",
             "deletedAt",
             "updatedAt",
+            "channel",
             "createdByUserId",
             "id",
             "lastMessageAt",
@@ -54942,7 +55034,8 @@
                             "already_configured",
                             "no_diff",
                             "source_not_found",
-                            "already_fixed"
+                            "already_fixed",
+                            "agent_never_finished"
                           ],
                           "type": "string"
                         },
