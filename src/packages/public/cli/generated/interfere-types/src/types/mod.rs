@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2078 types for API operations
+//! - **Request/Response Types**: 2083 types for API operations
 //! - **Model Types**: 689 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2415,6 +2415,10 @@ pub mod create_integration_install_url_response_register_url_kind;
 pub mod create_integration_install_url_response_register_url;
 pub mod create_integration_install_url_response;
 pub mod uninstall_integration_response;
+pub mod connection_worker_destinations_response_worker_destinations_item;
+pub mod connection_worker_destinations_response;
+pub mod set_connection_worker_streaming_response_workers_item;
+pub mod set_connection_worker_streaming_response;
 pub mod problem_affected_services_response_availability;
 pub mod problem_affected_services_response_services_item_type;
 pub mod problem_affected_services_response_services_item;
@@ -2658,6 +2662,7 @@ pub mod refresh_github_repositories_request;
 pub mod website_sdk_draft_status_request;
 pub mod send_slack_test_message_request;
 pub mod uninstall_integration_request;
+pub mod set_connection_worker_streaming_request;
 pub mod list_users_request;
 pub mod assignable_users_request;
 pub mod memberships_users_request;
@@ -5183,6 +5188,10 @@ pub use create_integration_install_url_response_register_url_kind::CreateIntegra
 pub use create_integration_install_url_response_register_url::CreateIntegrationInstallUrlResponseRegisterUrl;
 pub use create_integration_install_url_response::CreateIntegrationInstallUrlResponse;
 pub use uninstall_integration_response::UninstallIntegrationResponse;
+pub use connection_worker_destinations_response_worker_destinations_item::ConnectionWorkerDestinationsResponseWorkerDestinationsItem;
+pub use connection_worker_destinations_response::ConnectionWorkerDestinationsResponse;
+pub use set_connection_worker_streaming_response_workers_item::SetConnectionWorkerStreamingResponseWorkersItem;
+pub use set_connection_worker_streaming_response::SetConnectionWorkerStreamingResponse;
 pub use problem_affected_services_response_availability::ProblemAffectedServicesResponseAvailability;
 pub use problem_affected_services_response_services_item_type::ProblemAffectedServicesResponseServicesItemType;
 pub use problem_affected_services_response_services_item::ProblemAffectedServicesResponseServicesItem;
@@ -5426,6 +5435,7 @@ pub use refresh_github_repositories_request::RefreshGithubRepositoriesRequest;
 pub use website_sdk_draft_status_request::WebsiteSdkDraftStatusRequest;
 pub use send_slack_test_message_request::SendSlackTestMessageRequest;
 pub use uninstall_integration_request::UninstallIntegrationRequest;
+pub use set_connection_worker_streaming_request::SetConnectionWorkerStreamingRequest;
 pub use list_users_request::ListUsersRequest;
 pub use assignable_users_request::AssignableUsersRequest;
 pub use memberships_users_request::MembershipsUsersRequest;

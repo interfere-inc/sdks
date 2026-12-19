@@ -2320,6 +2320,45 @@
       }
     },
     {
+      "id": "connectionworkerdestinations",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/{connectionId}/worker-destinations",
+      "params": {
+        "workspace": "workspaceSlug",
+        "connectionId": "connectionId"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"workerDestinations\": [\n    {\n      \"worker\": \"worker\",\n      \"trace\": \"trace\",\n      \"log\": \"log\"\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "setconnectionworkerstreaming",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/integrations/{connectionId}/worker-streaming",
+      "params": {
+        "workspace": "workspaceSlug",
+        "connectionId": "connectionId"
+      },
+      "body": {
+        "workers": [
+          "workers"
+        ],
+        "streaming": true
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"workers\": [\n    {\n      \"worker\": \"worker\",\n      \"streaming\": true\n    }\n  ]\n}"
+      }
+    },
+    {
       "id": "list_6",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/memberships.forOrg",
@@ -6940,6 +6979,47 @@
         "connectionId": "github"
       },
       "body": {},
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "connectionworkerdestinations_error",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/{connectionId}/worker-destinations",
+      "params": {
+        "workspace": "workspaceSlug",
+        "connectionId": "connectionId"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "setconnectionworkerstreaming_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/integrations/{connectionId}/worker-streaming",
+      "params": {
+        "workspace": "workspaceSlug",
+        "connectionId": "connectionId"
+      },
+      "body": {
+        "workers": [
+          "workers"
+        ],
+        "streaming": true
+      },
       "queryMatchers": [],
       "headerMatchers": [],
       "requiresAuth": true,

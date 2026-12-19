@@ -1651,6 +1651,16 @@ async fn wire_uninstallintegration() {
 }
 
 #[tokio::test]
+async fn wire_connectionworkerdestinations() {
+    run_case("connectionworkerdestinations").await;
+}
+
+#[tokio::test]
+async fn wire_setconnectionworkerstreaming() {
+    run_case("setconnectionworkerstreaming").await;
+}
+
+#[tokio::test]
 async fn wire_list_6() {
     run_case("list_6").await;
 }
@@ -2813,6 +2823,16 @@ async fn wire_createintegrationinstallurl_error() {
 #[tokio::test]
 async fn wire_uninstallintegration_error() {
     run_case("uninstallintegration_error").await;
+}
+
+#[tokio::test]
+async fn wire_connectionworkerdestinations_error() {
+    run_case("connectionworkerdestinations_error").await;
+}
+
+#[tokio::test]
+async fn wire_setconnectionworkerstreaming_error() {
+    run_case("setconnectionworkerstreaming_error").await;
 }
 
 #[tokio::test]

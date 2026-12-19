@@ -515,6 +515,17 @@ Legacy alias. List connected integration installations for the required provider
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere integrations connection-worker-destinations`
+
+Lists, per linked Worker of the Cloudflare connection, the Interfere trace and log destination names that Interfere attaches to the Worker's observability settings.
+
+`GET /v3/workspaces/{workspaceSlug}/integrations/{connectionId}/worker-destinations`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--connection-id` | `string (uuid)` | Yes |  |
+
 #### `interfere integrations create-integration-install-url`
 
 Returns an installation URL for the requested integration and workspace, which the user opens in their browser to approve. Issuing the URL records a pending installation and needs integration settings write permission, so a read-only connection cannot call it.
@@ -733,6 +744,18 @@ Sends a test message through the workspace Slack integration.
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere integrations set-connection-worker-streaming`
+
+Stops or resumes the Interfere trace and log destinations on the named Workers of a Cloudflare connection. With streaming false, Interfere detaches its destinations from each Worker's observability settings within a few minutes and keeps them detached; with streaming true, it attaches them again. Stopping requires each Worker to be linked to the connection; list them with connectionWorkerDestinations. Requires org:integration_settings:write.
+
+`POST /v3/workspaces/{workspaceSlug}/integrations/{connectionId}/worker-streaming`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--connection-id` | `string (uuid)` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
 #### `interfere integrations slack-installation`

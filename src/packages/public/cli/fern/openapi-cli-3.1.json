@@ -56271,6 +56271,76 @@
           "success"
         ]
       },
+      "ConnectionWorkerDestinationsResponse": {
+        "type": "object",
+        "properties": {
+          "workerDestinations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "worker": {
+                  "type": "string"
+                },
+                "trace": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "log": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "worker",
+                "trace",
+                "log"
+              ]
+            }
+          }
+        },
+        "required": [
+          "workerDestinations"
+        ]
+      },
+      "SetConnectionWorkerStreamingResponse": {
+        "type": "object",
+        "properties": {
+          "workers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "worker": {
+                  "type": "string"
+                },
+                "streaming": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "worker",
+                "streaming"
+              ]
+            }
+          }
+        },
+        "required": [
+          "workers"
+        ]
+      },
       "ProblemAffectedServicesResponse": {
         "type": "object",
         "properties": {
@@ -81977,6 +82047,235 @@
                         "message": {
                           "type": "string",
                           "default": "Vercel drain could not be updated."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
+          }
+        },
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-fern-retries": {
+          "disabled": true
+        }
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/integrations/{connectionId}/worker-destinations": {
+      "get": {
+        "operationId": "connectionWorkerDestinations",
+        "summary": "List a Cloudflare connection's Interfere destinations",
+        "description": "Lists, per linked Worker of the Cloudflare connection, the Interfere trace and log destination names that Interfere attaches to the Worker's observability settings.",
+        "tags": [
+          "Integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          },
+          {
+            "name": "connectionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionWorkerDestinationsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_d7174de4"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse_aacd3110"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
+          }
+        },
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": true
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/integrations/{connectionId}/worker-streaming": {
+      "post": {
+        "operationId": "setConnectionWorkerStreaming",
+        "summary": "Stop or resume streaming for Cloudflare Workers",
+        "description": "Stops or resumes the Interfere trace and log destinations on the named Workers of a Cloudflare connection. With streaming false, Interfere detaches its destinations from each Worker's observability settings within a few minutes and keeps them detached; with streaming true, it attaches them again. Stopping requires each Worker to be linked to the connection; list them with connectionWorkerDestinations. Requires org:integration_settings:write.",
+        "tags": [
+          "Integrations"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          },
+          {
+            "name": "connectionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "workers": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "streaming": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "workers",
+                  "streaming"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetConnectionWorkerStreamingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_d7174de4"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "WORKSPACE_NOT_FOUND"
+                        },
+                        "status": {
+                          "const": 404
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "Workspace not found."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "WORKSPACE_RESOURCE_NOT_FOUND"
+                        },
+                        "status": {
+                          "const": 404
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "Resource not found in this workspace."
                         },
                         "data": {}
                       },

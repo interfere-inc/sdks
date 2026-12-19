@@ -2194,4 +2194,138 @@ impl IntegrationsClient {
             )
             .await
     }
+
+    /// Lists, per linked Worker of the Cloudflare connection, the Interfere trace and log destination names that Interfere attaches to the Worker's observability settings.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .integrations
+    ///         .connection_worker_destinations(
+    ///             &"workspaceSlug".to_string(),
+    ///             &"connectionId".to_string(),
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn connection_worker_destinations(
+        &self,
+        workspace: &str,
+        connection_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<ConnectionWorkerDestinationsResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::GET,
+                &format!(
+                    "v3/workspaces/{}/integrations/{}/worker-destinations",
+                    workspace, connection_id
+                ),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Stops or resumes the Interfere trace and log destinations on the named Workers of a Cloudflare connection. With streaming false, Interfere detaches its destinations from each Worker's observability settings within a few minutes and keeps them detached; with streaming true, it attaches them again. Stopping requires each Worker to be linked to the connection; list them with connectionWorkerDestinations. Requires org:integration_settings:write.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .integrations
+    ///         .set_connection_worker_streaming(
+    ///             &"workspaceSlug".to_string(),
+    ///             &"connectionId".to_string(),
+    ///             &SetConnectionWorkerStreamingRequest {
+    ///                 workers: vec!["workers".to_string()],
+    ///                 streaming: true,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn set_connection_worker_streaming(
+        &self,
+        workspace: &str,
+        connection_id: &str,
+        request: &SetConnectionWorkerStreamingRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<SetConnectionWorkerStreamingResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/integrations/{}/worker-streaming",
+                    workspace, connection_id
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
 }
