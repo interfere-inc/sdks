@@ -4,6 +4,8 @@ use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinished {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedCi>,
     #[serde(rename = "baseDrift")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBaseDrift>,
@@ -24,6 +26,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinished {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBuilder {
+    ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedCi>,
     base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBaseDrift>,
     pull_request: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedPullRequest>,
     status: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedStatus>,
@@ -31,6 +34,11 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBuilder {
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBuilder {
+    pub fn ci(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedCi) -> Self {
+        self.ci = Some(value);
+        self
+    }
+
     pub fn base_drift(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBaseDrift) -> Self {
         self.base_drift = Some(value);
         self
@@ -57,6 +65,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBuilder {
     /// - [`status`](WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinishedBuilder::status)
     pub fn build(self) -> Result<WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinished, BuildError> {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateUnfinished {
+            ci: self.ci,
             base_drift: self.base_drift,
             pull_request: self.pull_request.ok_or_else(|| BuildError::missing_field("pull_request"))?,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,

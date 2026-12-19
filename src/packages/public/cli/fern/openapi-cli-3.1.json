@@ -9155,6 +9155,63 @@
                     "type": "string",
                     "format": "uuid"
                   },
+                  "ci": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "checking",
+                          "passed",
+                          "failed",
+                          "unavailable",
+                          "gave_up",
+                          "repairing"
+                        ],
+                        "type": "string"
+                      },
+                      "round": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "ownHeads": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{40}$"
+                        }
+                      },
+                      "startedAt": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "Milliseconds since the Unix epoch in UTC."
+                      },
+                      "failing": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "reason": {
+                        "enum": [
+                          "human_push",
+                          "time_budget",
+                          "no_ci",
+                          "refused"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "state",
+                      "round",
+                      "ownHeads",
+                      "startedAt"
+                    ],
+                    "additionalProperties": false
+                  },
                   "state": {
                     "enum": [
                       "generating",
@@ -31888,6 +31945,63 @@
                             "type": "string",
                             "format": "uuid"
                           },
+                          "ci": {
+                            "type": "object",
+                            "properties": {
+                              "state": {
+                                "enum": [
+                                  "checking",
+                                  "passed",
+                                  "failed",
+                                  "unavailable",
+                                  "gave_up",
+                                  "repairing"
+                                ],
+                                "type": "string"
+                              },
+                              "round": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "ownHeads": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-f]{40}$"
+                                }
+                              },
+                              "startedAt": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
+                              },
+                              "failing": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "reason": {
+                                "enum": [
+                                  "human_push",
+                                  "time_budget",
+                                  "no_ci",
+                                  "refused"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "state",
+                              "round",
+                              "ownHeads",
+                              "startedAt"
+                            ],
+                            "additionalProperties": false
+                          },
                           "state": {
                             "enum": [
                               "generating",
@@ -37438,6 +37552,63 @@
                             "attemptId": {
                               "type": "string",
                               "format": "uuid"
+                            },
+                            "ci": {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "enum": [
+                                    "checking",
+                                    "passed",
+                                    "failed",
+                                    "unavailable",
+                                    "gave_up",
+                                    "repairing"
+                                  ],
+                                  "type": "string"
+                                },
+                                "round": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "ownHeads": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "items": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-f]{40}$"
+                                  }
+                                },
+                                "startedAt": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "description": "Milliseconds since the Unix epoch in UTC."
+                                },
+                                "failing": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "reason": {
+                                  "enum": [
+                                    "human_push",
+                                    "time_budget",
+                                    "no_ci",
+                                    "refused"
+                                  ],
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "round",
+                                "ownHeads",
+                                "startedAt"
+                              ],
+                              "additionalProperties": false
                             },
                             "state": {
                               "enum": [
@@ -54671,6 +54842,63 @@
                     {
                       "type": "object",
                       "properties": {
+                        "ci": {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "enum": [
+                                "checking",
+                                "passed",
+                                "failed",
+                                "unavailable",
+                                "gave_up",
+                                "repairing"
+                              ],
+                              "type": "string"
+                            },
+                            "round": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "ownHeads": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{40}$"
+                              }
+                            },
+                            "startedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            },
+                            "failing": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "reason": {
+                              "enum": [
+                                "human_push",
+                                "time_budget",
+                                "no_ci",
+                                "refused"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "state",
+                            "round",
+                            "ownHeads",
+                            "startedAt"
+                          ],
+                          "additionalProperties": false
+                        },
                         "baseDrift": {
                           "anyOf": [
                             {
@@ -54784,6 +55012,63 @@
                     {
                       "type": "object",
                       "properties": {
+                        "ci": {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "enum": [
+                                "checking",
+                                "passed",
+                                "failed",
+                                "unavailable",
+                                "gave_up",
+                                "repairing"
+                              ],
+                              "type": "string"
+                            },
+                            "round": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "ownHeads": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{40}$"
+                              }
+                            },
+                            "startedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            },
+                            "failing": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "reason": {
+                              "enum": [
+                                "human_push",
+                                "time_budget",
+                                "no_ci",
+                                "refused"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "state",
+                            "round",
+                            "ownHeads",
+                            "startedAt"
+                          ],
+                          "additionalProperties": false
+                        },
                         "baseDrift": {
                           "anyOf": [
                             {
@@ -54859,6 +55144,63 @@
                     {
                       "type": "object",
                       "properties": {
+                        "ci": {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "enum": [
+                                "checking",
+                                "passed",
+                                "failed",
+                                "unavailable",
+                                "gave_up",
+                                "repairing"
+                              ],
+                              "type": "string"
+                            },
+                            "round": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "ownHeads": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{40}$"
+                              }
+                            },
+                            "startedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            },
+                            "failing": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "reason": {
+                              "enum": [
+                                "human_push",
+                                "time_budget",
+                                "no_ci",
+                                "refused"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "state",
+                            "round",
+                            "ownHeads",
+                            "startedAt"
+                          ],
+                          "additionalProperties": false
+                        },
                         "baseDrift": {
                           "anyOf": [
                             {

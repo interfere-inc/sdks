@@ -4,6 +4,8 @@ use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDrift {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftCi>,
     #[serde(rename = "baseDrift")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBaseDrift>,
@@ -22,12 +24,18 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDrift {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder {
+    ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftCi>,
     base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBaseDrift>,
     pull_request: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftPullRequest>,
     status: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftStatus>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder {
+    pub fn ci(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftCi) -> Self {
+        self.ci = Some(value);
+        self
+    }
+
     pub fn base_drift(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBaseDrift) -> Self {
         self.base_drift = Some(value);
         self
@@ -49,6 +57,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder {
     /// - [`status`](WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder::status)
     pub fn build(self) -> Result<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDrift, BuildError> {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDrift {
+            ci: self.ci,
             base_drift: self.base_drift,
             pull_request: self.pull_request.ok_or_else(|| BuildError::missing_field("pull_request"))?,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,

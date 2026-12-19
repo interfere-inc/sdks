@@ -4,6 +4,8 @@ use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidence {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCi>,
     #[serde(rename = "baseDrift")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBaseDrift>,
@@ -23,6 +25,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidence {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
+    ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCi>,
     base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBaseDrift>,
     pull_request: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidencePullRequest>,
     evidence: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceEvidence>,
@@ -30,6 +33,11 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
+    pub fn ci(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCi) -> Self {
+        self.ci = Some(value);
+        self
+    }
+
     pub fn base_drift(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBaseDrift) -> Self {
         self.base_drift = Some(value);
         self
@@ -57,6 +65,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
     /// - [`status`](WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder::status)
     pub fn build(self) -> Result<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidence, BuildError> {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateEvidence {
+            ci: self.ci,
             base_drift: self.base_drift,
             pull_request: self.pull_request.ok_or_else(|| BuildError::missing_field("pull_request"))?,
             evidence: self.evidence.ok_or_else(|| BuildError::missing_field("evidence"))?,

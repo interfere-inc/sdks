@@ -7,6 +7,8 @@ pub struct TimelineEventContentAttemptId {
     #[serde(rename = "attemptId")]
     #[serde(default)]
     pub attempt_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ci: Option<TimelineEventContentAttemptIdCi>,
     pub state: TimelineEventContentAttemptIdState,
 }
 
@@ -20,12 +22,18 @@ impl TimelineEventContentAttemptId {
 #[non_exhaustive]
 pub struct TimelineEventContentAttemptIdBuilder {
     attempt_id: Option<String>,
+    ci: Option<TimelineEventContentAttemptIdCi>,
     state: Option<TimelineEventContentAttemptIdState>,
 }
 
 impl TimelineEventContentAttemptIdBuilder {
     pub fn attempt_id(mut self, value: impl Into<String>) -> Self {
         self.attempt_id = Some(value.into());
+        self
+    }
+
+    pub fn ci(mut self, value: TimelineEventContentAttemptIdCi) -> Self {
+        self.ci = Some(value);
         self
     }
 
@@ -41,6 +49,7 @@ impl TimelineEventContentAttemptIdBuilder {
     pub fn build(self) -> Result<TimelineEventContentAttemptId, BuildError> {
         Ok(TimelineEventContentAttemptId {
             attempt_id: self.attempt_id.ok_or_else(|| BuildError::missing_field("attempt_id"))?,
+            ci: self.ci,
             state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
         })
     }
