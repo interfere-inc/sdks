@@ -170,3 +170,98 @@ test("stops on the session idle pause and records again on the lifecycle resume"
     { type: EventType.FullSnapshot },
   ]);
 });
+
+const HOUR_MS = 60 * 60 * 1000;
+
+function sessionOf(upload: (typeof uploads)[number] | undefined) {
+  return upload ? new URL(upload.request.url).pathname.split("/").at(-1) : "";
+}
+
+function metaOf(upload: (typeof uploads)[number] | undefined) {
+  return upload?.metadata as
+    | { firstTs: number; lastTs: number; segmentId: number }
+    | undefined;
+}
+
+test("records nothing for an exception hours after the last input, then starts a new session at segment 0 on the next input", async () => {
+  const harness = await startReplayHarness({ fakeDate: true });
+
+  const oldSessionId = harness.kernel.getSessionId();
+
+  hidePage();
+
+  await replayUploads.uploadsReached(1);
+
+  const hiddenAt = Date.now();
+
+  vi.setSystemTime(hiddenAt + 7 * HOUR_MS);
+
+  harness.kernel.recordException(backgroundFailure("overnight poll failed"), {
+    mechanism,
+  });
+
+  await vi.advanceTimersByTimeAsync(20_000);
+
+  expect(requests).toHaveLength(1);
+  expect(harness.kernel.getSessionId()).toBe(oldSessionId);
+
+  globalThis.dispatchEvent(
+    new PageTransitionEvent("pageshow", { persisted: true }),
+  );
+
+  globalThis.dispatchEvent(new PointerEvent("pointerdown"));
+
+  const newSessionId = harness.kernel.getSessionId();
+
+  expect(newSessionId).not.toBe(oldSessionId);
+
+  await vi.advanceTimersByTimeAsync(20_000);
+
+  const resumed = await replayUploads.uploadMatching(
+    (upload) => sessionOf(upload) === newSessionId,
+  );
+
+  expect(resumed.events.slice(0, 2)).toMatchObject([
+    { type: EventType.Meta },
+    { type: EventType.FullSnapshot },
+  ]);
+
+  expect(metaOf(resumed)?.segmentId).toBe(0);
+
+  const oldSessionEnd = Math.max(
+    ...uploads
+      .filter((upload) => sessionOf(upload) === oldSessionId)
+      .map((upload) => metaOf(upload)?.lastTs ?? 0),
+  );
+
+  expect(oldSessionEnd).toBeLessThanOrEqual(hiddenAt);
+});
+
+test("keeps a hidden-tab exception snapshot within the expiry window in the same session", async () => {
+  const harness = await startReplayHarness({ fakeDate: true });
+
+  const sessionId = harness.kernel.getSessionId();
+
+  hidePage();
+
+  await replayUploads.uploadsReached(1);
+
+  vi.setSystemTime(Date.now() + 10 * 60 * 1000);
+
+  harness.kernel.recordException(backgroundFailure("poll failed"), {
+    mechanism,
+  });
+
+  await replayUploads.uploadsReached(2);
+
+  expect(harness.kernel.getSessionId()).toBe(sessionId);
+
+  expect(uploads.map((upload) => sessionOf(upload))).toStrictEqual([
+    sessionId,
+    sessionId,
+  ]);
+
+  expect(uploads.map((upload) => metaOf(upload)?.segmentId)).toStrictEqual([
+    0, 1,
+  ]);
+});

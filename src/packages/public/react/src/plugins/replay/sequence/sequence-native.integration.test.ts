@@ -15,7 +15,7 @@ beforeAll(async () => {
     "-e",
     `import { createSegmentSequence } from ${JSON.stringify(source)};
 const sequence = createSegmentSequence("win_nostore");
-console.log(JSON.stringify({ storage: typeof globalThis.sessionStorage, ids: [sequence.take(), sequence.take()] }));`,
+console.log(JSON.stringify({ storage: typeof globalThis.sessionStorage, ids: [sequence.take('s1'), sequence.take('s1')] }));`,
   ]));
 });
 

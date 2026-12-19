@@ -6,7 +6,10 @@ import { EventType } from "@rrweb/types";
 import { createReplayCarryover } from "./upload/carryover.js";
 import { clearExportCarryover } from "../../internal/otel/export/carryover.js";
 import { resolveTargets } from "../../internal/config/config.js";
-import type { SessionPauseReason } from "../../internal/activity/activity.js";
+import type {
+  SessionPauseReason,
+  SessionRotatePhase,
+} from "../../internal/activity/activity.js";
 import { onPageUnloading } from "../../internal/page-lifecycle/page-lifecycle.js";
 import { createLogger } from "../../util/log.js";
 import type { Plugin } from "../lib/types.js";
@@ -25,6 +28,7 @@ import { REPLAY_TRACER_NAME, deliverChunk } from "./upload/delivery.js";
 import type { ChunkTrigger, DeliverResult } from "./upload/delivery.js";
 import { createReplayRetryQueue } from "./upload/retry-queue.js";
 import type { PendingReplayChunk } from "./upload/retry-queue.js";
+import { createRecorderFaults } from "./recorder/faults.js";
 import { startReplayRecorder } from "./recorder/recorder.js";
 import { redactReplayEvent } from "./recorder/redact-urls.js";
 import type { ReplayRecorder } from "./recorder/recorder.js";
@@ -38,8 +42,6 @@ const FIRST_FLUSH_DELAY_MS = 2000;
 const FLUSH_INTERVAL_MS = 10_000;
 
 const SOFT_FLUSH_BYTES = 4 * 1024 * 1024;
-
-const MAX_RECORDER_FAULTS = 10;
 
 const PAUSED_SNAPSHOT_TAG = "interfere.paused-exception-snapshot";
 
@@ -59,11 +61,6 @@ type ReplayHaltReason =
   | "recorder-faults"
   | "upload-rejected";
 
-// oxlint-disable-next-line anti-slop/no-unknown-parameters -- rrweb fault callbacks carry arbitrary thrown values, including DOMExceptions from other realms.
-function isBrowserApiRejection(error: unknown) {
-  return Object.prototype.toString.call(error) === "[object DOMException]";
-}
-
 const replayPlugin: Plugin = {
   name: "replay",
 
@@ -77,6 +74,7 @@ const replayPlugin: Plugin = {
     let unsubscribePause: (() => void) | null = null;
     let unsubscribeResume: (() => void) | null = null;
     let unsubscribeException: (() => void) | null = null;
+    let unsubscribeRotate: (() => void) | null = null;
     let stopAnonymousGate: (() => void) | null = null;
     let isPaused = false;
     let stopMarked = false;
@@ -92,8 +90,15 @@ const replayPlugin: Plugin = {
       onKeyframeLost: requestKeyframe,
     });
 
-    let recorderFaults = 0;
     let halted = false;
+
+    const recorderFaults = createRecorderFaults((detail) => {
+      markStopped("recorder-faults");
+
+      flush();
+
+      halt("recorder-faults", detail);
+    });
 
     const carryover = createReplayCarryover(
       targets.ingest,
@@ -116,7 +121,7 @@ const replayPlugin: Plugin = {
           attributes: omitUndefined({
             "replay.halt.reason": reason,
             "replay.halt.detail": detail,
-            "replay.halt.recorder_faults": recorderFaults,
+            "replay.halt.recorder_faults": recorderFaults.count,
           }),
         })
         .end();
@@ -168,42 +173,6 @@ const replayPlugin: Plugin = {
         log.warn("replay halted: upload rejected");
 
         halt("upload-rejected");
-      }
-    }
-
-    // oxlint-disable-next-line anti-slop/no-unknown-parameters -- rrweb fault callbacks can carry arbitrary thrown values, which are logged without assuming Error instances.
-    function handleRecorderFault(error: unknown) {
-      if (isBrowserApiRejection(error)) {
-        log.debug(
-          "recorder passed through a browser API rejection: %s",
-          error instanceof Error ? error.name : "DOMException",
-        );
-
-        return;
-      }
-
-      recorderFaults += 1;
-
-      if (recorderFaults > MAX_RECORDER_FAULTS) {
-        return;
-      }
-
-      log.warn(
-        "recorder fault: %s",
-        error instanceof Error ? error.constructor.name : "UnknownError",
-      );
-
-      if (recorderFaults === MAX_RECORDER_FAULTS) {
-        log.warn("replay halted after %d recorder faults", MAX_RECORDER_FAULTS);
-
-        markStopped("recorder-faults");
-
-        flush();
-
-        halt(
-          "recorder-faults",
-          error instanceof Error ? error.constructor.name : "UnknownError",
-        );
       }
     }
 
@@ -281,7 +250,7 @@ const replayPlugin: Plugin = {
         void sendChunk(
           {
             payload: toReplayChunkPayload(group),
-            chunk: { segmentId: sequence.take(), windowId },
+            chunk: { segmentId: sequence.take(sessionId), windowId },
             admission: anonymousGate.admission(sessionId),
             sessionId,
             trigger: opts?.trigger,
@@ -333,7 +302,7 @@ const replayPlugin: Plugin = {
       flush(reason === "hidden" ? { unload: true } : undefined);
     };
 
-    // WARNING: A hidden or idle page keeps its session id and can keep throwing for hours; without this snapshot those failures have no replay evidence.
+    // WARNING: A hidden or idle page can keep throwing for hours; without this snapshot those failures have no replay evidence.
     const snapshotWhilePaused = (reason: SessionPauseReason) => {
       if (
         !isPaused ||
@@ -349,6 +318,20 @@ const replayPlugin: Plugin = {
       recorder.stop();
 
       flush({ trigger: "exception" });
+    };
+
+    const rotateSession = (phase: SessionRotatePhase) => {
+      if (phase === "ending") {
+        flush();
+
+        buffer.drain();
+
+        return;
+      }
+
+      if (!isPaused) {
+        recorder?.takeFullSnapshot();
+      }
     };
 
     const resumeRecording = () => {
@@ -387,7 +370,7 @@ const replayPlugin: Plugin = {
 
           buffer.push(event);
         },
-        onFault: handleRecorderFault,
+        onFault: recorderFaults.handle,
         onMutationStorm: (detail) => {
           log.warn("replay halted after a mutation storm: %s", detail);
 
@@ -442,6 +425,8 @@ const replayPlugin: Plugin = {
       unsubscribeException =
         ctx.onSessionExceptionWhilePaused(snapshotWhilePaused);
 
+      unsubscribeRotate = ctx.onSessionRotate(rotateSession);
+
       stopAnonymousGate = anonymousGate.start();
 
       log.debug("recording started");
@@ -489,6 +474,8 @@ const replayPlugin: Plugin = {
       unsubscribeResume?.();
 
       unsubscribeException?.();
+
+      unsubscribeRotate?.();
 
       stopAnonymousGate?.();
 

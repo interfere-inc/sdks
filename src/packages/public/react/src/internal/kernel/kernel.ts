@@ -32,6 +32,7 @@ import { createLogger } from "../../util/log.js";
 import type {
   SessionPauseReason,
   SessionResumeReason,
+  SessionRotatePhase,
 } from "../activity/activity.js";
 import { resolvePrivacyPolicy } from "../dom/privacy.js";
 import type { PrivacyOptions, PrivacyPolicy } from "../dom/privacy.js";
@@ -207,6 +208,10 @@ export class Kernel implements PluginContext {
 
   onSessionResume(handler: (reason: SessionResumeReason) => void) {
     return this.tracker.onSessionResume(handler);
+  }
+
+  onSessionRotate(handler: (phase: SessionRotatePhase) => void) {
+    return this.tracker.onSessionRotate(handler);
   }
 
   getPluginConfigState(key: PluginKey) {

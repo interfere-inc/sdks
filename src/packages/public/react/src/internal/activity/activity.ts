@@ -33,6 +33,9 @@ export type SessionResumeReason = "idle" | "rotated";
 
 export type SessionPauseReason = "hidden" | "idle";
 
+/** `ending` runs while the expiring id is still current; `started` runs once the new id is in place. */
+export type SessionRotatePhase = "ending" | "started";
+
 type Handler<A> = (arg: A) => void;
 
 function monotonicNow() {
@@ -76,6 +79,7 @@ export class ActivityMonitor {
   private readonly pausedExceptionHandlers = new Set<
     Handler<SessionPauseReason>
   >();
+  private readonly rotateHandlers = new Set<Handler<SessionRotatePhase>>();
 
   onPause(handler: Handler<SessionPauseReason>) {
     return subscribe(this.pauseHandlers, handler);
@@ -89,11 +93,15 @@ export class ActivityMonitor {
     return subscribe(this.exceptionHandlers, handler);
   }
 
-  /** Reports a recorded exception; fires `exceptionWhilePaused` when the session is paused, at most once per five minutes per pause. */
+  onRotate(handler: Handler<SessionRotatePhase>) {
+    return subscribe(this.rotateHandlers, handler);
+  }
+
+  /** Reports a recorded exception; fires `exceptionWhilePaused` when the session is paused but not expired, at most once per five minutes per pause. */
   noteException() {
     fire(this.exceptionHandlers, undefined);
 
-    if (this.pausedFor === null) {
+    if (this.pausedFor === null || this.isExpired()) {
       return;
     }
 
@@ -179,6 +187,23 @@ export class ActivityMonitor {
     return startedAt > 0 && Date.now() - startedAt >= MAX_AGE_MS;
   }
 
+  private isExpired() {
+    const lastActivity =
+      this.session?.lastActivityAt?.() ?? this.lastActivityWallMs;
+
+    return this.isOverMaxAge() || Date.now() - lastActivity >= EXPIRE_AFTER_MS;
+  }
+
+  private rotate() {
+    fire(this.rotateHandlers, "ending");
+
+    this.session?.reset();
+
+    this.lastPausedExceptionMs = null;
+
+    fire(this.rotateHandlers, "started");
+  }
+
   private pause(reason: SessionPauseReason) {
     if (this.pausedFor !== null) {
       return;
@@ -209,10 +234,7 @@ export class ActivityMonitor {
   private readonly onInput = () => {
     const now = monotonicNow();
 
-    const lastActivity =
-      this.session?.lastActivityAt?.() ?? this.lastActivityWallMs;
-
-    if (this.isOverMaxAge() || Date.now() - lastActivity >= EXPIRE_AFTER_MS) {
+    if (this.isExpired()) {
       this.resume(now, "rotated");
 
       return;
@@ -237,7 +259,7 @@ export class ActivityMonitor {
     if (reason === "rotated") {
       log.debug("resume after expiry → new session");
 
-      this.session?.reset();
+      this.rotate();
     }
 
     this.pausedFor = null;

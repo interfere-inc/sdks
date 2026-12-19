@@ -1,15 +1,17 @@
-import { InterfereClient, InterfereError } from "@interfere/javascript";
+import { InterfereError } from "@interfere/javascript";
+import type { InterfereClient } from "@interfere/javascript";
 
 import type { IdentifyParams } from "@interfere/types/sdk/identify";
 
 import { ActivityMonitor } from "../internal/activity/activity.js";
-import { fetchIngest } from "../internal/ingest-backoff/ingest-backoff.js";
 import type {
   SessionPauseReason,
   SessionResumeReason,
+  SessionRotatePhase,
 } from "../internal/activity/activity.js";
 import { createLogger } from "../util/log.js";
 import { DeviceManager } from "./device.js";
+import { createIngestClient } from "./ingest-client.js";
 import type { SessionManager } from "./session.js";
 import { SessionSlot } from "./session-slot.js";
 import { SessionRetry, syncKey } from "./session-retry.js";
@@ -46,25 +48,7 @@ export class SessionTracker {
   private replayAdmittedSessionId: string | null = null;
 
   constructor(opts: SessionTrackerOptions) {
-    this.client = new InterfereClient({
-      ...opts.target,
-      maxRetries: 0,
-      timeoutInSeconds: 10,
-      fetch: Object.assign(
-        async (
-          input: Parameters<typeof fetch>[0],
-          init?: Parameters<typeof fetch>[1],
-        ) =>
-          fetchIngest(input, async () =>
-            (opts.fetcher ?? globalThis.fetch)(input, {
-              ...init,
-              credentials: "omit",
-              keepalive: true,
-            }),
-          ),
-        opts.fetcher ?? globalThis.fetch,
-      ),
-    });
+    this.client = createIngestClient(opts.target, opts.fetcher);
 
     this.device = opts.device ?? new DeviceManager();
   }
@@ -226,6 +210,10 @@ export class SessionTracker {
 
   onSessionResume(handler: (reason: SessionResumeReason) => void) {
     return this.activity.onResume(handler);
+  }
+
+  onSessionRotate(handler: (phase: SessionRotatePhase) => void) {
+    return this.activity.onRotate(handler);
   }
 
   sessionId() {

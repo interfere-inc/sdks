@@ -7,6 +7,7 @@ import type { Tracer } from "@opentelemetry/api";
 import type {
   SessionPauseReason,
   SessionResumeReason,
+  SessionRotatePhase,
 } from "../../internal/activity/activity.js";
 import type { PrivacyPolicy } from "../../internal/dom/privacy.js";
 import type { RecordExceptionOpts } from "../../internal/kernel.js";
@@ -42,6 +43,7 @@ export interface PluginContext {
   onSessionResume: (
     handler: (reason: SessionResumeReason) => void,
   ) => () => void;
+  onSessionRotate: (handler: (phase: SessionRotatePhase) => void) => () => void;
   recordException: (
     value: Error | NonErrorException,
     opts: RecordExceptionOpts,

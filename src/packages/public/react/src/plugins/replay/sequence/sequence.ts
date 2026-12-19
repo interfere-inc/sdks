@@ -15,34 +15,60 @@ function sessionStore() {
   }
 }
 
-export interface SegmentSequence {
-  take: () => number;
+interface SequenceState {
+  sessionId: string | null;
+  next: number;
 }
 
-export function createSegmentSequence(windowId: string) {
-  const key = `${KEY_PREFIX}${windowId}`;
-  const store = sessionStore();
-  const stored = store?.getItem(key);
+function parseState(raw: string | null | undefined) {
+  if (!raw) {
+    return null;
+  }
 
-  let next = stored ? Number(stored) : 0;
+  const separator = raw.lastIndexOf(":");
+  const next = Number(separator === -1 ? raw : raw.slice(separator + 1));
 
-  if (!Number.isInteger(next) || next < 0) {
-    next = 0;
+  if (!Number.isSafeInteger(next) || next < 0) {
+    return null;
   }
 
   return {
-    take() {
-      const persisted = Number(store?.getItem(key));
+    sessionId: separator === -1 ? null : raw.slice(0, separator),
+    next,
+  } satisfies SequenceState;
+}
 
-      if (Number.isSafeInteger(persisted) && persisted > next) {
-        next = persisted;
+function counts(state: SequenceState, sessionId: string) {
+  return state.sessionId === null || state.sessionId === sessionId;
+}
+
+export interface SegmentSequence {
+  take: (sessionId: string) => number;
+}
+
+/** Segment ids per window, restarting from zero for each new session id. */
+export function createSegmentSequence(windowId: string) {
+  const key = `${KEY_PREFIX}${windowId}`;
+  const store = sessionStore();
+
+  let current: SequenceState = parseState(store?.getItem(key)) ?? {
+    sessionId: null,
+    next: 0,
+  };
+
+  return {
+    take(sessionId) {
+      const persisted = parseState(store?.getItem(key));
+
+      let seq = counts(current, sessionId) ? current.next : 0;
+
+      if (persisted && counts(persisted, sessionId) && persisted.next > seq) {
+        seq = persisted.next;
       }
 
-      const seq = next;
+      current = { sessionId, next: seq + 1 };
 
-      next += 1;
-
-      store?.setItem(key, String(next));
+      store?.setItem(key, `${sessionId}:${current.next}`);
 
       return seq;
     },
