@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2074 types for API operations
+//! - **Request/Response Types**: 2078 types for API operations
 //! - **Model Types**: 689 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2141,6 +2141,10 @@ pub mod query_support_threads_by_id_response_status;
 pub mod query_support_threads_by_id_response;
 pub mod query_support_threads_for_org_response_item_channel;
 pub mod query_support_threads_for_org_response_item_status;
+pub mod query_support_threads_for_org_response_item_messages_item_author;
+pub mod query_support_threads_for_org_response_item_messages_item_author_user_source;
+pub mod query_support_threads_for_org_response_item_messages_item_author_user;
+pub mod query_support_threads_for_org_response_item_messages_item;
 pub mod query_support_threads_for_org_response_item;
 pub mod query_support_threads_for_org_response;
 pub mod query_users_me_response_source;
@@ -4905,6 +4909,10 @@ pub use query_support_threads_by_id_response_status::QuerySupportThreadsByIdResp
 pub use query_support_threads_by_id_response::QuerySupportThreadsByIdResponse;
 pub use query_support_threads_for_org_response_item_channel::QuerySupportThreadsForOrgResponseItemChannel;
 pub use query_support_threads_for_org_response_item_status::QuerySupportThreadsForOrgResponseItemStatus;
+pub use query_support_threads_for_org_response_item_messages_item_author::QuerySupportThreadsForOrgResponseItemMessagesItemAuthor;
+pub use query_support_threads_for_org_response_item_messages_item_author_user_source::QuerySupportThreadsForOrgResponseItemMessagesItemAuthorUserSource;
+pub use query_support_threads_for_org_response_item_messages_item_author_user::QuerySupportThreadsForOrgResponseItemMessagesItemAuthorUser;
+pub use query_support_threads_for_org_response_item_messages_item::QuerySupportThreadsForOrgResponseItemMessagesItem;
 pub use query_support_threads_for_org_response_item::QuerySupportThreadsForOrgResponseItem;
 pub use query_support_threads_for_org_response::QuerySupportThreadsForOrgResponse;
 pub use query_users_me_response_source::QueryUsersMeResponseSource;

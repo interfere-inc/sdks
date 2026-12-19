@@ -38,6 +38,8 @@ pub struct QuerySupportThreadsForOrgResponseItem {
     pub status: QuerySupportThreadsForOrgResponseItemStatus,
     #[serde(default)]
     pub title: String,
+    #[serde(default)]
+    pub messages: Vec<QuerySupportThreadsForOrgResponseItemMessagesItem>,
 }
 
 impl QuerySupportThreadsForOrgResponseItem {
@@ -60,6 +62,7 @@ pub struct QuerySupportThreadsForOrgResponseItemBuilder {
     preview_text: Option<String>,
     status: Option<QuerySupportThreadsForOrgResponseItemStatus>,
     title: Option<String>,
+    messages: Option<Vec<QuerySupportThreadsForOrgResponseItemMessagesItem>>,
 }
 
 impl QuerySupportThreadsForOrgResponseItemBuilder {
@@ -118,6 +121,11 @@ impl QuerySupportThreadsForOrgResponseItemBuilder {
         self
     }
 
+    pub fn messages(mut self, value: Vec<QuerySupportThreadsForOrgResponseItemMessagesItem>) -> Self {
+        self.messages = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`QuerySupportThreadsForOrgResponseItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`created_at`](QuerySupportThreadsForOrgResponseItemBuilder::created_at)
@@ -126,6 +134,7 @@ impl QuerySupportThreadsForOrgResponseItemBuilder {
     /// - [`organization_id`](QuerySupportThreadsForOrgResponseItemBuilder::organization_id)
     /// - [`status`](QuerySupportThreadsForOrgResponseItemBuilder::status)
     /// - [`title`](QuerySupportThreadsForOrgResponseItemBuilder::title)
+    /// - [`messages`](QuerySupportThreadsForOrgResponseItemBuilder::messages)
     pub fn build(self) -> Result<QuerySupportThreadsForOrgResponseItem, BuildError> {
         Ok(QuerySupportThreadsForOrgResponseItem {
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
@@ -139,6 +148,7 @@ impl QuerySupportThreadsForOrgResponseItemBuilder {
             preview_text: self.preview_text,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             title: self.title.ok_or_else(|| BuildError::missing_field("title"))?,
+            messages: self.messages.ok_or_else(|| BuildError::missing_field("messages"))?,
         })
     }
 }

@@ -4306,7 +4306,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"channel\": \"API\",\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"lastMessageAt\": 1.1,\n    \"organizationId\": \"organizationId\",\n    \"previewText\": \"previewText\",\n    \"status\": \"TODO\",\n    \"title\": \"title\"\n  }\n]"
+        "body": "[\n  {\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"channel\": \"API\",\n    \"createdByUserId\": \"createdByUserId\",\n    \"id\": \"id\",\n    \"lastMessageAt\": 1.1,\n    \"organizationId\": \"organizationId\",\n    \"previewText\": \"previewText\",\n    \"status\": \"TODO\",\n    \"title\": \"title\",\n    \"messages\": [\n      {\n        \"createdAt\": 1.1,\n        \"deletedAt\": null,\n        \"updatedAt\": 1.1,\n        \"author\": \"customer\",\n        \"authorImageUrl\": null,\n        \"authorName\": null,\n        \"authorUserId\": null,\n        \"id\": \"id\",\n        \"organizationId\": \"organizationId\",\n        \"sentAt\": 1.1,\n        \"text\": \"text\",\n        \"threadId\": \"threadId\"\n      }\n    ]\n  }\n]"
       }
     },
     {

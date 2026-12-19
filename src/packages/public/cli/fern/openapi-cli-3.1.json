@@ -9172,11 +9172,12 @@
                       "round": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 9007199254740991
+                        "maximum": 3
                       },
                       "ownHeads": {
                         "type": "array",
                         "minItems": 1,
+                        "maxItems": 4,
                         "items": {
                           "type": "string",
                           "pattern": "^[0-9a-f]{40}$"
@@ -9188,17 +9189,35 @@
                         "maximum": 9007199254740991,
                         "description": "Milliseconds since the Unix epoch in UTC."
                       },
+                      "headStartedAt": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "Milliseconds since the Unix epoch in UTC."
+                      },
                       "failing": {
                         "type": "array",
                         "items": {
                           "type": "string"
                         }
                       },
+                      "lastDigest": {
+                        "type": "string",
+                        "pattern": "^sha256:[a-f0-9]{64}$"
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
                       "reason": {
                         "enum": [
                           "human_push",
+                          "round_cap",
                           "time_budget",
+                          "no_progress",
+                          "not_fixable",
                           "no_ci",
+                          "failing_on_base",
                           "refused"
                         ],
                         "type": "string"
@@ -31962,11 +31981,12 @@
                               "round": {
                                 "type": "integer",
                                 "minimum": 0,
-                                "maximum": 9007199254740991
+                                "maximum": 3
                               },
                               "ownHeads": {
                                 "type": "array",
                                 "minItems": 1,
+                                "maxItems": 4,
                                 "items": {
                                   "type": "string",
                                   "pattern": "^[0-9a-f]{40}$"
@@ -31978,17 +31998,35 @@
                                 "maximum": 9007199254740991,
                                 "description": "Milliseconds since the Unix epoch in UTC."
                               },
+                              "headStartedAt": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
+                              },
                               "failing": {
                                 "type": "array",
                                 "items": {
                                   "type": "string"
                                 }
                               },
+                              "lastDigest": {
+                                "type": "string",
+                                "pattern": "^sha256:[a-f0-9]{64}$"
+                              },
+                              "explanation": {
+                                "type": "string",
+                                "maxLength": 500
+                              },
                               "reason": {
                                 "enum": [
                                   "human_push",
+                                  "round_cap",
                                   "time_budget",
+                                  "no_progress",
+                                  "not_fixable",
                                   "no_ci",
+                                  "failing_on_base",
                                   "refused"
                                 ],
                                 "type": "string"
@@ -37570,11 +37608,12 @@
                                 "round": {
                                   "type": "integer",
                                   "minimum": 0,
-                                  "maximum": 9007199254740991
+                                  "maximum": 3
                                 },
                                 "ownHeads": {
                                   "type": "array",
                                   "minItems": 1,
+                                  "maxItems": 4,
                                   "items": {
                                     "type": "string",
                                     "pattern": "^[0-9a-f]{40}$"
@@ -37586,17 +37625,35 @@
                                   "maximum": 9007199254740991,
                                   "description": "Milliseconds since the Unix epoch in UTC."
                                 },
+                                "headStartedAt": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "description": "Milliseconds since the Unix epoch in UTC."
+                                },
                                 "failing": {
                                   "type": "array",
                                   "items": {
                                     "type": "string"
                                   }
                                 },
+                                "lastDigest": {
+                                  "type": "string",
+                                  "pattern": "^sha256:[a-f0-9]{64}$"
+                                },
+                                "explanation": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
                                 "reason": {
                                   "enum": [
                                     "human_push",
+                                    "round_cap",
                                     "time_budget",
+                                    "no_progress",
+                                    "not_fixable",
                                     "no_ci",
+                                    "failing_on_base",
                                     "refused"
                                   ],
                                   "type": "string"
@@ -50989,6 +51046,367 @@
             },
             "title": {
               "type": "string"
+            },
+            "messages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "deletedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "updatedAt": {
+                    "type": "number"
+                  },
+                  "author": {
+                    "enum": [
+                      "customer",
+                      "agent",
+                      "system"
+                    ],
+                    "type": "string"
+                  },
+                  "authorImageUrl": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "authorName": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "authorUserId": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "organizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sentAt": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "threadId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "authorUser": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "createdAt": {
+                            "type": "number"
+                          },
+                          "deletedAt": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "updatedAt": {
+                            "type": "number"
+                          },
+                          "clerkUserId": {
+                            "type": "string"
+                          },
+                          "deactivatedAt": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "department": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "desktopAppSeenAt": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "displayName": {
+                            "type": "string"
+                          },
+                          "emailPrimary": {
+                            "type": "string"
+                          },
+                          "firstName": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "githubLogin": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "heardAboutAnsweredAt": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "imageUrl": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "initials": {
+                            "type": "string"
+                          },
+                          "lastName": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "locale": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "openLinksInDesktop": {
+                            "type": "boolean"
+                          },
+                          "source": {
+                            "enum": [
+                              "clerk",
+                              "clerk_scim"
+                            ],
+                            "type": "string"
+                          },
+                          "timezone": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "title": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "createdAt",
+                          "deletedAt",
+                          "updatedAt",
+                          "clerkUserId",
+                          "deactivatedAt",
+                          "department",
+                          "desktopAppSeenAt",
+                          "displayName",
+                          "emailPrimary",
+                          "firstName",
+                          "githubLogin",
+                          "heardAboutAnsweredAt",
+                          "id",
+                          "imageUrl",
+                          "initials",
+                          "lastName",
+                          "locale",
+                          "openLinksInDesktop",
+                          "source",
+                          "timezone",
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "createdAt",
+                  "deletedAt",
+                  "updatedAt",
+                  "author",
+                  "authorImageUrl",
+                  "authorName",
+                  "authorUserId",
+                  "id",
+                  "organizationId",
+                  "sentAt",
+                  "text",
+                  "threadId"
+                ],
+                "additionalProperties": false
+              }
             }
           },
           "required": [
@@ -51002,7 +51420,8 @@
             "organizationId",
             "previewText",
             "status",
-            "title"
+            "title",
+            "messages"
           ],
           "additionalProperties": false
         }
@@ -54859,11 +55278,12 @@
                             "round": {
                               "type": "integer",
                               "minimum": 0,
-                              "maximum": 9007199254740991
+                              "maximum": 3
                             },
                             "ownHeads": {
                               "type": "array",
                               "minItems": 1,
+                              "maxItems": 4,
                               "items": {
                                 "type": "string",
                                 "pattern": "^[0-9a-f]{40}$"
@@ -54875,17 +55295,35 @@
                               "maximum": 9007199254740991,
                               "description": "Milliseconds since the Unix epoch in UTC."
                             },
+                            "headStartedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            },
                             "failing": {
                               "type": "array",
                               "items": {
                                 "type": "string"
                               }
                             },
+                            "lastDigest": {
+                              "type": "string",
+                              "pattern": "^sha256:[a-f0-9]{64}$"
+                            },
+                            "explanation": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
                             "reason": {
                               "enum": [
                                 "human_push",
+                                "round_cap",
                                 "time_budget",
+                                "no_progress",
+                                "not_fixable",
                                 "no_ci",
+                                "failing_on_base",
                                 "refused"
                               ],
                               "type": "string"
@@ -55029,11 +55467,12 @@
                             "round": {
                               "type": "integer",
                               "minimum": 0,
-                              "maximum": 9007199254740991
+                              "maximum": 3
                             },
                             "ownHeads": {
                               "type": "array",
                               "minItems": 1,
+                              "maxItems": 4,
                               "items": {
                                 "type": "string",
                                 "pattern": "^[0-9a-f]{40}$"
@@ -55045,17 +55484,35 @@
                               "maximum": 9007199254740991,
                               "description": "Milliseconds since the Unix epoch in UTC."
                             },
+                            "headStartedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            },
                             "failing": {
                               "type": "array",
                               "items": {
                                 "type": "string"
                               }
                             },
+                            "lastDigest": {
+                              "type": "string",
+                              "pattern": "^sha256:[a-f0-9]{64}$"
+                            },
+                            "explanation": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
                             "reason": {
                               "enum": [
                                 "human_push",
+                                "round_cap",
                                 "time_budget",
+                                "no_progress",
+                                "not_fixable",
                                 "no_ci",
+                                "failing_on_base",
                                 "refused"
                               ],
                               "type": "string"
@@ -55161,11 +55618,12 @@
                             "round": {
                               "type": "integer",
                               "minimum": 0,
-                              "maximum": 9007199254740991
+                              "maximum": 3
                             },
                             "ownHeads": {
                               "type": "array",
                               "minItems": 1,
+                              "maxItems": 4,
                               "items": {
                                 "type": "string",
                                 "pattern": "^[0-9a-f]{40}$"
@@ -55177,17 +55635,35 @@
                               "maximum": 9007199254740991,
                               "description": "Milliseconds since the Unix epoch in UTC."
                             },
+                            "headStartedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            },
                             "failing": {
                               "type": "array",
                               "items": {
                                 "type": "string"
                               }
                             },
+                            "lastDigest": {
+                              "type": "string",
+                              "pattern": "^sha256:[a-f0-9]{64}$"
+                            },
+                            "explanation": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
                             "reason": {
                               "enum": [
                                 "human_push",
+                                "round_cap",
                                 "time_budget",
+                                "no_progress",
+                                "not_fixable",
                                 "no_ci",
+                                "failing_on_base",
                                 "refused"
                               ],
                               "type": "string"

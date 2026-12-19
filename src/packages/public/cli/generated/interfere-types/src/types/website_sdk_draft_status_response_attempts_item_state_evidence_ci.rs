@@ -14,8 +14,17 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCi {
     #[serde(rename = "startedAt")]
     #[serde(default)]
     pub started_at: i64,
+    /// Milliseconds since the Unix epoch in UTC.
+    #[serde(rename = "headStartedAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_started_at: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub failing: Option<Vec<String>>,
+    #[serde(rename = "lastDigest")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_digest: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub explanation: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCiReason>,
 }
@@ -33,7 +42,10 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCiBuilder {
     round: Option<i64>,
     own_heads: Option<Vec<String>>,
     started_at: Option<i64>,
+    head_started_at: Option<i64>,
     failing: Option<Vec<String>>,
+    last_digest: Option<String>,
+    explanation: Option<String>,
     reason: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCiReason>,
 }
 
@@ -58,8 +70,23 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCiBuilder {
         self
     }
 
+    pub fn head_started_at(mut self, value: i64) -> Self {
+        self.head_started_at = Some(value);
+        self
+    }
+
     pub fn failing(mut self, value: Vec<String>) -> Self {
         self.failing = Some(value);
+        self
+    }
+
+    pub fn last_digest(mut self, value: impl Into<String>) -> Self {
+        self.last_digest = Some(value.into());
+        self
+    }
+
+    pub fn explanation(mut self, value: impl Into<String>) -> Self {
+        self.explanation = Some(value.into());
         self
     }
 
@@ -80,7 +107,10 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceCiBuilder {
             round: self.round.ok_or_else(|| BuildError::missing_field("round"))?,
             own_heads: self.own_heads.ok_or_else(|| BuildError::missing_field("own_heads"))?,
             started_at: self.started_at.ok_or_else(|| BuildError::missing_field("started_at"))?,
+            head_started_at: self.head_started_at,
             failing: self.failing,
+            last_digest: self.last_digest,
+            explanation: self.explanation,
             reason: self.reason,
         })
     }
