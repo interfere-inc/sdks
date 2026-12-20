@@ -1,5 +1,12 @@
 # @interfere/server-core
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [d89ffe8]
+  - @interfere/types@11.8.1
+
 ## 0.6.0
 
 ### Minor Changes

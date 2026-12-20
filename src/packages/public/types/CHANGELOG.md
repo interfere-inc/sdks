@@ -1,5 +1,11 @@
 # @interfere/types
 
+## 11.8.1
+
+### Patch Changes
+
+- d89ffe8: The scrubber's secret scan splits text into lines once per scan instead of once per line-based rule, so scrubbing large payloads uses less CPU and memory.
+
 ## 11.8.0
 
 ### Minor Changes

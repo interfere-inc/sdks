@@ -1,5 +1,12 @@
 # @interfere/react
 
+## 13.11.1
+
+### Patch Changes
+
+- Updated dependencies [d89ffe8]
+  - @interfere/types@11.8.1
+
 ## 13.11.0
 
 ### Patch Changes

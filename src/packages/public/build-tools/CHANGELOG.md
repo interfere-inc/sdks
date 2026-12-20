@@ -1,5 +1,12 @@
 # @interfere/build
 
+## 0.10.2
+
+### Patch Changes
+
+- Updated dependencies [d89ffe8]
+  - @interfere/types@11.8.1
+
 ## 0.10.1
 
 ### Patch Changes

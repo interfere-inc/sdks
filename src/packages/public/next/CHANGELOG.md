@@ -1,5 +1,15 @@
 # @interfere/next
 
+## 13.11.1
+
+### Patch Changes
+
+- Updated dependencies [d89ffe8]
+  - @interfere/types@11.8.1
+  - @interfere/build@0.10.2
+  - @interfere/react@13.11.1
+  - @interfere/server-core@0.6.1
+
 ## 13.11.0
 
 ### Minor Changes
