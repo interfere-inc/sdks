@@ -2153,7 +2153,9 @@ impl IntegrationsClient {
     ///         .integrations
     ///         .uninstall_integration(
     ///             &"workspaceSlug".to_string(),
-    ///             &UninstallIntegrationRequestConnectionID::Github,
+    ///             &UninstallIntegrationRequestConnectionID::UninstallIntegrationRequestConnectionIDZero(
+    ///                 UninstallIntegrationRequestConnectionIDZero::Github,
+    ///             ),
     ///             &UninstallIntegrationRequest {
     ///                 ..Default::default()
     ///             },

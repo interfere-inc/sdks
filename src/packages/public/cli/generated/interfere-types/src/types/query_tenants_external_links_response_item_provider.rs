@@ -18,6 +18,9 @@ pub enum QueryTenantsExternalLinksResponseItemProvider {
     Attio,
     Hubspot,
     Pylon,
+    Cursor,
+    Claude,
+    Codex,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -39,6 +42,9 @@ impl Serialize for QueryTenantsExternalLinksResponseItemProvider {
             Self::Attio => serializer.serialize_str("attio"),
             Self::Hubspot => serializer.serialize_str("hubspot"),
             Self::Pylon => serializer.serialize_str("pylon"),
+            Self::Cursor => serializer.serialize_str("cursor"),
+            Self::Claude => serializer.serialize_str("claude"),
+            Self::Codex => serializer.serialize_str("codex"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -61,6 +67,9 @@ impl<'de> Deserialize<'de> for QueryTenantsExternalLinksResponseItemProvider {
             "attio" => Ok(Self::Attio),
             "hubspot" => Ok(Self::Hubspot),
             "pylon" => Ok(Self::Pylon),
+            "cursor" => Ok(Self::Cursor),
+            "claude" => Ok(Self::Claude),
+            "codex" => Ok(Self::Codex),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -82,6 +91,9 @@ impl fmt::Display for QueryTenantsExternalLinksResponseItemProvider {
             Self::Attio => write!(f, "attio"),
             Self::Hubspot => write!(f, "hubspot"),
             Self::Pylon => write!(f, "pylon"),
+            Self::Cursor => write!(f, "cursor"),
+            Self::Claude => write!(f, "claude"),
+            Self::Codex => write!(f, "codex"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

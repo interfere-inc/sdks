@@ -4693,7 +4693,10 @@
               "linear",
               "attio",
               "hubspot",
-              "pylon"
+              "pylon",
+              "cursor",
+              "claude",
+              "codex"
             ],
             "type": "string"
           },
@@ -6538,6 +6541,78 @@
                   "region",
                   "installationUrl"
                 ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "const": "cursor"
+                  },
+                  "installationUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "provider",
+                  "installationUrl"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "const": "claude"
+                  },
+                  "installationUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "provider",
+                  "installationUrl"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "const": "codex"
+                  },
+                  "installationUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "provider",
+                  "installationUrl"
+                ],
+                "additionalProperties": false
               },
               {
                 "type": "object",
@@ -15570,7 +15645,10 @@
                 "linear",
                 "attio",
                 "hubspot",
-                "pylon"
+                "pylon",
+                "cursor",
+                "claude",
+                "codex"
               ],
               "type": "string"
             },
@@ -18740,7 +18818,10 @@
                 "linear",
                 "attio",
                 "hubspot",
-                "pylon"
+                "pylon",
+                "cursor",
+                "claude",
+                "codex"
               ],
               "type": "string"
             },
@@ -20585,6 +20666,78 @@
                     "region",
                     "installationUrl"
                   ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "cursor"
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "installationUrl"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "claude"
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "installationUrl"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "codex"
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "installationUrl"
+                  ],
+                  "additionalProperties": false
                 },
                 {
                   "type": "object",
@@ -21145,7 +21298,10 @@
                 "linear",
                 "attio",
                 "hubspot",
-                "pylon"
+                "pylon",
+                "cursor",
+                "claude",
+                "codex"
               ],
               "type": "string"
             },
@@ -22990,6 +23146,78 @@
                     "region",
                     "installationUrl"
                   ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "cursor"
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "installationUrl"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "claude"
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "installationUrl"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "const": "codex"
+                    },
+                    "installationUrl": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "installationUrl"
+                  ],
+                  "additionalProperties": false
                 },
                 {
                   "type": "object",
@@ -82311,21 +82539,28 @@
             "in": "path",
             "required": true,
             "schema": {
-              "enum": [
-                "github",
-                "ghe_cloud",
-                "ghe_server",
-                "vercel",
-                "cloudflare",
-                "slack",
-                "linear",
-                "attio",
-                "hubspot",
-                "pylon",
-                "cli",
-                "mcp"
-              ],
-              "type": "string"
+              "anyOf": [
+                {
+                  "enum": [
+                    "github",
+                    "ghe_cloud",
+                    "ghe_server",
+                    "vercel",
+                    "cloudflare",
+                    "slack",
+                    "linear",
+                    "attio",
+                    "hubspot",
+                    "pylon",
+                    "cli",
+                    "mcp"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "const": "cursor"
+                }
+              ]
             }
           }
         ],

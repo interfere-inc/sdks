@@ -778,7 +778,7 @@ Disconnects the specified integration from the workspace.
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
-| `--connection-id` | `github | ghe_cloud | ghe_server | vercel | cloudflare | slack | linear | attio | hubspot | pylon | cli | mcp` | Yes |  |
+| `--connection-id` | `string` | Yes |  |
 | `--json` | `JSON` | No | Request body as JSON (or use individual body-field flags) |
 
 #### `interfere integrations update-attio-tier-field`

@@ -31,6 +31,12 @@ pub enum ConnectionProviderMetadata {
 
         ConnectionProviderMetadataOrganizationName(ConnectionProviderMetadataOrganizationName),
 
+        ConnectionProviderMetadataThirteen(ConnectionProviderMetadataThirteen),
+
+        ConnectionProviderMetadataFourteen(ConnectionProviderMetadataFourteen),
+
+        ConnectionProviderMetadataFifteen(ConnectionProviderMetadataFifteen),
+
         ConnectionProviderMetadataAppUserId(ConnectionProviderMetadataAppUserId),
 }
 
@@ -85,6 +91,18 @@ impl ConnectionProviderMetadata {
 
     pub fn is_connection_provider_metadata_organization_name(&self) -> bool {
         matches!(self, Self::ConnectionProviderMetadataOrganizationName(_))
+    }
+
+    pub fn is_connection_provider_metadata_thirteen(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataThirteen(_))
+    }
+
+    pub fn is_connection_provider_metadata_fourteen(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataFourteen(_))
+    }
+
+    pub fn is_connection_provider_metadata_fifteen(&self) -> bool {
+        matches!(self, Self::ConnectionProviderMetadataFifteen(_))
     }
 
     pub fn is_connection_provider_metadata_app_user_id(&self) -> bool {
@@ -274,6 +292,48 @@ impl ConnectionProviderMetadata {
                 }
     }
 
+    pub fn as_connection_provider_metadata_thirteen(&self) -> Option<&ConnectionProviderMetadataThirteen> {
+        match self {
+                    Self::ConnectionProviderMetadataThirteen(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_thirteen(self) -> Option<ConnectionProviderMetadataThirteen> {
+        match self {
+                    Self::ConnectionProviderMetadataThirteen(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_connection_provider_metadata_fourteen(&self) -> Option<&ConnectionProviderMetadataFourteen> {
+        match self {
+                    Self::ConnectionProviderMetadataFourteen(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_fourteen(self) -> Option<ConnectionProviderMetadataFourteen> {
+        match self {
+                    Self::ConnectionProviderMetadataFourteen(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn as_connection_provider_metadata_fifteen(&self) -> Option<&ConnectionProviderMetadataFifteen> {
+        match self {
+                    Self::ConnectionProviderMetadataFifteen(value) => Some(value),
+                    _ => None,
+                }
+    }
+
+    pub fn into_connection_provider_metadata_fifteen(self) -> Option<ConnectionProviderMetadataFifteen> {
+        match self {
+                    Self::ConnectionProviderMetadataFifteen(value) => Some(value),
+                    _ => None,
+                }
+    }
+
     pub fn as_connection_provider_metadata_app_user_id(&self) -> Option<&ConnectionProviderMetadataAppUserId> {
         match self {
                     Self::ConnectionProviderMetadataAppUserId(value) => Some(value),
@@ -305,6 +365,9 @@ impl fmt::Display for ConnectionProviderMetadata {
             Self::ConnectionProviderMetadataWorkspaceLogoUrl(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataHubDomain(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataOrganizationName(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataThirteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataFourteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::ConnectionProviderMetadataFifteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::ConnectionProviderMetadataAppUserId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
