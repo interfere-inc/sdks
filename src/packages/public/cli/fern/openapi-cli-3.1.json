@@ -82558,7 +82558,11 @@
                   "type": "string"
                 },
                 {
-                  "const": "cursor"
+                  "enum": [
+                    "cursor",
+                    "claude"
+                  ],
+                  "type": "string"
                 }
               ]
             }
