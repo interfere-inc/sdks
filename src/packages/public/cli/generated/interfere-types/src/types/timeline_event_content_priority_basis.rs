@@ -11,6 +11,8 @@ pub struct TimelineEventContentPriorityBasis {
     #[serde(default)]
     pub affected_users: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub occurrences: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub share: Option<f64>,
@@ -27,6 +29,7 @@ impl TimelineEventContentPriorityBasis {
 pub struct TimelineEventContentPriorityBasisBuilder {
     active_users: Option<i64>,
     affected_users: Option<i64>,
+    occurrences: Option<i64>,
     share: Option<f64>,
 }
 
@@ -38,6 +41,11 @@ impl TimelineEventContentPriorityBasisBuilder {
 
     pub fn affected_users(mut self, value: i64) -> Self {
         self.affected_users = Some(value);
+        self
+    }
+
+    pub fn occurrences(mut self, value: i64) -> Self {
+        self.occurrences = Some(value);
         self
     }
 
@@ -53,6 +61,7 @@ impl TimelineEventContentPriorityBasisBuilder {
         Ok(TimelineEventContentPriorityBasis {
             active_users: self.active_users,
             affected_users: self.affected_users.ok_or_else(|| BuildError::missing_field("affected_users"))?,
+            occurrences: self.occurrences,
             share: self.share,
         })
     }

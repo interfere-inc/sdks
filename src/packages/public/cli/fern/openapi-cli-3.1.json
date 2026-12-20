@@ -10004,6 +10004,12 @@
                         "minimum": 0,
                         "maximum": 9007199254740991
                       },
+                      "occurrences": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "exclusiveMinimum": 0
+                      },
                       "share": {
                         "anyOf": [
                           {
@@ -26697,6 +26703,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -26824,6 +26836,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -27496,6 +27516,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -27623,6 +27649,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -28546,6 +28580,12 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "occurrences": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
+                          },
                           "activeUsers": {
                             "anyOf": [
                               {
@@ -28673,6 +28713,14 @@
                           },
                           "applied": {
                             "type": "boolean"
+                          },
+                          "heldPriority": {
+                            "enum": [
+                              "HIGH",
+                              "MEDIUM",
+                              "LOW"
+                            ],
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -29600,6 +29648,12 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "occurrences": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
+                          },
                           "activeUsers": {
                             "anyOf": [
                               {
@@ -29727,6 +29781,14 @@
                           },
                           "applied": {
                             "type": "boolean"
+                          },
+                          "heldPriority": {
+                            "enum": [
+                              "HIGH",
+                              "MEDIUM",
+                              "LOW"
+                            ],
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -30409,6 +30471,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -30536,6 +30604,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -32576,6 +32652,12 @@
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 9007199254740991
+                              },
+                              "occurrences": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
                               },
                               "share": {
                                 "anyOf": [
@@ -35598,6 +35680,12 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "occurrences": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "exclusiveMinimum": 0
+                          },
                           "activeUsers": {
                             "anyOf": [
                               {
@@ -35725,6 +35813,14 @@
                           },
                           "applied": {
                             "type": "boolean"
+                          },
+                          "heldPriority": {
+                            "enum": [
+                              "HIGH",
+                              "MEDIUM",
+                              "LOW"
+                            ],
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -38266,6 +38362,12 @@
                                   "type": "integer",
                                   "minimum": 0,
                                   "maximum": 9007199254740991
+                                },
+                                "occurrences": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "exclusiveMinimum": 0
                                 },
                                 "share": {
                                   "anyOf": [
@@ -41453,6 +41555,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -41580,6 +41688,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -42503,6 +42619,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -42630,6 +42752,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -43302,6 +43432,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -43429,6 +43565,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -44345,6 +44489,12 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "occurrences": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "exclusiveMinimum": 0
+                        },
                         "activeUsers": {
                           "anyOf": [
                             {
@@ -44472,6 +44622,14 @@
                         },
                         "applied": {
                           "type": "boolean"
+                        },
+                        "heldPriority": {
+                          "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                          ],
+                          "type": "string"
                         }
                       },
                       "required": [
