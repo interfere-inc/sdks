@@ -23737,6 +23737,24 @@
                     "autoCreatePrs": {
                       "type": "boolean"
                     },
+                    "codeGenerationConnectionId": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "clerkOrgId": {
                       "type": "string"
                     },
@@ -23971,6 +23989,7 @@
                     "allowMemberWorkspaceCreation",
                     "autoAssignProblems",
                     "autoCreatePrs",
+                    "codeGenerationConnectionId",
                     "clerkOrgId",
                     "clerkUpdatedAt",
                     "dataResidencyLocation",
@@ -24305,6 +24324,24 @@
                     "autoCreatePrs": {
                       "type": "boolean"
                     },
+                    "codeGenerationConnectionId": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "clerkOrgId": {
                       "type": "string"
                     },
@@ -24539,6 +24576,7 @@
                     "allowMemberWorkspaceCreation",
                     "autoAssignProblems",
                     "autoCreatePrs",
+                    "codeGenerationConnectionId",
                     "clerkOrgId",
                     "clerkUpdatedAt",
                     "dataResidencyLocation",
@@ -25292,6 +25330,24 @@
                     "autoCreatePrs": {
                       "type": "boolean"
                     },
+                    "codeGenerationConnectionId": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "clerkOrgId": {
                       "type": "string"
                     },
@@ -25526,6 +25582,7 @@
                     "allowMemberWorkspaceCreation",
                     "autoAssignProblems",
                     "autoCreatePrs",
+                    "codeGenerationConnectionId",
                     "clerkOrgId",
                     "clerkUpdatedAt",
                     "dataResidencyLocation",
@@ -25933,6 +25990,24 @@
           "autoCreatePrs": {
             "type": "boolean"
           },
+          "codeGenerationConnectionId": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "clerkOrgId": {
             "type": "string"
           },
@@ -26167,6 +26242,7 @@
           "allowMemberWorkspaceCreation",
           "autoAssignProblems",
           "autoCreatePrs",
+          "codeGenerationConnectionId",
           "clerkOrgId",
           "clerkUpdatedAt",
           "dataResidencyLocation",
@@ -52091,6 +52167,18 @@
           "success"
         ]
       },
+      "Mutation_workspaces_updateCodeGenerationProviderResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
       "Mutation_workspaces_updateEnterpriseConnectionResponse": {
         "type": "object",
         "properties": {
@@ -55161,6 +55249,10 @@
                 },
                 "contractVersion": {
                   "const": 1
+                },
+                "codeGenerationConnectionId": {
+                  "type": "string",
+                  "format": "uuid"
                 },
                 "createdAt": {
                   "type": "integer",
@@ -73421,6 +73513,105 @@
           }
         },
         "x-fern-sdk-method-name": "update-basics",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "workspaces"
+        ],
+        "x-fern-retries": {
+          "disabled": true
+        }
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/actions/workspaces.updateCodeGenerationProvider": {
+      "post": {
+        "operationId": "workspaces_updateCodeGenerationProvider",
+        "summary": "workspaces updateCodeGenerationProvider",
+        "description": "Select a connected code generation provider for this workspace. Pass null to use Interfere. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "tags": [
+          "workspaces"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object",
+                    "properties": {
+                      "codeGenerationConnectionId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "codeGenerationConnectionId"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation_workspaces_updateCodeGenerationProviderResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "update-code-generation-provider",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],

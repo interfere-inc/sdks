@@ -13,6 +13,9 @@ pub struct QueryMembershipsMineResponseItemOrganization {
     #[serde(rename = "autoCreatePrs")]
     #[serde(default)]
     pub auto_create_prs: bool,
+    #[serde(rename = "codeGenerationConnectionId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub code_generation_connection_id: Option<String>,
     #[serde(rename = "clerkOrgId")]
     #[serde(default)]
     pub clerk_org_id: String,
@@ -99,6 +102,7 @@ pub struct QueryMembershipsMineResponseItemOrganizationBuilder {
     allow_member_workspace_creation: Option<bool>,
     auto_assign_problems: Option<bool>,
     auto_create_prs: Option<bool>,
+    code_generation_connection_id: Option<String>,
     clerk_org_id: Option<String>,
     clerk_updated_at: Option<f64>,
     data_residency_location: Option<QueryMembershipsMineResponseItemOrganizationDataResidencyLocation>,
@@ -136,6 +140,11 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
 
     pub fn auto_create_prs(mut self, value: bool) -> Self {
         self.auto_create_prs = Some(value);
+        self
+    }
+
+    pub fn code_generation_connection_id(mut self, value: impl Into<String>) -> Self {
+        self.code_generation_connection_id = Some(value.into());
         self
     }
 
@@ -272,6 +281,7 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
             allow_member_workspace_creation: self.allow_member_workspace_creation.ok_or_else(|| BuildError::missing_field("allow_member_workspace_creation"))?,
             auto_assign_problems: self.auto_assign_problems.ok_or_else(|| BuildError::missing_field("auto_assign_problems"))?,
             auto_create_prs: self.auto_create_prs.ok_or_else(|| BuildError::missing_field("auto_create_prs"))?,
+            code_generation_connection_id: self.code_generation_connection_id,
             clerk_org_id: self.clerk_org_id.ok_or_else(|| BuildError::missing_field("clerk_org_id"))?,
             clerk_updated_at: self.clerk_updated_at,
             data_residency_location: self.data_residency_location.ok_or_else(|| BuildError::missing_field("data_residency_location"))?,

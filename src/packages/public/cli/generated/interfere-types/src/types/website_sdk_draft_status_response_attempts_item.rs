@@ -9,6 +9,9 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItem {
     #[serde(rename = "contractVersion")]
     #[serde(default)]
     pub contract_version: String,
+    #[serde(rename = "codeGenerationConnectionId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub code_generation_connection_id: Option<String>,
     /// Milliseconds since the Unix epoch in UTC.
     #[serde(rename = "createdAt")]
     #[serde(default)]
@@ -49,6 +52,7 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemBuilder {
     base: Option<WebsiteSdkDraftStatusResponseAttemptsItemBase>,
     consent: Option<WebsiteSdkDraftStatusResponseAttemptsItemConsent>,
     contract_version: Option<String>,
+    code_generation_connection_id: Option<String>,
     created_at: Option<i64>,
     id: Option<String>,
     idempotency_key: Option<String>,
@@ -74,6 +78,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemBuilder {
 
     pub fn contract_version(mut self, value: impl Into<String>) -> Self {
         self.contract_version = Some(value.into());
+        self
+    }
+
+    pub fn code_generation_connection_id(mut self, value: impl Into<String>) -> Self {
+        self.code_generation_connection_id = Some(value.into());
         self
     }
 
@@ -147,6 +156,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemBuilder {
             base: self.base.ok_or_else(|| BuildError::missing_field("base"))?,
             consent: self.consent.ok_or_else(|| BuildError::missing_field("consent"))?,
             contract_version: self.contract_version.ok_or_else(|| BuildError::missing_field("contract_version"))?,
+            code_generation_connection_id: self.code_generation_connection_id,
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             idempotency_key: self.idempotency_key.ok_or_else(|| BuildError::missing_field("idempotency_key"))?,

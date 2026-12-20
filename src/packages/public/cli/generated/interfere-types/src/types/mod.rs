@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2086 types for API operations
+//! - **Request/Response Types**: 2089 types for API operations
 //! - **Model Types**: 689 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -28,6 +28,7 @@ pub mod workspaces_set_spend_cap_workspaces_request_args;
 pub mod workspaces_update_auto_assign_problems_workspaces_request_args;
 pub mod workspaces_update_auto_create_prs_workspaces_request_args;
 pub mod workspaces_update_basics_workspaces_request_args;
+pub mod workspaces_update_code_generation_provider_workspaces_request_args;
 pub mod workspaces_update_enterprise_connection_workspaces_request_args;
 pub mod workspaces_save_network_rules_request_rules_item;
 pub mod workspaces_validate_key_request_expected;
@@ -2183,6 +2184,7 @@ pub mod mutation_workspaces_set_spend_cap_response;
 pub mod mutation_workspaces_update_auto_assign_problems_response;
 pub mod mutation_workspaces_update_auto_create_prs_response;
 pub mod mutation_workspaces_update_basics_response;
+pub mod mutation_workspaces_update_code_generation_provider_response;
 pub mod mutation_workspaces_update_enterprise_connection_response;
 pub mod mutation_problems_dismiss_response;
 pub mod mutation_problems_restore_response;
@@ -2604,6 +2606,7 @@ pub mod set_spend_cap_workspaces_request;
 pub mod update_auto_assign_problems_workspaces_request;
 pub mod update_auto_create_prs_workspaces_request;
 pub mod update_basics_workspaces_request;
+pub mod update_code_generation_provider_workspaces_request;
 pub mod update_enterprise_connection_workspaces_request;
 pub mod roll_workspace_identity_secret_request;
 pub mod save_network_rules_request;
@@ -2804,6 +2807,7 @@ pub use workspaces_set_spend_cap_workspaces_request_args::SetSpendCapWorkspacesR
 pub use workspaces_update_auto_assign_problems_workspaces_request_args::UpdateAutoAssignProblemsWorkspacesRequestArgs;
 pub use workspaces_update_auto_create_prs_workspaces_request_args::UpdateAutoCreatePrsWorkspacesRequestArgs;
 pub use workspaces_update_basics_workspaces_request_args::UpdateBasicsWorkspacesRequestArgs;
+pub use workspaces_update_code_generation_provider_workspaces_request_args::UpdateCodeGenerationProviderWorkspacesRequestArgs;
 pub use workspaces_update_enterprise_connection_workspaces_request_args::UpdateEnterpriseConnectionWorkspacesRequestArgs;
 pub use workspaces_save_network_rules_request_rules_item::SaveNetworkRulesRequestRulesItem;
 pub use workspaces_validate_key_request_expected::ValidateKeyRequestExpected;
@@ -4959,6 +4963,7 @@ pub use mutation_workspaces_set_spend_cap_response::MutationWorkspacesSetSpendCa
 pub use mutation_workspaces_update_auto_assign_problems_response::MutationWorkspacesUpdateAutoAssignProblemsResponse;
 pub use mutation_workspaces_update_auto_create_prs_response::MutationWorkspacesUpdateAutoCreatePrsResponse;
 pub use mutation_workspaces_update_basics_response::MutationWorkspacesUpdateBasicsResponse;
+pub use mutation_workspaces_update_code_generation_provider_response::MutationWorkspacesUpdateCodeGenerationProviderResponse;
 pub use mutation_workspaces_update_enterprise_connection_response::MutationWorkspacesUpdateEnterpriseConnectionResponse;
 pub use mutation_problems_dismiss_response::MutationProblemsDismissResponse;
 pub use mutation_problems_restore_response::MutationProblemsRestoreResponse;
@@ -5380,6 +5385,7 @@ pub use set_spend_cap_workspaces_request::SetSpendCapWorkspacesRequest;
 pub use update_auto_assign_problems_workspaces_request::UpdateAutoAssignProblemsWorkspacesRequest;
 pub use update_auto_create_prs_workspaces_request::UpdateAutoCreatePrsWorkspacesRequest;
 pub use update_basics_workspaces_request::UpdateBasicsWorkspacesRequest;
+pub use update_code_generation_provider_workspaces_request::UpdateCodeGenerationProviderWorkspacesRequest;
 pub use update_enterprise_connection_workspaces_request::UpdateEnterpriseConnectionWorkspacesRequest;
 pub use roll_workspace_identity_secret_request::RollWorkspaceIdentitySecretRequest;
 pub use save_network_rules_request::SaveNetworkRulesRequest;
