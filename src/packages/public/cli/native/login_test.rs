@@ -88,7 +88,7 @@ fn flow(server: &MockServer) -> InterfereLoginFlow {
         .scopes(["interfere:access", "offline_access"])
         .device_authorization_params([("resource", resource)])
         .token_params([("resource", resource)]);
-    InterfereLoginFlow::new("preview", browser, device)
+    InterfereLoginFlow::new(browser, device)
 }
 
 fn ctx() -> LoginContext {
@@ -201,30 +201,4 @@ async fn device_poll_stops_when_the_code_expires() {
         .get("interfere-test", &keyring_account("oauth-preview"))
         .unwrap()
         .is_none());
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn explains_when_clerk_has_not_enabled_the_grant() {
-    let _guard = flow_lock().lock().await;
-    let server = MockServer::start().await;
-    set_active_store(Arc::new(MockKeyringStore::new()));
-    Mock::given(method("POST"))
-        .and(path("/oauth/device_authorization"))
-        .respond_with(ResponseTemplate::new(400).set_body_json(json!({
-            "error": "invalid_grant",
-            "error_description": "The requested OAuth 2.0 Client does not have the 'urn:ietf:params:oauth:grant-type:device_code' grant."
-        })))
-        .expect(1)
-        .mount(&server)
-        .await;
-
-    let error = flow(&server)
-        .run_with(&ctx(), LoginMethod::Device)
-        .expect_err("a disabled grant must fail");
-    assert!(
-        matches!(&error, CliError::Auth(message)
-            if message.starts_with("Device sign-in is not enabled for the preview Interfere OAuth application")
-                && message.contains("interfere auth login")),
-        "{error}"
-    );
 }

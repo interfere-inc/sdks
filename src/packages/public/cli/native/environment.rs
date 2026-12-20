@@ -11,8 +11,6 @@ const SCOPES: [&str; 3] = ["interfere:access", "user:org:read", "offline_access"
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Environment {
-    #[serde(skip)]
-    name: String,
     client_id: String,
     issuer: String,
     resource: String,
@@ -25,19 +23,13 @@ impl Environment {
         let mut environments: HashMap<String, Self> =
             serde_json::from_str(include_str!("../fern/oauth.json"))
                 .map_err(|error| error.to_string())?;
-        let mut environment = environments.remove(name).ok_or_else(|| {
+        environments.remove(name).ok_or_else(|| {
             format!("Unknown INTERFERE_ENVIRONMENT '{name}'. Use production or preview.")
-        })?;
-        environment.name = name.to_owned();
-        Ok(environment)
+        })
     }
 
     pub fn login(&self, scheme: &str) -> InterfereLoginFlow {
-        InterfereLoginFlow::new(
-            &self.name,
-            self.browser_login(scheme),
-            self.device_login(scheme),
-        )
+        InterfereLoginFlow::new(self.browser_login(scheme), self.device_login(scheme))
     }
 
     fn browser_login(&self, scheme: &str) -> PkceLoginFlow {

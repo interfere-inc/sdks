@@ -6,8 +6,6 @@ use fern_cli_sdk::auth::{
 };
 use fern_cli_sdk::error::CliError;
 
-const GRANT_DISABLED_MARKER: &str = "urn:ietf:params:oauth:grant-type:device_code' grant";
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LoginMethod {
     Browser,
@@ -59,41 +57,19 @@ pub fn select_method(force_device: bool, host: &Host) -> LoginMethod {
 /// can receive it and through the device authorization grant otherwise.
 #[derive(Debug, Clone)]
 pub struct InterfereLoginFlow {
-    environment: String,
     browser: PkceLoginFlow,
     device: DeviceCodeLoginFlow,
 }
 
 impl InterfereLoginFlow {
-    pub fn new(environment: &str, browser: PkceLoginFlow, device: DeviceCodeLoginFlow) -> Self {
-        Self {
-            environment: environment.to_owned(),
-            browser,
-            device,
-        }
+    pub fn new(browser: PkceLoginFlow, device: DeviceCodeLoginFlow) -> Self {
+        Self { browser, device }
     }
 
     pub fn run_with(&self, ctx: &LoginContext, method: LoginMethod) -> Result<(), CliError> {
         match method {
             LoginMethod::Browser => self.browser.run(ctx),
-            LoginMethod::Device => self
-                .device
-                .run(ctx)
-                .map_err(|error| self.explain_device_error(error)),
-        }
-    }
-
-    fn explain_device_error(&self, error: CliError) -> CliError {
-        match error {
-            CliError::Auth(message) if message.contains(GRANT_DISABLED_MARKER) => {
-                CliError::Auth(format!(
-                    "Device sign-in is not enabled for the {} Interfere OAuth application yet. \
-                     Run `interfere auth login` on a machine with a browser, or set \
-                     INTERFERE_ACCESS_TOKEN. ({message})",
-                    self.environment
-                ))
-            }
-            other => other,
+            LoginMethod::Device => self.device.run(ctx),
         }
     }
 }
