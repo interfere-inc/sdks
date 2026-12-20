@@ -10,6 +10,9 @@ pub struct QueryMembershipsMineResponseItemOrganization {
     #[serde(rename = "autoAssignProblems")]
     #[serde(default)]
     pub auto_assign_problems: bool,
+    #[serde(rename = "autoCreatePrs")]
+    #[serde(default)]
+    pub auto_create_prs: bool,
     #[serde(rename = "clerkOrgId")]
     #[serde(default)]
     pub clerk_org_id: String,
@@ -95,6 +98,7 @@ impl QueryMembershipsMineResponseItemOrganization {
 pub struct QueryMembershipsMineResponseItemOrganizationBuilder {
     allow_member_workspace_creation: Option<bool>,
     auto_assign_problems: Option<bool>,
+    auto_create_prs: Option<bool>,
     clerk_org_id: Option<String>,
     clerk_updated_at: Option<f64>,
     data_residency_location: Option<QueryMembershipsMineResponseItemOrganizationDataResidencyLocation>,
@@ -127,6 +131,11 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
 
     pub fn auto_assign_problems(mut self, value: bool) -> Self {
         self.auto_assign_problems = Some(value);
+        self
+    }
+
+    pub fn auto_create_prs(mut self, value: bool) -> Self {
+        self.auto_create_prs = Some(value);
         self
     }
 
@@ -244,6 +253,7 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`allow_member_workspace_creation`](QueryMembershipsMineResponseItemOrganizationBuilder::allow_member_workspace_creation)
     /// - [`auto_assign_problems`](QueryMembershipsMineResponseItemOrganizationBuilder::auto_assign_problems)
+    /// - [`auto_create_prs`](QueryMembershipsMineResponseItemOrganizationBuilder::auto_create_prs)
     /// - [`clerk_org_id`](QueryMembershipsMineResponseItemOrganizationBuilder::clerk_org_id)
     /// - [`data_residency_location`](QueryMembershipsMineResponseItemOrganizationBuilder::data_residency_location)
     /// - [`default_website_settings`](QueryMembershipsMineResponseItemOrganizationBuilder::default_website_settings)
@@ -261,6 +271,7 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
         Ok(QueryMembershipsMineResponseItemOrganization {
             allow_member_workspace_creation: self.allow_member_workspace_creation.ok_or_else(|| BuildError::missing_field("allow_member_workspace_creation"))?,
             auto_assign_problems: self.auto_assign_problems.ok_or_else(|| BuildError::missing_field("auto_assign_problems"))?,
+            auto_create_prs: self.auto_create_prs.ok_or_else(|| BuildError::missing_field("auto_create_prs"))?,
             clerk_org_id: self.clerk_org_id.ok_or_else(|| BuildError::missing_field("clerk_org_id"))?,
             clerk_updated_at: self.clerk_updated_at,
             data_residency_location: self.data_residency_location.ok_or_else(|| BuildError::missing_field("data_residency_location"))?,

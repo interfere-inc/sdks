@@ -1251,6 +1251,11 @@ async fn wire_update_auto_assign_problems() {
 }
 
 #[tokio::test]
+async fn wire_update_auto_create_prs() {
+    run_case("update_auto_create_prs").await;
+}
+
+#[tokio::test]
 async fn wire_update_basics() {
     run_case("update_basics").await;
 }
@@ -2423,6 +2428,11 @@ async fn wire_set_spend_cap_error() {
 #[tokio::test]
 async fn wire_update_auto_assign_problems_error() {
     run_case("update_auto_assign_problems_error").await;
+}
+
+#[tokio::test]
+async fn wire_update_auto_create_prs_error() {
+    run_case("update_auto_create_prs_error").await;
 }
 
 #[tokio::test]
