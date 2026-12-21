@@ -9,6 +9,9 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAtt
     pub attempt_id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ci: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptIdCi>,
+    #[serde(rename = "evidenceRequestId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence_request_id: Option<String>,
     pub state: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptIdState,
 }
 
@@ -23,6 +26,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptId
 pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptIdBuilder {
     attempt_id: Option<String>,
     ci: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptIdCi>,
+    evidence_request_id: Option<String>,
     state: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptIdState>,
 }
 
@@ -34,6 +38,11 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptId
 
     pub fn ci(mut self, value: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptIdCi) -> Self {
         self.ci = Some(value);
+        self
+    }
+
+    pub fn evidence_request_id(mut self, value: impl Into<String>) -> Self {
+        self.evidence_request_id = Some(value.into());
         self
     }
 
@@ -50,6 +59,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptId
         Ok(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentAttemptId {
             attempt_id: self.attempt_id.ok_or_else(|| BuildError::missing_field("attempt_id"))?,
             ci: self.ci,
+            evidence_request_id: self.evidence_request_id,
             state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
         })
     }

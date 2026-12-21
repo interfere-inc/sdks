@@ -5,6 +5,8 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGap {
     pub kind: QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapKind,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diagnostic: Option<String>,
     #[serde(rename = "replayDisabled")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub replay_disabled: Option<bool>,
@@ -27,6 +29,7 @@ impl QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidence
 #[non_exhaustive]
 pub struct QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapBuilder {
     kind: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapKind>,
+    diagnostic: Option<String>,
     replay_disabled: Option<bool>,
     shared_ask: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapSharedAsk>,
     service: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapService>,
@@ -36,6 +39,11 @@ pub struct QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEv
 impl QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapBuilder {
     pub fn kind(mut self, value: QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGapKind) -> Self {
         self.kind = Some(value);
+        self
+    }
+
+    pub fn diagnostic(mut self, value: impl Into<String>) -> Self {
+        self.diagnostic = Some(value.into());
         self
     }
 
@@ -65,6 +73,7 @@ impl QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidence
     pub fn build(self) -> Result<QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGap, BuildError> {
         Ok(QueryProblemsKanbanResponseItemTimelineEventsItemContentEvidenceGapEvidenceGap {
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
+            diagnostic: self.diagnostic,
             replay_disabled: self.replay_disabled,
             shared_ask: self.shared_ask,
             service: self.service,

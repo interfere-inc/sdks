@@ -7892,6 +7892,9 @@
                         ],
                         "type": "string"
                       },
+                      "diagnostic": {
+                        "const": true
+                      },
                       "replayDisabled": {
                         "type": "boolean"
                       },
@@ -9306,6 +9309,10 @@
                       "startedAt"
                     ],
                     "additionalProperties": false
+                  },
+                  "evidenceRequestId": {
+                    "type": "string",
+                    "format": "uuid"
                   },
                   "state": {
                     "enum": [
@@ -31933,6 +31940,9 @@
                                 ],
                                 "type": "string"
                               },
+                              "diagnostic": {
+                                "const": true
+                              },
                               "replayDisabled": {
                                 "type": "boolean"
                               },
@@ -32695,6 +32705,10 @@
                               "startedAt"
                             ],
                             "additionalProperties": false
+                          },
+                          "evidenceRequestId": {
+                            "type": "string",
+                            "format": "uuid"
                           },
                           "state": {
                             "enum": [
@@ -37478,6 +37492,9 @@
                                   ],
                                   "type": "string"
                                 },
+                                "diagnostic": {
+                                  "const": true
+                                },
                                 "replayDisabled": {
                                   "type": "boolean"
                                 },
@@ -38362,6 +38379,10 @@
                                 "startedAt"
                               ],
                               "additionalProperties": false
+                            },
+                            "evidenceRequestId": {
+                              "type": "string",
+                              "format": "uuid"
                             },
                             "state": {
                               "enum": [
@@ -43301,6 +43322,9 @@
                                 ],
                                 "type": "string"
                               },
+                              "diagnostic": {
+                                "const": true
+                              },
                               "replayDisabled": {
                                 "type": "boolean"
                               },
@@ -44063,6 +44087,10 @@
                               "startedAt"
                             ],
                             "additionalProperties": false
+                          },
+                          "evidenceRequestId": {
+                            "type": "string",
+                            "format": "uuid"
                           },
                           "state": {
                             "enum": [
