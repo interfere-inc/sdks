@@ -11,6 +11,7 @@ export interface IdentifySessionProblem {
 export namespace IdentifySessionProblem {
     export const Code = {
         IdentitySignatureInvalid: "IDENTITY_SIGNATURE_INVALID",
+        IdentitySignatureRequired: "IDENTITY_SIGNATURE_REQUIRED",
         IngestInfraUnavailable: "INGEST_INFRA_UNAVAILABLE",
     } as const;
     export type Code = (typeof Code)[keyof typeof Code];

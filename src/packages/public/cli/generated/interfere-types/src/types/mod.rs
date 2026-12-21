@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2118 types for API operations
+//! - **Request/Response Types**: 2120 types for API operations
 //! - **Model Types**: 695 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -2207,6 +2207,7 @@ pub mod mutation_workspaces_confirm_domain_ownership_response;
 pub mod mutation_workspaces_destroy_response;
 pub mod mutation_workspaces_disable_auto_topup_response;
 pub mod mutation_workspaces_remove_proxy_domain_response;
+pub mod mutation_workspaces_require_signed_identities_response;
 pub mod mutation_workspaces_set_auto_topup_response;
 pub mod mutation_workspaces_set_enterprise_connection_active_response;
 pub mod mutation_workspaces_set_scim_directory_enabled_response;
@@ -2635,6 +2636,7 @@ pub mod confirm_domain_ownership_workspaces_request;
 pub mod destroy_workspaces_request;
 pub mod disable_auto_topup_workspaces_request;
 pub mod remove_proxy_domain_workspaces_request;
+pub mod require_signed_identities_workspaces_request;
 pub mod set_auto_topup_workspaces_request;
 pub mod set_enterprise_connection_active_workspaces_request;
 pub mod set_spend_cap_workspaces_request;
@@ -5021,6 +5023,7 @@ pub use mutation_workspaces_confirm_domain_ownership_response::MutationWorkspace
 pub use mutation_workspaces_destroy_response::MutationWorkspacesDestroyResponse;
 pub use mutation_workspaces_disable_auto_topup_response::MutationWorkspacesDisableAutoTopupResponse;
 pub use mutation_workspaces_remove_proxy_domain_response::MutationWorkspacesRemoveProxyDomainResponse;
+pub use mutation_workspaces_require_signed_identities_response::MutationWorkspacesRequireSignedIdentitiesResponse;
 pub use mutation_workspaces_set_auto_topup_response::MutationWorkspacesSetAutoTopupResponse;
 pub use mutation_workspaces_set_enterprise_connection_active_response::MutationWorkspacesSetEnterpriseConnectionActiveResponse;
 pub use mutation_workspaces_set_scim_directory_enabled_response::MutationWorkspacesSetScimDirectoryEnabledResponse;
@@ -5449,6 +5452,7 @@ pub use confirm_domain_ownership_workspaces_request::ConfirmDomainOwnershipWorks
 pub use destroy_workspaces_request::DestroyWorkspacesRequest;
 pub use disable_auto_topup_workspaces_request::DisableAutoTopupWorkspacesRequest;
 pub use remove_proxy_domain_workspaces_request::RemoveProxyDomainWorkspacesRequest;
+pub use require_signed_identities_workspaces_request::RequireSignedIdentitiesWorkspacesRequest;
 pub use set_auto_topup_workspaces_request::SetAutoTopupWorkspacesRequest;
 pub use set_enterprise_connection_active_workspaces_request::SetEnterpriseConnectionActiveWorkspacesRequest;
 pub use set_spend_cap_workspaces_request::SetSpendCapWorkspacesRequest;

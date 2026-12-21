@@ -1231,6 +1231,11 @@ async fn wire_remove_proxy_domain() {
 }
 
 #[tokio::test]
+async fn wire_require_signed_identities() {
+    run_case("require_signed_identities").await;
+}
+
+#[tokio::test]
 async fn wire_set_auto_topup() {
     run_case("set_auto_topup").await;
 }
@@ -2413,6 +2418,11 @@ async fn wire_disable_auto_topup_error() {
 #[tokio::test]
 async fn wire_remove_proxy_domain_error() {
     run_case("remove_proxy_domain_error").await;
+}
+
+#[tokio::test]
+async fn wire_require_signed_identities_error() {
+    run_case("require_signed_identities_error").await;
 }
 
 #[tokio::test]

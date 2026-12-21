@@ -47,6 +47,9 @@ pub struct QueryMembershipsMineResponseItemOrganization {
     pub environment_filtering: bool,
     #[serde(default)]
     pub id: String,
+    #[serde(rename = "requireSignedIdentities")]
+    #[serde(default)]
+    pub require_signed_identities: bool,
     #[serde(rename = "imageUrl")]
     #[serde(default)]
     pub image_url: String,
@@ -113,6 +116,7 @@ pub struct QueryMembershipsMineResponseItemOrganizationBuilder {
     enabled_auth_methods: Option<Vec<QueryMembershipsMineResponseItemOrganizationEnabledAuthMethodsItem>>,
     environment_filtering: Option<bool>,
     id: Option<String>,
+    require_signed_identities: Option<bool>,
     image_url: Option<String>,
     impersonation_expires_at: Option<f64>,
     impersonation_granted: Option<bool>,
@@ -198,6 +202,11 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
         self
     }
 
+    pub fn require_signed_identities(mut self, value: bool) -> Self {
+        self.require_signed_identities = Some(value);
+        self
+    }
+
     pub fn image_url(mut self, value: impl Into<String>) -> Self {
         self.image_url = Some(value.into());
         self
@@ -269,6 +278,7 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
     /// - [`demo_workspace`](QueryMembershipsMineResponseItemOrganizationBuilder::demo_workspace)
     /// - [`environment_filtering`](QueryMembershipsMineResponseItemOrganizationBuilder::environment_filtering)
     /// - [`id`](QueryMembershipsMineResponseItemOrganizationBuilder::id)
+    /// - [`require_signed_identities`](QueryMembershipsMineResponseItemOrganizationBuilder::require_signed_identities)
     /// - [`image_url`](QueryMembershipsMineResponseItemOrganizationBuilder::image_url)
     /// - [`impersonation_granted`](QueryMembershipsMineResponseItemOrganizationBuilder::impersonation_granted)
     /// - [`name`](QueryMembershipsMineResponseItemOrganizationBuilder::name)
@@ -292,6 +302,7 @@ impl QueryMembershipsMineResponseItemOrganizationBuilder {
             enabled_auth_methods: self.enabled_auth_methods,
             environment_filtering: self.environment_filtering.ok_or_else(|| BuildError::missing_field("environment_filtering"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            require_signed_identities: self.require_signed_identities.ok_or_else(|| BuildError::missing_field("require_signed_identities"))?,
             image_url: self.image_url.ok_or_else(|| BuildError::missing_field("image_url"))?,
             impersonation_expires_at: self.impersonation_expires_at,
             impersonation_granted: self.impersonation_granted.ok_or_else(|| BuildError::missing_field("impersonation_granted"))?,

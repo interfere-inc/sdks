@@ -595,6 +595,73 @@ impl WorkspacesClient {
             .await
     }
 
+    /// Require a valid signature on every identify for this workspace; unsigned identifies are then refused with IDENTITY_SIGNATURE_REQUIRED. This cannot be turned off. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workspaces
+    ///         .require_signed_identities(
+    ///             &"workspaceSlug".to_string(),
+    ///             &RequireSignedIdentitiesWorkspacesRequest {
+    ///                 args: HashMap::from([("key".to_string(), serde_json::json!("value"))]),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn require_signed_identities(
+        &self,
+        workspace: &str,
+        request: &RequireSignedIdentitiesWorkspacesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MutationWorkspacesRequireSignedIdentitiesResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/actions/workspaces.requireSignedIdentities",
+                    workspace
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Turn on credit auto top-up, or change its amounts: buy topupDollars of credits whenever the balance falls below thresholdDollars. Needs a paid self-serve plan with a card; one top-up must lift the balance back above the threshold. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments

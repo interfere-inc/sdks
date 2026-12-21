@@ -2673,6 +2673,17 @@ Remove a tracking proxy domain. This can affect telemetry sent through that host
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere workspaces require-signed-identities`
+
+Require a valid signature on every identify for this workspace; unsigned identifies are then refused with IDENTITY_SIGNATURE_REQUIRED. This cannot be turned off. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/workspaces.requireSignedIdentities`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere workspaces reset-demo-workspace`
 
 Resets a demo workspace. Reuse the same request identity when retrying an interrupted reset.

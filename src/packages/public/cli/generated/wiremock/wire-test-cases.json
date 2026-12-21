@@ -645,7 +645,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "{\n  \"allowMemberWorkspaceCreation\": true,\n  \"autoAssignProblems\": true,\n  \"autoCreatePrs\": true,\n  \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n  \"clerkOrgId\": \"clerkOrgId\",\n  \"clerkUpdatedAt\": 1.1,\n  \"dataResidencyLocation\": \"us\",\n  \"defaultWebsiteSettings\": {\n    \"anonymousReplayPolicy\": \"always\",\n    \"anonymousUserTracking\": true,\n    \"environmentFiltering\": true,\n    \"plugins\": {\n      \"errors\": true,\n      \"device\": true,\n      \"pageEvents\": true,\n      \"rageClick\": true,\n      \"replay\": true,\n      \"logs\": true\n    }\n  },\n  \"demoResetAt\": 1.1,\n  \"demoResetStatus\": \"RUNNING\",\n  \"demoWorkspace\": true,\n  \"enabledAuthMethods\": [\n    \"enterprise_sso\"\n  ],\n  \"environmentFiltering\": true,\n  \"id\": \"id\",\n  \"imageUrl\": \"imageUrl\",\n  \"impersonationExpiresAt\": 1.1,\n  \"impersonationGranted\": true,\n  \"name\": \"name\",\n  \"onboardingCompletedAt\": 1.1,\n  \"planTier\": \"starter\",\n  \"residencyPolicy\": \"any\",\n  \"slug\": \"slug\",\n  \"stripeCustomerId\": \"stripeCustomerId\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1\n}"
+        "body": "{\n  \"allowMemberWorkspaceCreation\": true,\n  \"autoAssignProblems\": true,\n  \"autoCreatePrs\": true,\n  \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n  \"clerkOrgId\": \"clerkOrgId\",\n  \"clerkUpdatedAt\": 1.1,\n  \"dataResidencyLocation\": \"us\",\n  \"defaultWebsiteSettings\": {\n    \"anonymousReplayPolicy\": \"always\",\n    \"anonymousUserTracking\": true,\n    \"environmentFiltering\": true,\n    \"plugins\": {\n      \"errors\": true,\n      \"device\": true,\n      \"pageEvents\": true,\n      \"rageClick\": true,\n      \"replay\": true,\n      \"logs\": true\n    }\n  },\n  \"demoResetAt\": 1.1,\n  \"demoResetStatus\": \"RUNNING\",\n  \"demoWorkspace\": true,\n  \"enabledAuthMethods\": [\n    \"enterprise_sso\"\n  ],\n  \"environmentFiltering\": true,\n  \"id\": \"id\",\n  \"requireSignedIdentities\": true,\n  \"imageUrl\": \"imageUrl\",\n  \"impersonationExpiresAt\": 1.1,\n  \"impersonationGranted\": true,\n  \"name\": \"name\",\n  \"onboardingCompletedAt\": 1.1,\n  \"planTier\": \"starter\",\n  \"residencyPolicy\": \"any\",\n  \"slug\": \"slug\",\n  \"stripeCustomerId\": \"stripeCustomerId\",\n  \"createdAt\": 1.1,\n  \"deletedAt\": 1.1,\n  \"updatedAt\": 1.1\n}"
       }
     },
     {
@@ -751,6 +751,26 @@
       "body": {
         "args": {
           "name": "name"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
+      "id": "require_signed_identities",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.requireSignedIdentities",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "key": "value"
         }
       },
       "queryMatchers": [],
@@ -2443,7 +2463,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"id\": \"id\",\n    \"joinedAt\": 1.1,\n    \"leftAt\": 1.1,\n    \"organizationId\": \"organizationId\",\n    \"role\": \"role\",\n    \"userId\": \"userId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"organization\": {\n      \"allowMemberWorkspaceCreation\": true,\n      \"autoAssignProblems\": true,\n      \"autoCreatePrs\": true,\n      \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n      \"clerkOrgId\": \"clerkOrgId\",\n      \"clerkUpdatedAt\": 1.1,\n      \"dataResidencyLocation\": \"us\",\n      \"defaultWebsiteSettings\": {\n        \"anonymousReplayPolicy\": \"always\",\n        \"anonymousUserTracking\": true,\n        \"environmentFiltering\": true\n      },\n      \"demoResetAt\": 1.1,\n      \"demoResetStatus\": \"RUNNING\",\n      \"demoWorkspace\": true,\n      \"enabledAuthMethods\": [\n        \"enterprise_sso\"\n      ],\n      \"environmentFiltering\": true,\n      \"id\": \"id\",\n      \"imageUrl\": \"imageUrl\",\n      \"impersonationExpiresAt\": 1.1,\n      \"impersonationGranted\": true,\n      \"name\": \"name\",\n      \"onboardingCompletedAt\": 1.1,\n      \"planTier\": \"starter\",\n      \"residencyPolicy\": \"any\",\n      \"slug\": \"slug\",\n      \"stripeCustomerId\": \"stripeCustomerId\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
+        "body": "[\n  {\n    \"id\": \"id\",\n    \"joinedAt\": 1.1,\n    \"leftAt\": 1.1,\n    \"organizationId\": \"organizationId\",\n    \"role\": \"role\",\n    \"userId\": \"userId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"organization\": {\n      \"allowMemberWorkspaceCreation\": true,\n      \"autoAssignProblems\": true,\n      \"autoCreatePrs\": true,\n      \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n      \"clerkOrgId\": \"clerkOrgId\",\n      \"clerkUpdatedAt\": 1.1,\n      \"dataResidencyLocation\": \"us\",\n      \"defaultWebsiteSettings\": {\n        \"anonymousReplayPolicy\": \"always\",\n        \"anonymousUserTracking\": true,\n        \"environmentFiltering\": true\n      },\n      \"demoResetAt\": 1.1,\n      \"demoResetStatus\": \"RUNNING\",\n      \"demoWorkspace\": true,\n      \"enabledAuthMethods\": [\n        \"enterprise_sso\"\n      ],\n      \"environmentFiltering\": true,\n      \"id\": \"id\",\n      \"requireSignedIdentities\": true,\n      \"imageUrl\": \"imageUrl\",\n      \"impersonationExpiresAt\": 1.1,\n      \"impersonationGranted\": true,\n      \"name\": \"name\",\n      \"onboardingCompletedAt\": 1.1,\n      \"planTier\": \"starter\",\n      \"residencyPolicy\": \"any\",\n      \"slug\": \"slug\",\n      \"stripeCustomerId\": \"stripeCustomerId\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
       }
     },
     {
@@ -4453,7 +4473,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"clerkInvitationId\": \"clerkInvitationId\",\n    \"emailAddress\": \"emailAddress\",\n    \"id\": \"id\",\n    \"invitedAt\": 1.1,\n    \"inviterUserId\": \"inviterUserId\",\n    \"organizationId\": \"organizationId\",\n    \"revokedAt\": 1.1,\n    \"role\": \"role\",\n    \"status\": \"status\",\n    \"userId\": \"userId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"organization\": {\n      \"allowMemberWorkspaceCreation\": true,\n      \"autoAssignProblems\": true,\n      \"autoCreatePrs\": true,\n      \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n      \"clerkOrgId\": \"clerkOrgId\",\n      \"clerkUpdatedAt\": 1.1,\n      \"dataResidencyLocation\": \"us\",\n      \"defaultWebsiteSettings\": {\n        \"anonymousReplayPolicy\": \"always\",\n        \"anonymousUserTracking\": true,\n        \"environmentFiltering\": true\n      },\n      \"demoResetAt\": 1.1,\n      \"demoResetStatus\": \"RUNNING\",\n      \"demoWorkspace\": true,\n      \"enabledAuthMethods\": [\n        \"enterprise_sso\"\n      ],\n      \"environmentFiltering\": true,\n      \"id\": \"id\",\n      \"imageUrl\": \"imageUrl\",\n      \"impersonationExpiresAt\": 1.1,\n      \"impersonationGranted\": true,\n      \"name\": \"name\",\n      \"onboardingCompletedAt\": 1.1,\n      \"planTier\": \"starter\",\n      \"residencyPolicy\": \"any\",\n      \"slug\": \"slug\",\n      \"stripeCustomerId\": \"stripeCustomerId\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
+        "body": "[\n  {\n    \"clerkInvitationId\": \"clerkInvitationId\",\n    \"emailAddress\": \"emailAddress\",\n    \"id\": \"id\",\n    \"invitedAt\": 1.1,\n    \"inviterUserId\": \"inviterUserId\",\n    \"organizationId\": \"organizationId\",\n    \"revokedAt\": 1.1,\n    \"role\": \"role\",\n    \"status\": \"status\",\n    \"userId\": \"userId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"organization\": {\n      \"allowMemberWorkspaceCreation\": true,\n      \"autoAssignProblems\": true,\n      \"autoCreatePrs\": true,\n      \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n      \"clerkOrgId\": \"clerkOrgId\",\n      \"clerkUpdatedAt\": 1.1,\n      \"dataResidencyLocation\": \"us\",\n      \"defaultWebsiteSettings\": {\n        \"anonymousReplayPolicy\": \"always\",\n        \"anonymousUserTracking\": true,\n        \"environmentFiltering\": true\n      },\n      \"demoResetAt\": 1.1,\n      \"demoResetStatus\": \"RUNNING\",\n      \"demoWorkspace\": true,\n      \"enabledAuthMethods\": [\n        \"enterprise_sso\"\n      ],\n      \"environmentFiltering\": true,\n      \"id\": \"id\",\n      \"requireSignedIdentities\": true,\n      \"imageUrl\": \"imageUrl\",\n      \"impersonationExpiresAt\": 1.1,\n      \"impersonationGranted\": true,\n      \"name\": \"name\",\n      \"onboardingCompletedAt\": 1.1,\n      \"planTier\": \"starter\",\n      \"residencyPolicy\": \"any\",\n      \"slug\": \"slug\",\n      \"stripeCustomerId\": \"stripeCustomerId\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
       }
     },
     {
@@ -4566,7 +4586,7 @@
       "requiresAuth": true,
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"emailAddress\": \"emailAddress\",\n    \"id\": \"id\",\n    \"organizationId\": \"organizationId\",\n    \"requestedAt\": 1.1,\n    \"resolvedAt\": 1.1,\n    \"status\": \"status\",\n    \"userId\": \"userId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"organization\": {\n      \"allowMemberWorkspaceCreation\": true,\n      \"autoAssignProblems\": true,\n      \"autoCreatePrs\": true,\n      \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n      \"clerkOrgId\": \"clerkOrgId\",\n      \"clerkUpdatedAt\": 1.1,\n      \"dataResidencyLocation\": \"us\",\n      \"defaultWebsiteSettings\": {\n        \"anonymousReplayPolicy\": \"always\",\n        \"anonymousUserTracking\": true,\n        \"environmentFiltering\": true\n      },\n      \"demoResetAt\": 1.1,\n      \"demoResetStatus\": \"RUNNING\",\n      \"demoWorkspace\": true,\n      \"enabledAuthMethods\": [\n        \"enterprise_sso\"\n      ],\n      \"environmentFiltering\": true,\n      \"id\": \"id\",\n      \"imageUrl\": \"imageUrl\",\n      \"impersonationExpiresAt\": 1.1,\n      \"impersonationGranted\": true,\n      \"name\": \"name\",\n      \"onboardingCompletedAt\": 1.1,\n      \"planTier\": \"starter\",\n      \"residencyPolicy\": \"any\",\n      \"slug\": \"slug\",\n      \"stripeCustomerId\": \"stripeCustomerId\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
+        "body": "[\n  {\n    \"emailAddress\": \"emailAddress\",\n    \"id\": \"id\",\n    \"organizationId\": \"organizationId\",\n    \"requestedAt\": 1.1,\n    \"resolvedAt\": 1.1,\n    \"status\": \"status\",\n    \"userId\": \"userId\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"organization\": {\n      \"allowMemberWorkspaceCreation\": true,\n      \"autoAssignProblems\": true,\n      \"autoCreatePrs\": true,\n      \"codeGenerationConnectionId\": \"codeGenerationConnectionId\",\n      \"clerkOrgId\": \"clerkOrgId\",\n      \"clerkUpdatedAt\": 1.1,\n      \"dataResidencyLocation\": \"us\",\n      \"defaultWebsiteSettings\": {\n        \"anonymousReplayPolicy\": \"always\",\n        \"anonymousUserTracking\": true,\n        \"environmentFiltering\": true\n      },\n      \"demoResetAt\": 1.1,\n      \"demoResetStatus\": \"RUNNING\",\n      \"demoWorkspace\": true,\n      \"enabledAuthMethods\": [\n        \"enterprise_sso\"\n      ],\n      \"environmentFiltering\": true,\n      \"id\": \"id\",\n      \"requireSignedIdentities\": true,\n      \"imageUrl\": \"imageUrl\",\n      \"impersonationExpiresAt\": 1.1,\n      \"impersonationGranted\": true,\n      \"name\": \"name\",\n      \"onboardingCompletedAt\": 1.1,\n      \"planTier\": \"starter\",\n      \"residencyPolicy\": \"any\",\n      \"slug\": \"slug\",\n      \"stripeCustomerId\": \"stripeCustomerId\",\n      \"createdAt\": 1.1,\n      \"deletedAt\": 1.1,\n      \"updatedAt\": 1.1\n    }\n  }\n]"
       }
     },
     {
@@ -5375,6 +5395,27 @@
       "body": {
         "args": {
           "name": "name"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "require_signed_identities_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/workspaces.requireSignedIdentities",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "key": "value"
         }
       },
       "queryMatchers": [],

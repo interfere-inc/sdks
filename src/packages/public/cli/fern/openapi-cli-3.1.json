@@ -3045,6 +3045,7 @@
             "type": "string",
             "enum": [
               "IDENTITY_SIGNATURE_INVALID",
+              "IDENTITY_SIGNATURE_REQUIRED",
               "INGEST_INFRA_UNAVAILABLE"
             ]
           },
@@ -24121,6 +24122,9 @@
                       "type": "string",
                       "format": "uuid"
                     },
+                    "requireSignedIdentities": {
+                      "type": "boolean"
+                    },
                     "imageUrl": {
                       "type": "string"
                     },
@@ -24234,6 +24238,7 @@
                     "enabledAuthMethods",
                     "environmentFiltering",
                     "id",
+                    "requireSignedIdentities",
                     "imageUrl",
                     "impersonationExpiresAt",
                     "impersonationGranted",
@@ -24708,6 +24713,9 @@
                       "type": "string",
                       "format": "uuid"
                     },
+                    "requireSignedIdentities": {
+                      "type": "boolean"
+                    },
                     "imageUrl": {
                       "type": "string"
                     },
@@ -24821,6 +24829,7 @@
                     "enabledAuthMethods",
                     "environmentFiltering",
                     "id",
+                    "requireSignedIdentities",
                     "imageUrl",
                     "impersonationExpiresAt",
                     "impersonationGranted",
@@ -25714,6 +25723,9 @@
                       "type": "string",
                       "format": "uuid"
                     },
+                    "requireSignedIdentities": {
+                      "type": "boolean"
+                    },
                     "imageUrl": {
                       "type": "string"
                     },
@@ -25827,6 +25839,7 @@
                     "enabledAuthMethods",
                     "environmentFiltering",
                     "id",
+                    "requireSignedIdentities",
                     "imageUrl",
                     "impersonationExpiresAt",
                     "impersonationGranted",
@@ -26374,6 +26387,9 @@
             "type": "string",
             "format": "uuid"
           },
+          "requireSignedIdentities": {
+            "type": "boolean"
+          },
           "imageUrl": {
             "type": "string"
           },
@@ -26487,6 +26503,7 @@
           "enabledAuthMethods",
           "environmentFiltering",
           "id",
+          "requireSignedIdentities",
           "imageUrl",
           "impersonationExpiresAt",
           "impersonationGranted",
@@ -52469,6 +52486,18 @@
           "success"
         ]
       },
+      "Mutation_workspaces_requireSignedIdentitiesResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
       "Mutation_workspaces_setAutoTopupResponse": {
         "type": "object",
         "properties": {
@@ -63513,7 +63542,7 @@
             "$ref": "#/components/responses/ErrorResponse_db296890"
           },
           "403": {
-            "description": "Signature does not match identifier",
+            "description": "Signature does not match identifier, or is missing where the workspace requires one",
             "content": {
               "application/json": {
                 "schema": {
@@ -73342,6 +73371,88 @@
           }
         },
         "x-fern-sdk-method-name": "remove-proxy-domain",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "workspaces"
+        ],
+        "x-fern-retries": {
+          "disabled": true
+        }
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/actions/workspaces.requireSignedIdentities": {
+      "post": {
+        "operationId": "workspaces_requireSignedIdentities",
+        "summary": "workspaces requireSignedIdentities",
+        "description": "Require a valid signature on every identify for this workspace; unsigned identifies are then refused with IDENTITY_SIGNATURE_REQUIRED. This cannot be turned off. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "tags": [
+          "workspaces"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation_workspaces_requireSignedIdentitiesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "require-signed-identities",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],
