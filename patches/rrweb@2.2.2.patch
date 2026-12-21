@@ -9,7 +9,7 @@ index dba7005..5b4f4fd 100644
 -		} else iframeEl.remove();
 +		} else {
 +			for (const name of Object.keys(testableAccessors$2)) {
-+				if (typeof win[name] === "function" && win[name].prototype) {
++				if (name !== "MutationObserver" && typeof win[name] === "function" && win[name].prototype) {
 +					untaintedBasePrototype$2[name] ??= win[name].prototype;
 +				}
 +			}
@@ -25,7 +25,7 @@ index dba7005..5b4f4fd 100644
 -		} else iframeEl.remove();
 +		} else {
 +			for (const name of Object.keys(testableAccessors$1)) {
-+				if (typeof win[name] === "function" && win[name].prototype) {
++				if (name !== "MutationObserver" && typeof win[name] === "function" && win[name].prototype) {
 +					untaintedBasePrototype$1[name] ??= win[name].prototype;
 +				}
 +			}
@@ -41,7 +41,7 @@ index dba7005..5b4f4fd 100644
 -		} else iframeEl.remove();
 +		} else {
 +			for (const name of Object.keys(testableAccessors)) {
-+				if (typeof win[name] === "function" && win[name].prototype) {
++				if (name !== "MutationObserver" && typeof win[name] === "function" && win[name].prototype) {
 +					untaintedBasePrototype[name] ??= win[name].prototype;
 +				}
 +			}
@@ -70,7 +70,7 @@ index 1d40206..05d0e51 100644
 -		} else iframeEl.remove();
 +		} else {
 +			for (const name of Object.keys(testableAccessors$2)) {
-+				if (typeof win[name] === "function" && win[name].prototype) {
++				if (name !== "MutationObserver" && typeof win[name] === "function" && win[name].prototype) {
 +					untaintedBasePrototype$2[name] ??= win[name].prototype;
 +				}
 +			}
@@ -86,7 +86,7 @@ index 1d40206..05d0e51 100644
 -		} else iframeEl.remove();
 +		} else {
 +			for (const name of Object.keys(testableAccessors$1)) {
-+				if (typeof win[name] === "function" && win[name].prototype) {
++				if (name !== "MutationObserver" && typeof win[name] === "function" && win[name].prototype) {
 +					untaintedBasePrototype$1[name] ??= win[name].prototype;
 +				}
 +			}
@@ -102,7 +102,7 @@ index 1d40206..05d0e51 100644
 -		} else iframeEl.remove();
 +		} else {
 +			for (const name of Object.keys(testableAccessors)) {
-+				if (typeof win[name] === "function" && win[name].prototype) {
++				if (name !== "MutationObserver" && typeof win[name] === "function" && win[name].prototype) {
 +					untaintedBasePrototype[name] ??= win[name].prototype;
 +				}
 +			}

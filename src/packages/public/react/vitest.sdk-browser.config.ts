@@ -13,10 +13,17 @@ if (
   throw new Error("React browser project is required for SDK qualification");
 }
 
+const webviewRecorderTest =
+  "src/plugins/replay/recorder/recorder-webview.browser.test.ts";
+
+const WEBVIEW_USER_AGENT =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+
 export const sdkBrowserInclude = [
   "src/**/errors.*.browser.test.ts",
   "src/react-error-handler-lifecycle.browser.test.ts",
   "src/internal/page-lifecycle/*.browser.test.ts",
+  webviewRecorderTest,
 ];
 
 const provider = playwright();
@@ -37,7 +44,18 @@ export default defineConfig({
             ...project.test.browser,
             enabled: true,
             provider,
-            instances: [{ browser: "firefox" }, { browser: "webkit" }],
+            instances: [
+              { browser: "firefox" },
+              { browser: "webkit" },
+              {
+                browser: "webkit",
+                name: "sdk-browser (webkit webview)",
+                include: [webviewRecorderTest],
+                provider: playwright({
+                  contextOptions: { userAgent: WEBVIEW_USER_AGENT },
+                }),
+              },
+            ],
           },
         },
       },
