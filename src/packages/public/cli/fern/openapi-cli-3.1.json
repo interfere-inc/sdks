@@ -42385,7 +42385,3564 @@
             "timelineEvents": {
               "type": "array",
               "items": {
-                "$ref": "#/components/schemas/TimelineEvent"
+                "type": "object",
+                "properties": {
+                  "authorAgentId": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "authorConnectionId": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "authorType": {
+                    "enum": [
+                      "AGENT",
+                      "USER",
+                      "INTEGRATION"
+                    ],
+                    "type": "string"
+                  },
+                  "authorUserId": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "bodyText": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "content": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "actionKind": {
+                            "enum": [
+                              "access-request",
+                              "evidence-gap",
+                              "mcp-connection",
+                              "single-select",
+                              "multi-select",
+                              "text-input"
+                            ],
+                            "type": "string"
+                          },
+                          "repository": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "provider": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "url",
+                              "provider"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "repositoryAccessReadyAt": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "requiredEvidence": {
+                            "$ref": "#/components/schemas/RequiredEvidence"
+                          },
+                          "evidenceStatus": {
+                            "type": "object",
+                            "properties": {
+                              "capabilityReady": {
+                                "type": "boolean"
+                              },
+                              "requestedEvidenceArrived": {
+                                "type": "boolean"
+                              },
+                              "checkedAt": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "failure": {
+                                "type": "string",
+                                "maxLength": 500
+                              },
+                              "receipt": {
+                                "type": "object",
+                                "properties": {
+                                  "requiredEvidence": {
+                                    "$ref": "#/components/schemas/RequiredEvidence"
+                                  },
+                                  "observedAt": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "recordId": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 255
+                                  }
+                                },
+                                "required": [
+                                  "requiredEvidence",
+                                  "observedAt",
+                                  "recordId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "capabilityReady",
+                              "requestedEvidenceArrived",
+                              "checkedAt"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "targetId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "mcpConnection": {
+                            "type": "object",
+                            "properties": {
+                              "targetId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionRevision": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "verifiedAt": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
+                              }
+                            },
+                            "required": [
+                              "targetId",
+                              "connectionId",
+                              "connectionRevision",
+                              "verifiedAt"
+                            ]
+                          },
+                          "mcpReadinessConsumed": {
+                            "type": "object",
+                            "properties": {
+                              "targetId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionRevision": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "verifiedAt": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
+                              }
+                            },
+                            "required": [
+                              "targetId",
+                              "connectionId",
+                              "connectionRevision",
+                              "verifiedAt"
+                            ]
+                          },
+                          "mcpSetupWithdrawal": {
+                            "type": "object",
+                            "properties": {
+                              "receipt": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "mcp"
+                                  },
+                                  "connectionRevision": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991,
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "operation": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "tools"
+                                          },
+                                          "cursor": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 4096
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          }
+                                        },
+                                        "required": [
+                                          "kind"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "resources"
+                                          },
+                                          "cursor": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 4096
+                                          }
+                                        },
+                                        "required": [
+                                          "kind"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "tool"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          },
+                                          "arguments": {
+                                            "type": "object",
+                                            "propertyNames": {},
+                                            "additionalProperties": {}
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "name",
+                                          "arguments"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "resource"
+                                          },
+                                          "uri": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 4096
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "uri"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "provenance": {
+                                    "type": "object",
+                                    "properties": {
+                                      "connectionId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      "observedAt": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "retrievedAt": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      }
+                                    },
+                                    "required": [
+                                      "connectionId",
+                                      "observedAt",
+                                      "retrievedAt"
+                                    ]
+                                  },
+                                  "contentDigest": {
+                                    "type": "string",
+                                    "pattern": "^[a-f0-9]{64}$"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "connectionRevision",
+                                  "operation",
+                                  "provenance",
+                                  "contentDigest"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "at": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "reason": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "required": [
+                              "receipt",
+                              "at",
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "gapKind": {
+                            "enum": [
+                              "release",
+                              "replay",
+                              "source-map",
+                              "user-attribution",
+                              "upstream-service"
+                            ],
+                            "type": "string"
+                          },
+                          "release": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "connectionKey": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "integrationName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "docsUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "format": "uri"
+                          },
+                          "service": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 255
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "surface": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120
+                              },
+                              "slug": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                                "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "slug"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "answer": {
+                            "type": "string"
+                          },
+                          "options": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "placeholder": {
+                            "type": "string"
+                          },
+                          "question": {
+                            "type": "string"
+                          },
+                          "respondedAt": {
+                            "type": "number"
+                          },
+                          "selectedOptionId": {
+                            "type": "string"
+                          },
+                          "selectedOptionIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "actionKind",
+                          "question"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "doc": {
+                            "type": "object",
+                            "properties": {
+                              "content": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "paragraph"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "annotations": {},
+                                            "language": {},
+                                            "file": {},
+                                            "provenance": {},
+                                            "lineRange": {},
+                                            "focus": {},
+                                            "url": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "codeBlock"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "alt": {},
+                                            "caption": {},
+                                            "source": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "type": {
+                                          "const": "diagram"
+                                        }
+                                      },
+                                      "required": [
+                                        "attrs",
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "type": {
+                                "const": "doc"
+                              }
+                            },
+                            "required": [
+                              "content",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "evidenceGap": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "source-map",
+                                  "source-access",
+                                  "release",
+                                  "replay",
+                                  "capture",
+                                  "user-attribution",
+                                  "app-data",
+                                  "recovery-window",
+                                  "upstream-service",
+                                  "other"
+                                ],
+                                "type": "string"
+                              },
+                              "replayDisabled": {
+                                "type": "boolean"
+                              },
+                              "sharedAsk": {
+                                "type": "object",
+                                "properties": {
+                                  "problemId": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "sequence": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991,
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "requestId": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  }
+                                },
+                                "required": [
+                                  "problemId",
+                                  "sequence"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "service": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 255
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "surface": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "slug": {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                                    "description": "Surface URL slug, using lowercase letters, numbers, and hyphens."
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "slug"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "publicationLost": {
+                            "const": true
+                          },
+                          "hold": {
+                            "type": "object",
+                            "properties": {
+                              "category": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "kind": {
+                                "const": "input-blocked"
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "publication": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "attempts": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991,
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "basis": {
+                                    "enum": [
+                                      "contradicted",
+                                      "unsupported-without-contradiction"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "decision": {
+                                    "enum": [
+                                      "unsupported",
+                                      "insufficient-evidence"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "feedback": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "kind": {
+                                    "enum": [
+                                      "note",
+                                      "root-cause",
+                                      "fix"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "rejection": {
+                                    "const": "review"
+                                  }
+                                },
+                                "required": [
+                                  "attempts",
+                                  "decision",
+                                  "kind",
+                                  "rejection"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "attempts": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991,
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "kind": {
+                                    "enum": [
+                                      "note",
+                                      "root-cause",
+                                      "fix"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "enum": [
+                                      "evidence-unverified",
+                                      "incomplete-proposal",
+                                      "check-unavailable",
+                                      "conflicts-with-problem",
+                                      "incident-unconfirmed"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "rejection": {
+                                    "const": "error"
+                                  }
+                                },
+                                "required": [
+                                  "attempts",
+                                  "kind",
+                                  "reason",
+                                  "rejection"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200,
+                            "description": "A short title for this block, around 30 characters. Name what the block tells the reader, not the investigation stage. The card truncates what does not fit, so a longer title costs the tail of the label and nothing else."
+                          },
+                          "version": {
+                            "const": 2
+                          }
+                        },
+                        "required": [
+                          "doc",
+                          "title",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "newAssigneeGroupId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "newAssigneeUserId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "prevAssigneeGroupId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "prevAssigneeUserId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "suggestion": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "const": 1
+                              },
+                              "suggestionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "signals": {
+                                "type": "array",
+                                "maxItems": 5,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "store",
+                                        "history",
+                                        "people",
+                                        "codeowners"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "score": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "evidence": {
+                                      "type": "string",
+                                      "maxLength": 500
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "score",
+                                    "evidence"
+                                  ]
+                                }
+                              },
+                              "fallback": {
+                                "type": "object",
+                                "properties": {
+                                  "step": {
+                                    "enum": [
+                                      "codeowner",
+                                      "service-owner",
+                                      "fingerprint-handler",
+                                      "service-handler",
+                                      "best-match",
+                                      "default-triager",
+                                      "workspace-owner"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "evidence": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  }
+                                },
+                                "required": [
+                                  "step",
+                                  "evidence"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "suggestionId",
+                              "confidence",
+                              "signals"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "RUNTIME_ERROR",
+                                  "NETWORK",
+                                  "PERFORMANCE",
+                                  "SECURITY",
+                                  "UI",
+                                  "DATA",
+                                  "AUTH",
+                                  "INTEGRATION",
+                                  "INFRASTRUCTURE",
+                                  "OTHER"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "doc": {
+                            "type": "object",
+                            "properties": {
+                              "content": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "paragraph"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "annotations": {},
+                                            "language": {},
+                                            "file": {},
+                                            "provenance": {},
+                                            "lineRange": {},
+                                            "focus": {},
+                                            "url": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "codeBlock"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "alt": {},
+                                            "caption": {},
+                                            "source": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "type": {
+                                          "const": "diagram"
+                                        }
+                                      },
+                                      "required": [
+                                        "attrs",
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "type": {
+                                "const": "doc"
+                              }
+                            },
+                            "required": [
+                              "content",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "version": {
+                            "const": 1
+                          }
+                        },
+                        "required": [
+                          "doc",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "description": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "description"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "correction": {
+                            "type": "object",
+                            "properties": {
+                              "supersedes": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "reason": {
+                                "enum": [
+                                  "wrong-mechanism",
+                                  "wrong-location",
+                                  "missing-detail",
+                                  "wording"
+                                ],
+                                "type": "string"
+                              },
+                              "locations": {
+                                "type": "array",
+                                "maxItems": 20,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "repository": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    },
+                                    "path": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "lines": {
+                                      "type": "object",
+                                      "properties": {
+                                        "start": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "end": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 9007199254740991
+                                        }
+                                      },
+                                      "required": [
+                                        "start",
+                                        "end"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "repository",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "supersedes",
+                              "reason",
+                              "locations"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "doc": {
+                            "type": "object",
+                            "properties": {
+                              "content": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "paragraph"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "annotations": {},
+                                            "language": {},
+                                            "file": {},
+                                            "provenance": {},
+                                            "lineRange": {},
+                                            "focus": {},
+                                            "url": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "codeBlock"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "alt": {},
+                                            "caption": {},
+                                            "source": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "type": {
+                                          "const": "diagram"
+                                        }
+                                      },
+                                      "required": [
+                                        "attrs",
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "type": {
+                                "const": "doc"
+                              }
+                            },
+                            "required": [
+                              "content",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200,
+                            "description": "A short title for this block, around 30 characters. Name what the block tells the reader, not the investigation stage. The card truncates what does not fit, so a longer title costs the tail of the label and nothing else."
+                          },
+                          "version": {
+                            "const": 1
+                          }
+                        },
+                        "required": [
+                          "doc",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "attemptId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "ci": {
+                            "type": "object",
+                            "properties": {
+                              "state": {
+                                "enum": [
+                                  "checking",
+                                  "passed",
+                                  "failed",
+                                  "unavailable",
+                                  "gave_up",
+                                  "repairing"
+                                ],
+                                "type": "string"
+                              },
+                              "round": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 3
+                              },
+                              "ownHeads": {
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 4,
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-f]{40}$"
+                                }
+                              },
+                              "startedAt": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
+                              },
+                              "headStartedAt": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Milliseconds since the Unix epoch in UTC."
+                              },
+                              "failing": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "lastDigest": {
+                                "type": "string",
+                                "pattern": "^sha256:[a-f0-9]{64}$"
+                              },
+                              "explanation": {
+                                "type": "string",
+                                "maxLength": 500
+                              },
+                              "reason": {
+                                "enum": [
+                                  "human_push",
+                                  "round_cap",
+                                  "time_budget",
+                                  "no_progress",
+                                  "not_fixable",
+                                  "no_ci",
+                                  "failing_on_base",
+                                  "refused"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "state",
+                              "round",
+                              "ownHeads",
+                              "startedAt"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "state": {
+                            "enum": [
+                              "generating",
+                              "failed",
+                              "drafted"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "attemptId",
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "merged",
+                              "split"
+                            ],
+                            "type": "string"
+                          },
+                          "role": {
+                            "enum": [
+                              "keeper",
+                              "duplicate"
+                            ],
+                            "type": "string"
+                          },
+                          "otherProblemId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "basis": {
+                            "enum": [
+                              "account",
+                              "fingerprint",
+                              "http-route",
+                              "same-request",
+                              "session-route",
+                              "page-load-refusal",
+                              "connection-outage",
+                              "manual"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "role",
+                          "otherProblemId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "chart": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "axis": {
+                                    "type": "object",
+                                    "properties": {
+                                      "end": {
+                                        "type": "string"
+                                      },
+                                      "start": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "end",
+                                      "start"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "buckets": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "maxItems": 2000,
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991,
+                                      "description": "Milliseconds since the Unix epoch in UTC."
+                                    }
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "markerLabel": {
+                                    "type": "string",
+                                    "maxLength": 80
+                                  },
+                                  "markers": {
+                                    "type": "array",
+                                    "maxItems": 20,
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "index": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "index",
+                                        "label"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "series": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "maxItems": 8,
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "key": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 64
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "values": {
+                                          "type": "array",
+                                          "minItems": 1,
+                                          "maxItems": 2000,
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "key",
+                                        "label",
+                                        "values"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "stacked": {
+                                    "type": "boolean"
+                                  },
+                                  "type": {
+                                    "enum": [
+                                      "area",
+                                      "bar",
+                                      "line"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "enum": [
+                                      "bytes",
+                                      "count",
+                                      "duration",
+                                      "percent",
+                                      "score"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "buckets",
+                                  "label",
+                                  "series",
+                                  "type",
+                                  "unit"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "slices": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "maxItems": 8,
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "key": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 64
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "percent": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "key",
+                                        "label",
+                                        "percent"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "type": {
+                                    "const": "breakdown"
+                                  }
+                                },
+                                "required": [
+                                  "slices",
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "diagram": {
+                            "type": "object",
+                            "properties": {
+                              "alt": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 600
+                              },
+                              "caption": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "source": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 2000
+                              }
+                            },
+                            "required": [
+                              "alt",
+                              "source"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "doc": {
+                            "type": "object",
+                            "properties": {
+                              "content": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "paragraph"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "annotations": {},
+                                            "language": {},
+                                            "file": {},
+                                            "provenance": {},
+                                            "lineRange": {},
+                                            "focus": {},
+                                            "url": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "content": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {},
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "type": {
+                                          "const": "codeBlock"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "attrs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "alt": {},
+                                            "caption": {},
+                                            "source": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "type": {
+                                          "const": "diagram"
+                                        }
+                                      },
+                                      "required": [
+                                        "attrs",
+                                        "type"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "type": {
+                                "const": "doc"
+                              }
+                            },
+                            "required": [
+                              "content",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "compactText": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "seenAgain": {
+                            "type": "object",
+                            "properties": {
+                              "at": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "count": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "operationId": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "at",
+                              "count",
+                              "operationId"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "version": {
+                            "const": 2
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "basis": {
+                            "type": "object",
+                            "properties": {
+                              "activeUsers": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "affectedUsers": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "occurrences": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "share": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "activeUsers",
+                              "affectedUsers",
+                              "share"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "priority": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "LOW"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "const": 1
+                              },
+                              "confirmationId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "problemId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "statement": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 600,
+                                "pattern": "\\S"
+                              },
+                              "metadata": {
+                                "type": "object",
+                                "properties": {
+                                  "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120,
+                                    "description": "Use a short natural title naming the affected capability and observed malfunction. Verbs are welcome: 'Replay recorder errors when another site is embedded' or 'Checkout loses saved delivery details'. Do not describe investigation activity or invent a failed user task. Never name code identifiers, error messages, exception names or status codes, the signal that revealed it, the library it came from, or the Surface or environment shown beside the Problem. Never quantify impact or scope: no counts, percentages or qualifiers such as 'isolated' or 'widespread'. Use everyday product language in titles, descriptions and opening summaries. Say 'had an error' or 'reported an error', not 'threw an exception'. Describe an iframe from another origin as 'another site embedded on the page', not 'embedded frames' or 'cross-origin windows'. Keep accurate API names, exception terminology and origin details in Observations and Technical details. Do not replace jargon with an unsupported user outcome. When you change it, set compactTitle in the same call; title and compactTitle must be updated together."
+                                  },
+                                  "compactTitle": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30,
+                                    "description": "Sidebar label naming the affected capability and observed malfunction in three or four plain words. Aim for about 24 characters, never more than 30 counting spaces: 'Checkout loses address' or 'Large uploads stall'. Drop words rather than squeeze a full title. Do not describe investigation activity or invent a failed user task. Never name code identifiers, error messages, exception names or status codes, the signal that revealed it, the library it came from, or the Surface or environment shown beside the Problem. Never quantify impact or scope: no counts, percentages or qualifiers such as 'isolated' or 'widespread'. Use everyday product language in titles, descriptions and opening summaries. Say 'had an error' or 'reported an error', not 'threw an exception'. Describe an iframe from another origin as 'another site embedded on the page', not 'embedded frames' or 'cross-origin windows'. Keep accurate API names, exception terminology and origin details in Observations and Technical details. Do not replace jargon with an unsupported user outcome. When you change it, set title in the same call; title and compactTitle must be updated together."
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 280,
+                                    "description": "Explain what happened in one or two short sentences a product manager understands. Name the affected feature and a demonstrated trigger when known. Describe observed visible feedback and continued use separately when evidence supports them; otherwise leave them out. State only what was observed. Never add a sentence about what is unknown, unverified or not identified. Keep engineering specifics in expandable details. No severity claims, user counts, Surface or environment. Use everyday product language in titles, descriptions and opening summaries. Say 'had an error' or 'reported an error', not 'threw an exception'. Describe an iframe from another origin as 'another site embedded on the page', not 'embedded frames' or 'cross-origin windows'. Keep accurate API names, exception terminology and origin details in Observations and Technical details. Do not replace jargon with an unsupported user outcome. Report visible feedback separately from whether the page kept responding or a task completed. Check for an error message, toast, banner, dialog, browser alert or error page around the failure. Continued clicks, scrolling or recording do not prove the error was silent. An unhandled error flag describes code handling, not whether someone saw a message. Say 'silent' or 'no error was shown' only when the recorded evidence covers that claim. Sampled screenshots can miss a brief toast, native browser dialog, clipped viewport or recording gap. For limited samples say 'No error message is visible in the inspected replay frames' when true. Recorded navigations and interactions are outcome evidence even without replay frames: a full page load or redirect right after the failure replaced the page, and the next recorded click or navigation shows continued use. Report those with their timing and sample. If notification visibility is unknown, leave it out of titles and descriptions. Never turn an unobserved notification into harmlessness or successful task completion. Keep the sample limits when describing the outcome. No cause."
+                                  },
+                                  "icon": {
+                                    "enum": [
+                                      "bug",
+                                      "network",
+                                      "globe",
+                                      "timeout",
+                                      "performance",
+                                      "regression",
+                                      "traffic",
+                                      "sign-in",
+                                      "permissions",
+                                      "security",
+                                      "identity",
+                                      "signup",
+                                      "database",
+                                      "server",
+                                      "data-integrity",
+                                      "layout",
+                                      "interaction",
+                                      "styling",
+                                      "copy",
+                                      "search",
+                                      "payment",
+                                      "email",
+                                      "notification",
+                                      "chat",
+                                      "playback",
+                                      "config",
+                                      "build",
+                                      "version-control",
+                                      "integration",
+                                      "device",
+                                      "schedule",
+                                      "unknown"
+                                    ],
+                                    "type": "string",
+                                    "description": "Choose the affected capability: payment for checkout, sign-in for login, search for search, playback for media, layout for misplaced, overlapping or clipped page elements, network for connectivity. A browser exception or failed page render alone does not establish a layout defect. Prefer the specific affected capability over the page containing it. A programming error does not imply bug. Use bug only when the evidence identifies no more specific capability; use unknown when the affected capability is unknown. Never choose by browser, runtime or vendor."
+                                  }
+                                },
+                                "required": [
+                                  "title",
+                                  "compactTitle",
+                                  "description"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "factIds": {
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 20,
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "factDigests": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "pattern": "^[a-f0-9]{64}$"
+                                }
+                              },
+                              "observedWindow": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991,
+                                    "description": "Milliseconds since the Unix epoch in UTC."
+                                  },
+                                  "to": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991,
+                                    "description": "Milliseconds since the Unix epoch in UTC."
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "confirmationId",
+                              "statement",
+                              "factIds",
+                              "observedWindow"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "const": 1
+                              },
+                              "confirmed": {
+                                "const": false
+                              },
+                              "affectedUsers": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "confirmed"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "const": 2
+                              },
+                              "fixReleaseId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "recurredOnReleaseId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "findingId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "recurrence": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "version": {
+                                        "const": 1
+                                      },
+                                      "since": {
+                                        "type": "number"
+                                      },
+                                      "fixReleaseId": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string",
+                                            "format": "uuid"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "recurred": {
+                                        "type": "array",
+                                        "maxItems": 3,
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "format": "uuid"
+                                            },
+                                            "errorName": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "route": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "message": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "lastSeenAt": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "errorName",
+                                            "route",
+                                            "message",
+                                            "lastSeenAt"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "recurredCount": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991,
+                                        "exclusiveMinimum": 0
+                                      },
+                                      "stopped": {
+                                        "type": "array",
+                                        "maxItems": 3,
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "format": "uuid"
+                                            },
+                                            "errorName": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "route": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "message": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "lastSeenAt": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "errorName",
+                                            "route",
+                                            "message",
+                                            "lastSeenAt"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "stoppedCount": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "summary": {
+                                        "type": "string",
+                                        "maxLength": 800
+                                      }
+                                    },
+                                    "required": [
+                                      "version",
+                                      "since",
+                                      "fixReleaseId",
+                                      "recurred",
+                                      "recurredCount",
+                                      "stopped",
+                                      "stoppedCount",
+                                      "summary"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "fixReleaseId",
+                              "recurredOnReleaseId",
+                              "findingId",
+                              "recurrence"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "cosineScore": {
+                                "type": "number"
+                              },
+                              "findingId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "fingerprintMatchExact": {
+                                "type": "boolean"
+                              },
+                              "regressionProbability": {
+                                "type": "number"
+                              },
+                              "resolvedProblemId": {
+                                "type": "string",
+                                "format": "uuid"
+                              }
+                            },
+                            "required": [
+                              "cosineScore",
+                              "findingId",
+                              "fingerprintMatchExact",
+                              "regressionProbability",
+                              "resolvedProblemId"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "cause": {
+                                "enum": [
+                                  "code",
+                                  "dependency",
+                                  "infrastructure",
+                                  "external"
+                                ],
+                                "type": "string"
+                              },
+                              "confidence": {
+                                "const": "probable"
+                              },
+                              "correction": {
+                                "type": "object",
+                                "properties": {
+                                  "supersedes": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "reason": {
+                                    "enum": [
+                                      "wrong-mechanism",
+                                      "wrong-location",
+                                      "missing-detail",
+                                      "wording"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "locations": {
+                                    "type": "array",
+                                    "maxItems": 20,
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "repository": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 200
+                                        },
+                                        "path": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 500
+                                        },
+                                        "lines": {
+                                          "type": "object",
+                                          "properties": {
+                                            "start": {},
+                                            "end": {}
+                                          },
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "repository",
+                                        "path"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "supersedes",
+                                  "reason",
+                                  "locations"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "doc": {
+                                "type": "object",
+                                "properties": {
+                                  "content": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "content": {},
+                                            "type": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "attrs": {},
+                                            "content": {},
+                                            "type": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "attrs": {},
+                                            "type": {}
+                                          },
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "type": {
+                                    "const": "doc"
+                                  }
+                                },
+                                "required": [
+                                  "content",
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "openFailures": {
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 8,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "traceId": {
+                                      "type": "string",
+                                      "pattern": "^[0-9a-f]{32}$"
+                                    }
+                                  },
+                                  "required": [
+                                    "traceId"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "publicContractReceipts": {
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 3,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "contentDigest": {
+                                      "type": "string",
+                                      "pattern": "^[a-f0-9]{64}$"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "contentDigest"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "summary": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200,
+                                "description": "A short title for this block, around 30 characters. Name what the block tells the reader, not the investigation stage. The card truncates what does not fit, so a longer title costs the tail of the label and nothing else."
+                              },
+                              "unconfirmed": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 240
+                              },
+                              "version": {
+                                "const": 2
+                              }
+                            },
+                            "required": [
+                              "doc",
+                              "summary",
+                              "version"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "doc": {
+                                "type": "object",
+                                "properties": {
+                                  "content": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "content": {},
+                                            "type": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "attrs": {},
+                                            "content": {},
+                                            "type": {}
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "attrs": {},
+                                            "type": {}
+                                          },
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "type": {
+                                    "const": "doc"
+                                  }
+                                },
+                                "required": [
+                                  "content",
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "version": {
+                                "const": 1
+                              }
+                            },
+                            "required": [
+                              "doc",
+                              "version"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "release": {
+                            "enum": [
+                              "onset",
+                              "resolution"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "dismissal": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "enum": [
+                                      "noise",
+                                      "notAMalfunction",
+                                      "wontFix"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "duplicateOf"
+                                  },
+                                  "problemId": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "problemId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "recoveryEvidence": {
+                            "type": "object",
+                            "properties": {
+                              "assessment": {
+                                "type": "string",
+                                "maxLength": 800
+                              },
+                              "sessionIds": {
+                                "type": "array",
+                                "maxItems": 2,
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "reviewed": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "assessment",
+                              "sessionIds",
+                              "reviewed"
+                            ]
+                          },
+                          "recurrence": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "const": 1
+                              },
+                              "since": {
+                                "type": "number"
+                              },
+                              "fixReleaseId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "recurred": {
+                                "type": "array",
+                                "maxItems": 3,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "errorName": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "route": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "lastSeenAt": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "errorName",
+                                    "route",
+                                    "message",
+                                    "lastSeenAt"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "recurredCount": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "exclusiveMinimum": 0
+                              },
+                              "stopped": {
+                                "type": "array",
+                                "maxItems": 3,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "errorName": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "route": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "lastSeenAt": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "errorName",
+                                    "route",
+                                    "message",
+                                    "lastSeenAt"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "stoppedCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "summary": {
+                                "type": "string",
+                                "maxLength": 800
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "since",
+                              "fixReleaseId",
+                              "recurred",
+                              "recurredCount",
+                              "stopped",
+                              "stoppedCount",
+                              "summary"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "retry": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "const": "investigation"
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "status": {
+                            "enum": [
+                              "DRAFT",
+                              "DETECTED",
+                              "REASONING",
+                              "FAILED",
+                              "ACTIVE",
+                              "IN_RECOVERY",
+                              "NEEDS_ATTENTION",
+                              "RESOLVED",
+                              "DISMISSED",
+                              "NOT_A_PROBLEM"
+                            ],
+                            "type": "string"
+                          },
+                          "previousStatus": {
+                            "enum": [
+                              "DRAFT",
+                              "DETECTED",
+                              "REASONING",
+                              "FAILED",
+                              "ACTIVE",
+                              "IN_RECOVERY",
+                              "NEEDS_ATTENTION",
+                              "RESOLVED",
+                              "DISMISSED",
+                              "NOT_A_PROBLEM"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "previousStatus"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "requestContract": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "const": 1
+                          },
+                          "askedBy": {
+                            "type": "object",
+                            "properties": {
+                              "runId": {
+                                "type": "string",
+                                "format": "uuid"
+                              }
+                            },
+                            "required": [
+                              "runId"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "requiredEvidence": {
+                            "$ref": "#/components/schemas/RequiredEvidence"
+                          },
+                          "scope": {
+                            "type": "object",
+                            "properties": {
+                              "organizationId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "problemId": {
+                                "type": "string",
+                                "format": "uuid"
+                              }
+                            },
+                            "required": [
+                              "organizationId",
+                              "problemId"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "completion": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "answer"
+                                  },
+                                  "actionKind": {
+                                    "enum": [
+                                      "text-input",
+                                      "single-select",
+                                      "multi-select"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "actionKind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "verified-mcp"
+                                  },
+                                  "targetId": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "concern": {
+                                    "const": "source"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "concern"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "verified-integration"
+                                  },
+                                  "integrationName": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "const": "verified-evidence"
+                                  },
+                                  "gapKind": {
+                                    "enum": [
+                                      "release",
+                                      "replay",
+                                      "source-map",
+                                      "user-attribution",
+                                      "upstream-service"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "gapKind"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "resolution": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "const": "pending"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "at": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "userId": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "status": {
+                                    "const": "fulfilled"
+                                  },
+                                  "receipt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "answer"
+                                          }
+                                        },
+                                        "required": [
+                                          "kind"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "mcp"
+                                          },
+                                          "connection": {
+                                            "type": "object",
+                                            "properties": {
+                                              "targetId": {
+                                                "type": "string",
+                                                "format": "uuid"
+                                              },
+                                              "connectionId": {
+                                                "type": "string",
+                                                "format": "uuid"
+                                              },
+                                              "connectionRevision": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991,
+                                                "exclusiveMinimum": 0
+                                              },
+                                              "verifiedAt": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9007199254740991,
+                                                "description": "Milliseconds since the Unix epoch in UTC."
+                                              }
+                                            },
+                                            "required": [
+                                              "targetId",
+                                              "connectionId",
+                                              "connectionRevision",
+                                              "verifiedAt"
+                                            ]
+                                          },
+                                          "evidence": {
+                                            "type": "object",
+                                            "properties": {
+                                              "requiredEvidence": {
+                                                "$ref": "#/components/schemas/RequiredEvidence"
+                                              },
+                                              "observedAt": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "recordId": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 255
+                                              }
+                                            },
+                                            "required": [
+                                              "requiredEvidence",
+                                              "observedAt",
+                                              "recordId"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "connection"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "const": "evidence"
+                                          },
+                                          "observedAt": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "evidence": {
+                                            "type": "object",
+                                            "properties": {
+                                              "requiredEvidence": {
+                                                "$ref": "#/components/schemas/RequiredEvidence"
+                                              },
+                                              "observedAt": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "recordId": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 255
+                                              }
+                                            },
+                                            "required": [
+                                              "requiredEvidence",
+                                              "observedAt",
+                                              "recordId"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "observedAt"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "at",
+                                  "status",
+                                  "receipt"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "at": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "userId": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "status": {
+                                    "enum": [
+                                      "declined",
+                                      "withdrawn"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "at",
+                                  "status"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "const": "expired"
+                                  },
+                                  "at": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "at"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "scope",
+                          "completion",
+                          "resolution"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "editedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "eventTimestamp": {
+                    "type": "number"
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "mentions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "organizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "parentId": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "position": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "problemId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sequence": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "enum": [
+                      "PROBLEM_DETECTED",
+                      "DESCRIPTION_SET",
+                      "COMMENT",
+                      "ACTION_REQUEST",
+                      "PRIORITY_CHANGED",
+                      "CATEGORY_CHANGED",
+                      "ASSIGNMENT_CHANGED",
+                      "STATUS_CHANGED",
+                      "SOURCE_LINKED",
+                      "REGRESSION_DETECTED",
+                      "AGENT_NARRATIVE",
+                      "OBSERVATION",
+                      "ROOT_CAUSE",
+                      "FIX",
+                      "TITLE_SET",
+                      "MERGE_CHANGED",
+                      "GENERATE_FIX"
+                    ],
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "deletedAt": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "updatedAt": {
+                    "type": "number"
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "organizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "surfaceChangeId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "timelineEventId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "createdAt": {
+                          "type": "number"
+                        },
+                        "deletedAt": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "updatedAt": {
+                          "type": "number"
+                        },
+                        "surfaceChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "causedById": {
+                                  "anyOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "uuid"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "displayDescription": {
+                                  "anyOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "displayLabel": {
+                                  "type": "string"
+                                },
+                                "displayUrl": {
+                                  "anyOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "kind": {
+                                  "type": "string"
+                                },
+                                "occurredAt": {
+                                  "type": "number"
+                                },
+                                "organizationId": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "payload": {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string"
+                                  },
+                                  "additionalProperties": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "type": "null"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "anyOf": [
+                                            {
+                                              "anyOf": [
+                                                {},
+                                                {},
+                                                {},
+                                                {},
+                                                {},
+                                                {}
+                                              ]
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "type": "object",
+                                        "propertyNames": {
+                                          "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                          "anyOf": [
+                                            {},
+                                            {},
+                                            {},
+                                            {},
+                                            {},
+                                            {}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "provider": {
+                                  "type": "string"
+                                },
+                                "createdAt": {
+                                  "type": "number"
+                                },
+                                "deletedAt": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "updatedAt": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "causedById",
+                                "displayDescription",
+                                "displayLabel",
+                                "displayUrl",
+                                "id",
+                                "kind",
+                                "occurredAt",
+                                "organizationId",
+                                "payload",
+                                "provider",
+                                "createdAt",
+                                "deletedAt",
+                                "updatedAt"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "organizationId",
+                        "surfaceChangeId",
+                        "timelineEventId",
+                        "createdAt",
+                        "deletedAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "authorAgentId",
+                  "authorConnectionId",
+                  "authorType",
+                  "authorUserId",
+                  "bodyText",
+                  "content",
+                  "requestContract",
+                  "editedAt",
+                  "eventTimestamp",
+                  "id",
+                  "mentions",
+                  "organizationId",
+                  "parentId",
+                  "position",
+                  "problemId",
+                  "sequence",
+                  "type",
+                  "createdAt",
+                  "deletedAt",
+                  "updatedAt",
+                  "references"
+                ],
+                "additionalProperties": false
               }
             }
           },
@@ -82764,32 +86321,23 @@
             "in": "path",
             "required": true,
             "schema": {
-              "anyOf": [
-                {
-                  "enum": [
-                    "github",
-                    "ghe_cloud",
-                    "ghe_server",
-                    "vercel",
-                    "cloudflare",
-                    "slack",
-                    "linear",
-                    "attio",
-                    "hubspot",
-                    "pylon",
-                    "cli",
-                    "mcp"
-                  ],
-                  "type": "string"
-                },
-                {
-                  "enum": [
-                    "cursor",
-                    "claude"
-                  ],
-                  "type": "string"
-                }
-              ]
+              "enum": [
+                "github",
+                "ghe_cloud",
+                "ghe_server",
+                "vercel",
+                "cloudflare",
+                "slack",
+                "linear",
+                "attio",
+                "hubspot",
+                "pylon",
+                "cli",
+                "claude",
+                "cursor",
+                "mcp"
+              ],
+              "type": "string"
             }
           }
         ],

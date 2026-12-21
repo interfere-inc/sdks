@@ -141,7 +141,7 @@ pub struct QueryProblemsKanbanResponseItem {
     pub assignee: Option<QueryProblemsKanbanResponseItemAssignee>,
     #[serde(rename = "timelineEvents")]
     #[serde(default)]
-    pub timeline_events: Vec<TimelineEvent>,
+    pub timeline_events: Vec<QueryProblemsKanbanResponseItemTimelineEventsItem>,
 }
 
 impl QueryProblemsKanbanResponseItem {
@@ -194,7 +194,7 @@ pub struct QueryProblemsKanbanResponseItemBuilder {
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
     assignee: Option<QueryProblemsKanbanResponseItemAssignee>,
-    timeline_events: Option<Vec<TimelineEvent>>,
+    timeline_events: Option<Vec<QueryProblemsKanbanResponseItemTimelineEventsItem>>,
 }
 
 impl QueryProblemsKanbanResponseItemBuilder {
@@ -403,7 +403,7 @@ impl QueryProblemsKanbanResponseItemBuilder {
         self
     }
 
-    pub fn timeline_events(mut self, value: Vec<TimelineEvent>) -> Self {
+    pub fn timeline_events(mut self, value: Vec<QueryProblemsKanbanResponseItemTimelineEventsItem>) -> Self {
         self.timeline_events = Some(value);
         self
     }
