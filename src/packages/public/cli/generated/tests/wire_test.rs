@@ -1251,6 +1251,11 @@ async fn wire_set_spend_cap() {
 }
 
 #[tokio::test]
+async fn wire_update_intercept() {
+    run_case("update_intercept").await;
+}
+
+#[tokio::test]
 async fn wire_update_auto_assign_problems() {
     run_case("update_auto_assign_problems").await;
 }
@@ -2438,6 +2443,11 @@ async fn wire_set_enterprise_connection_active_error() {
 #[tokio::test]
 async fn wire_set_spend_cap_error() {
     run_case("set_spend_cap_error").await;
+}
+
+#[tokio::test]
+async fn wire_update_intercept_error() {
+    run_case("update_intercept_error").await;
 }
 
 #[tokio::test]

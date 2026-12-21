@@ -24141,6 +24141,40 @@
                     "impersonationGranted": {
                       "type": "boolean"
                     },
+                    "interceptAgreementId": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "interceptEnabled": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "name": {
                       "type": "string"
                     },
@@ -24242,6 +24276,8 @@
                     "imageUrl",
                     "impersonationExpiresAt",
                     "impersonationGranted",
+                    "interceptAgreementId",
+                    "interceptEnabled",
                     "name",
                     "onboardingCompletedAt",
                     "planTier",
@@ -24732,6 +24768,40 @@
                     "impersonationGranted": {
                       "type": "boolean"
                     },
+                    "interceptAgreementId": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "interceptEnabled": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "name": {
                       "type": "string"
                     },
@@ -24833,6 +24903,8 @@
                     "imageUrl",
                     "impersonationExpiresAt",
                     "impersonationGranted",
+                    "interceptAgreementId",
+                    "interceptEnabled",
                     "name",
                     "onboardingCompletedAt",
                     "planTier",
@@ -25742,6 +25814,40 @@
                     "impersonationGranted": {
                       "type": "boolean"
                     },
+                    "interceptAgreementId": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "interceptEnabled": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "name": {
                       "type": "string"
                     },
@@ -25843,6 +25949,8 @@
                     "imageUrl",
                     "impersonationExpiresAt",
                     "impersonationGranted",
+                    "interceptAgreementId",
+                    "interceptEnabled",
                     "name",
                     "onboardingCompletedAt",
                     "planTier",
@@ -26406,6 +26514,40 @@
           "impersonationGranted": {
             "type": "boolean"
           },
+          "interceptAgreementId": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interceptEnabled": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "name": {
             "type": "string"
           },
@@ -26507,6 +26649,8 @@
           "imageUrl",
           "impersonationExpiresAt",
           "impersonationGranted",
+          "interceptAgreementId",
+          "interceptEnabled",
           "name",
           "onboardingCompletedAt",
           "planTier",
@@ -56103,6 +56247,18 @@
           "success"
         ]
       },
+      "Mutation_workspaces_updateInterceptResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
       "Mutation_workspaces_updateAutoAssignProblemsResponse": {
         "type": "object",
         "properties": {
@@ -77407,6 +77563,102 @@
           }
         },
         "x-fern-sdk-method-name": "set-spend-cap",
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-internal": false,
+        "x-fern-sdk-group-name": [
+          "workspaces"
+        ],
+        "x-fern-retries": {
+          "disabled": true
+        }
+      }
+    },
+    "/v3/workspaces/{workspaceSlug}/actions/workspaces.updateIntercept": {
+      "post": {
+        "operationId": "workspaces_updateIntercept",
+        "summary": "workspaces updateIntercept",
+        "description": "Turn Intercept on or off for a workspace with an existing signed agreement. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.",
+        "tags": [
+          "workspaces"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "args": {
+                    "type": "object",
+                    "properties": {
+                      "interceptAgreementId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interceptEnabled": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "interceptAgreementId",
+                      "interceptEnabled"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "args"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation_workspaces_updateInterceptResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_a4a8a71e"
+          }
+        },
+        "x-fern-sdk-method-name": "update-intercept",
         "x-cloudflare-labels": [
           "cf-api-endpoint"
         ],

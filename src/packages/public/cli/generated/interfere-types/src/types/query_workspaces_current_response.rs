@@ -61,6 +61,12 @@ pub struct QueryWorkspacesCurrentResponse {
     #[serde(rename = "impersonationGranted")]
     #[serde(default)]
     pub impersonation_granted: bool,
+    #[serde(rename = "interceptAgreementId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intercept_agreement_id: Option<String>,
+    #[serde(rename = "interceptEnabled")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intercept_enabled: Option<bool>,
     #[serde(default)]
     pub name: String,
     #[serde(rename = "onboardingCompletedAt")]
@@ -120,6 +126,8 @@ pub struct QueryWorkspacesCurrentResponseBuilder {
     image_url: Option<String>,
     impersonation_expires_at: Option<f64>,
     impersonation_granted: Option<bool>,
+    intercept_agreement_id: Option<String>,
+    intercept_enabled: Option<bool>,
     name: Option<String>,
     onboarding_completed_at: Option<f64>,
     plan_tier: Option<QueryWorkspacesCurrentResponsePlanTier>,
@@ -222,6 +230,16 @@ impl QueryWorkspacesCurrentResponseBuilder {
         self
     }
 
+    pub fn intercept_agreement_id(mut self, value: impl Into<String>) -> Self {
+        self.intercept_agreement_id = Some(value.into());
+        self
+    }
+
+    pub fn intercept_enabled(mut self, value: bool) -> Self {
+        self.intercept_enabled = Some(value);
+        self
+    }
+
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
         self
@@ -306,6 +324,8 @@ impl QueryWorkspacesCurrentResponseBuilder {
             image_url: self.image_url.ok_or_else(|| BuildError::missing_field("image_url"))?,
             impersonation_expires_at: self.impersonation_expires_at,
             impersonation_granted: self.impersonation_granted.ok_or_else(|| BuildError::missing_field("impersonation_granted"))?,
+            intercept_agreement_id: self.intercept_agreement_id,
+            intercept_enabled: self.intercept_enabled,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             onboarding_completed_at: self.onboarding_completed_at,
             plan_tier: self.plan_tier,
