@@ -56092,6 +56092,73 @@
                           ],
                           "type": "string"
                         },
+                        "feedback": {
+                          "type": "object",
+                          "properties": {
+                            "headSha": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{40}$"
+                            },
+                            "reviews": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "approved": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "changesRequested": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "commented": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "approved",
+                                    "changesRequested",
+                                    "commented"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "headSha",
+                            "reviews"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "mergeCommit": {
+                          "type": "object",
+                          "properties": {
+                            "sha": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{40}$"
+                            },
+                            "mergedAt": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "Milliseconds since the Unix epoch in UTC."
+                            }
+                          },
+                          "required": [
+                            "sha",
+                            "mergedAt"
+                          ],
+                          "additionalProperties": false
+                        },
                         "status": {
                           "const": "merged"
                         }
@@ -56233,6 +56300,53 @@
                             "headSha",
                             "number",
                             "url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "feedback": {
+                          "type": "object",
+                          "properties": {
+                            "headSha": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{40}$"
+                            },
+                            "reviews": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "approved": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "changesRequested": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "commented": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "approved",
+                                    "changesRequested",
+                                    "commented"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "headSha",
+                            "reviews"
                           ],
                           "additionalProperties": false
                         },

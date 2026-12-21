@@ -12,6 +12,8 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDrift {
     #[serde(rename = "pullRequest")]
     #[serde(default)]
     pub pull_request: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftPullRequest,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feedback: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback>,
     pub status: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftStatus,
 }
 
@@ -27,6 +29,7 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder {
     ci: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftCi>,
     base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBaseDrift>,
     pull_request: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftPullRequest>,
+    feedback: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback>,
     status: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftStatus>,
 }
 
@@ -46,6 +49,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder {
         self
     }
 
+    pub fn feedback(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback) -> Self {
+        self.feedback = Some(value);
+        self
+    }
+
     pub fn status(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftStatus) -> Self {
         self.status = Some(value);
         self
@@ -60,6 +68,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftBuilder {
             ci: self.ci,
             base_drift: self.base_drift,
             pull_request: self.pull_request.ok_or_else(|| BuildError::missing_field("pull_request"))?,
+            feedback: self.feedback,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }

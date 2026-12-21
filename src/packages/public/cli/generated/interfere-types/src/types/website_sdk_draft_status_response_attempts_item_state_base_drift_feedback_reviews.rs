@@ -1,0 +1,58 @@
+pub use crate::prelude::*;
+#[allow(unused_imports)]
+use super::*;
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews {
+    #[serde(default)]
+    pub approved: i64,
+    #[serde(rename = "changesRequested")]
+    #[serde(default)]
+    pub changes_requested: i64,
+    #[serde(default)]
+    pub commented: i64,
+}
+
+impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews {
+    pub fn builder() -> WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder {
+        <WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder as Default>::default()
+    }
+}
+
+#[derive(Clone, PartialEq, Default, Debug)]
+#[non_exhaustive]
+pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder {
+    approved: Option<i64>,
+    changes_requested: Option<i64>,
+    commented: Option<i64>,
+}
+
+impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder {
+    pub fn approved(mut self, value: i64) -> Self {
+        self.approved = Some(value);
+        self
+    }
+
+    pub fn changes_requested(mut self, value: i64) -> Self {
+        self.changes_requested = Some(value);
+        self
+    }
+
+    pub fn commented(mut self, value: i64) -> Self {
+        self.commented = Some(value);
+        self
+    }
+
+    /// Consumes the builder and constructs a [`WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`approved`](WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder::approved)
+    /// - [`changes_requested`](WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder::changes_requested)
+    /// - [`commented`](WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviewsBuilder::commented)
+    pub fn build(self) -> Result<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews, BuildError> {
+        Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews {
+            approved: self.approved.ok_or_else(|| BuildError::missing_field("approved"))?,
+            changes_requested: self.changes_requested.ok_or_else(|| BuildError::missing_field("changes_requested"))?,
+            commented: self.commented.ok_or_else(|| BuildError::missing_field("commented"))?,
+        })
+    }
+}

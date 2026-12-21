@@ -13,6 +13,11 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidence {
     #[serde(default)]
     pub pull_request: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidencePullRequest,
     pub evidence: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceEvidence,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feedback: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback>,
+    #[serde(rename = "mergeCommit")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merge_commit: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceMergeCommit>,
     pub status: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceStatus,
 }
 
@@ -29,6 +34,8 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
     base_drift: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBaseDrift>,
     pull_request: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidencePullRequest>,
     evidence: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceEvidence>,
+    feedback: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback>,
+    merge_commit: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceMergeCommit>,
     status: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceStatus>,
 }
 
@@ -53,6 +60,16 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
         self
     }
 
+    pub fn feedback(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback) -> Self {
+        self.feedback = Some(value);
+        self
+    }
+
+    pub fn merge_commit(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceMergeCommit) -> Self {
+        self.merge_commit = Some(value);
+        self
+    }
+
     pub fn status(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceStatus) -> Self {
         self.status = Some(value);
         self
@@ -69,6 +86,8 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceBuilder {
             base_drift: self.base_drift,
             pull_request: self.pull_request.ok_or_else(|| BuildError::missing_field("pull_request"))?,
             evidence: self.evidence.ok_or_else(|| BuildError::missing_field("evidence"))?,
+            feedback: self.feedback,
+            merge_commit: self.merge_commit,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
