@@ -7895,6 +7895,12 @@
                       "diagnostic": {
                         "const": true
                       },
+                      "missingEvidence": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180,
+                        "pattern": "^[^\\r\\n]+$"
+                      },
                       "replayDisabled": {
                         "type": "boolean"
                       },
@@ -31943,6 +31949,12 @@
                               "diagnostic": {
                                 "const": true
                               },
+                              "missingEvidence": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 180,
+                                "pattern": "^[^\\r\\n]+$"
+                              },
                               "replayDisabled": {
                                 "type": "boolean"
                               },
@@ -37494,6 +37506,12 @@
                                 },
                                 "diagnostic": {
                                   "const": true
+                                },
+                                "missingEvidence": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180,
+                                  "pattern": "^[^\\r\\n]+$"
                                 },
                                 "replayDisabled": {
                                   "type": "boolean"
@@ -43324,6 +43342,12 @@
                               },
                               "diagnostic": {
                                 "const": true
+                              },
+                              "missingEvidence": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 180,
+                                "pattern": "^[^\\r\\n]+$"
                               },
                               "replayDisabled": {
                                 "type": "boolean"

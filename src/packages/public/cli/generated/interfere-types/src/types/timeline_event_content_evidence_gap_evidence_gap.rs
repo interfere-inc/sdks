@@ -7,6 +7,9 @@ pub struct TimelineEventContentEvidenceGapEvidenceGap {
     pub kind: TimelineEventContentEvidenceGapEvidenceGapKind,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub diagnostic: Option<String>,
+    #[serde(rename = "missingEvidence")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub missing_evidence: Option<String>,
     #[serde(rename = "replayDisabled")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub replay_disabled: Option<bool>,
@@ -30,6 +33,7 @@ impl TimelineEventContentEvidenceGapEvidenceGap {
 pub struct TimelineEventContentEvidenceGapEvidenceGapBuilder {
     kind: Option<TimelineEventContentEvidenceGapEvidenceGapKind>,
     diagnostic: Option<String>,
+    missing_evidence: Option<String>,
     replay_disabled: Option<bool>,
     shared_ask: Option<TimelineEventContentEvidenceGapEvidenceGapSharedAsk>,
     service: Option<TimelineEventContentEvidenceGapEvidenceGapService>,
@@ -44,6 +48,11 @@ impl TimelineEventContentEvidenceGapEvidenceGapBuilder {
 
     pub fn diagnostic(mut self, value: impl Into<String>) -> Self {
         self.diagnostic = Some(value.into());
+        self
+    }
+
+    pub fn missing_evidence(mut self, value: impl Into<String>) -> Self {
+        self.missing_evidence = Some(value.into());
         self
     }
 
@@ -74,6 +83,7 @@ impl TimelineEventContentEvidenceGapEvidenceGapBuilder {
         Ok(TimelineEventContentEvidenceGapEvidenceGap {
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             diagnostic: self.diagnostic,
+            missing_evidence: self.missing_evidence,
             replay_disabled: self.replay_disabled,
             shared_ask: self.shared_ask,
             service: self.service,
