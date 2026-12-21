@@ -336,7 +336,7 @@ function useInterfereIdentity() {
 
 A `signature` that does not match is refused with `IDENTITY_SIGNATURE_INVALID`; an identify without one stays unverified. The Vercel integration sets the secret as `INTERFERE_IDENTITY_SECRET`; never expose it under a `VITE_` name.
 
-Once every service signs, turn on **Require signed identities** under Settings → Security → Telemetry. Interfere then refuses an identify without a signature with `IDENTITY_SIGNATURE_REQUIRED`. The setting cannot be turned off.
+Create or roll the secret under Settings → Developer → Identity verification. Once every service signs, turn on **Require signed identities** under Settings → Security → Telemetry. Interfere then refuses an identify without a signature with `IDENTITY_SIGNATURE_REQUIRED`. The setting cannot be turned off.
 
 ### API
 

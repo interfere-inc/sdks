@@ -28,6 +28,11 @@ pub struct QueryProblemsSidebarResponseItem {
     #[serde(rename = "compactTitle")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub compact_title: Option<String>,
+    #[serde(rename = "cvssScore")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub cvss_score: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "descriptionTaintedAt")]
@@ -160,6 +165,7 @@ pub struct QueryProblemsSidebarResponseItemBuilder {
     category: Option<QueryProblemsSidebarResponseItemCategory>,
     category_tainted_at: Option<f64>,
     compact_title: Option<String>,
+    cvss_score: Option<f64>,
     description: Option<String>,
     description_tainted_at: Option<f64>,
     dismiss_reason: Option<String>,
@@ -230,6 +236,11 @@ impl QueryProblemsSidebarResponseItemBuilder {
 
     pub fn compact_title(mut self, value: impl Into<String>) -> Self {
         self.compact_title = Some(value.into());
+        self
+    }
+
+    pub fn cvss_score(mut self, value: f64) -> Self {
+        self.cvss_score = Some(value);
         self
     }
 
@@ -429,6 +440,7 @@ impl QueryProblemsSidebarResponseItemBuilder {
             category: self.category,
             category_tainted_at: self.category_tainted_at,
             compact_title: self.compact_title,
+            cvss_score: self.cvss_score,
             description: self.description,
             description_tainted_at: self.description_tainted_at,
             dismiss_reason: self.dismiss_reason,

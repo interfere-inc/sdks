@@ -26789,6 +26789,25 @@
                 }
               ]
             },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "description": {
               "anyOf": [
                 {
@@ -27439,6 +27458,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -27591,6 +27611,25 @@
                   "anyOf": [
                     {
                       "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
                     },
                     {
                       "type": "null"
@@ -28502,6 +28541,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -28655,6 +28695,25 @@
                     "anyOf": [
                       {
                         "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cvssScore": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": -140737488355328,
+                        "maximum": 140737488355327
                       },
                       {
                         "type": "null"
@@ -29566,6 +29625,7 @@
               "category",
               "categoryTaintedAt",
               "compactTitle",
+              "cvssScore",
               "description",
               "descriptionTaintedAt",
               "dismissReason",
@@ -29723,6 +29783,25 @@
                     "anyOf": [
                       {
                         "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cvssScore": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": -140737488355328,
+                        "maximum": 140737488355327
                       },
                       {
                         "type": "null"
@@ -30384,6 +30463,7 @@
               "category",
               "categoryTaintedAt",
               "compactTitle",
+              "cvssScore",
               "description",
               "descriptionTaintedAt",
               "dismissReason",
@@ -30546,6 +30626,25 @@
                   "anyOf": [
                     {
                       "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
                     },
                     {
                       "type": "null"
@@ -35602,6 +35701,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -35755,6 +35855,25 @@
                     "anyOf": [
                       {
                         "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cvssScore": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": -140737488355328,
+                        "maximum": 140737488355327
                       },
                       {
                         "type": "null"
@@ -41473,6 +41592,7 @@
               "category",
               "categoryTaintedAt",
               "compactTitle",
+              "cvssScore",
               "description",
               "descriptionTaintedAt",
               "dismissReason",
@@ -41630,6 +41750,25 @@
                   "anyOf": [
                     {
                       "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
                     },
                     {
                       "type": "null"
@@ -46098,6 +46237,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -46251,6 +46391,25 @@
                   "anyOf": [
                     {
                       "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
                     },
                     {
                       "type": "null"
@@ -46912,6 +47071,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -47064,6 +47224,25 @@
                   "anyOf": [
                     {
                       "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
                     },
                     {
                       "type": "null"
@@ -47969,6 +48148,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -48121,6 +48301,25 @@
                   "anyOf": [
                     {
                       "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cvssScore": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -140737488355328,
+                      "maximum": 140737488355327
                     },
                     {
                       "type": "null"
@@ -49032,6 +49231,7 @@
             "category",
             "categoryTaintedAt",
             "compactTitle",
+            "cvssScore",
             "description",
             "descriptionTaintedAt",
             "dismissReason",
@@ -56828,6 +57028,71 @@
             "type": "string",
             "pattern": "^interfere_identity_[0-9a-f]{64}$",
             "description": "Identify signing secret. Returned only by this call: store it on your server and never ship it to a browser."
+          }
+        },
+        "required": [
+          "secret"
+        ]
+      },
+      "ReadWorkspaceIdentitySecretResponse": {
+        "type": "object",
+        "properties": {
+          "secret": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "createdAt": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "When the secret was first created, in Unix milliseconds."
+                  },
+                  "updatedAt": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "When the secret was last rolled, in Unix milliseconds."
+                  },
+                  "previousExpiresAt": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "Milliseconds since the Unix epoch in UTC."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "When the previous secret stops verifying signatures, in Unix milliseconds. Null when no rotation is in its grace period."
+                  },
+                  "managedByConnectionId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Integration connection that created the secret and keeps it in the deployment environment. Null for a secret created by hand."
+                  }
+                },
+                "required": [
+                  "createdAt",
+                  "updatedAt",
+                  "previousExpiresAt",
+                  "managedByConnectionId"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace identify secret, without its value. Null when the workspace has none."
           }
         },
         "required": [
@@ -81458,7 +81723,7 @@
       "delete": {
         "operationId": "revokeWorkspaceIdentitySecret",
         "summary": "Revoke workspace identify secret",
-        "description": "Deletes the workspace identify secret and its rotation grace value. Signed identifies are rejected until a new secret is created; unsigned identifies are unaffected. Requires workspace authentication write permission. Repeating it succeeds.",
+        "description": "Deletes the workspace identify secret and its rotation grace value. Signed identifies are rejected until a new secret is created; unsigned identifies are unaffected. Refused while an integration manages the secret or the workspace requires signed identities. Requires workspace authentication write permission. Repeating it succeeds.",
         "tags": [
           "Workspaces"
         ],
@@ -81482,6 +81747,130 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RevokeWorkspaceIdentitySecretResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RpcValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse_b32e7e47"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse_10ef468d"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse_aacd3110"
+          },
+          "409": {
+            "description": "Request conflicts with current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "IDENTITY_SECRET_REQUIRED"
+                        },
+                        "status": {
+                          "const": 409
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This workspace requires signed identities, so its secret can only be rolled."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "MANAGED_IDENTITY_SECRET_DELETE_REFUSED"
+                        },
+                        "status": {
+                          "const": 409
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This secret is managed by the Vercel integration. Roll it, or disconnect Vercel to delete it."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcUnexpectedError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse_b7d254f6"
+          }
+        },
+        "x-cloudflare-labels": [
+          "cf-api-endpoint"
+        ],
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "x-interfere-read-only": false,
+        "x-fern-retries": {
+          "disabled": true
+        }
+      },
+      "get": {
+        "operationId": "readWorkspaceIdentitySecret",
+        "summary": "Get workspace identify secret status",
+        "description": "Returns whether the workspace has an identify secret, when it was created and last rolled, and the integration that manages it. Never returns the secret value. Requires workspace authentication read permission.",
+        "tags": [
+          "Workspaces"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Workspace URL slug, using lowercase letters, numbers, and hyphens."
+            },
+            "x-fern-parameter-name": "workspace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadWorkspaceIdentitySecretResponse"
                 }
               }
             }

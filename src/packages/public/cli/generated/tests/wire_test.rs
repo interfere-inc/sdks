@@ -1281,6 +1281,11 @@ async fn wire_update_enterprise_connection() {
 }
 
 #[tokio::test]
+async fn wire_readworkspaceidentitysecret() {
+    run_case("readworkspaceidentitysecret").await;
+}
+
+#[tokio::test]
 async fn wire_revokeworkspaceidentitysecret() {
     run_case("revokeworkspaceidentitysecret").await;
 }
@@ -2473,6 +2478,11 @@ async fn wire_update_code_generation_provider_error() {
 #[tokio::test]
 async fn wire_update_enterprise_connection_error() {
     run_case("update_enterprise_connection_error").await;
+}
+
+#[tokio::test]
+async fn wire_readworkspaceidentitysecret_error() {
+    run_case("readworkspaceidentitysecret_error").await;
 }
 
 #[tokio::test]

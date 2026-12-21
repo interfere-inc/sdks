@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2340 types for API operations
+//! - **Request/Response Types**: 2342 types for API operations
 //! - **Model Types**: 695 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -221,6 +221,10 @@ pub mod service_unavailable_error_body_zero_code;
 pub mod service_unavailable_error_body_zero;
 pub mod service_unavailable_error_body_one_code;
 pub mod service_unavailable_error_body_one;
+pub mod conflict_error_body_zero_code;
+pub mod conflict_error_body_zero;
+pub mod conflict_error_body_one_code;
+pub mod conflict_error_body_one;
 pub mod forbidden_error_body_code_code;
 pub mod forbidden_error_body_code;
 pub mod bad_gateway_error_body_code_code;
@@ -230,10 +234,6 @@ pub mod not_found_error_body_zero_code;
 pub mod not_found_error_body_zero;
 pub mod not_found_error_body_one_code;
 pub mod not_found_error_body_one;
-pub mod conflict_error_body_zero_code;
-pub mod conflict_error_body_zero;
-pub mod conflict_error_body_one_code;
-pub mod conflict_error_body_one;
 pub mod content_too_large_error_body_code_code;
 pub mod content_too_large_error_body_code_data;
 pub mod unsupported_media_type_error_body_code_code;
@@ -2471,6 +2471,8 @@ pub mod read_private_key_response;
 pub mod revoke_workspace_api_key_response;
 pub mod revoke_workspace_identity_secret_response;
 pub mod roll_workspace_identity_secret_response;
+pub mod read_workspace_identity_secret_response_secret;
+pub mod read_workspace_identity_secret_response;
 pub mod network_access_response;
 pub mod read_network_rules_response_rules_item;
 pub mod read_network_rules_response;
@@ -3257,6 +3259,10 @@ pub use service_unavailable_error_body_zero_code::ServiceUnavailableErrorBodyZer
 pub use service_unavailable_error_body_zero::ServiceUnavailableErrorBodyZero;
 pub use service_unavailable_error_body_one_code::ServiceUnavailableErrorBodyOneCode;
 pub use service_unavailable_error_body_one::ServiceUnavailableErrorBodyOne;
+pub use conflict_error_body_zero_code::ConflictErrorBodyZeroCode;
+pub use conflict_error_body_zero::ConflictErrorBodyZero;
+pub use conflict_error_body_one_code::ConflictErrorBodyOneCode;
+pub use conflict_error_body_one::ConflictErrorBodyOne;
 pub use forbidden_error_body_code_code::ForbiddenErrorBodyCodeCode;
 pub use forbidden_error_body_code::ForbiddenErrorBodyCode;
 pub use bad_gateway_error_body_code_code::BadGatewayErrorBodyCodeCode;
@@ -3266,10 +3272,6 @@ pub use not_found_error_body_zero_code::NotFoundErrorBodyZeroCode;
 pub use not_found_error_body_zero::NotFoundErrorBodyZero;
 pub use not_found_error_body_one_code::NotFoundErrorBodyOneCode;
 pub use not_found_error_body_one::NotFoundErrorBodyOne;
-pub use conflict_error_body_zero_code::ConflictErrorBodyZeroCode;
-pub use conflict_error_body_zero::ConflictErrorBodyZero;
-pub use conflict_error_body_one_code::ConflictErrorBodyOneCode;
-pub use conflict_error_body_one::ConflictErrorBodyOne;
 pub use content_too_large_error_body_code_code::ContentTooLargeErrorBodyCodeCode;
 pub use content_too_large_error_body_code_data::ContentTooLargeErrorBodyCodeData;
 pub use unsupported_media_type_error_body_code_code::UnsupportedMediaTypeErrorBodyCodeCode;
@@ -5507,6 +5509,8 @@ pub use read_private_key_response::ReadPrivateKeyResponse;
 pub use revoke_workspace_api_key_response::RevokeWorkspaceApiKeyResponse;
 pub use revoke_workspace_identity_secret_response::RevokeWorkspaceIdentitySecretResponse;
 pub use roll_workspace_identity_secret_response::RollWorkspaceIdentitySecretResponse;
+pub use read_workspace_identity_secret_response_secret::ReadWorkspaceIdentitySecretResponseSecret;
+pub use read_workspace_identity_secret_response::ReadWorkspaceIdentitySecretResponse;
 pub use network_access_response::NetworkAccessResponse;
 pub use read_network_rules_response_rules_item::ReadNetworkRulesResponseRulesItem;
 pub use read_network_rules_response::ReadNetworkRulesResponse;

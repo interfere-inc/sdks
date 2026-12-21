@@ -179,7 +179,7 @@ export function identitySignature(identifier: string) {
 
 An identify without a signature works as before and stays unverified. One whose signature does not match is refused with `IDENTITY_SIGNATURE_INVALID`.
 
-Once every service signs, turn on **Require signed identities** under Settings → Security → Telemetry. Interfere then refuses an identify without a signature with `IDENTITY_SIGNATURE_REQUIRED`, so nobody holding your public key can pose as one of your users. The setting cannot be turned off.
+Create or roll the secret under Settings → Developer → Identity verification. Once every service signs, turn on **Require signed identities** under Settings → Security → Telemetry. Interfere then refuses an identify without a signature with `IDENTITY_SIGNATURE_REQUIRED`, so nobody holding your public key can pose as one of your users. The setting cannot be turned off.
 
 ## Report errors yourself
 

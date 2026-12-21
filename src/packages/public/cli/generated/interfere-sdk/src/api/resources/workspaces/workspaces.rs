@@ -1292,7 +1292,64 @@ impl WorkspacesClient {
             .await
     }
 
-    /// Deletes the workspace identify secret and its rotation grace value. Signed identifies are rejected until a new secret is created; unsigned identifies are unaffected. Requires workspace authentication write permission. Repeating it succeeds.
+    /// Returns whether the workspace has an identify secret, when it was created and last rolled, and the integration that manages it. Never returns the secret value. Requires workspace authentication read permission.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workspaces
+    ///         .read_workspace_identity_secret(&"workspaceSlug".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn read_workspace_identity_secret(
+        &self,
+        workspace: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<ReadWorkspaceIdentitySecretResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::GET,
+                &format!("v3/workspaces/{}/identity-secret", workspace),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Deletes the workspace identify secret and its rotation grace value. Signed identifies are rejected until a new secret is created; unsigned identifies are unaffected. Refused while an integration manages the secret or the workspace requires signed identities. Requires workspace authentication write permission. Repeating it succeeds.
     ///
     /// # Arguments
     ///

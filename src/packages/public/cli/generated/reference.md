@@ -2662,6 +2662,16 @@ Returns the networks allowed to reach the workspace dashboard and API. An empty 
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
 
+#### `interfere workspaces read-workspace-identity-secret`
+
+Returns whether the workspace has an identify secret, when it was created and last rolled, and the integration that manages it. Never returns the secret value. Requires workspace authentication read permission.
+
+`GET /v3/workspaces/{workspaceSlug}/identity-secret`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+
 #### `interfere workspaces remove-proxy-domain`
 
 Remove a tracking proxy domain. This can affect telemetry sent through that hostname. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
@@ -2697,7 +2707,7 @@ Resets a demo workspace. Reuse the same request identity when retrying an interr
 
 #### `interfere workspaces revoke-workspace-identity-secret`
 
-Deletes the workspace identify secret and its rotation grace value. Signed identifies are rejected until a new secret is created; unsigned identifies are unaffected. Requires workspace authentication write permission. Repeating it succeeds.
+Deletes the workspace identify secret and its rotation grace value. Signed identifies are rejected until a new secret is created; unsigned identifies are unaffected. Refused while an integration manages the secret or the workspace requires signed identities. Requires workspace authentication write permission. Repeating it succeeds.
 
 `DELETE /v3/workspaces/{workspaceSlug}/identity-secret`
 

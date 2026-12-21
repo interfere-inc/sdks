@@ -134,7 +134,7 @@ export function IdentifyUser({ user }: { user: User | null }) {
 
 A matching `signature` marks the user as verified; one that does not match is refused with `IDENTITY_SIGNATURE_INVALID`, and an identify without one stays unverified. The Vercel integration sets the secret as `INTERFERE_IDENTITY_SECRET`; never ship it to the browser.
 
-Once every service signs, turn on **Require signed identities** under Settings → Security → Telemetry. Interfere then refuses an identify without a signature with `IDENTITY_SIGNATURE_REQUIRED`. The setting cannot be turned off.
+Create or roll the secret under Settings → Developer → Identity verification. Once every service signs, turn on **Require signed identities** under Settings → Security → Telemetry. Interfere then refuses an identify without a signature with `IDENTITY_SIGNATURE_REQUIRED`. The setting cannot be turned off.
 
 `identity.clear()` forgets the user and starts a new session. Call it on sign-out. `session.getId()` returns the current session id; `useSession()` is a shortcut.
 
