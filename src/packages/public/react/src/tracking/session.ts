@@ -1,3 +1,4 @@
+import { LAST_SUBMIT_KEY } from "./submit-key.js";
 import type { PageSessionId, SessionId } from "@interfere/types/data/session";
 import {
   isSessionId,
@@ -62,7 +63,12 @@ export type OnRotate = (sessionId: string) => void;
 export function clearStoredSession() {
   const local = tryStorage("localStorage");
 
-  for (const key of [SESSION_ID_KEY, SESSION_STARTED_KEY, LAST_ACTIVITY_KEY]) {
+  for (const key of [
+    SESSION_ID_KEY,
+    SESSION_STARTED_KEY,
+    LAST_ACTIVITY_KEY,
+    LAST_SUBMIT_KEY,
+  ]) {
     local?.removeItem(key);
   }
 

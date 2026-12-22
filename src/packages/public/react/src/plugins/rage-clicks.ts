@@ -7,6 +7,7 @@ import {
 } from "../internal/dom/actionable.js";
 import type { PrivacyPolicy } from "../internal/dom/privacy.js";
 import { normalizePath } from "../internal/otel/normalize-path.js";
+import { watchSubmissions } from "./repeated-submit.js";
 import type { Plugin } from "./lib/types.js";
 
 const CLICK_THRESHOLD = 3;
@@ -256,6 +257,8 @@ const rageClicksPlugin: Plugin = {
   name: "rage-clicks",
 
   setup(ctx) {
+    const stopSubmissions = watchSubmissions(ctx);
+
     const clicks: Click[] = [];
 
     let watch: Watch | null = null;
@@ -413,6 +416,8 @@ const rageClicksPlugin: Plugin = {
     globalThis.addEventListener("pagehide", onPageHide);
 
     return () => {
+      stopSubmissions();
+
       document.removeEventListener("click", onClick, { capture: true });
 
       globalThis.removeEventListener("pagehide", onPageHide);

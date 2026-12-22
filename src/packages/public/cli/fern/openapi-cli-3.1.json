@@ -72984,7 +72984,18 @@
                 "type": "object",
                 "properties": {
                   "args": {
-                    "type": "object"
+                    "type": "object",
+                    "properties": {
+                      "requestIds": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 100,
+                        "items": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
                   }
                 }
               }

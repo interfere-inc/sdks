@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2339 types for API operations
+//! - **Request/Response Types**: 2340 types for API operations
 //! - **Model Types**: 695 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -90,6 +90,7 @@ pub mod problems_editable_problems_request_args_basis;
 pub mod problems_editable_problems_request_args;
 pub mod problems_navigation_anchor_problems_request_args;
 pub mod problems_editable_properties_problems_request_args;
+pub mod problems_action_requests_problems_request_args;
 pub mod problems_previous_accounts_problems_request_args;
 pub mod problems_get_problems_request_args;
 pub mod problems_kanban_problems_request_args;
@@ -3125,6 +3126,7 @@ pub use problems_editable_problems_request_args_basis::EditableProblemsRequestAr
 pub use problems_editable_problems_request_args::EditableProblemsRequestArgs;
 pub use problems_navigation_anchor_problems_request_args::NavigationAnchorProblemsRequestArgs;
 pub use problems_editable_properties_problems_request_args::EditablePropertiesProblemsRequestArgs;
+pub use problems_action_requests_problems_request_args::ActionRequestsProblemsRequestArgs;
 pub use problems_previous_accounts_problems_request_args::PreviousAccountsProblemsRequestArgs;
 pub use problems_get_problems_request_args::GetProblemsRequestArgs;
 pub use problems_kanban_problems_request_args::KanbanProblemsRequestArgs;

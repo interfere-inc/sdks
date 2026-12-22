@@ -2,10 +2,10 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ActionRequestsProblemsRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub args: Option<HashMap<String, serde_json::Value>>,
+    pub args: Option<ActionRequestsProblemsRequestArgs>,
 }
 
 impl ActionRequestsProblemsRequest {
@@ -17,11 +17,11 @@ impl ActionRequestsProblemsRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ActionRequestsProblemsRequestBuilder {
-    args: Option<HashMap<String, serde_json::Value>>,
+    args: Option<ActionRequestsProblemsRequestArgs>,
 }
 
 impl ActionRequestsProblemsRequestBuilder {
-    pub fn args(mut self, value: HashMap<String, serde_json::Value>) -> Self {
+    pub fn args(mut self, value: ActionRequestsProblemsRequestArgs) -> Self {
         self.args = Some(value);
         self
     }
