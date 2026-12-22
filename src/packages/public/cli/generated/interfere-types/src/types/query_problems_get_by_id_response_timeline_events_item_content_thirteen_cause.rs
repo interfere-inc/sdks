@@ -8,6 +8,9 @@ pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause {
     pub cause: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseCause>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub confidence: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseConfidence>,
+    #[serde(rename = "nextStep")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_step: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub correction: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseCorrection>,
     pub doc: QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseDoc,
@@ -39,6 +42,7 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause {
 pub struct QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseBuilder {
     cause: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseCause>,
     confidence: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseConfidence>,
+    next_step: Option<String>,
     correction: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseCorrection>,
     doc: Option<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseDoc>,
     open_failures: Option<Vec<QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseOpenFailuresItem>>,
@@ -57,6 +61,11 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseBuilder {
 
     pub fn confidence(mut self, value: QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseConfidence) -> Self {
         self.confidence = Some(value);
+        self
+    }
+
+    pub fn next_step(mut self, value: impl Into<String>) -> Self {
+        self.next_step = Some(value.into());
         self
     }
 
@@ -109,6 +118,7 @@ impl QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCauseBuilder {
         Ok(QueryProblemsGetByIdResponseTimelineEventsItemContentThirteenCause {
             cause: self.cause,
             confidence: self.confidence,
+            next_step: self.next_step,
             correction: self.correction,
             doc: self.doc.ok_or_else(|| BuildError::missing_field("doc"))?,
             open_failures: self.open_failures,

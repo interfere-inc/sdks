@@ -8,6 +8,9 @@ pub struct QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCause
     pub cause: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseCause>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub confidence: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseConfidence>,
+    #[serde(rename = "nextStep")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_step: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub correction: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseCorrection>,
     pub doc: QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseDoc,
@@ -39,6 +42,7 @@ impl QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCause {
 pub struct QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseBuilder {
     cause: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseCause>,
     confidence: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseConfidence>,
+    next_step: Option<String>,
     correction: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseCorrection>,
     doc: Option<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseDoc>,
     open_failures: Option<Vec<QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseOpenFailuresItem>>,
@@ -57,6 +61,11 @@ impl QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseBuilde
 
     pub fn confidence(mut self, value: QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseConfidence) -> Self {
         self.confidence = Some(value);
+        self
+    }
+
+    pub fn next_step(mut self, value: impl Into<String>) -> Self {
+        self.next_step = Some(value.into());
         self
     }
 
@@ -109,6 +118,7 @@ impl QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCauseBuilde
         Ok(QueryProblemsKanbanResponseItemTimelineEventsItemContentThirteenCause {
             cause: self.cause,
             confidence: self.confidence,
+            next_step: self.next_step,
             correction: self.correction,
             doc: self.doc.ok_or_else(|| BuildError::missing_field("doc"))?,
             open_failures: self.open_failures,

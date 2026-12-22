@@ -10568,6 +10568,11 @@
                       "confidence": {
                         "const": "probable"
                       },
+                      "nextStep": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
                       "correction": {
                         "type": "object",
                         "properties": {
@@ -33642,6 +33647,11 @@
                               "confidence": {
                                 "const": "probable"
                               },
+                              "nextStep": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
                               "correction": {
                                 "type": "object",
                                 "properties": {
@@ -39385,6 +39395,11 @@
                                 "confidence": {
                                   "const": "probable"
                                 },
+                                "nextStep": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 160
+                                },
                                 "correction": {
                                   "type": "object",
                                   "properties": {
@@ -45035,6 +45050,11 @@
                               },
                               "confidence": {
                                 "const": "probable"
+                              },
+                              "nextStep": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
                               },
                               "correction": {
                                 "type": "object",

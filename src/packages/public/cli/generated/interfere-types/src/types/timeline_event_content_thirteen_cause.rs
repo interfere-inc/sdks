@@ -8,6 +8,9 @@ pub struct TimelineEventContentThirteenCause {
     pub cause: Option<TimelineEventContentThirteenCauseCause>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub confidence: Option<TimelineEventContentThirteenCauseConfidence>,
+    #[serde(rename = "nextStep")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_step: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub correction: Option<TimelineEventContentThirteenCauseCorrection>,
     pub doc: TimelineEventContentThirteenCauseDoc,
@@ -39,6 +42,7 @@ impl TimelineEventContentThirteenCause {
 pub struct TimelineEventContentThirteenCauseBuilder {
     cause: Option<TimelineEventContentThirteenCauseCause>,
     confidence: Option<TimelineEventContentThirteenCauseConfidence>,
+    next_step: Option<String>,
     correction: Option<TimelineEventContentThirteenCauseCorrection>,
     doc: Option<TimelineEventContentThirteenCauseDoc>,
     open_failures: Option<Vec<TimelineEventContentThirteenCauseOpenFailuresItem>>,
@@ -57,6 +61,11 @@ impl TimelineEventContentThirteenCauseBuilder {
 
     pub fn confidence(mut self, value: TimelineEventContentThirteenCauseConfidence) -> Self {
         self.confidence = Some(value);
+        self
+    }
+
+    pub fn next_step(mut self, value: impl Into<String>) -> Self {
+        self.next_step = Some(value.into());
         self
     }
 
@@ -109,6 +118,7 @@ impl TimelineEventContentThirteenCauseBuilder {
         Ok(TimelineEventContentThirteenCause {
             cause: self.cause,
             confidence: self.confidence,
+            next_step: self.next_step,
             correction: self.correction,
             doc: self.doc.ok_or_else(|| BuildError::missing_field("doc"))?,
             open_failures: self.open_failures,

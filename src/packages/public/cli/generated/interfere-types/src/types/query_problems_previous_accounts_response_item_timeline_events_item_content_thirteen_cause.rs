@@ -8,6 +8,9 @@ pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThi
     pub cause: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseCause>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub confidence: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseConfidence>,
+    #[serde(rename = "nextStep")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_step: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub correction: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseCorrection>,
     pub doc: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseDoc,
@@ -39,6 +42,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenC
 pub struct QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseBuilder {
     cause: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseCause>,
     confidence: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseConfidence>,
+    next_step: Option<String>,
     correction: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseCorrection>,
     doc: Option<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseDoc>,
     open_failures: Option<Vec<QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseOpenFailuresItem>>,
@@ -57,6 +61,11 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenC
 
     pub fn confidence(mut self, value: QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCauseConfidence) -> Self {
         self.confidence = Some(value);
+        self
+    }
+
+    pub fn next_step(mut self, value: impl Into<String>) -> Self {
+        self.next_step = Some(value.into());
         self
     }
 
@@ -109,6 +118,7 @@ impl QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenC
         Ok(QueryProblemsPreviousAccountsResponseItemTimelineEventsItemContentThirteenCause {
             cause: self.cause,
             confidence: self.confidence,
+            next_step: self.next_step,
             correction: self.correction,
             doc: self.doc.ok_or_else(|| BuildError::missing_field("doc"))?,
             open_failures: self.open_failures,
