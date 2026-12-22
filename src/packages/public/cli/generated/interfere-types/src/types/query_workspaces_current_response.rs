@@ -7,9 +7,6 @@ pub struct QueryWorkspacesCurrentResponse {
     #[serde(rename = "allowMemberWorkspaceCreation")]
     #[serde(default)]
     pub allow_member_workspace_creation: bool,
-    #[serde(rename = "autoAssignProblems")]
-    #[serde(default)]
-    pub auto_assign_problems: bool,
     #[serde(rename = "autoCreatePrs")]
     #[serde(default)]
     pub auto_create_prs: bool,
@@ -109,7 +106,6 @@ impl QueryWorkspacesCurrentResponse {
 #[non_exhaustive]
 pub struct QueryWorkspacesCurrentResponseBuilder {
     allow_member_workspace_creation: Option<bool>,
-    auto_assign_problems: Option<bool>,
     auto_create_prs: Option<bool>,
     code_generation_connection_id: Option<String>,
     clerk_org_id: Option<String>,
@@ -142,11 +138,6 @@ pub struct QueryWorkspacesCurrentResponseBuilder {
 impl QueryWorkspacesCurrentResponseBuilder {
     pub fn allow_member_workspace_creation(mut self, value: bool) -> Self {
         self.allow_member_workspace_creation = Some(value);
-        self
-    }
-
-    pub fn auto_assign_problems(mut self, value: bool) -> Self {
-        self.auto_assign_problems = Some(value);
         self
     }
 
@@ -288,7 +279,6 @@ impl QueryWorkspacesCurrentResponseBuilder {
     /// Consumes the builder and constructs a [`QueryWorkspacesCurrentResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`allow_member_workspace_creation`](QueryWorkspacesCurrentResponseBuilder::allow_member_workspace_creation)
-    /// - [`auto_assign_problems`](QueryWorkspacesCurrentResponseBuilder::auto_assign_problems)
     /// - [`auto_create_prs`](QueryWorkspacesCurrentResponseBuilder::auto_create_prs)
     /// - [`clerk_org_id`](QueryWorkspacesCurrentResponseBuilder::clerk_org_id)
     /// - [`data_residency_location`](QueryWorkspacesCurrentResponseBuilder::data_residency_location)
@@ -307,7 +297,6 @@ impl QueryWorkspacesCurrentResponseBuilder {
     pub fn build(self) -> Result<QueryWorkspacesCurrentResponse, BuildError> {
         Ok(QueryWorkspacesCurrentResponse {
             allow_member_workspace_creation: self.allow_member_workspace_creation.ok_or_else(|| BuildError::missing_field("allow_member_workspace_creation"))?,
-            auto_assign_problems: self.auto_assign_problems.ok_or_else(|| BuildError::missing_field("auto_assign_problems"))?,
             auto_create_prs: self.auto_create_prs.ok_or_else(|| BuildError::missing_field("auto_create_prs"))?,
             code_generation_connection_id: self.code_generation_connection_id,
             clerk_org_id: self.clerk_org_id.ok_or_else(|| BuildError::missing_field("clerk_org_id"))?,

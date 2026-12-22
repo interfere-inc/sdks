@@ -2781,17 +2781,6 @@ Uploads an image for the workspace. Send the file as multipart/form-data.
 | `--workspace-slug` | `string` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
-#### `interfere workspaces update-auto-assign-problems`
-
-Turn automatic assignment of confirmed problems on or off for the workspace. Manual assignments are never overwritten. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
-
-`POST /v3/workspaces/{workspaceSlug}/actions/workspaces.updateAutoAssignProblems`
-
-| Flag | Type | Required | Description |
-|------|------|----------|-------------|
-| `--workspace-slug` | `string` | Yes |  |
-| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
-
 #### `interfere workspaces update-auto-create-prs`
 
 Set the workspace preference for opening pull requests automatically when problems are ready to fix. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.

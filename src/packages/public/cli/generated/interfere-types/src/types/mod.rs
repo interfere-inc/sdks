@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 2342 types for API operations
+//! - **Request/Response Types**: 2339 types for API operations
 //! - **Model Types**: 695 types for data representation
 
 pub mod drain_drain_otlp_export_request_signal;
@@ -26,7 +26,6 @@ pub mod workspaces_set_enterprise_connection_active_workspaces_request_args;
 pub mod workspaces_set_spend_cap_workspaces_request_args_cap_unit;
 pub mod workspaces_set_spend_cap_workspaces_request_args;
 pub mod workspaces_update_intercept_workspaces_request_args;
-pub mod workspaces_update_auto_assign_problems_workspaces_request_args;
 pub mod workspaces_update_auto_create_prs_workspaces_request_args;
 pub mod workspaces_update_basics_workspaces_request_args;
 pub mod workspaces_update_code_generation_provider_workspaces_request_args;
@@ -2431,7 +2430,6 @@ pub mod mutation_workspaces_set_enterprise_connection_active_response;
 pub mod mutation_workspaces_set_scim_directory_enabled_response;
 pub mod mutation_workspaces_set_spend_cap_response;
 pub mod mutation_workspaces_update_intercept_response;
-pub mod mutation_workspaces_update_auto_assign_problems_response;
 pub mod mutation_workspaces_update_auto_create_prs_response;
 pub mod mutation_workspaces_update_basics_response;
 pub mod mutation_workspaces_update_code_generation_provider_response;
@@ -2862,7 +2860,6 @@ pub mod set_auto_topup_workspaces_request;
 pub mod set_enterprise_connection_active_workspaces_request;
 pub mod set_spend_cap_workspaces_request;
 pub mod update_intercept_workspaces_request;
-pub mod update_auto_assign_problems_workspaces_request;
 pub mod update_auto_create_prs_workspaces_request;
 pub mod update_basics_workspaces_request;
 pub mod update_code_generation_provider_workspaces_request;
@@ -3064,7 +3061,6 @@ pub use workspaces_set_enterprise_connection_active_workspaces_request_args::Set
 pub use workspaces_set_spend_cap_workspaces_request_args_cap_unit::SetSpendCapWorkspacesRequestArgsCapUnit;
 pub use workspaces_set_spend_cap_workspaces_request_args::SetSpendCapWorkspacesRequestArgs;
 pub use workspaces_update_intercept_workspaces_request_args::UpdateInterceptWorkspacesRequestArgs;
-pub use workspaces_update_auto_assign_problems_workspaces_request_args::UpdateAutoAssignProblemsWorkspacesRequestArgs;
 pub use workspaces_update_auto_create_prs_workspaces_request_args::UpdateAutoCreatePrsWorkspacesRequestArgs;
 pub use workspaces_update_basics_workspaces_request_args::UpdateBasicsWorkspacesRequestArgs;
 pub use workspaces_update_code_generation_provider_workspaces_request_args::UpdateCodeGenerationProviderWorkspacesRequestArgs;
@@ -5469,7 +5465,6 @@ pub use mutation_workspaces_set_enterprise_connection_active_response::MutationW
 pub use mutation_workspaces_set_scim_directory_enabled_response::MutationWorkspacesSetScimDirectoryEnabledResponse;
 pub use mutation_workspaces_set_spend_cap_response::MutationWorkspacesSetSpendCapResponse;
 pub use mutation_workspaces_update_intercept_response::MutationWorkspacesUpdateInterceptResponse;
-pub use mutation_workspaces_update_auto_assign_problems_response::MutationWorkspacesUpdateAutoAssignProblemsResponse;
 pub use mutation_workspaces_update_auto_create_prs_response::MutationWorkspacesUpdateAutoCreatePrsResponse;
 pub use mutation_workspaces_update_basics_response::MutationWorkspacesUpdateBasicsResponse;
 pub use mutation_workspaces_update_code_generation_provider_response::MutationWorkspacesUpdateCodeGenerationProviderResponse;
@@ -5900,7 +5895,6 @@ pub use set_auto_topup_workspaces_request::SetAutoTopupWorkspacesRequest;
 pub use set_enterprise_connection_active_workspaces_request::SetEnterpriseConnectionActiveWorkspacesRequest;
 pub use set_spend_cap_workspaces_request::SetSpendCapWorkspacesRequest;
 pub use update_intercept_workspaces_request::UpdateInterceptWorkspacesRequest;
-pub use update_auto_assign_problems_workspaces_request::UpdateAutoAssignProblemsWorkspacesRequest;
 pub use update_auto_create_prs_workspaces_request::UpdateAutoCreatePrsWorkspacesRequest;
 pub use update_basics_workspaces_request::UpdateBasicsWorkspacesRequest;
 pub use update_code_generation_provider_workspaces_request::UpdateCodeGenerationProviderWorkspacesRequest;
