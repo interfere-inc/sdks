@@ -126,6 +126,64 @@ test("pauses with reason hidden when the page hides and resumes on show without 
   expect(session.getSessionId()).toBe(id);
 });
 
+function flipVisibility() {
+  globalThis.dispatchEvent(
+    new PageTransitionEvent("pagehide", { persisted: true }),
+  );
+
+  globalThis.dispatchEvent(
+    new PageTransitionEvent("pageshow", { persisted: true }),
+  );
+}
+
+test("does not count showing the page as activity", () => {
+  session.getSessionId();
+
+  const lastInput = localStorage.getItem("interfere:last_activity");
+
+  vi.advanceTimersByTime(IDLE_AFTER_MS - 60_000);
+
+  flipVisibility();
+
+  expect(localStorage.getItem("interfere:last_activity")).toBe(lastInput);
+});
+
+test("ends a session whose page keeps showing without input", () => {
+  const resume = vi.fn<Parameters<typeof monitor.onResume>[0]>();
+  const id = session.getSessionId();
+
+  monitor.onResume(resume);
+
+  for (let elapsed = 0; elapsed <= EXPIRE_AFTER_MS; elapsed += 4 * 60_000) {
+    vi.advanceTimersByTime(4 * 60_000);
+
+    flipVisibility();
+  }
+
+  expect(resume).toHaveBeenLastCalledWith("rotated");
+  expect(session.getSessionId()).not.toBe(id);
+});
+
+test("pauses again for idleness five minutes after a show without input", () => {
+  const pause = vi.fn<Parameters<typeof monitor.onPause>[0]>();
+
+  monitor.onPause(pause);
+
+  vi.advanceTimersByTime(IDLE_AFTER_MS + CHECK_INTERVAL_MS);
+
+  flipVisibility();
+
+  pause.mockClear();
+
+  vi.advanceTimersByTime(IDLE_AFTER_MS - CHECK_INTERVAL_MS);
+
+  expect(pause).not.toHaveBeenCalled();
+
+  vi.advanceTimersByTime(CHECK_INTERVAL_MS * 2);
+
+  expect(pause).toHaveBeenCalledExactlyOnceWith("idle");
+});
+
 test("reports an exception while paused at once, then at most once per five minutes", () => {
   const exceptionWhilePaused =
     vi.fn<Parameters<typeof monitor.onExceptionWhilePaused>[0]>();

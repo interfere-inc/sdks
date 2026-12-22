@@ -146,7 +146,7 @@ export class ActivityMonitor {
       });
     }
 
-    this.unsubscribeShown = onPageShown(this.onInput);
+    this.unsubscribeShown = onPageShown(this.onShown);
     this.unsubscribeHidden = onPageHidden(this.onHidden);
     this.checkTimer = setInterval(this.poll, CHECK_INTERVAL_MS);
   }
@@ -219,6 +219,24 @@ export class ActivityMonitor {
 
   private readonly onHidden = () => {
     this.pause("hidden");
+  };
+
+  private readonly onShown = () => {
+    if (this.isExpired()) {
+      this.resume(monotonicNow(), "rotated");
+
+      return;
+    }
+
+    if (this.pausedFor === null) {
+      return;
+    }
+
+    this.pausedFor = null;
+    this.lastPausedExceptionMs = null;
+    this.lastActivityMs = monotonicNow();
+
+    fire(this.resumeHandlers, "idle");
   };
 
   private readonly poll = () => {
