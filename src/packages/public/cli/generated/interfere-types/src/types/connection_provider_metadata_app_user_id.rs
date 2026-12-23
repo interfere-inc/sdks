@@ -2,11 +2,17 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ConnectionProviderMetadataAppUserId {
     pub provider: ConnectionProviderMetadataAppUserIdProvider,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub module1: Option<ConnectionProviderMetadataAppUserIdModule1>,
+    #[serde(rename = "fixTickets")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix_tickets: Option<ConnectionProviderMetadataAppUserIdFixTickets>,
+    #[serde(rename = "fixTicketTeams")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix_ticket_teams: Option<ConnectionProviderMetadataAppUserIdFixTicketTeams>,
     #[serde(rename = "oauthScopes")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub oauth_scopes: Option<Vec<String>>,
@@ -46,6 +52,8 @@ impl ConnectionProviderMetadataAppUserId {
 pub struct ConnectionProviderMetadataAppUserIdBuilder {
     provider: Option<ConnectionProviderMetadataAppUserIdProvider>,
     module1: Option<ConnectionProviderMetadataAppUserIdModule1>,
+    fix_tickets: Option<ConnectionProviderMetadataAppUserIdFixTickets>,
+    fix_ticket_teams: Option<ConnectionProviderMetadataAppUserIdFixTicketTeams>,
     oauth_scopes: Option<Vec<String>>,
     id: Option<String>,
     name: Option<String>,
@@ -66,6 +74,16 @@ impl ConnectionProviderMetadataAppUserIdBuilder {
 
     pub fn module1(mut self, value: ConnectionProviderMetadataAppUserIdModule1) -> Self {
         self.module1 = Some(value);
+        self
+    }
+
+    pub fn fix_tickets(mut self, value: ConnectionProviderMetadataAppUserIdFixTickets) -> Self {
+        self.fix_tickets = Some(value);
+        self
+    }
+
+    pub fn fix_ticket_teams(mut self, value: ConnectionProviderMetadataAppUserIdFixTicketTeams) -> Self {
+        self.fix_ticket_teams = Some(value);
         self
     }
 
@@ -131,6 +149,8 @@ impl ConnectionProviderMetadataAppUserIdBuilder {
         Ok(ConnectionProviderMetadataAppUserId {
             provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
             module1: self.module1,
+            fix_tickets: self.fix_tickets,
+            fix_ticket_teams: self.fix_ticket_teams,
             oauth_scopes: self.oauth_scopes,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,

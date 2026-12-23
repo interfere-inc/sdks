@@ -703,6 +703,16 @@ Lists the single-value dropdown properties on HubSpot Companies, with their opti
 |------|------|----------|-------------|
 | `--workspace-slug` | `string` | Yes |  |
 
+#### `interfere integrations list-linear-teams`
+
+Lists the active teams in the connected Linear workspace, each parent before its sub-teams. parentName is null for a top-level team or when the parent is not visible.
+
+`GET /v3/workspaces/{workspaceSlug}/integrations/linear/teams`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+
 #### `interfere integrations list-slack-channels`
 
 Lists channels accessible through the workspace Slack integration.
@@ -769,6 +779,17 @@ Stops or resumes the Interfere trace and log destinations on the named Workers o
 | `--connection-id` | `string (uuid)` | Yes |  |
 | `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
 
+#### `interfere integrations set-linear-fix-ticket-team`
+
+Save which Linear team a service's Fix for me tickets should go to. Saved only: no ticket is created yet. Set serviceId to an active service, or null for the default used by every service without a link. Set teamId and teamName from the listed teams, or both to null to remove the link or let Interfere decide the default. Set previousServiceId to move an existing link from that service to serviceId, otherwise null. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/integrations.setLinearFixTicketTeam`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
 #### `interfere integrations slack-installation`
 
 Legacy alias. Read the Slack installation and configuration for the workspace. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation is read-only despite using POST. Permission-filtered queries may return an empty result; do not assume that proves the resource does not exist. Only use pagination arguments declared in the schema.
@@ -819,6 +840,17 @@ Turn platform-backed groups (GitHub teams) on or off for a GitHub integration. W
 Choose which HubSpot single-value dropdown company property holds the tier, or clear it. Read the options first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
 
 `POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateHubspotTierField`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--workspace-slug` | `string` | Yes |  |
+| `--json` | `JSON` | Yes | Request body as JSON (or use individual body-field flags) |
+
+#### `interfere integrations update-linear-fix-tickets`
+
+Save whether Fix for me pull requests should get a Linear ticket. Saved only: no ticket is created yet. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+
+`POST /v3/workspaces/{workspaceSlug}/actions/integrations.updateLinearFixTickets`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|

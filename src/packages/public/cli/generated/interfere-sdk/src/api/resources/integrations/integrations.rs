@@ -1147,6 +1147,80 @@ impl IntegrationsClient {
             .await
     }
 
+    /// Save which Linear team a service's Fix for me tickets should go to. Saved only: no ticket is created yet. Set serviceId to an active service, or null for the default used by every service without a link. Set teamId and teamName from the listed teams, or both to null to remove the link or let Interfere decide the default. Set previousServiceId to move an existing link from that service to serviceId, otherwise null. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .integrations
+    ///         .set_linear_fix_ticket_team(
+    ///             &"workspaceSlug".to_string(),
+    ///             &SetLinearFixTicketTeamIntegrationsRequest {
+    ///                 args: SetLinearFixTicketTeamIntegrationsRequestArgs {
+    ///                     connection_id: "connectionId".to_string(),
+    ///                     service_id: None,
+    ///                     previous_service_id: None,
+    ///                     team_id: None,
+    ///                     team_name: None,
+    ///                     ..Default::default()
+    ///                 },
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn set_linear_fix_ticket_team(
+        &self,
+        workspace: &str,
+        request: &SetLinearFixTicketTeamIntegrationsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MutationIntegrationsSetLinearFixTicketTeamResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/actions/integrations.setLinearFixTicketTeam",
+                    workspace
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Choose which Attio single-select or status field holds the tier, or clear it. Read the options first. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
     ///
     /// # Arguments
@@ -1351,6 +1425,77 @@ impl IntegrationsClient {
                 Method::POST,
                 &format!(
                     "v3/workspaces/{}/actions/integrations.updateHubspotTierField",
+                    workspace
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Save whether Fix for me pull requests should get a Linear ticket. Saved only: no ticket is created yet. Pass the workspace slug in the URL and operation arguments inside the JSON body as { args: ... }. Inspect the request schema for required fields and exact identifier formats. This operation writes data under the caller's existing permissions and records its audit event. Do not automatically retry after a timeout; read the affected resource to determine whether the write completed.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .integrations
+    ///         .update_linear_fix_tickets(
+    ///             &"workspaceSlug".to_string(),
+    ///             &UpdateLinearFixTicketsIntegrationsRequest {
+    ///                 args: UpdateLinearFixTicketsIntegrationsRequestArgs {
+    ///                     connection_id: "connectionId".to_string(),
+    ///                     enabled: true,
+    ///                     ..Default::default()
+    ///                 },
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn update_linear_fix_tickets(
+        &self,
+        workspace: &str,
+        request: &UpdateLinearFixTicketsIntegrationsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MutationIntegrationsUpdateLinearFixTicketsResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            o.max_retries = Some(0);
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!(
+                    "v3/workspaces/{}/actions/integrations.updateLinearFixTickets",
                     workspace
                 ),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
@@ -1924,6 +2069,62 @@ impl IntegrationsClient {
                     "v3/workspaces/{}/integrations/hubspot/tier-field/options",
                     workspace
                 ),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Lists the active teams in the connected Linear workspace, each parent before its sub-teams. parentName is null for a top-level team or when the parent is not visible.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace` - Workspace URL slug, using lowercase letters, numbers, and hyphens.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use interfere_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         api_key: Some("<value>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InterfereClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .integrations
+    ///         .list_linear_teams(&"workspaceSlug".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn list_linear_teams(
+        &self,
+        workspace: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<ListLinearTeamsResponse, ApiError> {
+        let endpoint_auth_headers = self
+            .http_client
+            .resolve_endpoint_auth_headers(&options, &[&["clerkSession"] as &[&str]])
+            .await?;
+        let options = {
+            let mut o = options.unwrap_or_default();
+            for (header_key, header_value) in endpoint_auth_headers {
+                o.additional_headers.insert(header_key, header_value);
+            }
+            Some(o)
+        };
+        self.http_client
+            .execute_request(
+                Method::GET,
+                &format!("v3/workspaces/{}/integrations/linear/teams", workspace),
                 None,
                 None,
                 options,

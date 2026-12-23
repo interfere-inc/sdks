@@ -2148,6 +2148,30 @@
       }
     },
     {
+      "id": "set_linear_fix_ticket_team",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.setLinearFixTicketTeam",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "serviceId": null,
+          "previousServiceId": null,
+          "teamId": null,
+          "teamName": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
       "id": "update_attio_tier_field",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateAttioTierField",
@@ -2200,6 +2224,27 @@
         "args": {
           "connectionId": "connectionId",
           "tierField": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true\n}"
+      }
+    },
+    {
+      "id": "update_linear_fix_tickets",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.updateLinearFixTickets",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "enabled": true
         }
       },
       "queryMatchers": [],
@@ -2365,6 +2410,22 @@
       "response": {
         "status": 200,
         "body": "{\n  \"properties\": [\n    {\n      \"name\": \"name\",\n      \"label\": \"label\",\n      \"options\": [\n        {\n          \"value\": \"value\",\n          \"label\": \"label\"\n        }\n      ]\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "listlinearteams",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/linear/teams",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "{\n  \"teams\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"parentName\": \"parentName\"\n    }\n  ]\n}"
       }
     },
     {
@@ -6944,6 +7005,31 @@
       "expectError": true
     },
     {
+      "id": "set_linear_fix_ticket_team_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.setLinearFixTicketTeam",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "serviceId": null,
+          "previousServiceId": null,
+          "teamId": null,
+          "teamName": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "update_attio_tier_field_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/actions/integrations.updateAttioTierField",
@@ -6998,6 +7084,28 @@
         "args": {
           "connectionId": "connectionId",
           "tierField": null
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "update_linear_fix_tickets_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/actions/integrations.updateLinearFixTickets",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "connectionId": "connectionId",
+          "enabled": true
         }
       },
       "queryMatchers": [],
@@ -7162,6 +7270,23 @@
       "id": "listhubspottierfieldoptions_error",
       "method": "GET",
       "path": "/v3/workspaces/{workspace}/integrations/hubspot/tier-field/options",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": null,
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "listlinearteams_error",
+      "method": "GET",
+      "path": "/v3/workspaces/{workspace}/integrations/linear/teams",
       "params": {
         "workspace": "workspaceSlug"
       },

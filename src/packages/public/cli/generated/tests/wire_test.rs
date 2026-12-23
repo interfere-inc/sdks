@@ -1601,6 +1601,11 @@ async fn wire_vercel_installations() {
 }
 
 #[tokio::test]
+async fn wire_set_linear_fix_ticket_team() {
+    run_case("set_linear_fix_ticket_team").await;
+}
+
+#[tokio::test]
 async fn wire_update_attio_tier_field() {
     run_case("update_attio_tier_field").await;
 }
@@ -1613,6 +1618,11 @@ async fn wire_update_groups_enabled() {
 #[tokio::test]
 async fn wire_update_hubspot_tier_field() {
     run_case("update_hubspot_tier_field").await;
+}
+
+#[tokio::test]
+async fn wire_update_linear_fix_tickets() {
+    run_case("update_linear_fix_tickets").await;
 }
 
 #[tokio::test]
@@ -1658,6 +1668,11 @@ async fn wire_websitesdkdraftstatus() {
 #[tokio::test]
 async fn wire_listhubspottierfieldoptions() {
     run_case("listhubspottierfieldoptions").await;
+}
+
+#[tokio::test]
+async fn wire_listlinearteams() {
+    run_case("listlinearteams").await;
 }
 
 #[tokio::test]
@@ -2811,6 +2826,11 @@ async fn wire_vercel_installations_error() {
 }
 
 #[tokio::test]
+async fn wire_set_linear_fix_ticket_team_error() {
+    run_case("set_linear_fix_ticket_team_error").await;
+}
+
+#[tokio::test]
 async fn wire_update_attio_tier_field_error() {
     run_case("update_attio_tier_field_error").await;
 }
@@ -2823,6 +2843,11 @@ async fn wire_update_groups_enabled_error() {
 #[tokio::test]
 async fn wire_update_hubspot_tier_field_error() {
     run_case("update_hubspot_tier_field_error").await;
+}
+
+#[tokio::test]
+async fn wire_update_linear_fix_tickets_error() {
+    run_case("update_linear_fix_tickets_error").await;
 }
 
 #[tokio::test]
@@ -2868,6 +2893,11 @@ async fn wire_websitesdkdraftstatus_error() {
 #[tokio::test]
 async fn wire_listhubspottierfieldoptions_error() {
     run_case("listhubspottierfieldoptions_error").await;
+}
+
+#[tokio::test]
+async fn wire_listlinearteams_error() {
+    run_case("listlinearteams_error").await;
 }
 
 #[tokio::test]

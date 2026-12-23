@@ -2,11 +2,17 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId {
     pub provider: QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdProvider,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub module1: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdModule1>,
+    #[serde(rename = "fixTickets")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix_tickets: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdFixTickets>,
+    #[serde(rename = "fixTicketTeams")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix_ticket_teams: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdFixTicketTeams>,
     #[serde(rename = "oauthScopes")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub oauth_scopes: Option<Vec<String>>,
@@ -46,6 +52,8 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId {
 pub struct QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdBuilder {
     provider: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdProvider>,
     module1: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdModule1>,
+    fix_tickets: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdFixTickets>,
+    fix_ticket_teams: Option<QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdFixTicketTeams>,
     oauth_scopes: Option<Vec<String>>,
     id: Option<String>,
     name: Option<String>,
@@ -66,6 +74,16 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdBuilder 
 
     pub fn module1(mut self, value: QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdModule1) -> Self {
         self.module1 = Some(value);
+        self
+    }
+
+    pub fn fix_tickets(mut self, value: QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdFixTickets) -> Self {
+        self.fix_tickets = Some(value);
+        self
+    }
+
+    pub fn fix_ticket_teams(mut self, value: QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdFixTicketTeams) -> Self {
+        self.fix_ticket_teams = Some(value);
         self
     }
 
@@ -131,6 +149,8 @@ impl QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserIdBuilder 
         Ok(QueryIntegrationsInstallationsResponseItemProviderMetadataAppUserId {
             provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
             module1: self.module1,
+            fix_tickets: self.fix_tickets,
+            fix_ticket_teams: self.fix_ticket_teams,
             oauth_scopes: self.oauth_scopes,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
