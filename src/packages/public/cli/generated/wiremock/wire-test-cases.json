@@ -1370,6 +1370,26 @@
       }
     },
     {
+      "id": "search",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/tenants.search",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "query": "query"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"domain\": \"domain\",\n    \"id\": \"id\",\n    \"lastSeenAt\": 1.1,\n    \"logoUrl\": \"logoUrl\",\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"tier\": \"tier\",\n    \"workspaceCompany\": true,\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
+      }
+    },
+    {
       "id": "seen_user",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/tenants.seenUser",
@@ -1562,6 +1582,26 @@
       "response": {
         "status": 200,
         "body": "{\n  \"tenants\": [\n    {\n      \"endUserOrgId\": \"endUserOrgId\",\n      \"tier\": {\n        \"value\": \"value\",\n        \"shade\": \"blue\"\n      }\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "search_1",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/consumers.search",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "query": "query"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"anonymousNumber\": 1,\n    \"avatar\": \"avatar\",\n    \"country\": \"country\",\n    \"email\": \"email\",\n    \"endUserOrgId\": \"endUserOrgId\",\n    \"erroredAt\": 1.1,\n    \"firstSeenAt\": 1.1,\n    \"id\": \"id\",\n    \"identifier\": \"identifier\",\n    \"lastSeenAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"name\": \"name\",\n    \"organizationId\": \"organizationId\",\n    \"source\": {\n      \"name\": \"Clerk\",\n      \"type\": \"clerk\"\n    },\n    \"traits\": \"traits\",\n    \"createdAt\": 1.1,\n    \"deletedAt\": 1.1,\n    \"updatedAt\": 1.1\n  }\n]"
       }
     },
     {
@@ -3191,6 +3231,26 @@
       "response": {
         "status": 200,
         "body": "{\n  \"problemId\": \"problemId\",\n  \"keeperProblemId\": \"keeperProblemId\"\n}"
+      }
+    },
+    {
+      "id": "search_2",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/services.search",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "query": "query"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"id\": \"id\",\n    \"organizationId\": \"organizationId\",\n    \"namespace\": \"namespace\",\n    \"name\": \"name\",\n    \"connectionId\": \"connectionId\",\n    \"resource\": \"resource\",\n    \"sourceDatasourceId\": \"sourceDatasourceId\",\n    \"sourceWorkingDirectory\": \"sourceWorkingDirectory\",\n    \"reportableEnvironment\": \"reportableEnvironment\",\n    \"type\": \"type\",\n    \"typeSource\": \"typeSource\",\n    \"createdAt\": 1.1,\n    \"updatedAt\": 1.1,\n    \"lastSeenAt\": 1.1,\n    \"firstTelemetryAt\": 1.1,\n    \"websiteSettings\": {\n      \"anonymousReplayPolicy\": \"always\",\n      \"anonymousUserTracking\": true,\n      \"environmentFiltering\": true\n    },\n    \"destinationResource\": \"destinationResource\",\n    \"pausedAt\": 1.1,\n    \"mergedIntoId\": \"mergedIntoId\",\n    \"archivedAt\": 1.1,\n    \"deletedAt\": 1.1\n  }\n]"
       }
     },
     {
@@ -6064,6 +6124,27 @@
       "expectError": true
     },
     {
+      "id": "search_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/tenants.search",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "query": "query"
+        }
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
       "id": "seen_user_error",
       "method": "POST",
       "path": "/v3/workspaces/{workspace}/queries/tenants.seenUser",
@@ -6258,6 +6339,27 @@
             "endUserOrgId": "endUserOrgId"
           }
         ]
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "search_1_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/consumers.search",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "query": "query"
+        }
       },
       "queryMatchers": [],
       "headerMatchers": [],
@@ -7976,6 +8078,27 @@
       "body": {
         "requestId": "requestId",
         "keeperProblemId": "keeperProblemId"
+      },
+      "queryMatchers": [],
+      "headerMatchers": [],
+      "requiresAuth": true,
+      "response": {
+        "status": 422,
+        "body": "{\"error\":{\"code\":422,\"message\":\"wire-test forced error response\"}}"
+      },
+      "expectError": true
+    },
+    {
+      "id": "search_2_error",
+      "method": "POST",
+      "path": "/v3/workspaces/{workspace}/queries/services.search",
+      "params": {
+        "workspace": "workspaceSlug"
+      },
+      "body": {
+        "args": {
+          "query": "query"
+        }
       },
       "queryMatchers": [],
       "headerMatchers": [],

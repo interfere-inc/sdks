@@ -1391,6 +1391,11 @@ async fn wire_inspectdomaindns() {
 }
 
 #[tokio::test]
+async fn wire_search() {
+    run_case("search").await;
+}
+
+#[tokio::test]
 async fn wire_seen_user() {
     run_case("seen_user").await;
 }
@@ -1438,6 +1443,11 @@ async fn wire_merge() {
 #[tokio::test]
 async fn wire_update_contexts() {
     run_case("update_contexts").await;
+}
+
+#[tokio::test]
+async fn wire_search_1() {
+    run_case("search_1").await;
 }
 
 #[tokio::test]
@@ -1883,6 +1893,11 @@ async fn wire_correctfix() {
 #[tokio::test]
 async fn wire_markproblemduplicate() {
     run_case("markproblemduplicate").await;
+}
+
+#[tokio::test]
+async fn wire_search_2() {
+    run_case("search_2").await;
 }
 
 #[tokio::test]
@@ -2586,6 +2601,11 @@ async fn wire_inspectdomaindns_error() {
 }
 
 #[tokio::test]
+async fn wire_search_error() {
+    run_case("search_error").await;
+}
+
+#[tokio::test]
 async fn wire_seen_user_error() {
     run_case("seen_user_error").await;
 }
@@ -2633,6 +2653,11 @@ async fn wire_merge_error() {
 #[tokio::test]
 async fn wire_update_contexts_error() {
     run_case("update_contexts_error").await;
+}
+
+#[tokio::test]
+async fn wire_search_1_error() {
+    run_case("search_1_error").await;
 }
 
 #[tokio::test]
@@ -3078,6 +3103,11 @@ async fn wire_correctfix_error() {
 #[tokio::test]
 async fn wire_markproblemduplicate_error() {
     run_case("markproblemduplicate_error").await;
+}
+
+#[tokio::test]
+async fn wire_search_2_error() {
+    run_case("search_2_error").await;
 }
 
 #[tokio::test]
