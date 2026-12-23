@@ -9,6 +9,7 @@ pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateNineReason {
     NoDiff,
     SourceNotFound,
     AlreadyFixed,
+    InsufficientEvidence,
     AgentNeverFinished,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -22,6 +23,7 @@ impl Serialize for WebsiteSdkDraftStatusResponseAttemptsItemStateNineReason {
             Self::NoDiff => serializer.serialize_str("no_diff"),
             Self::SourceNotFound => serializer.serialize_str("source_not_found"),
             Self::AlreadyFixed => serializer.serialize_str("already_fixed"),
+            Self::InsufficientEvidence => serializer.serialize_str("insufficient_evidence"),
             Self::AgentNeverFinished => serializer.serialize_str("agent_never_finished"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -36,6 +38,7 @@ impl<'de> Deserialize<'de> for WebsiteSdkDraftStatusResponseAttemptsItemStateNin
             "no_diff" => Ok(Self::NoDiff),
             "source_not_found" => Ok(Self::SourceNotFound),
             "already_fixed" => Ok(Self::AlreadyFixed),
+            "insufficient_evidence" => Ok(Self::InsufficientEvidence),
             "agent_never_finished" => Ok(Self::AgentNeverFinished),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -49,6 +52,7 @@ impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemStateNineReason {
             Self::NoDiff => write!(f, "no_diff"),
             Self::SourceNotFound => write!(f, "source_not_found"),
             Self::AlreadyFixed => write!(f, "already_fixed"),
+            Self::InsufficientEvidence => write!(f, "insufficient_evidence"),
             Self::AgentNeverFinished => write!(f, "agent_never_finished"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }

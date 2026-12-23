@@ -60524,6 +60524,7 @@
                             "no_diff",
                             "source_not_found",
                             "already_fixed",
+                            "insufficient_evidence",
                             "agent_never_finished"
                           ],
                           "type": "string"
