@@ -9,6 +9,9 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback {
     pub head_sha: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackReviews>,
+    #[serde(rename = "generatedHeadReviews")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub generated_head_reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviews>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback {
@@ -22,6 +25,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback {
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackBuilder {
     head_sha: Option<String>,
     reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackReviews>,
+    generated_head_reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviews>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackBuilder {
@@ -35,6 +39,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackBuilder {
         self
     }
 
+    pub fn generated_head_reviews(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviews) -> Self {
+        self.generated_head_reviews = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback`].
     /// This method will fail if any of the following fields are not set:
     /// - [`head_sha`](WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackBuilder::head_sha)
@@ -42,6 +51,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackBuilder {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedback {
             head_sha: self.head_sha.ok_or_else(|| BuildError::missing_field("head_sha"))?,
             reviews: self.reviews,
+            generated_head_reviews: self.generated_head_reviews,
         })
     }
 }

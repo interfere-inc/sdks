@@ -9,6 +9,9 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback {
     pub head_sha: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews>,
+    #[serde(rename = "generatedHeadReviews")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub generated_head_reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackGeneratedHeadReviews>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback {
@@ -22,6 +25,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback {
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackBuilder {
     head_sha: Option<String>,
     reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackReviews>,
+    generated_head_reviews: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackGeneratedHeadReviews>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackBuilder {
@@ -35,6 +39,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackBuilder {
         self
     }
 
+    pub fn generated_head_reviews(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackGeneratedHeadReviews) -> Self {
+        self.generated_head_reviews = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback`].
     /// This method will fail if any of the following fields are not set:
     /// - [`head_sha`](WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackBuilder::head_sha)
@@ -42,6 +51,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedbackBuilder {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateBaseDriftFeedback {
             head_sha: self.head_sha.ok_or_else(|| BuildError::missing_field("head_sha"))?,
             reviews: self.reviews,
+            generated_head_reviews: self.generated_head_reviews,
         })
     }
 }
