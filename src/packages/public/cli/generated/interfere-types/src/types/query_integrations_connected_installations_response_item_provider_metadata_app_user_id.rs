@@ -5,6 +5,11 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserId {
     pub provider: QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdProvider,
+    #[serde(rename = "issueImportRequestedAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub issue_import_requested_at: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub module1: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdModule1>,
     #[serde(rename = "fixTickets")]
@@ -51,6 +56,7 @@ impl QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserI
 #[non_exhaustive]
 pub struct QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdBuilder {
     provider: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdProvider>,
+    issue_import_requested_at: Option<f64>,
     module1: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdModule1>,
     fix_tickets: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdFixTickets>,
     fix_ticket_teams: Option<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdFixTicketTeams>,
@@ -69,6 +75,11 @@ pub struct QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAp
 impl QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdBuilder {
     pub fn provider(mut self, value: QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserIdProvider) -> Self {
         self.provider = Some(value);
+        self
+    }
+
+    pub fn issue_import_requested_at(mut self, value: f64) -> Self {
+        self.issue_import_requested_at = Some(value);
         self
     }
 
@@ -148,6 +159,7 @@ impl QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserI
     pub fn build(self) -> Result<QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserId, BuildError> {
         Ok(QueryIntegrationsConnectedInstallationsResponseItemProviderMetadataAppUserId {
             provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
+            issue_import_requested_at: self.issue_import_requested_at,
             module1: self.module1,
             fix_tickets: self.fix_tickets,
             fix_ticket_teams: self.fix_ticket_teams,

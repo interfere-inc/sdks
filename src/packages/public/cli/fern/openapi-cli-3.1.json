@@ -6621,6 +6621,9 @@
                   "provider": {
                     "const": "linear"
                   },
+                  "issueImportRequestedAt": {
+                    "type": "number"
+                  },
                   "module1": {
                     "type": "object",
                     "properties": {
@@ -21365,6 +21368,9 @@
                     "provider": {
                       "const": "linear"
                     },
+                    "issueImportRequestedAt": {
+                      "type": "number"
+                    },
                     "module1": {
                       "type": "object",
                       "properties": {
@@ -23913,6 +23919,9 @@
                   "properties": {
                     "provider": {
                       "const": "linear"
+                    },
+                    "issueImportRequestedAt": {
+                      "type": "number"
                     },
                     "module1": {
                       "type": "object",
