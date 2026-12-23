@@ -59,7 +59,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "generate": "bun scripts/generate.ts && fern generate --local --force && bun scripts/generate.ts --verify",
+    "generate": "bun scripts/generate.ts && ../cli/node_modules/.bin/fern generate --local --force && bun scripts/generate.ts --verify",
     "lint": "cd ../../../.. && GOMAXPROCS=2 oxlint --max-warnings=0 --report-unused-disable-directives-severity=error --no-error-on-unmatched-pattern --threads=2 src/packages/public/javascript",
     "test": "node ../test-config/src/cli.ts run --config ../../../../vitest.config.ts",
     "typecheck": "tsrs --noEmit"
@@ -67,7 +67,6 @@
   "devDependencies": {
     "@interfere/test-config": "workspace:*",
     "@types/node": "catalog:",
-    "fern-api": "catalog:",
     "msw": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

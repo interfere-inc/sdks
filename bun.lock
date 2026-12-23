@@ -110,7 +110,6 @@
       "devDependencies": {
         "@interfere/test-config": "workspace:*",
         "@types/node": "catalog:",
-        "fern-api": "catalog:",
         "msw": "catalog:",
         "tsdown": "catalog:",
         "typescript": "catalog:",
