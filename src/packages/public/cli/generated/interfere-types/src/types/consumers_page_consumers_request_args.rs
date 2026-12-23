@@ -10,6 +10,8 @@ pub struct PageConsumersRequestArgs {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_user_org_ids: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiers: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub identity: Option<PageConsumersRequestArgsIdentity>,
     #[serde(rename = "lastSeenAfter")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -41,6 +43,7 @@ impl PageConsumersRequestArgs {
 pub struct PageConsumersRequestArgsBuilder {
     countries: Option<Vec<String>>,
     end_user_org_ids: Option<Vec<String>>,
+    tiers: Option<Vec<String>>,
     identity: Option<PageConsumersRequestArgsIdentity>,
     last_seen_after: Option<i64>,
     last_seen_before: Option<i64>,
@@ -59,6 +62,11 @@ impl PageConsumersRequestArgsBuilder {
 
     pub fn end_user_org_ids(mut self, value: Vec<String>) -> Self {
         self.end_user_org_ids = Some(value);
+        self
+    }
+
+    pub fn tiers(mut self, value: Vec<String>) -> Self {
+        self.tiers = Some(value);
         self
     }
 
@@ -110,6 +118,7 @@ impl PageConsumersRequestArgsBuilder {
         Ok(PageConsumersRequestArgs {
             countries: self.countries,
             end_user_org_ids: self.end_user_org_ids,
+            tiers: self.tiers,
             identity: self.identity,
             last_seen_after: self.last_seen_after,
             last_seen_before: self.last_seen_before,

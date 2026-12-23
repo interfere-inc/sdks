@@ -114,6 +114,7 @@ impl ConsumersClient {
     ///                 args: PageConsumersRequestArgs {
     ///                     countries: None,
     ///                     end_user_org_ids: None,
+    ///                     tiers: None,
     ///                     identity: None,
     ///                     last_seen_after: None,
     ///                     last_seen_before: None,

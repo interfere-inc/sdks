@@ -69909,6 +69909,15 @@
                           "format": "uuid"
                         }
                       },
+                      "tiers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
                       "identity": {
                         "enum": [
                           "anonymous",
