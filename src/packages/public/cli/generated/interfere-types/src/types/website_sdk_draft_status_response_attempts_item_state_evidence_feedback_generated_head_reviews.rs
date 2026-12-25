@@ -11,6 +11,9 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGenerat
     pub changes_requested: i64,
     #[serde(default)]
     pub commented: i64,
+    #[serde(rename = "inlineLocations")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inline_locations: Option<Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviewsInlineLocationsItem>>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviews {
@@ -25,6 +28,7 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGenerat
     approved: Option<i64>,
     changes_requested: Option<i64>,
     commented: Option<i64>,
+    inline_locations: Option<Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviewsInlineLocationsItem>>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviewsBuilder {
@@ -43,6 +47,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHead
         self
     }
 
+    pub fn inline_locations(mut self, value: Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviewsInlineLocationsItem>) -> Self {
+        self.inline_locations = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviews`].
     /// This method will fail if any of the following fields are not set:
     /// - [`approved`](WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHeadReviewsBuilder::approved)
@@ -53,6 +62,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateEvidenceFeedbackGeneratedHead
             approved: self.approved.ok_or_else(|| BuildError::missing_field("approved"))?,
             changes_requested: self.changes_requested.ok_or_else(|| BuildError::missing_field("changes_requested"))?,
             commented: self.commented.ok_or_else(|| BuildError::missing_field("commented"))?,
+            inline_locations: self.inline_locations,
         })
     }
 }

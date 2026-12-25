@@ -9,6 +9,8 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateNineFolders {
     pub set_up: Vec<String>,
     #[serde(default)]
     pub skipped: Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersSkippedItem>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub declined: Option<Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersDeclinedItem>>,
     #[serde(default)]
     pub unchecked: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -26,6 +28,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateNineFolders {
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersBuilder {
     set_up: Option<Vec<String>>,
     skipped: Option<Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersSkippedItem>>,
+    declined: Option<Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersDeclinedItem>>,
     unchecked: Option<i64>,
     unfinished: Option<Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersUnfinishedItem>>,
 }
@@ -38,6 +41,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersBuilder {
 
     pub fn skipped(mut self, value: Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersSkippedItem>) -> Self {
         self.skipped = Some(value);
+        self
+    }
+
+    pub fn declined(mut self, value: Vec<WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersDeclinedItem>) -> Self {
+        self.declined = Some(value);
         self
     }
 
@@ -60,6 +68,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateNineFoldersBuilder {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateNineFolders {
             set_up: self.set_up.ok_or_else(|| BuildError::missing_field("set_up"))?,
             skipped: self.skipped.ok_or_else(|| BuildError::missing_field("skipped"))?,
+            declined: self.declined,
             unchecked: self.unchecked.ok_or_else(|| BuildError::missing_field("unchecked"))?,
             unfinished: self.unfinished,
         })

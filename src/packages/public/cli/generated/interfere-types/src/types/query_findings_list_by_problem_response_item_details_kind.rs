@@ -3,14 +3,14 @@ pub use crate::prelude::*;
 use super::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateRuleStatus {
-    #[serde(rename = "refused")]
-    Refused,
+pub enum QueryFindingsListByProblemResponseItemDetailsKind {
+    #[serde(rename = "vulnerability")]
+    Vulnerability,
 }
-impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemStateRuleStatus {
+impl fmt::Display for QueryFindingsListByProblemResponseItemDetailsKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
-            Self::Refused => "refused",
+            Self::Vulnerability => "vulnerability",
         };
         write!(f, "{}", s)
     }

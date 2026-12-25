@@ -5,6 +5,8 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateTen {
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub explanation: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub folders: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateTenFolders>,
     pub reason: WebsiteSdkDraftStatusResponseAttemptsItemStateTenReason,
     pub status: WebsiteSdkDraftStatusResponseAttemptsItemStateTenStatus,
@@ -19,12 +21,18 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateTen {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateTenBuilder {
+    explanation: Option<String>,
     folders: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateTenFolders>,
     reason: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateTenReason>,
     status: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateTenStatus>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenBuilder {
+    pub fn explanation(mut self, value: impl Into<String>) -> Self {
+        self.explanation = Some(value.into());
+        self
+    }
+
     pub fn folders(mut self, value: WebsiteSdkDraftStatusResponseAttemptsItemStateTenFolders) -> Self {
         self.folders = Some(value);
         self
@@ -46,6 +54,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenBuilder {
     /// - [`status`](WebsiteSdkDraftStatusResponseAttemptsItemStateTenBuilder::status)
     pub fn build(self) -> Result<WebsiteSdkDraftStatusResponseAttemptsItemStateTen, BuildError> {
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateTen {
+            explanation: self.explanation,
             folders: self.folders,
             reason: self.reason.ok_or_else(|| BuildError::missing_field("reason"))?,
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,

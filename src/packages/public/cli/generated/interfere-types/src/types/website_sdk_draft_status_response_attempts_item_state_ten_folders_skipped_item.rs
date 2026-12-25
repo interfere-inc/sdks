@@ -7,6 +7,8 @@ pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItem {
     #[serde(default)]
     pub path: String,
     pub reason: WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemReason,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub explanation: Option<String>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItem {
@@ -20,6 +22,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItem {
 pub struct WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemBuilder {
     path: Option<String>,
     reason: Option<WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemReason>,
+    explanation: Option<String>,
 }
 
 impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemBuilder {
@@ -33,6 +36,11 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemBuilder 
         self
     }
 
+    pub fn explanation(mut self, value: impl Into<String>) -> Self {
+        self.explanation = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`path`](WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemBuilder::path)
@@ -41,6 +49,7 @@ impl WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItemBuilder 
         Ok(WebsiteSdkDraftStatusResponseAttemptsItemStateTenFoldersSkippedItem {
             path: self.path.ok_or_else(|| BuildError::missing_field("path"))?,
             reason: self.reason.ok_or_else(|| BuildError::missing_field("reason"))?,
+            explanation: self.explanation,
         })
     }
 }

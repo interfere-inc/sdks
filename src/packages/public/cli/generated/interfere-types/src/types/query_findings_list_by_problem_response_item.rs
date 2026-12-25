@@ -5,6 +5,8 @@ use super::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct QueryFindingsListByProblemResponseItem {
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub details: Option<QueryFindingsListByProblemResponseItemDetails>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub environment: Option<String>,
     #[serde(rename = "errorName")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -44,6 +46,7 @@ pub struct QueryFindingsListByProblemResponseItem {
     #[serde(rename = "topInAppFunction")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub top_in_app_function: Option<String>,
+    pub r#type: QueryFindingsListByProblemResponseItemType,
     #[serde(rename = "createdAt")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -68,6 +71,7 @@ impl QueryFindingsListByProblemResponseItem {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct QueryFindingsListByProblemResponseItemBuilder {
+    details: Option<QueryFindingsListByProblemResponseItemDetails>,
     environment: Option<String>,
     error_name: Option<String>,
     error_source: Option<String>,
@@ -82,12 +86,18 @@ pub struct QueryFindingsListByProblemResponseItemBuilder {
     status: Option<QueryFindingsListByProblemResponseItemStatus>,
     top_in_app_file: Option<String>,
     top_in_app_function: Option<String>,
+    r#type: Option<QueryFindingsListByProblemResponseItemType>,
     created_at: Option<f64>,
     deleted_at: Option<f64>,
     updated_at: Option<f64>,
 }
 
 impl QueryFindingsListByProblemResponseItemBuilder {
+    pub fn details(mut self, value: QueryFindingsListByProblemResponseItemDetails) -> Self {
+        self.details = Some(value);
+        self
+    }
+
     pub fn environment(mut self, value: impl Into<String>) -> Self {
         self.environment = Some(value.into());
         self
@@ -158,6 +168,11 @@ impl QueryFindingsListByProblemResponseItemBuilder {
         self
     }
 
+    pub fn r#type(mut self, value: QueryFindingsListByProblemResponseItemType) -> Self {
+        self.r#type = Some(value);
+        self
+    }
+
     pub fn created_at(mut self, value: f64) -> Self {
         self.created_at = Some(value);
         self
@@ -182,10 +197,12 @@ impl QueryFindingsListByProblemResponseItemBuilder {
     /// - [`retry_count`](QueryFindingsListByProblemResponseItemBuilder::retry_count)
     /// - [`service_id`](QueryFindingsListByProblemResponseItemBuilder::service_id)
     /// - [`status`](QueryFindingsListByProblemResponseItemBuilder::status)
+    /// - [`r#type`](QueryFindingsListByProblemResponseItemBuilder::r#type)
     /// - [`created_at`](QueryFindingsListByProblemResponseItemBuilder::created_at)
     /// - [`updated_at`](QueryFindingsListByProblemResponseItemBuilder::updated_at)
     pub fn build(self) -> Result<QueryFindingsListByProblemResponseItem, BuildError> {
         Ok(QueryFindingsListByProblemResponseItem {
+            details: self.details,
             environment: self.environment,
             error_name: self.error_name,
             error_source: self.error_source,
@@ -200,6 +217,7 @@ impl QueryFindingsListByProblemResponseItemBuilder {
             status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             top_in_app_file: self.top_in_app_file,
             top_in_app_function: self.top_in_app_function,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,

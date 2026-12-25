@@ -4,7 +4,7 @@ use super::*;
 
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateRuleReason {
+pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateExplanationReason {
     FlagOff,
     AccessRevoked,
     NotEntitled,
@@ -16,7 +16,7 @@ pub enum WebsiteSdkDraftStatusResponseAttemptsItemStateRuleReason {
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for WebsiteSdkDraftStatusResponseAttemptsItemStateRuleReason {
+impl Serialize for WebsiteSdkDraftStatusResponseAttemptsItemStateExplanationReason {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::FlagOff => serializer.serialize_str("flag_off"),
@@ -30,7 +30,7 @@ impl Serialize for WebsiteSdkDraftStatusResponseAttemptsItemStateRuleReason {
     }
 }
 
-impl<'de> Deserialize<'de> for WebsiteSdkDraftStatusResponseAttemptsItemStateRuleReason {
+impl<'de> Deserialize<'de> for WebsiteSdkDraftStatusResponseAttemptsItemStateExplanationReason {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -45,7 +45,7 @@ impl<'de> Deserialize<'de> for WebsiteSdkDraftStatusResponseAttemptsItemStateRul
     }
 }
 
-impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemStateRuleReason {
+impl fmt::Display for WebsiteSdkDraftStatusResponseAttemptsItemStateExplanationReason {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::FlagOff => write!(f, "flag_off"),
