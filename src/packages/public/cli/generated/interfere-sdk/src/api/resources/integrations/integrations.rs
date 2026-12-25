@@ -2321,6 +2321,7 @@ impl IntegrationsClient {
                     .string("host", request.host.clone())
                     .string("accountId", request.account_id.clone())
                     .serialize("surface", request.surface.clone())
+                    .string("installationId", request.installation_id.clone())
                     .build(),
                 options,
             )

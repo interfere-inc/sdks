@@ -551,6 +551,7 @@ Returns an installation URL for the requested integration and workspace, which t
 | `--host` | `string` | No |  |
 | `--account-id` | `string` | No |  |
 | `--surface` | `web | desktop` | No |  |
+| `--installation-id` | `string` | No |  |
 
 #### `interfere integrations detect-integrations`
 
