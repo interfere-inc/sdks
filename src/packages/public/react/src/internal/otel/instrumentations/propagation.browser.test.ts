@@ -7,6 +7,7 @@ import { requestSpans } from "../../../../test/request-spans.test-utils.js";
 import { SessionManager } from "../../../tracking/session.js";
 import { ActivityMonitor } from "../../activity/activity.js";
 import { EXPIRE_AFTER_MS } from "../../activity/timing.js";
+import { setPageLeaving } from "../../page-lifecycle/unloading.js";
 import {
   ALLOWED,
   FOREIGN,
@@ -130,6 +131,43 @@ test.each([true, false])(
     expect(console.warn).not.toHaveBeenCalled();
   },
 );
+
+test("a request cancelled because the page is leaving does not mark its origin header-less", async ({
+  onTestFinished,
+}) => {
+  onTestFinished(() => {
+    setPageLeaving(false);
+  });
+
+  harness.install();
+
+  const seen: (string | null)[] = [];
+
+  worker.use(
+    http.get(`${ALLOWED}/*`, ({ request }) => {
+      seen.push(request.headers.get("traceparent"));
+
+      return HttpResponse.error();
+    }),
+  );
+
+  setPageLeaving(true);
+
+  await expect(fetch(`${ALLOWED}/leaving`)).rejects.toThrow(TypeError);
+
+  expect(console.warn).not.toHaveBeenCalled();
+
+  setPageLeaving(false);
+
+  await expect(fetch(`${ALLOWED}/stayed`)).rejects.toThrow(TypeError);
+
+  expect(seen.map((traceparent) => traceparent !== null)).toStrictEqual([
+    true,
+    true,
+  ]);
+
+  expect(console.warn).toHaveBeenCalledTimes(1);
+});
 
 test("an origin marked header-less stays so across session rotation and the warning does not repeat", async () => {
   expect.hasAssertions();

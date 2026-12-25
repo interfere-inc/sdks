@@ -20,6 +20,9 @@ pub struct TimelineEventContentAttemptIdCi {
     pub head_started_at: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub failing: Option<Vec<String>>,
+    #[serde(rename = "requiredCheckDigests")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub required_check_digests: Option<Vec<String>>,
     #[serde(rename = "lastDigest")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_digest: Option<String>,
@@ -44,6 +47,7 @@ pub struct TimelineEventContentAttemptIdCiBuilder {
     started_at: Option<i64>,
     head_started_at: Option<i64>,
     failing: Option<Vec<String>>,
+    required_check_digests: Option<Vec<String>>,
     last_digest: Option<String>,
     explanation: Option<String>,
     reason: Option<TimelineEventContentAttemptIdCiReason>,
@@ -80,6 +84,11 @@ impl TimelineEventContentAttemptIdCiBuilder {
         self
     }
 
+    pub fn required_check_digests(mut self, value: Vec<String>) -> Self {
+        self.required_check_digests = Some(value);
+        self
+    }
+
     pub fn last_digest(mut self, value: impl Into<String>) -> Self {
         self.last_digest = Some(value.into());
         self
@@ -109,6 +118,7 @@ impl TimelineEventContentAttemptIdCiBuilder {
             started_at: self.started_at.ok_or_else(|| BuildError::missing_field("started_at"))?,
             head_started_at: self.head_started_at,
             failing: self.failing,
+            required_check_digests: self.required_check_digests,
             last_digest: self.last_digest,
             explanation: self.explanation,
             reason: self.reason,

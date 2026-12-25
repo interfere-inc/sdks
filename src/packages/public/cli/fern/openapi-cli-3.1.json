@@ -9358,6 +9358,14 @@
                           "type": "string"
                         }
                       },
+                      "requiredCheckDigests": {
+                        "type": "array",
+                        "maxItems": 48,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^sha256:[a-f0-9]{64}$"
+                        }
+                      },
                       "lastDigest": {
                         "type": "string",
                         "pattern": "^sha256:[a-f0-9]{64}$"
@@ -33598,6 +33606,14 @@
                                   "type": "string"
                                 }
                               },
+                              "requiredCheckDigests": {
+                                "type": "array",
+                                "maxItems": 48,
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^sha256:[a-f0-9]{64}$"
+                                }
+                              },
                               "lastDigest": {
                                 "type": "string",
                                 "pattern": "^sha256:[a-f0-9]{64}$"
@@ -39281,6 +39297,14 @@
                                   "type": "array",
                                   "items": {
                                     "type": "string"
+                                  }
+                                },
+                                "requiredCheckDigests": {
+                                  "type": "array",
+                                  "maxItems": 48,
+                                  "items": {
+                                    "type": "string",
+                                    "pattern": "^sha256:[a-f0-9]{64}$"
                                   }
                                 },
                                 "lastDigest": {
@@ -45000,6 +45024,14 @@
                                 "type": "array",
                                 "items": {
                                   "type": "string"
+                                }
+                              },
+                              "requiredCheckDigests": {
+                                "type": "array",
+                                "maxItems": 48,
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^sha256:[a-f0-9]{64}$"
                                 }
                               },
                               "lastDigest": {
@@ -61115,6 +61147,14 @@
                                 "type": "string"
                               }
                             },
+                            "requiredCheckDigests": {
+                              "type": "array",
+                              "maxItems": 48,
+                              "items": {
+                                "type": "string",
+                                "pattern": "^sha256:[a-f0-9]{64}$"
+                              }
+                            },
                             "lastDigest": {
                               "type": "string",
                               "pattern": "^sha256:[a-f0-9]{64}$"
@@ -61302,6 +61342,14 @@
                               "type": "array",
                               "items": {
                                 "type": "string"
+                              }
+                            },
+                            "requiredCheckDigests": {
+                              "type": "array",
+                              "maxItems": 48,
+                              "items": {
+                                "type": "string",
+                                "pattern": "^sha256:[a-f0-9]{64}$"
                               }
                             },
                             "lastDigest": {
@@ -61607,6 +61655,14 @@
                               "type": "array",
                               "items": {
                                 "type": "string"
+                              }
+                            },
+                            "requiredCheckDigests": {
+                              "type": "array",
+                              "maxItems": 48,
+                              "items": {
+                                "type": "string",
+                                "pattern": "^sha256:[a-f0-9]{64}$"
                               }
                             },
                             "lastDigest": {

@@ -7,6 +7,7 @@ import type {
   OriginPolicy,
   TraceHeaderName,
 } from "./header-policy.js";
+import { isPageLeaving } from "../../page-lifecycle/unloading.js";
 import { DENIED_KEY, readDenied } from "./denied-origins.js";
 
 const ATTR_PROPAGATION_SUSPECT_CORS =
@@ -124,7 +125,8 @@ function candidates(names: HeaderSet) {
  * full set was rejected; the origin then carries exactly the proven
  * headers. A rejected probe, or a later header-bearing request to the
  * origin failing at the network layer, marks it header-less for the
- * session. Application requests are never retried. The probe goes through
+ * session, unless the page is leaving, when the navigation itself cancels
+ * requests. Application requests are never retried. The probe goes through
  * the `fetch` present when this was created, before Interfere patched it,
  * so it is not observed. The memo lives in `sessionStorage` when
  * available and `canPersist` allows it, else in this page.
@@ -288,6 +290,7 @@ export function propagationDiagnostics(
         !origin ||
         !(error instanceof TypeError) ||
         aborted ||
+        isPageLeaving() ||
         origin === pageOrigin
       ) {
         return;
