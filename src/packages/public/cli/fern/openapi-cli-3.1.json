@@ -85058,6 +85058,56 @@
                           "const": true
                         },
                         "code": {
+                          "const": "BILLING_PLAN_SEAT_LIMIT_ENTERPRISE"
+                        },
+                        "status": {
+                          "const": 409
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This workspace has more members than any self-serve plan allows. Contact us for an Enterprise plan, or remove members."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
+                          "const": "BILLING_PLAN_SEAT_LIMIT_EXCEEDED"
+                        },
+                        "status": {
+                          "const": 409
+                        },
+                        "message": {
+                          "type": "string",
+                          "default": "This workspace has more members than this plan allows. Remove members or pick a larger plan."
+                        },
+                        "data": {}
+                      },
+                      "required": [
+                        "defined",
+                        "code",
+                        "status",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "defined": {
+                          "const": true
+                        },
+                        "code": {
                           "const": "BILLING_SUBSCRIPTION_ACTIVE"
                         },
                         "status": {
