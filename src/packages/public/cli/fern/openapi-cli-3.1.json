@@ -91686,7 +91686,7 @@
       "put": {
         "operationId": "setServiceReportableEnvironment",
         "summary": "Set the environment that reports a telemetry service's problems",
-        "description": "Sets the environment whose exceptions create findings and problems for an OpenTelemetry service, compared with the deployment.environment.name resource attribute. Exceptions from other or missing environments are still stored as telemetry. Null, the default, reports every environment.",
+        "description": "Sets the environment whose exceptions create findings and problems for an OpenTelemetry service, compared with the deployment.environment.name resource attribute. Exceptions from other or missing environments are still stored as telemetry. Null, the default, follows the workspace's environments: exceptions with no environment and from environments set to report problems create problems, and production reports problems unless turned off.",
         "tags": [
           "Services"
         ],
@@ -91743,7 +91743,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Only exceptions whose deployment.environment.name equals this value, compared case-insensitively, create findings and problems. Null reports every environment."
+                    "description": "Only exceptions whose deployment.environment.name equals this value, compared case-insensitively, create findings and problems. Null follows the workspace's environments: exceptions with no environment and from environments set to report problems do, and production reports problems unless turned off."
                   }
                 },
                 "required": [

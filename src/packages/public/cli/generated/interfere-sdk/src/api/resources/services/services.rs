@@ -1227,7 +1227,7 @@ impl ServicesClient {
             .await
     }
 
-    /// Sets the environment whose exceptions create findings and problems for an OpenTelemetry service, compared with the deployment.environment.name resource attribute. Exceptions from other or missing environments are still stored as telemetry. Null, the default, reports every environment.
+    /// Sets the environment whose exceptions create findings and problems for an OpenTelemetry service, compared with the deployment.environment.name resource attribute. Exceptions from other or missing environments are still stored as telemetry. Null, the default, follows the workspace's environments: exceptions with no environment and from environments set to report problems create problems, and production reports problems unless turned off.
     ///
     /// # Arguments
     ///
